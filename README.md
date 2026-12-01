@@ -46,6 +46,10 @@ Os jogos novos partem de `base/modelo-jogo.html`: copia-se o ficheiro e muda-se 
 
 Para abrir diretamente um ano no painel: `https://cspsya.github.io/ticlas-investigadores-digitais/#ano-2`.
 
+## Inclusão e Aprendizagem
+
+A secção `#inclusao` do portal liga a recursos de apoio que não são missões semanais. A ferramenta «Olá! Português Língua Não Materna» está em `inclusao/ola-plnm.html`: para a atualizar, substituir esse ficheiro mantendo o nome.
+
 ## Segurança e publicação
 
 Não publicar nomes de alunos, credenciais ou dados pessoais. Rever o jogo quanto a erros pedagógicos, acessibilidade e funcionamento antes de o publicar. Os jogos incluídos são protótipos de trabalho e ainda precisam de validação prática no Surface.

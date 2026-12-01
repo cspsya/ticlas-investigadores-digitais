@@ -410,6 +410,16 @@ footer .contentor{align-items:center}
 </style><style>.permanentes{margin:18px 0 26px;padding:16px;border:1px solid #b8cdc1;border-radius:16px;background:#f2f7f3}.permanentes h3,.titulo-semana{margin:0 0 8px;font-size:1.25rem}.permanentes>p{margin:0 0 14px;color:var(--tinta-2)}.titulo-semana{margin-top:12px}</style>
 <style>#professores .dominio-prof{background:#e5edf8;color:#234b72}#professores #f-dominio{max-width:100%;min-width:0}#contagem-prof{margin:8px 0 12px}#limpar-prof{min-height:47px}</style>
 <style>.modalidade-grupo{margin:12px 0 24px}.modalidade-titulo{font-size:1.05rem;margin:0 0 12px;padding:8px 12px;border-left:4px solid #3475a5;background:#edf5fa;border-radius:6px;color:#23455e}.modalidade-titulo.aec{border-color:#38836e;background:#edf6f1;color:#245747}#catalogo-ano{scroll-margin-top:16px}</style>
+<style>
+.inclusao{background:#f3fbf8;padding:56px 0 60px;border-top:1px solid #e8ddcb}
+.inclusao h2{font-family:var(--titulo);font-weight:800;font-size:clamp(28px,3.2vw,40px);letter-spacing:-.7px;color:#2c4c5a;margin:0 0 6px}
+.inclusao .intro{color:#60717d;line-height:1.65;max-width:68ch;margin:0 0 22px}
+.cartao-incl{display:flex;align-items:center;gap:20px;max-width:680px;background:#fff;border:1.5px solid #d9e8e3;border-radius:22px;padding:18px 22px;box-shadow:0 6px 0 rgba(33,72,74,.08)}
+.cartao-incl img{width:110px;height:auto;flex:none}
+.cartao-incl h3{margin:0 0 6px;font-size:22px;color:#2c4c5a}
+.cartao-incl p{margin:0 0 14px;color:#60717d;line-height:1.5}
+@media (max-width:560px){.cartao-incl{flex-direction:column;text-align:center}}
+</style>
 </head>
 <body>
 <a class="pular" href="#missoes">Saltar para os recursos</a>
@@ -442,6 +452,21 @@ footer .contentor{align-items:center}
 <main id="missoes" class="missoes">
   <div class="contentor" id="area" aria-live="polite" aria-atomic="false"></div>
 </main>
+
+<section class="inclusao" id="inclusao" aria-labelledby="t-incl">
+  <div class="contentor">
+    <h2 id="t-incl">Inclusão e Aprendizagem</h2>
+    <p class="intro">Recursos de apoio para alunos com necessidades específicas de aprendizagem e da língua.</p>
+    <div class="cartao-incl">
+      <img src="assets/ticlas-ola.webp" width="110" alt="" loading="lazy">
+      <div>
+        <h3>Olá! Português Língua Não Materna</h3>
+        <p>Primeiras palavras, alfabeto e sons, frases e um comunicador com imagens, com apoio em 7 línguas. Funciona também sem som.</p>
+        <a class="comecar" href="inclusao/ola-plnm.html">Abrir</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="professores" id="professores" aria-labelledby="t-prof">
   <div class="contentor">
