@@ -257,7 +257,7 @@ footer{max-width:1120px;margin:0 auto;padding:10px 18px 30px;color:var(--soft);f
 .home-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:22px}
 .home-more .comm-entry{margin:0}
 #lang{max-width:180px}
-@media (max-width:1180px){.brand .sub{display:none}}
+@media (max-width:1320px){.brand .sub{display:none}}
 </style></head>
 <body>
 <header class="top">
@@ -274,7 +274,7 @@ footer{max-width:1120px;margin:0 auto;padding:10px 18px 30px;color:var(--soft);f
     <button class="tool" id="btnAudio" aria-pressed="false" title="Alternar entre voz local e áudio incorporado">Voz: automática</button>
     </div>
     <button class="tool" id="btnComm" aria-haspopup="dialog">Preciso de comunicar</button>
-    <button class="tool" id="btnMode" aria-pressed="false" title="Modo professor">👩‍🏫<span class="lbl"> Professor</span></button>
+    <button class="tool" id="btnMode" aria-pressed="false">Espaço do Professor</button>
   </div>
 </header>
 <main id="app"></main><p id="printArtCredit">Ilustrações geradas com recurso à inteligência artificial (ChatGPT), exclusivamente para fins pedagógicos.</p>
@@ -562,7 +562,7 @@ const level=()=>LEVELS[S.level];
 const shortCount=()=>S.level==="inicio"?3:S.level==="pratica"?4:6;
 function adaptOptions(options){const correct=options.filter(o=>o.ok);return correct.length===1?shuffle([...correct,...shuffle(options.filter(o=>!o.ok)).slice(0,level().options-1)]):options;}
 function learningPanel(){return `<section class="learning-panel" aria-labelledby="learningTitle"><h2 id="learningTitle">Como quero aprender?</h2><p>Escolhe o apoio de que precisas. Podes mudar a qualquer momento no início. Não é um teste de nível.</p><div class="learning-levels">${["inicio","pratica","autonomia"].map(k=>`<button class="learning-level" data-level="${k}" aria-pressed="${S.level===k}"><b>${LEVELS[k].name}</b><small>${LEVELS[k].desc}</small></button>`).join("")}</div><p class="learning-tag" aria-live="polite">Modo atual: ${level().name} · até ${level().count} perguntas por atividade de escolha · até ${level().options} opções.</p><div class="learning-actions"><button class="back" id="freeLevel" aria-pressed="${S.level==='livre'}">Exploração livre</button><button class="go" id="suggestedPath" style="--c:#087568;--d:#075b50">${level().label}</button></div><p>Todos os percursos continuam disponíveis. O apoio de tradução e áudio pode ser ajustado separadamente.</p></section>`;}
-const ABOUT_HTML = "<h2>Sobre esta ferramenta</h2><p>Olá! PLNM — v43</p><p>Candidata a validação (não definitiva)</p><p>Conceção: C. Sofia</p><p>Mascote: Ticl@s</p><p>Ilustrações 3D geradas com recurso à inteligência artificial (ChatGPT), exclusivamente para fins pedagógicos; ilustrações vetoriais e Noto Emoji (Google, licença Apache 2.0)</p><p>Conteúdos e áudio sintético incorporado disponíveis offline (eSpeak, pt-PT); pronúncia a validar. Registo opcional por código neste navegador; não introduzir nomes.</p><p>As ilustrações de pessoas, objetos e espaços foram geradas com IA (ChatGPT) e revistas pela autora; não representam crianças reais.</p><p>O registo de progresso usa códigos, fica só neste navegador e não deve conter nomes. A correspondência entre códigos e alunos deve ficar apenas com o professor.</p>";
+const ABOUT_HTML = "<h2>Sobre esta ferramenta</h2><p>Olá! PLNM — v44</p><p>Candidata a validação (não definitiva)</p><p>Conceção: C. Sofia</p><p>Mascote: Ticl@s</p><p>Ilustrações 3D geradas com recurso à inteligência artificial (ChatGPT), exclusivamente para fins pedagógicos; ilustrações vetoriais e Noto Emoji (Google, licença Apache 2.0)</p><p>Conteúdos e áudio sintético incorporado disponíveis offline (eSpeak, pt-PT); pronúncia a validar. Registo opcional por código neste navegador; não introduzir nomes.</p><p>As ilustrações de pessoas, objetos e espaços foram geradas com IA (ChatGPT) e revistas pela autora; não representam crianças reais.</p><p>O registo de progresso usa códigos, fica só neste navegador e não deve conter nomes. A correspondência entre códigos e alunos deve ficar apenas com o professor.</p>";
 const app = document.getElementById("app");
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -635,7 +635,7 @@ function syncTop(){
   $("btnMute").setAttribute("aria-pressed", S.mute);
   document.body.classList.toggle("mute", S.mute);
   $("btnMode").setAttribute("aria-pressed", S.mode==="prof");
-  $("btnMode").innerHTML = S.mode==="prof" ? `🧒<span class="lbl"> Aluno</span>` : `👩‍🏫<span class="lbl"> Professor</span>`;
+  $("btnMode").textContent = S.mode==="prof" ? "Voltar ao modo aluno" : "Espaço do Professor";
 }
 function setLang(l){ S.lang = l; settingsRefresh(); }
 function settingsRefresh(){
@@ -1014,7 +1014,7 @@ const TEACH_FORMATS=[["cards","Cartões para recortar"],["list","Dicionário ilu
 function teacherWords(){return THEMES.filter(t=>K.themes.has(t.id)).flatMap(t=>t.itens).filter((it,i,a)=>a.findIndex(x=>x.pt===it.pt)===i);}
 function teacherTranslation(it){return K.bilingual&&S.lang&&it.tr[S.lang]?`<small lang="${esc(S.lang)}">${esc(it.tr[S.lang])}</small>`:"";}
 function prof(){
- app.innerHTML=`<section class="panel noprint"><h2 class="with-tic"><img class="tic-sm" src="${TIC.portatil}" alt="">Área do professor</h2><p>Prepare materiais, configure atividades e organize a exploração pedagógica.</p><div class="teacher-tabs" role="group" aria-label="Área do professor">${[["materials","Materiais para imprimir"],["activities","Configurar atividades"],["guide","Orientações pedagógicas"],["progress","Acompanhamento"],["curriculum","Articulação curricular"],["about","Sobre"]].map(([id,t])=>`<button class="tool" data-tab="${id}" aria-pressed="${K.section===id}">${t}</button>`).join("")}</div><div id="teacherControls" class="teacher-options"></div></section><section id="teacherPreview" class="panel sheet teacher-preview"></section>`;
+ app.innerHTML=`<section class="panel noprint"><h2 class="with-tic"><img class="tic-sm" src="${TIC.portatil}" alt="">Espaço do Professor</h2><p>Prepare materiais, configure atividades e organize a exploração pedagógica.</p><div class="teacher-tabs" role="group" aria-label="Espaço do Professor">${[["materials","Materiais para imprimir"],["activities","Configurar atividades"],["guide","Orientações pedagógicas"],["progress","Acompanhamento"],["curriculum","Articulação curricular"],["about","Sobre"]].map(([id,t])=>`<button class="tool" data-tab="${id}" aria-pressed="${K.section===id}">${t}</button>`).join("")}</div><div id="teacherControls" class="teacher-options"></div></section><section id="teacherPreview" class="panel sheet teacher-preview"></section>`;
  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{K.section=b.dataset.tab;prof();app.querySelector(`[data-tab="${K.section}"]`).focus();});
  const c=$("teacherControls"), preview=$("teacherPreview");
  if(K.section==="about"){c.innerHTML="";preview.innerHTML=ABOUT_HTML;return;}
