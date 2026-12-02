@@ -1,0 +1,27 @@
+{
+  "boasVindas": "Olá! Eu sou o Ticl@s.",
+  "pergunta": "Em que ano andas?",
+  "aviso": "",
+  "avisoInicio": "",
+  "avisoFim": "",
+  "mostrarProfessores": true,
+  "mostrarInclusao": true,
+  "mostrarGuias": true,
+  "mostrarPermanentes": true,
+  "mostrarExplorar": true,
+  "mostrarApresentacoes": true,
+  "semana": "",
+  "destaques": [],
+  "manutencao": false,
+  "mensagemManutencao": "Estamos a preparar novas atividades. Volta em breve!",
+  "rodape": "Investigadores Digitais, TIC no 1.º ciclo",
+  "assinatura": "Coordenadora TIC C. Sofia O.",
+  "ligacoes": [],
+  "recursosInclusao": [
+    {
+      "titulo": "Olá! Português Língua Não Materna",
+      "descricao": "Primeiras palavras, alfabeto e sons, frases e um comunicador com imagens, com apoio em 7 línguas. Funciona também sem som.",
+      "url": "inclusao/ola-plnm.html"
+    }
+  ]
+}

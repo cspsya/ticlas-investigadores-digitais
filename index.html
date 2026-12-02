@@ -420,7 +420,7 @@ footer .contentor{align-items:center}
 .cartao-incl p{margin:0 0 14px;color:#60717d;line-height:1.5}
 @media (max-width:560px){.cartao-incl{flex-direction:column;text-align:center}}
 </style>
-</head>
+<style>[hidden]{display:none!important}.portal-notice{margin:18px auto;padding:16px 20px;background:#fff2ce;border:1px solid #e1c47c;border-radius:12px;color:#604711}.portal-links{display:flex;flex-wrap:wrap;gap:14px}.portal-featured{margin:20px 0}.portal-featured h3{margin-bottom:12px}.cartao-incl+.cartao-incl{margin-top:14px}</style></head>
 <body>
 <a class="pular" href="#missoes">Saltar para os recursos</a>
 <section class="mundo" aria-labelledby="pergunta">
@@ -449,7 +449,7 @@ footer .contentor{align-items:center}
   <div class="relva" aria-hidden="true"></div>
 </section>
 
-<main id="missoes" class="missoes">
+<div class="contentor portal-notice" id="portal-aviso" role="status" hidden></div><main id="missoes" class="missoes">
   <div class="contentor" id="area" aria-live="polite" aria-atomic="false"></div>
 </main>
 
@@ -457,14 +457,14 @@ footer .contentor{align-items:center}
   <div class="contentor">
     <h2 id="t-incl">Inclusão e Aprendizagem</h2>
     <p class="intro">Recursos de apoio para alunos com necessidades específicas de aprendizagem e da língua.</p>
-    <div class="cartao-incl">
+    <div id="inclusionCards"><div class="cartao-incl">
       <img src="assets/ticlas-ola.webp" width="110" alt="" loading="lazy">
       <div>
         <h3>Olá! Português Língua Não Materna</h3>
         <p>Primeiras palavras, alfabeto e sons, frases e um comunicador com imagens, com apoio em 7 línguas. Funciona também sem som.</p>
         <a class="comecar" href="inclusao/ola-plnm.html">Abrir</a>
       </div>
-    </div>
+    </div></div>
   </div>
 </section>
 
@@ -494,7 +494,7 @@ footer .contentor{align-items:center}
 </section>
 
 <footer>
-  <div class="contentor"><span>Investigadores Digitais, TIC no 1.º ciclo</span><span>Coordenadora TIC C. Sofia O.</span></div>
+  <div class="contentor"><span id="portal-footer">Investigadores Digitais, TIC no 1.º ciclo</span><span id="portal-signature">Coordenadora TIC C. Sofia O.</span><nav id="portal-links" class="portal-links" aria-label="Ligações úteis"></nav></div>
 </footer>
 
 <script>
@@ -502,7 +502,7 @@ footer .contentor{align-items:center}
 const ANOS={1:'1.º ano',2:'2.º ano',3:'3.º ano',4:'4.º ano'};
 const $=s=>document.querySelector(s);
 const area=$('#area'),ticlas=$('#ticlas'),fala1=$('#fala-1'),pergunta=$('#pergunta');
-let dados=[],ano=0,tipoAtual='atividade',semanaEscolhida='',catalogoModalidade='';
+const portalDefaults={"boasVindas":"Olá! Eu sou o Ticl@s.","pergunta":"Em que ano andas?","aviso":"","avisoInicio":"","avisoFim":"","mostrarProfessores":true,"mostrarInclusao":true,"mostrarGuias":true,"mostrarPermanentes":true,"mostrarExplorar":true,"mostrarApresentacoes":true,"semana":"","destaques":[],"manutencao":false,"mensagemManutencao":"Estamos a preparar novas atividades. Volta em breve!","rodape":"Investigadores Digitais, TIC no 1.º ciclo","assinatura":"Coordenadora TIC C. Sofia O.","ligacoes":[],"recursosInclusao":[{"titulo":"Olá! Português Língua Não Materna","descricao":"Primeiras palavras, alfabeto e sons, frases e um comunicador com imagens, com apoio em 7 línguas. Funciona também sem som.","url":"inclusao/ola-plnm.html"}]};let portalConfig=portalDefaults;let dados=[],ano=0,tipoAtual='atividade',semanaEscolhida='',catalogoModalidade='';
 
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function norm(s){return String(s||'').toLocaleLowerCase('pt-PT').normalize('NFD').replace(/[̀-ͯ]/g,'')}
@@ -576,6 +576,7 @@ function semanaRecente(lista){if(!lista.length)return null;const k=lista.map(d=>
 
 function mostrar(){
  area.replaceChildren();
+ if(portalConfig.manutencao===true){area.append(el('p','portal-notice',portalConfig.mensagemManutencao||'Estamos a atualizar o portal.'));return}
  const sec=$('#missoes');
  if(!ano){
   /* Antes de escolher o ano: só um convite, sem cartões de todos os anos misturados. */
@@ -586,14 +587,16 @@ function mostrar(){
  }
  sec.dataset.ano=ano;
  const meus=dados.filter(d=>Number(d.ano)===ano);
+ if(portalConfig.mostrarApresentacoes===false)tipoAtual='atividade';
  const cab=el('div','cabeca');cab.append(el('h2','','Recursos do '+ANOS[ano]));area.append(cab);
  const abas=el('div','recurso-abas');abas.setAttribute('role','group');abas.setAttribute('aria-label','Selecionar tipo de recurso');
- [['atividade','Atividades semanais'],['apresentacao','Aulas e apresentações']].forEach(([id,nome])=>{
+ [['atividade','Atividades semanais'],['apresentacao','Aulas e apresentações']].filter(([id])=>id!=='apresentacao'||portalConfig.mostrarApresentacoes!==false).forEach(([id,nome])=>{
   const b=el('button','recurso-aba',nome);b.type='button';b.setAttribute('aria-pressed',String(tipoAtual===id));
   b.onclick=()=>{tipoAtual=id;semanaEscolhida='';mostrar()};abas.append(b)
  });area.append(abas);
- const explorar=()=>{if(tipoAtual!=='atividade')return;const bloco=el('section','permanentes');bloco.append(el('h3','','Explorar todas as atividades'));const nav=el('div','recurso-abas');nav.setAttribute('role','group');nav.setAttribute('aria-label','Modalidade do catálogo');for(const [id,nome] of [['curricular','TIC Curricular'],['aec','TIC AEC']]){const b=el('button','recurso-aba',nome);b.type='button';b.setAttribute('aria-pressed',String(catalogoModalidade===id));b.onclick=()=>{catalogoModalidade=catalogoModalidade===id?'':id;mostrar();$('#catalogo-ano').scrollIntoView({block:'start'})};nav.append(b)}bloco.id='catalogo-ano';bloco.append(nav);if(catalogoModalidade){const itens=meus.filter(d=>!eApresentacao(d)&&modalidadesDe(d).includes(catalogoModalidade)).sort((a,b)=>b.data.localeCompare(a.data));if(!itens.length)bloco.append(el('p','','Ainda não há atividades nesta modalidade.'));else{const g=el('div','cartoes');itens.forEach(d=>g.append(cartao(d)));bloco.append(g)}}area.append(bloco)};
- const permanentes=meus.filter(d=>ePermanente(d)&&!eApresentacao(d));
+ const destacados=meus.filter(d=>Array.isArray(portalConfig.destaques)&&portalConfig.destaques.includes(d.id)&&(!eApresentacao(d)||portalConfig.mostrarApresentacoes!==false));if(destacados.length){const bloco=el('section','portal-featured');bloco.append(el('h3','','Em destaque'));const g=el('div','cartoes');destacados.forEach(d=>g.append(cartao(d)));bloco.append(g);area.append(bloco)}
+ const explorar=()=>{if(tipoAtual!=='atividade'||portalConfig.mostrarExplorar===false)return;const bloco=el('section','permanentes');bloco.append(el('h3','','Explorar todas as atividades'));const nav=el('div','recurso-abas');nav.setAttribute('role','group');nav.setAttribute('aria-label','Modalidade do catálogo');for(const [id,nome] of [['curricular','TIC Curricular'],['aec','TIC AEC']]){const b=el('button','recurso-aba',nome);b.type='button';b.setAttribute('aria-pressed',String(catalogoModalidade===id));b.onclick=()=>{catalogoModalidade=catalogoModalidade===id?'':id;mostrar();$('#catalogo-ano').scrollIntoView({block:'start'})};nav.append(b)}bloco.id='catalogo-ano';bloco.append(nav);if(catalogoModalidade){const itens=meus.filter(d=>!eApresentacao(d)&&modalidadesDe(d).includes(catalogoModalidade)).sort((a,b)=>b.data.localeCompare(a.data));if(!itens.length)bloco.append(el('p','','Ainda não há atividades nesta modalidade.'));else{const g=el('div','cartoes');itens.forEach(d=>g.append(cartao(d)));bloco.append(g)}}area.append(bloco)};
+ const permanentes=portalConfig.mostrarPermanentes===false?[]:meus.filter(d=>ePermanente(d)&&!eApresentacao(d));
  const mostrarPermanentes=()=>{if(tipoAtual==='atividade'&&permanentes.length){const bloco=el('section','permanentes');bloco.append(el('h3','','Atividades permanentes'),el('p','','Disponíveis durante todo o ano letivo.'));const g=el('div','cartoes');permanentes.forEach(d=>g.append(cartao(d)));bloco.append(g);area.append(bloco)}};
  const lista=meus.filter(d=>!ePermanente(d)&&eApresentacao(d)===(tipoAtual==='apresentacao'));
  if(!lista.length){
@@ -606,7 +609,7 @@ function mostrar(){
  if(tipoAtual==='atividade')area.append(el('h3','titulo-semana','Atividades da semana'));
  const semanas=[...new Set(lista.map(d=>segunda(d.data)))].sort().reverse();
  const hoje=new Date();hoje.setHours(12);const atual=segunda(hoje.toISOString().slice(0,10));
- const destaque=semanas.find(k=>k<=atual)||semanas[semanas.length-1];
+ const preferida=portalConfig.semana&&/^\d{4}-\d{2}-\d{2}$/.test(portalConfig.semana)?segunda(portalConfig.semana):'';const destaque=semanas.includes(preferida)?preferida:semanas.find(k=>k<=atual)||semanas[semanas.length-1];
  if(!semanas.includes(semanaEscolhida))semanaEscolhida=destaque;
  const nomeSemana=k=>{const d=lista.find(x=>segunda(x.data)===k);return d.semana||'Semana de '+k};
  if(semanaEscolhida!==destaque)area.append(el('p','semana-ver','Missões da semana '+nomeSemana(semanaEscolhida)));
@@ -683,10 +686,15 @@ function tabela(){
 $('#f-modalidade').addEventListener('change',tabela);$('#f-dominio').addEventListener('change',tabela);$('#limpar-prof').addEventListener('click',()=>{disc='';$('#f-ano').value='0';$('#f-tipo').value='todos';$('#f-foco').value='';$('#f-dominio').value='';$('#f-modalidade').value='';$('#f-texto').value='';chips();tabela()});
 $('#f-tipo').addEventListener('change',tabela);$('#f-ano').addEventListener('change',tabela);$('#f-foco').addEventListener('change',tabela);$('#f-texto').addEventListener('input',tabela);
 
+function portalDay(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Madeira',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-')}
+function portalUrl(v){try{if(typeof v!=='string'||!v||v.startsWith('//'))return null;const u=new URL(v,location.href);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null}catch(e){return null}}
+function applyPortalConfig(){const c=portalConfig,today=portalDay();fala1.textContent=c.boasVindas||portalDefaults.boasVindas;pergunta.textContent=c.pergunta||portalDefaults.pergunta;$('#portal-footer').textContent=c.rodape;$('#portal-signature').textContent=c.assinatura;const notice=$('#portal-aviso');notice.textContent=c.aviso||'';notice.hidden=!c.aviso||(c.avisoInicio&&today<c.avisoInicio)||(c.avisoFim&&today>c.avisoFim);$('#professores').hidden=c.mostrarProfessores===false||c.manutencao===true;document.querySelectorAll('a[href="#professores"]').forEach(x=>x.hidden=$('#professores').hidden);$('#inclusao').hidden=c.mostrarInclusao===false||c.manutencao===true;document.querySelectorAll('a[href*="guias-digitais"]').forEach(x=>x.hidden=c.mostrarGuias===false||c.manutencao===true);document.querySelector('.placas').hidden=c.manutencao===true;const links=$('#portal-links');links.replaceChildren();for(const x of Array.isArray(c.ligacoes)?c.ligacoes:[]){const url=portalUrl(x.url);if(!url)continue;if(c.mostrarGuias===false&&url.includes('/guias-digitais/'))continue;const a=el('a','',x.titulo);a.href=url;links.append(a)}if(Array.isArray(c.recursosInclusao)){const cards=$('#inclusionCards');cards.replaceChildren();for(const r of c.recursosInclusao){const url=portalUrl(r.url);if(!url)continue;const card=el('div','cartao-incl'),img=el('img'),body=el('div'),a=el('a','comecar','Abrir');img.src='assets/ticlas-ola.webp';img.alt='';img.width=110;img.loading='lazy';a.href=url;body.append(el('h3','',r.titulo),el('p','',r.descricao),a);card.append(img,body);cards.append(card)}}}
 Promise.all([
+ fetch('portal-config.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),
  fetch('jogos.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),
  fetch('apresentacoes.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])
-]).then(([jogos,apresentacoes])=>{
+]).then(([config,jogos,apresentacoes])=>{
+ portalConfig={...portalDefaults,...(config&&typeof config==='object'&&!Array.isArray(config)?config:{})};applyPortalConfig();
  if(!Array.isArray(jogos)||!Array.isArray(apresentacoes))throw Error('formato');
  function diaMadeira(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Madeira',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-')}
  dados=[...jogos,...apresentacoes].filter(d=>d&&d.url&&d.data&&d.ano&&!['rascunho','arquivada'].includes(d.publicacao)&&(d.publicacao!=='agendada'||(typeof d.publicarEm==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.publicarEm)&&d.publicarEm<=diaMadeira())));
@@ -696,7 +704,7 @@ Promise.all([
  $('#estado-catalogo').textContent=(dados.length-n)+' atividades e '+n+' apresentações publicadas'+(teste?(teste===dados.length?', todas em versão de teste.':', '+teste+' em versão de teste.'):'.');
  chips();focos();tabela();
  const m=location.hash.match(/ano-(\d)/);
- if(m&&ANOS[m[1]])escolher(Number(m[1]),{rolar:false});else mostrar();
+ if(!portalConfig.manutencao&&m&&ANOS[m[1]])escolher(Number(m[1]),{rolar:false});else mostrar();
 }).catch(()=>{
  $('#estado-catalogo').textContent='Não foi possível carregar o catálogo.';
  area.append(el('p','','Não foi possível carregar os recursos.'))
