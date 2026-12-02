@@ -563,6 +563,19 @@ def registar(aula, url, id_padrao):
         valor = (antigo or {}).get(campo, aula.get(campo))
         if valor not in (None, ""):
             registo[campo] = valor
+    # Preservar a classificação pedagógica e as atividades permanentes definidas no catálogo.
+    for campo in ("modalidade", "dominiosTic", "permanente"):
+        valor = (antigo or {}).get(campo, aula.get(campo))
+        if valor not in (None, "", []):
+            registo[campo] = valor
+    # Os metadados editados explicitamente no Studio não devem ser repostos pela aula original.
+    if antigo and antigo.get("editadoNoStudio") is True:
+        for campo in ("turma", "ano", "titulo", "descricao", "disciplina", "data", "semana", "duracao", "estado", "resumo", "tipo", "modalidade", "dominiosTic", "permanente"):
+            if campo in antigo:
+                registo[campo] = antigo[campo]
+            else:
+                registo.pop(campo, None)
+        registo["editadoNoStudio"] = True
     if antigo == registo:
         return False
     if antigo:
