@@ -558,6 +558,11 @@ def registar(aula, url, id_padrao):
         valor = aula.get(campo, (antigo or {}).get(campo))
         if valor not in (None, "", []):
             registo[campo] = valor
+    # A publicação é gerida pelo painel, não pela geração automática das aulas.
+    for campo in ("publicacao", "publicarEm"):
+        valor = (antigo or {}).get(campo, aula.get(campo))
+        if valor not in (None, ""):
+            registo[campo] = valor
     if antigo == registo:
         return False
     if antigo:
