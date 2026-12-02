@@ -689,7 +689,7 @@ Promise.all([
 ]).then(([jogos,apresentacoes])=>{
  if(!Array.isArray(jogos)||!Array.isArray(apresentacoes))throw Error('formato');
  function diaMadeira(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Madeira',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-')}
- dados=[...jogos,...apresentacoes].filter(d=>d&&d.url&&d.data&&d.ano&&d.publicacao!=='rascunho'&&(d.publicacao!=='agendada'||(typeof d.publicarEm==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.publicarEm)&&d.publicarEm<=diaMadeira())));
+ dados=[...jogos,...apresentacoes].filter(d=>d&&d.url&&d.data&&d.ano&&!['rascunho','arquivada'].includes(d.publicacao)&&(d.publicacao!=='agendada'||(typeof d.publicarEm==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.publicarEm)&&d.publicarEm<=diaMadeira())));
  const v=new Set();dados=dados.filter(d=>{const k=d.id||d.url;if(v.has(k))return false;v.add(k);return true});
  const n=dados.filter(eApresentacao).length;
  const teste=dados.filter(d=>d.estado==='em validação').length;
