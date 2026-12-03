@@ -32,7 +32,7 @@ Os jogos novos partem de `base/modelo-jogo.html`: copia-se o ficheiro e muda-se 
 | Campo | Obrigatório | Exemplo | Uso na página |
 |---|---|---|---|
 | `turma` | sim | `"2A"` | Autocolante «2.º A» no cartão |
-| `ano` | sim | `2` | Placa do ano e cor do autocolante |
+| `ano` | sim | `2` | Placa do ano e cor do autocolante. `0` = pré-escolar |
 | `titulo`, `descricao`, `disciplina` | sim | | Texto do cartão; `disciplina` gera os filtros dos professores |
 | `data` | sim | `"2026-10-21"` | Agrupa por semana (a página mostra aos alunos só a semana mais recente) |
 | `semana` | sim | `"19–23 out. 2026"` | Texto da semana |

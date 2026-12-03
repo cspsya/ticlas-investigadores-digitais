@@ -1,5 +1,130 @@
 [
   {
+    "id": "2026-12-03_preescolar_Casa_Mil_Maneiras",
+    "categoria": "apresentacao",
+    "turma": "Pré",
+    "ano": 0,
+    "titulo": "A Casa das Mil Maneiras — história do Poupadinho",
+    "descricao": "História narrada para o quadro (cerca de 10 min), com as imagens em destaque e o texto oculto (tecla T para o mostrar). Perguntas de sim ou não lidas em voz alta e duas cenas sobre a Semana da Pessoa com Deficiência (3 a 9 de dezembro): uma rampa, marcas no chão, um cantinho calmo e brincar todos juntos. Termina com a conversa «Na nossa sala, como podemos brincar todos juntos?».",
+    "disciplina": "Formação Pessoal e Social",
+    "data": "2026-12-03",
+    "semana": "30 nov.–4 dez. 2026",
+    "url": "apresentacoes/2026-11-30/Ticlas_Casa_Mil_Maneiras_PreEscolar.html",
+    "duracao": "10 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "resumo": "Ouve a história do Poupadinho e descobre uma casa onde todos podem brincar.",
+    "focoTic": "Apresentação multimédia",
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "eu",
+        "tu",
+        "nós"
+      ]
+    }
+  },
+  {
+    "id": "2026-12-03_1ano_Casa_Mil_Maneiras",
+    "categoria": "apresentacao",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "A Casa das Mil Maneiras — história do Poupadinho",
+    "descricao": "História narrada para o quadro (19 cenas e cerca de 15 min com as perguntas) sobre amizade, diferença e inclusão: os amigos do Poupadinho descobrem que é a casa que tem de mudar para receber todos. Inclui perguntas para a turma, uma cena com as personagens e três cenas sobre a Semana da Pessoa com Deficiência (3 a 9 de dezembro), que ligam a história a rampas, portas largas, piso tátil e espaços calmos. Funciona com comando de apresentação; a tecla T oculta o texto.",
+    "disciplina": "Cidadania e Desenvolvimento",
+    "data": "2026-12-03",
+    "semana": "30 nov.–4 dez. 2026",
+    "url": "apresentacoes/2026-11-30/Ticlas_Casa_Mil_Maneiras_1ciclo.html",
+    "duracao": "15 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "resumo": "Ouve a história do Poupadinho e descobre a Casa das Mil Maneiras, onde há lugar para todos.",
+    "focoTic": "Apresentação multimédia",
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "eu",
+        "tu",
+        "nós"
+      ]
+    }
+  },
+  {
+    "id": "2026-12-03_2ano_Casa_Mil_Maneiras",
+    "categoria": "apresentacao",
+    "turma": "2.º ano",
+    "ano": 2,
+    "titulo": "A Casa das Mil Maneiras — história do Poupadinho",
+    "descricao": "História narrada para o quadro (19 cenas e cerca de 15 min com as perguntas) sobre amizade, diferença e inclusão: os amigos do Poupadinho descobrem que é a casa que tem de mudar para receber todos. Inclui perguntas para a turma, uma cena com as personagens e três cenas sobre a Semana da Pessoa com Deficiência (3 a 9 de dezembro), que ligam a história a rampas, portas largas, piso tátil e espaços calmos. Funciona com comando de apresentação; a tecla T oculta o texto.",
+    "disciplina": "Cidadania e Desenvolvimento",
+    "data": "2026-12-03",
+    "semana": "30 nov.–4 dez. 2026",
+    "url": "apresentacoes/2026-11-30/Ticlas_Casa_Mil_Maneiras_1ciclo.html",
+    "duracao": "15 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "resumo": "Ouve a história do Poupadinho e descobre a Casa das Mil Maneiras, onde há lugar para todos.",
+    "focoTic": "Apresentação multimédia",
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "eu",
+        "tu",
+        "nós"
+      ]
+    }
+  },
+  {
+    "id": "2026-12-03_3ano_Casa_Mil_Maneiras",
+    "categoria": "apresentacao",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "A Casa das Mil Maneiras — história do Poupadinho",
+    "descricao": "História narrada para o quadro (19 cenas e cerca de 15 min com as perguntas) sobre amizade, diferença e inclusão: os amigos do Poupadinho descobrem que é a casa que tem de mudar para receber todos. Inclui perguntas para a turma, uma cena com as personagens e três cenas sobre a Semana da Pessoa com Deficiência (3 a 9 de dezembro), que ligam a história a rampas, portas largas, piso tátil e espaços calmos. Funciona com comando de apresentação; a tecla T oculta o texto.",
+    "disciplina": "Cidadania e Desenvolvimento",
+    "data": "2026-12-03",
+    "semana": "30 nov.–4 dez. 2026",
+    "url": "apresentacoes/2026-11-30/Ticlas_Casa_Mil_Maneiras_1ciclo.html",
+    "duracao": "15 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "resumo": "Ouve a história do Poupadinho e descobre a Casa das Mil Maneiras, onde há lugar para todos.",
+    "focoTic": "Apresentação multimédia",
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "eu",
+        "tu",
+        "nós"
+      ]
+    }
+  },
+  {
+    "id": "2026-12-03_4ano_Casa_Mil_Maneiras",
+    "categoria": "apresentacao",
+    "turma": "4.º ano",
+    "ano": 4,
+    "titulo": "A Casa das Mil Maneiras — história do Poupadinho",
+    "descricao": "História narrada para o quadro (19 cenas e cerca de 15 min com as perguntas) sobre amizade, diferença e inclusão: os amigos do Poupadinho descobrem que é a casa que tem de mudar para receber todos. Inclui perguntas para a turma, uma cena com as personagens e três cenas sobre a Semana da Pessoa com Deficiência (3 a 9 de dezembro), que ligam a história a rampas, portas largas, piso tátil e espaços calmos. Funciona com comando de apresentação; a tecla T oculta o texto.",
+    "disciplina": "Cidadania e Desenvolvimento",
+    "data": "2026-12-03",
+    "semana": "30 nov.–4 dez. 2026",
+    "url": "apresentacoes/2026-11-30/Ticlas_Casa_Mil_Maneiras_1ciclo.html",
+    "duracao": "15 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "resumo": "Ouve a história do Poupadinho e descobre a Casa das Mil Maneiras, onde há lugar para todos.",
+    "focoTic": "Apresentação multimédia",
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "eu",
+        "tu",
+        "nós"
+      ]
+    }
+  },
+  {
     "id": "2026-11-26_3ano_Gerir_Bem_o_Dinheiro",
     "categoria": "apresentacao",
     "turma": "3.º ano",

@@ -1168,5 +1168,142 @@
         "bas"
       ]
     }
+  },
+  {
+    "id": "2026-12-03-preescolar-casa-mil-maneiras",
+    "turma": "Pré",
+    "ano": 0,
+    "titulo": "A Casa das Mil Maneiras — missões",
+    "descricao": "Para fazer com um adulto, no quadro ou em pequeno grupo: Onde está? (encontrar a personagem), Sim ou não?, O que aconteceu primeiro? (3 imagens) e Todos juntos! (Semana da Pessoa com Deficiência). Instruções lidas em voz alta e respostas com imagens; o nome é opcional.",
+    "disciplina": "Formação Pessoal e Social",
+    "data": "2026-12-03",
+    "semana": "30 nov.–4 dez. 2026",
+    "url": "jogos/2026-11-30/Ticlas_Casa_Mil_Maneiras_PreEscolar.html",
+    "duracao": "15 min",
+    "estado": "em validação",
+    "tipo": "Minijogos",
+    "resumo": "Brinca com os amigos do Poupadinho!",
+    "focoTic": [
+      "Rato: clicar"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "eu",
+        "tu",
+        "nós"
+      ]
+    }
+  },
+  {
+    "id": "2026-12-03-1ano-casa-mil-maneiras",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "A Casa das Mil Maneiras — missões",
+    "descricao": "5 missões sobre a história: Quem é quem?, O que aconteceu primeiro? (3 imagens), Sim ou não?, Semana da Pessoa com Deficiência e desenho «Eu na Casa das Mil Maneiras» (guarda um cartão). Leitura automática em voz alta; sem som, o texto continua visível.",
+    "disciplina": "Cidadania e Desenvolvimento",
+    "data": "2026-12-03",
+    "semana": "30 nov.–4 dez. 2026",
+    "url": "jogos/2026-11-30/Ticlas_Casa_Mil_Maneiras_1ano.html",
+    "duracao": "20–25 min",
+    "estado": "em validação",
+    "tipo": "Minijogos",
+    "resumo": "Ajuda os amigos do Poupadinho e desenha-te na casa!",
+    "focoTic": [
+      "Rato: clicar",
+      "Rato: clicar e arrastar"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "eu",
+        "tu",
+        "nós"
+      ]
+    }
+  },
+  {
+    "id": "2026-12-03-2ano-casa-mil-maneiras",
+    "turma": "2.º ano",
+    "ano": 2,
+    "titulo": "A Casa das Mil Maneiras — missões",
+    "descricao": "6 missões: Quem é quem? (nomes), ordem da história (4 cenas), Quem precisava de quê? (5 pares), verdadeiro ou falso, Semana da Pessoa com Deficiência (rampa, piso tátil, perguntar antes de ajudar) e criar um novo amigo com desenho. Leitura automática em voz alta; sem som, o texto continua visível.",
+    "disciplina": "Cidadania e Desenvolvimento",
+    "data": "2026-12-03",
+    "semana": "30 nov.–4 dez. 2026",
+    "url": "jogos/2026-11-30/Ticlas_Casa_Mil_Maneiras_2ano.html",
+    "duracao": "25–30 min",
+    "estado": "em validação",
+    "tipo": "Minijogos",
+    "resumo": "Descobre quem precisava de quê e inventa um novo amigo!",
+    "focoTic": [
+      "Rato: clicar",
+      "Rato: clicar e arrastar",
+      "Teclado: escrever palavras"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "eu",
+        "tu",
+        "nós"
+      ]
+    }
+  },
+  {
+    "id": "2026-12-03-3ano-casa-mil-maneiras",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "A Casa das Mil Maneiras — missões",
+    "descricao": "6 missões: ordem da história (5 cenas), Quem precisava de quê? (7 pares), Ler com atenção (5 perguntas), verdadeiro ou falso, Semana da Pessoa com Deficiência (datas, piso tátil, rampas, atitudes) e um novo amigo com ficha e desenho. Botão 🔊 para ouvir; funciona sem som.",
+    "disciplina": "Cidadania e Desenvolvimento",
+    "data": "2026-12-03",
+    "semana": "30 nov.–4 dez. 2026",
+    "url": "jogos/2026-11-30/Ticlas_Casa_Mil_Maneiras_3ano.html",
+    "duracao": "30–35 min",
+    "estado": "em validação",
+    "tipo": "Minijogos",
+    "resumo": "Lê com atenção e cria um novo amigo para a Casa das Mil Maneiras!",
+    "focoTic": [
+      "Rato: clicar",
+      "Rato: clicar e arrastar",
+      "Teclado: escrever frases"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "eu",
+        "tu",
+        "nós"
+      ]
+    }
+  },
+  {
+    "id": "2026-12-03-4ano-casa-mil-maneiras",
+    "turma": "4.º ano",
+    "ano": 4,
+    "titulo": "A Casa das Mil Maneiras — missões",
+    "descricao": "6 missões: ordem da história (6 cenas), Quem precisava de quê? (7 pares), Ler com atenção (6 perguntas, incluindo o travessão no discurso direto), verdadeiro ou falso, Semana da Pessoa com Deficiência (6 perguntas) e um novo amigo com ficha, desenho e cartão para guardar. Botão 🔊 para ouvir; funciona sem som.",
+    "disciplina": "Cidadania e Desenvolvimento",
+    "data": "2026-12-03",
+    "semana": "30 nov.–4 dez. 2026",
+    "url": "jogos/2026-11-30/Ticlas_Casa_Mil_Maneiras_4ano.html",
+    "duracao": "35–45 min",
+    "estado": "em validação",
+    "tipo": "Minijogos",
+    "resumo": "Mostra o que descobriste na história e na Semana da Pessoa com Deficiência!",
+    "focoTic": [
+      "Rato: clicar",
+      "Rato: clicar e arrastar",
+      "Teclado: escrever frases"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "eu",
+        "tu",
+        "nós"
+      ]
+    }
   }
 ]

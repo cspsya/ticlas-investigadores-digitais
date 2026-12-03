@@ -777,8 +777,8 @@ def verificar_site():
         for campo in ("turma", "ano", "titulo", "descricao", "disciplina", "data", "semana", "url"):
             if not tem_texto(c.get(campo)):
                 erros.append(f"{onde}: falta «{campo}».")
-        if c.get("ano") not in (1, 2, 3, 4):
-            erros.append(f"{onde}: «ano» tem de ser 1, 2, 3 ou 4.")
+        if c.get("ano") not in (0, 1, 2, 3, 4):
+            erros.append(f"{onde}: «ano» tem de ser 0 (pré-escolar), 1, 2, 3 ou 4.")
         try:
             dt.date.fromisoformat(str(c.get("data")))
         except ValueError:
