@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quatro cantinhos de nada — Leitura (uso em aula)</title>
+<style>
+@font-face{font-family:'Andika';src:url('../../assets/fontes/andika-latin-400-normal.woff2') format('woff2');font-weight:400 600;font-display:swap}
+@font-face{font-family:'Andika';src:url('../../assets/fontes/andika-latin-700-normal.woff2') format('woff2');font-weight:700 900;font-display:swap}
+@font-face{font-family:'Grandstander';src:url('../../assets/fontes/grandstander-latin-800-normal.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Grandstander';src:url('../../assets/fontes/grandstander-latin-900-normal.woff2') format('woff2');font-weight:900;font-display:swap}
+h1,h2,h3,.big,.score,.statement,.p-head h2,.tag{font-family:'Grandstander','Andika',system-ui,sans-serif}
+:root{--teal:#1f6f82;--teal-2:#dcefF2;--coral:#e4572e;--sun:#f6ae2d;--sun-2:#fdf0d5;--cream:#fdf8ef;--ink:#1b2a34;--muted:#5b6b75;--green:#2f8f55}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Andika','Segoe UI',system-ui,sans-serif;background:var(--cream);color:var(--ink);font-weight:600;overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+.view{position:absolute;inset:0;display:none}
+.view.on{display:flex}
+
+/* ---------- Preparação ---------- */
+#setup{flex-direction:column;align-items:center;overflow:auto;padding:4vh 4vw;gap:2.5vh}
+#setup h1{font-size:clamp(30px,4vw,56px);font-weight:900;text-align:center;line-height:1.05}
+#setup h1 small{display:block;font-size:.42em;color:var(--muted);font-weight:800;margin-top:.4em}
+.cardbox{background:#fff;border-radius:22px;padding:1.2em 1.4em;box-shadow:0 3px 0 rgba(0,0,0,.06);width:min(900px,100%)}
+.cardbox h2{font-size:clamp(18px,1.8vw,26px);font-weight:900;color:var(--teal);margin-bottom:.5em}
+.cardbox p{font-size:clamp(15px,1.3vw,19px);line-height:1.45;color:var(--ink)}
+.cardbox p+p{margin-top:.5em}
+.pick{display:inline-flex;align-items:center;gap:.5em;margin-top:.7em;background:var(--teal);color:#fff;border-radius:14px;padding:.55em 1.1em;font-weight:900;font-size:clamp(15px,1.4vw,20px);cursor:pointer}
+.pick input{display:none}
+.status{margin-top:.6em;font-weight:800;font-size:clamp(14px,1.25vw,18px)}
+.ok{color:var(--green)} .warn{color:var(--coral)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:.8em;padding-bottom:6px}
+.thumbs figure{flex:none;text-align:center;font-size:12px;color:var(--muted)}
+.thumbs img{height:84px;border-radius:8px;display:block;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.big-actions{display:flex;gap:1em;flex-wrap:wrap;justify-content:center}
+.btn{border:0;border-radius:18px;padding:.6em 1.4em;font-weight:900;font-size:clamp(18px,1.8vw,26px);box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.btn-main{background:var(--coral);color:#fff}
+.btn-sec{background:#fff;color:var(--teal);border:3px solid var(--teal)}
+.btn:disabled{opacity:.35;cursor:default}
+textarea{width:100%;margin-top:.6em;font:inherit;font-size:15px;border:2px solid #e3ddd0;border-radius:12px;padding:.6em;min-height:3.2em}
+.note{font-size:clamp(13px,1.1vw,16px)!important;color:var(--muted)!important}
+
+/* ---------- Leitura ---------- */
+#reader{flex-direction:column;background:#22313a}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;min-height:0;position:relative}
+.stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.35);transition:opacity .35s}
+.stage img.fade{opacity:0}
+.mark-banner{position:absolute;top:2vh;left:50%;transform:translateX(-50%);background:var(--sun);color:var(--ink);font-weight:900;border-radius:14px;padding:.5em 1em;font-size:clamp(14px,1.4vw,20px);text-align:center;display:none;max-width:90%}
+.bar{display:flex;align-items:center;gap:1.2vw;padding:1.4vh 2vw;background:#17232a;color:#fff}
+.bar button{border:0;border-radius:14px;background:#2d404b;color:#fff;font-weight:900;font-size:clamp(18px,1.8vw,28px);padding:.3em .8em}
+.bar .play{background:var(--coral);min-width:3.2em}
+.bar .turn{background:var(--sun);color:var(--ink);display:none}
+.prog{flex:1;height:12px;background:#2d404b;border-radius:999px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--sun)}
+.pg{font-size:clamp(14px,1.4vw,20px);min-width:5.5em;text-align:center;color:#cfdbe0}
+.bar .small{font-size:clamp(13px,1.2vw,18px);background:transparent;border:2px solid #3b525e}
+
+/* ---------- Perguntas ---------- */
+#talk{flex-direction:column;justify-content:center;padding:6vh 8vw 14vh;gap:3vh}
+.tag{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:.35em 1.1em;font-size:clamp(14px,1.6vw,24px);font-weight:900;align-self:flex-start}
+.q{display:none;flex-direction:column;gap:3vh;animation:in .4s ease}
+.q.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.q h2{font-size:clamp(34px,4.8vw,74px);font-weight:900;line-height:1.08}
+.q .hl{color:var(--coral)}
+.q p{font-size:clamp(20px,2.3vw,36px);line-height:1.35}
+.hint{background:var(--sun-2);border-left:10px solid var(--sun);border-radius:16px;padding:.6em 1em;max-width:1100px}
+.reveal{opacity:0;transition:opacity .4s}
+.reveal.on{opacity:1}
+.doors{display:flex;flex-wrap:wrap;gap:1vw}
+.doors span{background:#fff;border-radius:16px;padding:.4em .8em;font-size:clamp(18px,2vw,30px);box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.qnav{position:fixed;left:0;right:0;bottom:0;height:11vh;min-height:60px;display:flex;align-items:center;justify-content:center;gap:2vw}
+.qnav button{border:0;border-radius:18px;padding:.35em 1.1em;font-weight:900;font-size:clamp(20px,2.2vw,32px);background:#fff;color:var(--teal);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.qnav .main{background:var(--coral);color:#fff}
+.qnav .count{color:var(--muted);font-size:clamp(16px,1.6vw,24px);min-width:4em;text-align:center}
+.qnav .back{position:absolute;left:2vw;font-size:clamp(13px,1.3vw,18px)}
+.fsb{position:fixed;top:1.2vh;right:1.2vw;z-index:5;border:0;border-radius:12px;padding:.35em .7em;font-weight:900;font-size:14px;background:rgba(255,255,255,.85);color:var(--teal)}
+</style>
+</head>
+<body>
+<button class="fsb" id="fs" type="button">⛶ Ecrã inteiro</button>
+
+<!-- ================= PREPARAÇÃO ================= -->
+<section class="view on" id="setup">
+  <h1>Quatro cantinhos de nada<small>Leitura com o audiolivro · uso em aula</small></h1>
+
+  <div class="cardbox">
+    <h2>1. Áudio do livro</h2>
+    <p>Escolha o ficheiro MP3 do audiolivro.</p>
+    <label class="pick">🎧 Escolher MP3<input type="file" id="audioIn" accept="audio/*"></label>
+    <div class="status" id="audioSt"></div>
+  </div>
+
+  <div class="cardbox">
+    <h2>2. Fotografias das páginas</h2>
+    <p>Escolha todas as fotografias de uma vez. A ordem é a do nome dos ficheiros, por isso numere-as: <b>01.jpg, 02.jpg, 03.jpg…</b> (a capa é a 01).</p>
+    <label class="pick">🖼️ Escolher fotografias<input type="file" id="imgIn" accept="image/*" multiple></label>
+    <div class="status" id="imgSt"></div>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+
+  <div class="cardbox">
+    <h2>3. Acertar as páginas com a narração <span style="color:var(--muted);font-weight:700">(só na primeira vez)</span></h2>
+    <p>Carregue em <b>Marcar tempos</b>. O áudio começa e aparece a capa. Sempre que a narradora passar para a página seguinte, carregue em <b>Virar página</b> ou na barra de espaço. Os tempos ficam guardados neste computador.</p>
+    <p class="note">Sem tempos marcados, a leitura também funciona: as páginas mudam-se à mão com as setas.</p>
+    <div class="status" id="timeSt"></div>
+    <details style="margin-top:.6em"><summary class="note" style="cursor:pointer">Ver ou corrigir os tempos (em segundos)</summary>
+      <textarea id="timesTxt" placeholder="0, 12.4, 25.1, …"></textarea>
+      <button class="btn btn-sec" id="saveTimes" type="button" style="font-size:15px;margin-top:.5em;padding:.35em 1em">Guardar tempos</button>
+    </details>
+  </div>
+
+  <div class="big-actions">
+    <button class="btn btn-sec" id="markBtn" type="button" disabled>⏱️ Marcar tempos</button>
+    <button class="btn btn-main" id="startBtn" type="button" disabled>▶ Começar leitura</button>
+    <button class="btn btn-sec" id="talkBtn" type="button">💬 Só as perguntas</button>
+  </div>
+</section>
+
+<!-- ================= LEITURA ================= -->
+<section class="view" id="reader">
+  <div class="stage">
+    <div class="mark-banner" id="markBanner">⏱️ A marcar tempos: carregue em <b>Virar página</b> (ou espaço) quando a narradora mudar de página.</div>
+    <img id="pageImg" alt="Página do livro">
+  </div>
+  <div class="bar">
+    <button type="button" id="prevPg" title="Página anterior">◀</button>
+    <button type="button" class="play" id="playBtn">▶</button>
+    <button type="button" id="nextPg" title="Página seguinte">▶▶</button>
+    <button type="button" class="turn" id="turnBtn">Virar página ▶</button>
+    <div class="prog" id="prog"><i id="progFill"></i></div>
+    <span class="pg" id="pgCount">1 / 1</span>
+    <button type="button" class="small" id="toTalk">💬 Perguntas</button>
+    <button type="button" class="small" id="toSetup">⚙</button>
+  </div>
+  <audio id="aud" preload="auto"></audio>
+</section>
+
+<!-- ================= PERGUNTAS ================= -->
+<section class="view" id="talk">
+  <span class="tag">Vamos conversar 💬</span>
+
+  <div class="q">
+    <h2>Porque é que o Quadradinho <span class="hl">não conseguia entrar</span> na casa grande?</h2>
+    <p class="hint reveal">A porta era redonda, feita só para os Redondinhos.</p>
+  </div>
+
+  <div class="q">
+    <h2>Primeiro, o que é que tentaram <span class="hl">mudar</span>?</h2>
+    <p class="hint reveal">Tentaram que o Quadradinho ficasse redondo. Será que era justo?</p>
+  </div>
+
+  <div class="q">
+    <h2>No fim, o que mudou: o Quadradinho <span class="hl">ou a porta</span>?</h2>
+    <p class="hint reveal">A porta! Quatro cantinhos de nada, e todos puderam entrar.</p>
+  </div>
+
+  <div class="q">
+    <h2>Na nossa escola, que <span class="hl">"portas"</span> podemos mudar para todos poderem entrar?</h2>
+    <div class="doors reveal">
+      <span>♿ Rampas</span><span>🔠 Letras grandes</span><span>🤝 Ajudar um colega</span><span>⚽ Jogos para todos</span><span>🗣️ Esperar pela vez de cada um</span>
+    </div>
+  </div>
+
+  <div class="q">
+    <h2>No mundo, há crianças que <span class="hl">não conseguem entrar</span> na escola.</h2>
+    <p>Umas por serem meninas, outras por terem uma deficiência, outras por causa da guerra ou da pobreza.</p>
+    <p class="hint reveal">A Malala lutou para que as portas da escola se abrissem para <b>todas</b> as crianças. Vamos descobrir a sua história! 🎒</p>
+  </div>
+
+  <nav class="qnav">
+    <button type="button" class="back" id="talkBack">◀ Livro</button>
+    <button type="button" id="qPrev">◀</button>
+    <span class="count" id="qCount">1 / 5</span>
+    <button type="button" class="main" id="qNext">▶</button>
+  </nav>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const aud=$('aud'),img=$('pageImg');
+let pages=[],times=[],cur=0,mode='play',audioKey='';
+
+/* ---------- vistas ---------- */
+function view(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));}
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(e){}};
+
+/* ---------- carregar ficheiros ---------- */
+$('audioIn').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  aud.src=URL.createObjectURL(f);audioKey='qc-tempos:'+f.name+':'+f.size;
+  $('audioSt').innerHTML='<span class="ok">✔ '+f.name+'</span>';
+  try{const t=JSON.parse(localStorage.getItem(audioKey));if(Array.isArray(t))times=t;}catch(err){}
+  refresh();
+};
+$('imgIn').onchange=e=>{
+  const fs=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  pages.forEach(u=>URL.revokeObjectURL(u));
+  pages=fs.map(f=>URL.createObjectURL(f));
+  $('imgSt').innerHTML=pages.length?'<span class="ok">✔ '+pages.length+' páginas</span>':'';
+  $('thumbs').innerHTML=pages.map((u,i)=>'<figure><img src="'+u+'" alt=""><figcaption>'+(i+1)+'</figcaption></figure>').join('');
+  refresh();
+};
+function refresh(){
+  const ready=pages.length>0&&!!aud.src;
+  $('startBtn').disabled=!ready;$('markBtn').disabled=!ready;
+  const n=times.length;
+  if(!aud.src){$('timeSt').textContent='';}
+  else if(n>1){$('timeSt').innerHTML='<span class="ok">✔ Tempos marcados para '+n+' páginas.</span>'+(pages.length&&n!==pages.length?' <span class="warn">(há '+pages.length+' fotografias — confirme)</span>':'');}
+  else $('timeSt').innerHTML='<span class="warn">Ainda sem tempos marcados.</span>';
+  $('timesTxt').value=times.map(t=>Math.round(t*10)/10).join(', ');
+}
+$('saveTimes').onclick=()=>{
+  const t=$('timesTxt').value.split(/[,;\s]+/).map(Number).filter(x=>!isNaN(x));
+  if(t.length){t[0]=0;times=t.sort((a,b)=>a-b);saveTimes();refresh();}
+};
+function saveTimes(){try{if(audioKey)localStorage.setItem(audioKey,JSON.stringify(times));}catch(e){}}
+
+/* ---------- leitura ---------- */
+function showPage(i,fromAudio){
+  i=Math.max(0,Math.min(pages.length-1,i));
+  if(i!==cur||!img.src){
+    img.classList.add('fade');
+    setTimeout(()=>{img.src=pages[i];img.classList.remove('fade');},fromAudio?180:60);
+  }
+  cur=i;$('pgCount').textContent=(i+1)+' / '+pages.length;
+}
+function synced(){return mode==='play'&&times.length>1;}
+function start(m){
+  mode=m;cur=-1;img.removeAttribute('src');view('reader');
+  aud.currentTime=0;showPage(0);
+  const mark=m==='mark';
+  $('markBanner').style.display=mark?'block':'none';
+  $('turnBtn').style.display=mark?'inline-block':'none';
+  $('prevPg').style.display=$('nextPg').style.display=mark?'none':'';
+  if(mark)times=[0];
+  aud.play().catch(()=>{});
+}
+$('startBtn').onclick=()=>start('play');
+$('markBtn').onclick=()=>start('mark');
+
+function turn(){ if(mode!=='mark'||cur>=pages.length-1)return;
+  times.push(aud.currentTime);showPage(cur+1);
+  if(cur>=pages.length-1){saveTimes();} }
+$('turnBtn').onclick=turn;
+
+$('playBtn').onclick=()=>aud.paused?aud.play():aud.pause();
+aud.onplay=()=>$('playBtn').textContent='⏸';
+aud.onpause=()=>$('playBtn').textContent='▶';
+aud.ontimeupdate=()=>{
+  if(aud.duration)$('progFill').style.width=(aud.currentTime/aud.duration*100)+'%';
+  if(synced()){let p=0;for(let i=0;i<times.length&&i<pages.length;i++)if(times[i]<=aud.currentTime+0.05)p=i;if(p!==cur)showPage(p,true);}
+};
+aud.onended=()=>{
+  if(mode==='mark'){saveTimes();refresh();view('setup');return;}
+  setTimeout(()=>{q=0;showQ();view('talk');},2500);
+};
+$('prog').onclick=e=>{if(!aud.duration||mode==='mark')return;const r=e.currentTarget.getBoundingClientRect();aud.currentTime=(e.clientX-r.left)/r.width*aud.duration;};
+function goPage(d){
+  const n=cur+d;if(n<0||n>=pages.length)return;
+  if(synced()&&times[n]!==undefined){aud.currentTime=times[n];}
+  showPage(n);
+}
+$('prevPg').onclick=()=>goPage(-1);
+$('nextPg').onclick=()=>goPage(1);
+$('toTalk').onclick=()=>{aud.pause();q=0;showQ();view('talk');};
+$('toSetup').onclick=()=>{aud.pause();if(mode==='mark'){saveTimes();}refresh();view('setup');};
+
+/* ---------- perguntas ---------- */
+const qs=[...document.querySelectorAll('.q')];let q=0;
+function showQ(){qs.forEach((e,i)=>{e.classList.toggle('on',i===q);e.querySelectorAll('.reveal').forEach(r=>r.classList.remove('on'));});$('qCount').textContent=(q+1)+' / '+qs.length;}
+function qNext(){const r=qs[q].querySelector('.reveal:not(.on)');if(r){r.classList.add('on');return;}if(q<qs.length-1){q++;showQ();}}
+function qPrev(){if(q>0){q--;showQ();qs[q].querySelectorAll('.reveal').forEach(r=>r.classList.add('on'));}}
+$('qNext').onclick=qNext;$('qPrev').onclick=qPrev;
+$('talkBtn').onclick=()=>{q=0;showQ();view('talk');};
+$('talkBack').onclick=()=>{if(pages.length&&aud.src){view('reader');}else view('setup');};
+
+/* ---------- teclado ---------- */
+document.addEventListener('keydown',e=>{
+  if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;
+  const v=document.querySelector('.view.on').id;
+  if(v==='reader'){
+    if(e.key===' '){e.preventDefault();mode==='mark'?turn():(aud.paused?aud.play():aud.pause());}
+    if(e.key==='ArrowRight'){e.preventDefault();mode==='mark'?turn():goPage(1);}
+    if(e.key==='ArrowLeft'&&mode!=='mark'){e.preventDefault();goPage(-1);}
+  }
+  if(v==='talk'){
+    if(['ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();qNext();}
+    if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();qPrev();}
+  }
+});
+showQ();
+</script>
+</body>
+</html>

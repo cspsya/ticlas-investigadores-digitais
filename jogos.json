@@ -1357,5 +1357,32 @@
         "nós"
       ]
     }
+  },
+  {
+    "id": "2026-12-04-3ano-malala-cartaz",
+    "titulo": "O direito de aprender — Verdadeiro ou falso e o cartaz da turma",
+    "descricao": "Duas partes para o painel, com a turma toda: 6 afirmações de verdadeiro ou falso (um aluno de cada vez) e um construtor do cartaz da rubrica «Pesquiso e comunico» — título, até 3 dados «Sabias que…?» e as frases dos pares («Todas as crianças devem ir à escola porque…»). O cartaz imprime-se em A4 (ou A3 na impressora) para afixar na entrada da escola. Funciona sem som.",
+    "url": "jogos/2026-11-30/Ticlas_Malala_Cartaz_da_Turma_3ano.html",
+    "duracao": "25 min",
+    "tipo": "Quiz e cartaz",
+    "resumo": "Verdadeiro ou falso? Depois, faz com a turma um cartaz para toda a escola!",
+    "focoTic": [
+      "Rato: clicar",
+      "Teclado: escrever frases"
+    ],
+    "turma": "3.º ano",
+    "ano": 3,
+    "disciplina": "Cidadania e Desenvolvimento",
+    "data": "2026-12-04",
+    "semana": "30 nov.–4 dez. 2026",
+    "estado": "em validação",
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "eu",
+        "tu",
+        "nós"
+      ]
+    }
   }
 ]

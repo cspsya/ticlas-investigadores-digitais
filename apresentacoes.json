@@ -262,5 +262,58 @@
         "nós"
       ]
     }
+  },
+  {
+    "id": "2026-12-04_3ano_Malala_Direito_de_Aprender",
+    "categoria": "apresentacao",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "O direito de aprender — a história da Malala",
+    "descricao": "Apresentação para o painel (8 diapositivos), para a rubrica «Pesquiso e comunico» do manual. Mostra quem é a Malala, como reconhecer o site oficial (malala.org), quantas meninas estão fora da escola, o dado «1 em cada 6» calculado para a turma, quatro cartões com as razões (pobreza, guerra, leis injustas, cheias e secas) e um minuto para pensar em silêncio. Cada toque revela um elemento de cada vez. Fontes: Fundo Malala e UNESCO (Relatório GEM 2026).",
+    "disciplina": "Cidadania e Desenvolvimento",
+    "data": "2026-12-04",
+    "semana": "30 nov.–4 dez. 2026",
+    "url": "apresentacoes/2026-11-30/Ticlas_Malala_Direito_de_Aprender_3ano.html",
+    "duracao": "20 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "resumo": "Descobre a Malala e porque é que tantas crianças ainda não vão à escola.",
+    "focoTic": [
+      "Apresentação multimédia",
+      "Pesquisa de informação"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "eu",
+        "tu",
+        "nós"
+      ]
+    }
+  },
+  {
+    "id": "2026-12-04_3ano_Quatro_Cantinhos_Leitura",
+    "categoria": "apresentacao",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "Quatro cantinhos de nada — leitura com o audiolivro",
+    "descricao": "Para o professor: abre o MP3 do audiolivro e as fotografias das páginas do seu próprio exemplar (não incluídos), marca uma vez os tempos de cada página e as páginas passam a mudar ao ritmo da narração. No fim, cinco perguntas com resposta oculta: o que mudou, o Quadradinho ou a porta? Que «portas» podemos mudar na nossa escola? Termina com a ponte para a Malala e o direito de todas as crianças à escola. Semana da Pessoa com Deficiência.",
+    "disciplina": "Cidadania e Desenvolvimento",
+    "data": "2026-12-04",
+    "semana": "30 nov.–4 dez. 2026",
+    "url": "apresentacoes/2026-11-30/Ticlas_Quatro_Cantinhos_de_Nada_Leitura.html",
+    "duracao": "15 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "resumo": "Ouve a história do Quadradinho e descobre o que tem de mudar para todos entrarem.",
+    "focoTic": "Apresentação multimédia",
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "eu",
+        "tu",
+        "nós"
+      ]
+    }
   }
 ]

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O direito de aprender — Atividade (3.º ano)</title>
+<style>
+@font-face{font-family:'Andika';src:url('../../assets/fontes/andika-latin-400-normal.woff2') format('woff2');font-weight:400 600;font-display:swap}
+@font-face{font-family:'Andika';src:url('../../assets/fontes/andika-latin-700-normal.woff2') format('woff2');font-weight:700 900;font-display:swap}
+@font-face{font-family:'Grandstander';src:url('../../assets/fontes/grandstander-latin-800-normal.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Grandstander';src:url('../../assets/fontes/grandstander-latin-900-normal.woff2') format('woff2');font-weight:900;font-display:swap}
+h1,h2,h3,.big,.score,.statement,.p-head h2,.tag{font-family:'Grandstander','Andika',system-ui,sans-serif}
+:root{--teal:#1f6f82;--teal-2:#dcefF2;--coral:#e4572e;--sun:#f6ae2d;--sun-2:#fdf0d5;--cream:#fdf8ef;--ink:#1b2a34;--muted:#5b6b75;--green:#2f8f55}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Andika','Segoe UI',system-ui,sans-serif;background:var(--cream);color:var(--ink);font-weight:600;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:1vw;padding:1.4vh 2vw;background:var(--teal);color:#fff;flex-wrap:wrap}
+header h1{font-size:clamp(18px,1.9vw,28px);font-weight:900;margin-right:auto}
+.tab{font:inherit;font-weight:900;font-size:clamp(16px,1.6vw,24px);border:0;border-radius:14px;padding:.4em 1em;cursor:pointer;background:rgba(255,255,255,.15);color:#fff}
+.tab.on{background:#fff;color:var(--teal)}
+main{flex:1;position:relative;overflow:hidden}
+.view{position:absolute;inset:0;display:none}
+.view.on{display:flex}
+button{font-family:inherit}
+
+/* ---------- Verdadeiro ou falso ---------- */
+#quiz{flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:3vh 6vw}
+.dots{display:flex;gap:.8vw}
+.dots i{width:clamp(14px,1.4vw,22px);height:clamp(14px,1.4vw,22px);border-radius:50%;background:#e3ddd0}
+.dots i.ok{background:var(--green)} .dots i.ko{background:var(--coral)} .dots i.now{outline:4px solid var(--sun);outline-offset:2px}
+.statement{background:#fff;border-radius:28px;padding:1em 1.2em;font-size:clamp(28px,3.8vw,60px);font-weight:900;text-align:center;line-height:1.15;max-width:1200px;box-shadow:0 5px 0 rgba(0,0,0,.07)}
+.answers{display:flex;gap:3vw}
+.answers button{font-size:clamp(26px,3.2vw,50px);font-weight:900;border:0;border-radius:24px;padding:.45em 1.3em;cursor:pointer;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.answers button:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.bt-v{background:var(--green)} .bt-f{background:var(--coral)}
+.answers button:disabled{opacity:.35;cursor:default}
+.feedback{min-height:3.2em;text-align:center;font-size:clamp(20px,2.3vw,36px);max-width:1100px}
+.feedback b{display:block;font-size:1.25em}
+.go{font-size:clamp(20px,2.2vw,34px);font-weight:900;background:var(--teal);color:#fff;border:0;border-radius:18px;padding:.4em 1.2em;cursor:pointer;visibility:hidden}
+.go.show{visibility:visible}
+.final{text-align:center;display:none;flex-direction:column;gap:3vh;align-items:center}
+.final .score{font-size:clamp(60px,9vw,140px);font-weight:900;color:var(--teal)}
+.final p{font-size:clamp(22px,2.6vw,40px)}
+.final .row{display:flex;gap:2vw;flex-wrap:wrap;justify-content:center}
+.ghost{background:#fff!important;color:var(--teal)!important;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+
+/* ---------- Construtor do cartaz ---------- */
+#builder{gap:2vw;padding:2vh 2vw}
+.panel{width:min(44%,640px);overflow:auto;display:flex;flex-direction:column;gap:2.2vh;padding-right:.5vw}
+.box{background:#fff;border-radius:20px;padding:1em 1.1em;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.box h3{font-size:clamp(17px,1.6vw,24px);font-weight:900;color:var(--teal);margin-bottom:.6em}
+.box h3 span{color:var(--muted);font-weight:700;font-size:.8em}
+.chips{display:flex;flex-direction:column;gap:.5em}
+.chip{display:flex;gap:.6em;align-items:flex-start;font-size:clamp(15px,1.35vw,20px);background:var(--cream);border:3px solid transparent;border-radius:14px;padding:.5em .7em;cursor:pointer;line-height:1.3}
+.chip input{width:1.2em;height:1.2em;margin-top:.1em;accent-color:var(--teal);flex:none}
+.chip.sel{border-color:var(--teal);background:var(--teal-2)}
+.inrow{display:flex;gap:.5em}
+.inrow input,.field{flex:1;font:inherit;font-size:clamp(15px,1.4vw,21px);padding:.5em .7em;border:3px solid #e3ddd0;border-radius:14px;min-width:0}
+.inrow input:focus,.field:focus{outline:none;border-color:var(--teal)}
+.add{font-size:clamp(15px,1.4vw,21px);font-weight:900;background:var(--teal);color:#fff;border:0;border-radius:14px;padding:.4em 1em;cursor:pointer}
+.reasons{list-style:none;display:flex;flex-direction:column;gap:.4em;margin-top:.7em}
+.reasons li{display:flex;gap:.5em;align-items:center;background:var(--sun-2);border-radius:12px;padding:.4em .7em;font-size:clamp(14px,1.3vw,19px)}
+.reasons li span{flex:1}
+.reasons li button{border:0;background:none;font-size:1.2em;cursor:pointer;color:var(--coral);font-weight:900}
+.hint{font-size:clamp(13px,1.15vw,17px);color:var(--muted);margin-top:.4em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
+.two label{font-size:clamp(13px,1.15vw,17px);color:var(--muted);display:flex;flex-direction:column;gap:.25em}
+.actions{display:flex;gap:.8em;flex-wrap:wrap}
+.print{font-size:clamp(18px,1.8vw,26px);font-weight:900;background:var(--coral);color:#fff;border:0;border-radius:16px;padding:.5em 1.2em;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.clear{font-size:clamp(14px,1.3vw,19px);font-weight:800;background:#fff;color:var(--muted);border:2px solid #e3ddd0;border-radius:14px;padding:.4em 1em;cursor:pointer}
+.previewWrap{flex:1;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+.scaler{transform-origin:top left}
+
+/* Cartaz A4 (794 x 1123 px = A4 a 96 ppp) */
+#poster{width:794px;height:1123px;background:#fff;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.15);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:'Andika','Segoe UI',system-ui,sans-serif}
+.p-head{background:var(--teal);color:#fff;padding:44px 48px 40px;text-align:center}
+.p-head .em{font-size:58px;letter-spacing:.15em}
+.p-head h2{font-size:66px;line-height:1.02;font-weight:900;margin-top:10px}
+.p-body{flex:1;padding:34px 44px 20px;display:flex;flex-direction:column;gap:24px;min-height:0}
+.p-label{font-size:26px;font-weight:900;color:var(--coral);text-transform:uppercase;letter-spacing:.06em}
+.p-facts{display:flex;flex-direction:column;gap:14px}
+.p-fact{background:var(--sun-2);border-left:12px solid var(--sun);border-radius:16px;padding:14px 20px;font-size:27px;font-weight:800;line-height:1.25}
+.p-reasons{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.p-reasons ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.p-reasons li{display:flex;gap:12px;align-items:flex-start;line-height:1.25;font-weight:800}
+.p-reasons li::before{content:"✏️";flex:none}
+.p-empty{color:#b9b2a5;font-style:italic;font-weight:700}
+.p-foot{background:var(--cream);padding:16px 44px;display:flex;justify-content:space-between;gap:20px;font-size:17px;color:var(--muted);font-weight:800}
+.p-foot b{color:var(--teal)}
+
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{height:auto;background:#fff;display:block}
+  header,.panel,#quiz{display:none!important}
+  main,.view,#builder,.previewWrap{display:block!important;position:static!important;overflow:visible!important;padding:0!important}
+  .scaler{transform:none!important;width:auto!important;height:auto!important}
+  #poster{box-shadow:none;width:210mm;height:296mm}
+}
+@media (max-width:900px){#builder{flex-direction:column;overflow:auto}.panel{width:100%;overflow:visible}.previewWrap{min-height:70vh}}
+</style>
+<style id="ticlas-estilo-portal">
+#ticlas-voltar-portal {
+  box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center;
+  gap:7px; flex:0 0 auto; min-height:44px; padding:8px 14px;
+  border:2px solid #285775; border-radius:12px; background:#fff; color:#285775;
+  font:800 16px/1.2 'Nunito','Segoe UI',sans-serif; white-space:nowrap;
+  text-decoration:none; cursor:pointer; touch-action:manipulation; position:relative;
+}
+#ticlas-voltar-portal:hover {background:#285775;color:#fff}
+#ticlas-voltar-portal:focus-visible {outline:3px solid #E8834A;outline-offset:3px}
+#ticlas-voltar-portal span {font-size:21px;line-height:1}
+#ticlas-nav-portal {box-sizing:border-box;flex:0 0 auto;width:100%;max-width:1180px;
+  margin:0 auto;padding:6px 14px;display:flex;justify-content:flex-start;align-items:center}
+body > #ticlas-nav-portal + .app {min-height:calc(100% - 56px)}
+@media print {#ticlas-voltar-portal,#ticlas-nav-portal {display:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎒 O direito de aprender</h1>
+  <button class="tab on" data-view="quiz" type="button">1. Verdadeiro ou falso?</button>
+  <button class="tab" data-view="builder" type="button">2. O cartaz da turma</button>
+
+    <a id="ticlas-voltar-portal" href="https://cspsya.github.io/ticlas-investigadores-digitais/" aria-label="Voltar à página inicial do Ticl@s" title="Voltar à página inicial do Ticl@s"><span aria-hidden="true">←</span> Voltar ao Ticl@s</a>
+  </header>
+
+<main>
+<!-- ======= 1. VERDADEIRO OU FALSO ======= -->
+<section class="view on" id="quiz">
+  <div class="dots" id="dots"></div>
+  <div class="statement" id="stmt"></div>
+  <div class="answers" id="answers">
+    <button class="bt-v" type="button" data-a="1">✔ Verdadeiro</button>
+    <button class="bt-f" type="button" data-a="0">✘ Falso</button>
+  </div>
+  <div class="feedback" id="fb"></div>
+  <button class="go" id="goNext" type="button">Seguinte ▶</button>
+  <div class="final" id="final">
+    <div class="score" id="score"></div>
+    <p>Muito bem, turma! Agora vamos fazer o nosso cartaz.</p>
+    <div class="row">
+      <button class="go show" id="toPoster" type="button">Fazer o cartaz ▶</button>
+      <button class="go show ghost" id="restart" type="button">↺ Repetir</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 2. CARTAZ ======= -->
+<section class="view" id="builder">
+  <div class="panel">
+    <div class="box">
+      <h3>1. Título do cartaz</h3>
+      <div class="chips" id="titles"></div>
+      <div class="inrow" style="margin-top:.5em"><input id="titleOther" placeholder="Ou escrevam outro título…" maxlength="40"></div>
+    </div>
+    <div class="box">
+      <h3>2. Sabias que…? <span>(escolham até 3)</span></h3>
+      <div class="chips" id="facts"></div>
+    </div>
+    <div class="box">
+      <h3>3. Todas as crianças devem ir à escola porque… <span>(até 6 frases)</span></h3>
+      <div class="inrow"><input id="reasonIn" placeholder="…podem aprender a ler e a escrever." maxlength="90"><button class="add" id="addReason" type="button">+ Juntar</button></div>
+      <ul class="reasons" id="reasonList"></ul>
+      <p class="hint">Cada par lê a sua frase em voz alta e a professora escreve-a aqui.</p>
+    </div>
+    <div class="box">
+      <h3>4. Quem fez o cartaz</h3>
+      <div class="two">
+        <label>Turma<input class="field" id="turma" value="3.º A" maxlength="12"></label>
+        <label>Escola<input class="field" id="escola" value="EB1/PE de São Martinho" maxlength="40"></label>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="print" id="printBtn" type="button">🖨️ Imprimir cartaz</button>
+      <button class="clear" id="clearBtn" type="button">Limpar tudo</button>
+    </div>
+  </div>
+
+  <div class="previewWrap" id="pw">
+    <div class="scaler" id="scaler">
+      <div id="poster">
+        <div class="p-head"><div class="em">🎒📚✏️</div><h2 id="pTitle"></h2></div>
+        <div class="p-body">
+          <div class="p-label">Sabias que…?</div>
+          <div class="p-facts" id="pFacts"></div>
+          <div class="p-reasons" id="pReasonsBox">
+            <div class="p-label">Todas as crianças devem ir à escola porque…</div>
+            <ul id="pReasons"></ul>
+          </div>
+        </div>
+        <div class="p-foot"><span>Cartaz da turma <b id="pTurma"></b> · <span id="pEscola"></span></span><span>Fontes: malala.org · UNESCO</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+/* ---------- separadores ---------- */
+const tabs=document.querySelectorAll('.tab');
+function go(v){tabs.forEach(t=>t.classList.toggle('on',t.dataset.view===v));
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));if(v==='builder')fit();}
+tabs.forEach(t=>t.onclick=()=>go(t.dataset.view));
+
+/* ---------- Verdadeiro ou falso ---------- */
+const Q=[
+ ["A Malala defende que todas as meninas devem poder estudar.",1,"É por isso que ela é conhecida em todo o mundo."],
+ ["Todas as crianças do mundo vão à escola.",0,"Ainda há milhões de crianças que não vão à escola."],
+ ["Há mais de 122 milhões de meninas que não vão à escola.",1,"É o que diz o site oficial da Malala."],
+ ["A guerra pode impedir as crianças de ir à escola.",1,"As escolas podem ficar destruídas ou ser perigosas."],
+ ["Qualquer página que fale da Malala é o site oficial dela.",0,"O site oficial é o da organização da Malala: malala.org."],
+ ["A Malala recebeu o Prémio Nobel da Paz.",1,"Recebeu-o em 2014, com apenas 17 anos."]
+];
+let qi=0,res=[];
+const dots=document.getElementById('dots'),stmt=document.getElementById('stmt'),fb=document.getElementById('fb'),
+      goNext=document.getElementById('goNext'),ans=document.querySelectorAll('#answers button');
+function drawDots(){dots.innerHTML=Q.map((_,i)=>'<i class="'+(res[i]===true?'ok':res[i]===false?'ko':'')+(i===qi&&res[i]===undefined?' now':'')+'"></i>').join('');}
+function loadQ(){
+  const show=qi<Q.length;
+  ['stmt','answers','fb'].forEach(id=>document.getElementById(id).style.display=show?'':'none');
+  goNext.style.display=show?'':'none';
+  document.getElementById('final').style.display=show?'none':'flex';
+  drawDots();
+  if(!show){document.getElementById('score').textContent=res.filter(Boolean).length+' / '+Q.length;return;}
+  stmt.textContent=Q[qi][0];fb.innerHTML='';goNext.classList.remove('show');ans.forEach(b=>b.disabled=false);
+}
+ans.forEach(b=>b.onclick=()=>{
+  const ok=(+b.dataset.a)===Q[qi][1];res[qi]=ok;
+  ans.forEach(x=>x.disabled=true);
+  fb.innerHTML='<b style="color:'+(ok?'var(--green)':'var(--coral)')+'">'+(ok?'Certo! 🎉':'Ainda não… É '+(Q[qi][1]?'verdadeiro':'falso')+'.')+'</b>'+Q[qi][2];
+  goNext.classList.add('show');drawDots();
+});
+goNext.onclick=()=>{qi++;loadQ();};
+document.getElementById('restart').onclick=()=>{qi=0;res=[];loadQ();};
+document.getElementById('toPoster').onclick=()=>go('builder');
+loadQ();
+
+/* ---------- Cartaz ---------- */
+const TITLES=["Todas as crianças à escola!","Aprender é um direito!","Uma escola para cada criança"];
+const FACTS=[
+ "Há mais de 122 milhões de meninas que não vão à escola.",
+ "No mundo, 1 em cada 6 crianças e jovens não vai à escola.",
+ "No Afeganistão, as meninas mais velhas estão proibidas de estudar.",
+ "A guerra, a pobreza e as cheias afastam muitas crianças da escola.",
+ "A Malala recebeu o Prémio Nobel da Paz com apenas 17 anos."
+];
+const KEY='malala-cartaz-3ano';
+let st={title:0,other:"",facts:[0,1],reasons:[],turma:"3.º A",escola:"EB1/PE de São Martinho"};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function drawControls(){
+  document.getElementById('titles').innerHTML=TITLES.map((t,i)=>
+    '<label class="chip'+(st.title===i&&!st.other?' sel':'')+'"><input type="radio" name="t" '+(st.title===i&&!st.other?'checked':'')+' data-i="'+i+'">'+t+'</label>').join('');
+  document.querySelectorAll('#titles input').forEach(r=>r.onchange=()=>{st.title=+r.dataset.i;st.other="";document.getElementById('titleOther').value="";update();});
+  document.getElementById('facts').innerHTML=FACTS.map((f,i)=>
+    '<label class="chip'+(st.facts.includes(i)?' sel':'')+'"><input type="checkbox" '+(st.facts.includes(i)?'checked':'')+' data-i="'+i+'">'+f+'</label>').join('');
+  document.querySelectorAll('#facts input').forEach(c=>c.onchange=()=>{
+    const i=+c.dataset.i;
+    if(c.checked){if(st.facts.length>=3){c.checked=false;return;}st.facts.push(i);}
+    else st.facts=st.facts.filter(x=>x!==i);
+    st.facts.sort();update();});
+  document.getElementById('reasonList').innerHTML=st.reasons.map((r,i)=>
+    '<li><span>…'+esc(r)+'</span><button type="button" data-i="'+i+'" aria-label="Apagar">✕</button></li>').join('');
+  document.querySelectorAll('#reasonList button').forEach(b=>b.onclick=()=>{st.reasons.splice(+b.dataset.i,1);update();});
+  document.getElementById('titleOther').value=st.other;
+  document.getElementById('turma').value=st.turma;
+  document.getElementById('escola').value=st.escola;
+}
+function drawPoster(){
+  document.getElementById('pTitle').textContent=st.other||TITLES[st.title];
+  document.getElementById('pFacts').innerHTML=st.facts.length?st.facts.map(i=>'<div class="p-fact">'+FACTS[i]+'</div>').join(''):'<div class="p-fact p-empty">Escolham os dados no passo 2.</div>';
+  const ul=document.getElementById('pReasons');
+  ul.innerHTML=st.reasons.length?st.reasons.map(r=>'<li><span>…'+esc(r)+'</span></li>').join(''):'<li class="p-empty"><span>As frases da turma aparecem aqui.</span></li>';
+  document.getElementById('pTurma').textContent=st.turma;
+  document.getElementById('pEscola').textContent=st.escola;
+  /* ajustar o tamanho do texto para caber */
+  const box=document.getElementById('pReasonsBox');let fs=34;ul.style.fontSize=fs+'px';
+  while(box.scrollHeight>box.clientHeight&&fs>18){fs--;ul.style.fontSize=fs+'px';}
+}
+function update(){save();drawControls();drawPoster();}
+
+document.getElementById('titleOther').oninput=e=>{st.other=e.target.value.trim();save();drawPoster();
+  document.querySelectorAll('#titles .chip').forEach((c,i)=>{const on=!st.other&&st.title===i;c.classList.toggle('sel',on);c.querySelector('input').checked=on;});};
+document.getElementById('turma').oninput=e=>{st.turma=e.target.value;save();drawPoster();};
+document.getElementById('escola').oninput=e=>{st.escola=e.target.value;save();drawPoster();};
+function addReason(){
+  const inp=document.getElementById('reasonIn');let v=inp.value.trim().replace(/^…|^\.\.\./,'').trim();
+  if(!v||st.reasons.length>=6)return;
+  if(!/[.!?]$/.test(v))v+='.';
+  st.reasons.push(v);inp.value='';update();inp.focus();
+}
+document.getElementById('addReason').onclick=addReason;
+document.getElementById('reasonIn').onkeydown=e=>{if(e.key==='Enter')addReason();};
+document.getElementById('printBtn').onclick=()=>window.print();
+document.getElementById('clearBtn').onclick=()=>{
+  if(!confirm('Apagar o cartaz e começar de novo?'))return;
+  st={title:0,other:"",facts:[0,1],reasons:[],turma:st.turma,escola:st.escola};update();};
+
+/* escala da pré-visualização */
+function fit(){
+  const pw=document.getElementById('pw'),sc=document.getElementById('scaler');
+  if(!pw.clientWidth)return;
+  const k=Math.min(pw.clientWidth/794,(pw.clientHeight||1123)/1123,1);
+  sc.style.transform='scale('+k+')';sc.style.width=(794*k)+'px';sc.style.height=(1123*k)+'px';
+}
+window.addEventListener('resize',fit);
+update();
+</script>
+</body>
+</html>
