@@ -83,6 +83,10 @@ nav{position:fixed;left:0;right:0;bottom:0;height:11vh;min-height:64px;display:f
 nav button{font:inherit;font-weight:900;font-size:clamp(20px,2.2vw,32px);border:0;border-radius:18px;padding:.35em 1.1em;cursor:pointer;background:#fff;color:var(--teal);box-shadow:0 3px 0 rgba(0,0,0,.12)}
 nav button.main{background:var(--coral);color:#fff}
 nav .count{font-size:clamp(16px,1.6vw,24px);color:var(--muted);min-width:4em;text-align:center}
+nav .som{position:absolute;left:2vw;display:flex;gap:.6vw}
+nav .som button{font-size:clamp(14px,1.4vw,20px);padding:.4em .8em;opacity:.55}
+nav .som button.on{opacity:1;background:var(--teal);color:#fff}
+#toast{position:fixed;left:50%;bottom:13vh;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:.6em 1.1em;font-size:clamp(15px,1.5vw,22px);display:none;z-index:9}
 nav .fs{position:absolute;right:2vw;font-size:clamp(14px,1.4vw,20px);padding:.4em .8em}
 @media (max-width:820px){.cards{grid-template-columns:repeat(2,1fr)}.card{height:30vh}}
 </style>
@@ -90,7 +94,7 @@ nav .fs{position:absolute;right:2vw;font-size:clamp(14px,1.4vw,20px);padding:.4e
 <body>
 
 <!-- 1. Título -->
-<section class="slide cover">
+<section class="slide cover" data-say="O direito de aprender. Vamos investigar porque é que milhões de crianças ainda não vão à escola.">
   <span class="tag">Pesquiso e comunico · 3.º ano</span>
   <div class="emojis">🎒📚✏️</div>
   <h1>O direito<br>de aprender</h1>
@@ -98,7 +102,7 @@ nav .fs{position:absolute;right:2vw;font-size:clamp(14px,1.4vw,20px);padding:.4e
 </section>
 
 <!-- 2. Quem é a Malala -->
-<section class="slide">
+<section class="slide" data-say="Quem é a Malala?">
   <span class="tag">Quem é a Malala?</span>
   <ul class="facts">
     <li class="step"><span class="ic">🌏</span>Nasceu em 1997, no Paquistão.</li>
@@ -109,7 +113,7 @@ nav .fs{position:absolute;right:2vw;font-size:clamp(14px,1.4vw,20px);padding:.4e
 </section>
 
 <!-- 3. Site oficial -->
-<section class="slide">
+<section class="slide" data-say="Onde vamos pesquisar? Como sabemos que é o site oficial?">
   <span class="tag">Onde vamos pesquisar?</span>
   <h2>Como sabemos que é o <span class="hl">site oficial</span>?</h2>
   <div class="browser"><div class="top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">🔒 malala.org</span></div></div>
@@ -121,22 +125,22 @@ nav .fs{position:absolute;right:2vw;font-size:clamp(14px,1.4vw,20px);padding:.4e
 </section>
 
 <!-- 4. Número grande -->
-<section class="slide">
+<section class="slide" data-say="Sabias que? No mundo, há mais de…">
   <span class="tag">Sabias que…?</span>
   <p>No mundo, há mais de…</p>
-  <div class="big step" data-count="122000000">0</div>
+  <div class="big step" data-count="122000000" data-say="Cento e vinte e dois milhões">0</div>
   <h2 class="step">meninas que não vão à escola.</h2>
   <p class="callout step">É mais do que todas as pessoas que vivem em Portugal… <b>11 vezes!</b></p>
   <p class="sources">Fonte: malala.org (Fundo Malala)</p>
 </section>
 
 <!-- 5. 1 em cada 6 -->
-<section class="slide">
+<section class="slide" data-say="Sabias que? No mundo, uma em cada seis crianças e jovens não vai à escola.">
   <span class="tag">Sabias que…?</span>
   <h2>No mundo, <span class="hl">1 em cada 6</span> crianças e jovens não vai à escola.</h2>
   <div class="kids" id="six"><span>🧒</span><span>👧</span><span>🧒</span><span>👧</span><span>🧒</span><span id="sixOut">👧</span></div>
   <p class="step" data-hook="six">👆 Uma destas crianças não vai à escola.</p>
-  <div class="step calc">
+  <div class="step calc" data-say="E na nossa turma? Quantos alunos somos?">
     <span>Na nossa turma somos</span><input id="nAlunos" type="number" min="6" max="30" value="24"><span>alunos.</span>
     <button type="button" id="calcBtn">Ver ▶</button>
   </div>
@@ -146,7 +150,7 @@ nav .fs{position:absolute;right:2vw;font-size:clamp(14px,1.4vw,20px);padding:.4e
 </section>
 
 <!-- 6. Razões -->
-<section class="slide">
+<section class="slide" data-say="Porque é que não vão à escola? Toca nos cartões para descobrir.">
   <span class="tag">Porque é que não vão à escola?</span>
   <div class="cards">
     <div class="card"><div class="card-in"><div class="face front"><span class="e">💰</span><b>Pobreza</b><small>Toca para descobrir</small></div><div class="face back">Muitas famílias não têm dinheiro, e as crianças têm de trabalhar.</div></div></div>
@@ -157,7 +161,7 @@ nav .fs{position:absolute;right:2vw;font-size:clamp(14px,1.4vw,20px);padding:.4e
 </section>
 
 <!-- 7. Pensa -->
-<section class="slide">
+<section class="slide" data-say="Pensa em silêncio. Se um dia não pudesses vir à escola, o que é que perdias?">
   <span class="tag">Pensa em silêncio 🤫</span>
   <h2>Se um dia não pudesses vir à escola, o que é que <span class="hl">perdias</span>?</h2>
   <div class="timer">
@@ -169,7 +173,7 @@ nav .fs{position:absolute;right:2vw;font-size:clamp(14px,1.4vw,20px);padding:.4e
 </section>
 
 <!-- 8. Missão -->
-<section class="slide">
+<section class="slide" data-say="A nossa missão: vamos fazer um cartaz para a entrada da escola.">
   <span class="tag">A nossa missão 📌</span>
   <h2>Vamos fazer um <span class="hl">cartaz</span> para a entrada da escola.</h2>
   <ul class="facts">
@@ -181,11 +185,13 @@ nav .fs{position:absolute;right:2vw;font-size:clamp(14px,1.4vw,20px);padding:.4e
 </section>
 
 <nav>
+  <div class="som"><button type="button" id="vozBtn" aria-pressed="false" title="Ler em voz alta">🔊 Voz</button><button type="button" id="musBtn" aria-pressed="false" title="Música de fundo calma">🎵 Música</button></div>
   <button type="button" id="prev" aria-label="Anterior">◀</button>
   <span class="count" id="count">1 / 8</span>
   <button type="button" id="next" class="main" aria-label="Seguinte">▶</button>
   <button type="button" class="fs" id="fs">⛶ Ecrã inteiro</button>
 </nav>
+<div id="toast" role="status"></div>
 
 <script>
 const slides=[...document.querySelectorAll('.slide')];
@@ -193,6 +199,7 @@ let cur=0;
 const countEl=document.getElementById('count');
 
 function hook(el){
+  falar(el.dataset.say||el.textContent,true);
   if(el.dataset.count){
     const target=+el.dataset.count,t0=performance.now(),dur=1800;
     (function tick(t){const p=Math.min(1,(t-t0)/dur),v=Math.round(target*(1-Math.pow(1-p,3)));
@@ -202,7 +209,8 @@ function hook(el){
 }
 function show(i,all){
   slides.forEach((s,k)=>s.classList.toggle('active',k===i));
-  slides[i].querySelectorAll('.step').forEach(e=>{e.classList.toggle('on',!!all);if(all)hook(e);});
+  silencio=true;slides[i].querySelectorAll('.step').forEach(e=>{e.classList.toggle('on',!!all);if(all)hook(e);});silencio=false;
+  calar();falar(slides[i].dataset.say||'');
   cur=i;countEl.textContent=(i+1)+' / '+slides.length;
   countEl.style.color=slides[i].classList.contains('cover')?'#fff':'';
 }
@@ -223,7 +231,7 @@ document.getElementById('fs').onclick=()=>{
 };
 
 /* cartões */
-document.querySelectorAll('.card').forEach(c=>c.onclick=()=>c.classList.toggle('flip'));
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{c.classList.toggle('flip');if(c.classList.contains('flip'))falar(c.querySelector('.front b').textContent+'. '+c.querySelector('.back').textContent);});
 
 /* 1 em cada 6 na turma */
 document.getElementById('calcBtn').onclick=()=>{
@@ -234,6 +242,7 @@ document.getElementById('calcBtn').onclick=()=>{
   box.innerHTML='';
   for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent=i%2?'👧':'🧒';if(i>=n-out)s.className='out';box.appendChild(s);}
   document.getElementById('classMsg').innerHTML='Na nossa turma, seriam cerca de <span class="hl">'+out+' alunos</span> sem escola.';
+  falar(document.getElementById('classMsg').textContent);
 };
 
 /* temporizador (sem som) */
@@ -244,6 +253,65 @@ document.getElementById('timerBtn').onclick=function(){
   this.textContent='Recomeçar';
   tmr=setInterval(()=>{s--;sec.textContent=s;fill.style.transform='scaleX('+(s/60)+')';
     if(s<=0){clearInterval(tmr);sec.textContent='✔';}},1000);
+};
+
+
+/* ---------- voz do dispositivo (português de Portugal) ---------- */
+let voz=null,vozOn=false,silencio=false,utter=null;
+function carregarVozes(){const v=speechSynthesis.getVoices();voz=v.find(x=>/^pt[-_]pt/i.test(x.lang))||v.find(x=>/^pt/i.test(x.lang))||null;}
+if('speechSynthesis' in window){carregarVozes();speechSynthesis.addEventListener?.('voiceschanged',carregarVozes);}
+const limpa=t=>String(t).replace(/[\p{Extended_Pictographic}️‍]/gu,'').replace(/\s+/g,' ').trim();
+function calar(){if('speechSynthesis' in window)speechSynthesis.cancel();duck(false);}
+function falar(t,fila){
+  if(!vozOn||silencio||!voz)return;t=limpa(t);if(!t)return;
+  if(!fila)speechSynthesis.cancel();
+  utter=new SpeechSynthesisUtterance(t);utter.voice=voz;utter.lang=voz.lang;utter.rate=.92;
+  utter.onstart=()=>duck(true);utter.onend=utter.onerror=()=>{if(!speechSynthesis.pending)duck(false);};
+  speechSynthesis.speak(utter);
+}
+function toast(t){const x=document.getElementById('toast');x.textContent=t;x.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>x.style.display='none',4000);}
+document.getElementById('vozBtn').onclick=function(){
+  if(!('speechSynthesis' in window)){toast('Este navegador não consegue ler em voz alta.');return;}
+  carregarVozes();
+  if(!voz){toast('Este computador não tem voz portuguesa instalada.');return;}
+  vozOn=!vozOn;this.classList.toggle('on',vozOn);this.setAttribute('aria-pressed',vozOn);
+  if(vozOn)falar(slides[cur].dataset.say||'');else calar();
+};
+
+/* ---------- música de fundo calma (gerada no navegador, sem ficheiros) ---------- */
+let actx=null,mestre=null,musTimer=null,musOn=false;
+const ACORDES=[[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,329.63],[196,246.94,293.66,392]];
+const PENTA=[523.25,587.33,659.25,783.99,880];
+const NIVEL=.55,NIVEL_VOZ=.16;
+function nota(f,t0,dur,vol,tipo,ataque){
+  const o=actx.createOscillator(),g=actx.createGain();o.type=tipo;o.frequency.value=f;
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+ataque);g.gain.linearRampToValueAtTime(0,t0+dur);
+  o.connect(g);g.connect(mestre);o.start(t0);o.stop(t0+dur+.05);
+}
+let compasso=0;
+function tocarCompasso(){
+  const t=actx.currentTime+.05,ac=ACORDES[compasso%4];
+  ac.forEach(f=>{nota(f/2,t,5,.03,'sine',1.6);nota(f/2*1.003,t,5,.015,'triangle',1.6);});
+  nota(ac[0]/4,t,5,.03,'sine',1);
+  for(let k=0;k<2;k++)if(Math.random()<.75)nota(PENTA[Math.floor(Math.random()*5)],t+.6+k*1.6+Math.random()*.4,1.4,.022,'triangle',.02);
+  compasso++;
+}
+function duck(on){if(mestre&&musOn)mestre.gain.setTargetAtTime(on?NIVEL_VOZ:NIVEL,actx.currentTime,.25);}
+function ligarMusica(){
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){toast('Este navegador não consegue tocar música.');return false;}
+  actx.resume();
+  const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;
+  mestre=actx.createGain();mestre.gain.value=0;mestre.connect(lp);lp.connect(actx.destination);
+  mestre.gain.setTargetAtTime(speechSynthesis&&speechSynthesis.speaking?NIVEL_VOZ:NIVEL,actx.currentTime,.8);
+  tocarCompasso();musTimer=setInterval(tocarCompasso,4000);return true;
+}
+function desligarMusica(){
+  clearInterval(musTimer);const m=mestre;if(!m)return;
+  m.gain.setTargetAtTime(0,actx.currentTime,.4);setTimeout(()=>m.disconnect(),2500);mestre=null;
+}
+document.getElementById('musBtn').onclick=function(){
+  if(!musOn){if(!ligarMusica())return;musOn=true;}else{musOn=false;desligarMusica();}
+  this.classList.toggle('on',musOn);this.setAttribute('aria-pressed',musOn);
 };
 
 show(0,false);
