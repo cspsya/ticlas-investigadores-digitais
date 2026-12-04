@@ -237,5 +237,30 @@
     },
     "resumo": "Descobre os perigos da Internet e os tesouros que guardamos na toca.",
     "focoTic": "Segurança digital"
+  },
+  {
+    "id": "2026-12-04_preescolar_Casa_Mil_Maneiras_historia",
+    "categoria": "apresentacao",
+    "titulo": "A Casa das Mil Maneiras — história em vídeo, com narração",
+    "descricao": "A história completa do Poupadinho em 18 imagens ilustradas, com animações e narração em português de Portugal (voz do dispositivo), avanço automático e controlos de pausa, anterior, seguinte e ecrã inteiro. Cerca de 6 minutos. As imagens já vêm incluídas; funciona sem Internet.",
+    "url": "apresentacoes/2026-11-30/Ticlas_Casa_Mil_Maneiras_PreEscolar_Historia.html",
+    "duracao": "6 min",
+    "tipo": "Apresentação interativa",
+    "resumo": "Vê e ouve a história do Poupadinho e da Casa das Mil Maneiras!",
+    "focoTic": "Apresentação multimédia",
+    "turma": "Pré",
+    "ano": 0,
+    "disciplina": "Formação Pessoal e Social",
+    "data": "2026-12-04",
+    "semana": "30 nov.–4 dez. 2026",
+    "estado": "em validação",
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "eu",
+        "tu",
+        "nós"
+      ]
+    }
   }
 ]

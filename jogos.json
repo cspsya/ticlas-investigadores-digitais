@@ -1305,5 +1305,58 @@
         "nós"
       ]
     }
+  },
+  {
+    "id": "2026-12-04-preescolar-casa-mil-maneiras-atividade",
+    "titulo": "A Casa das Mil Maneiras — atividade de 30 minutos",
+    "descricao": "Atividade para a turma toda no quadro (até 33 crianças): cada amigo e a sua ajuda, ordenar a história, «Mexe-te como…» (com movimento), Festa e Sossego e construção da Casa das Mil Maneiras com a promessa da turma. Inclui guia da aula, relógio e sorteio de alunos. Perguntas lidas em voz alta.",
+    "url": "jogos/2026-11-30/Ticlas_Casa_Mil_Maneiras_PreEscolar_Atividade.html",
+    "duracao": "30 min",
+    "tipo": "Minijogos",
+    "resumo": "Ajuda os amigos do Poupadinho a entrar na casa!",
+    "focoTic": [
+      "Rato: clicar"
+    ],
+    "turma": "Pré",
+    "ano": 0,
+    "disciplina": "Formação Pessoal e Social",
+    "data": "2026-12-04",
+    "semana": "30 nov.–4 dez. 2026",
+    "estado": "em validação",
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "eu",
+        "tu",
+        "nós"
+      ]
+    }
+  },
+  {
+    "id": "2026-12-04-preescolar-casa-mil-maneiras-jogos",
+    "titulo": "A Casa das Mil Maneiras — 6 jogos sem movimento",
+    "descricao": "Seis jogos ao estilo Wordwall para o quadro, sem espaço para movimento: memória com 5 níveis (6 a 16 cartas), roda da sorte, balões, ordenar a história, Festa ou Sossego? (arrastar) e puzzle com 4, 6 ou 9 peças. Inclui sorteio de alunos e relógio. Perguntas lidas em voz alta.",
+    "url": "jogos/2026-11-30/Ticlas_Casa_Mil_Maneiras_PreEscolar_Jogos.html",
+    "duracao": "25 min",
+    "tipo": "Minijogos",
+    "resumo": "Joga, vira cartas e rebenta balões com os amigos do Poupadinho!",
+    "focoTic": [
+      "Rato: clicar",
+      "Rato: clicar e arrastar"
+    ],
+    "turma": "Pré",
+    "ano": 0,
+    "disciplina": "Formação Pessoal e Social",
+    "data": "2026-12-04",
+    "semana": "30 nov.–4 dez. 2026",
+    "estado": "em validação",
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "eu",
+        "tu",
+        "nós"
+      ]
+    }
   }
 ]
