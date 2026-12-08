@@ -1,0 +1,240 @@
+{
+  "id": "2026-12-09-2A-tabuada-4-dobro-do-dobro",
+  "titulo": "Tabuada do 4 e o dobro do dobro",
+  "ano": 2,
+  "turma": "2.º A",
+  "disciplina": "Matemática",
+  "data": "2026-12-09",
+  "descricao": "Dobro de um número; multiplicação como adição sucessiva de parcelas iguais (grupos de 4); saltos de 4 em 4; tabuada do 4 com toque rápido; dobro do dobro (multiplicar por 4); problemas e escrita. Inclui o Caderno do Ticl@s para consulta.",
+  "resumo": "Salta de 4 em 4 com o Ticl@s e descobre o segredo do dobro do dobro!",
+  "focoTic": [
+    "Rato: clicar",
+    "Rato: clicar e arrastar",
+    "Teclado: números"
+  ],
+  "objetivo": "Calcular o dobro e o dobro do dobro e saber a tabuada do 4.",
+  "minutos": 60,
+  "consulta": [
+    {
+      "id": "dobro",
+      "emoji": "🔁",
+      "titulo": "O dobro e o dobro do dobro",
+      "paragrafos": [
+        "O **dobro** de um número é esse número duas vezes. O dobro de 3 é 3 + 3 = 6.",
+        "O **dobro do dobro** é fazer o dobro e, depois, o dobro outra vez: 3 → 6 → 12.",
+        "Fazer o dobro do dobro é o mesmo que multiplicar por 4: 4 × 3 = 12."
+      ],
+      "tabela": [
+        ["Número", "Dobro", "Dobro do dobro"],
+        ["2", "4", "8"],
+        ["3", "6", "12"],
+        ["5", "10", "20"],
+        ["10", "20", "40"]
+      ],
+      "lembra": "Para multiplicar por 4, faz o dobro e depois o dobro outra vez!"
+    },
+    {
+      "id": "tabuada4",
+      "emoji": "🔢",
+      "titulo": "A tabuada do 4",
+      "paragrafos": [
+        "3 × 4 quer dizer 3 vezes 4: 4 + 4 + 4 = 12.",
+        "Na tabuada do 4, os resultados crescem de 4 em 4: 4, 8, 12, 16, 20…"
+      ],
+      "tabela": [
+        ["Multiplicação", "Resultado"],
+        ["1 × 4", "4"],
+        ["2 × 4", "8"],
+        ["3 × 4", "12"],
+        ["4 × 4", "16"],
+        ["5 × 4", "20"],
+        ["6 × 4", "24"],
+        ["7 × 4", "28"],
+        ["8 × 4", "32"],
+        ["9 × 4", "36"],
+        ["10 × 4", "40"]
+      ],
+      "lembra": "Os resultados da tabuada do 4 são todos números pares."
+    }
+  ],
+  "rondas": [
+    {
+      "fase": "aquecimento",
+      "tipo": "escolher",
+      "visual": "baloes",
+      "titulo": "Balões dos dobros",
+      "instrucao": "Rebenta o balão com o dobro do número.",
+      "consulta": "dobro",
+      "itens": [
+        { "pergunta": "Qual é o dobro de 3?", "emoji": "🍎🍎🍎", "certa": "6", "erradas": ["5", "9"], "explicacao": "3 + 3 = 6" },
+        { "pergunta": "Qual é o dobro de 5?", "certa": "10", "erradas": ["7", "15"], "explicacao": "5 + 5 = 10" },
+        { "pergunta": "Qual é o dobro de 6?", "certa": "12", "erradas": ["8", "18"], "explicacao": "6 + 6 = 12" },
+        { "pergunta": "Qual é o dobro de 8?", "certa": "16", "erradas": ["10", "24"], "explicacao": "8 + 8 = 16" },
+        { "pergunta": "Qual é o dobro de 9?", "certa": "18", "erradas": ["11", "27"], "explicacao": "9 + 9 = 18" },
+        { "pergunta": "Qual é o dobro de 10?", "certa": "20", "erradas": ["12", "30"], "explicacao": "10 + 10 = 20" }
+      ]
+    },
+    {
+      "tipo": "escolher",
+      "titulo": "Grupos de 4",
+      "instrucao": "Conta os grupos de 4. Quantos há ao todo?",
+      "consulta": "tabuada4",
+      "itens": [
+        { "pergunta": "Cada carro tem 4 rodas. Quantas rodas têm 3 carros?", "emoji": "🚗🚗🚗", "certa": "12", "erradas": ["7", "16"], "explicacao": "3 × 4 = 4 + 4 + 4 = 12" },
+        { "pergunta": "Cada gato tem 4 patas. Quantas patas têm 2 gatos?", "emoji": "🐱🐱", "certa": "8", "erradas": ["6", "4"], "explicacao": "2 × 4 = 4 + 4 = 8" },
+        { "pergunta": "Cada cadeira tem 4 pernas. Quantas pernas têm 5 cadeiras?", "emoji": "🪑🪑🪑🪑🪑", "certa": "20", "erradas": ["9", "24"], "explicacao": "5 × 4 = 4 + 4 + 4 + 4 + 4 = 20" },
+        { "pergunta": "Cada tartaruga tem 4 patas. Quantas patas têm 4 tartarugas?", "emoji": "🐢🐢🐢🐢", "certa": "16", "erradas": ["8", "12"], "explicacao": "4 × 4 = 4 + 4 + 4 + 4 = 16" },
+        { "pergunta": "Em cada prato há 4 bolachas. Quantas bolachas há em 6 pratos?", "emoji": "🍽️🍽️🍽️🍽️🍽️🍽️", "certa": "24", "erradas": ["10", "20"], "explicacao": "6 × 4 = 24" },
+        { "pergunta": "Cada cão tem 4 patas. Quantas patas têm 7 cães?", "emoji": "🐶🐶🐶🐶🐶🐶🐶", "certa": "28", "erradas": ["11", "24"], "explicacao": "7 × 4 = 28" },
+        { "pergunta": "Em cada caixa há 4 bolas de Natal. Quantas bolas há em 9 caixas?", "emoji": "🎁🎁🎁🎁🎁🎁🎁🎁🎁", "certa": "36", "erradas": ["13", "32"], "explicacao": "9 × 4 = 36" },
+        { "pergunta": "Cada carro tem 4 rodas. Quantas rodas têm 10 carros?", "emoji": "🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗", "certa": "40", "erradas": ["14", "36"], "explicacao": "10 × 4 = 40" }
+      ]
+    },
+    {
+      "tipo": "pares",
+      "titulo": "Soma ou multiplicação?",
+      "instrucao": "Conta quantas vezes aparece o 4. Liga a adição à multiplicação que vale o mesmo.",
+      "consulta": "tabuada4",
+      "itens": [
+        ["4", "1 × 4"],
+        ["4 + 4", "2 × 4"],
+        ["4 + 4 + 4", "3 × 4"],
+        ["4 + 4 + 4 + 4", "4 × 4"],
+        ["4 + 4 + 4 + 4 + 4", "5 × 4"],
+        ["4 + 4 + 4 + 4 + 4 + 4", "6 × 4"]
+      ]
+    },
+    {
+      "tipo": "cadeia",
+      "titulo": "Saltos de 4",
+      "instrucao": "Escreve os números que faltam. Salta sempre 4.",
+      "consulta": "tabuada4",
+      "itens": [
+        { "pergunta": "De 4 em 4, começando no 0.", "inicio": 0, "passos": [4, 4, 4, 4, 4], "dica": "0 + 4 = 4, 4 + 4 = 8…" },
+        { "pergunta": "De 4 em 4, começando no 20.", "inicio": 20, "passos": [4, 4, 4, 4, 4], "dica": "20 + 4 = 24…" },
+        { "pergunta": "Agora para trás: de 4 em 4, começando no 40.", "inicio": 40, "passos": [-4, -4, -4, -4, -4], "dica": "40 − 4 = 36…" }
+      ]
+    },
+    {
+      "tipo": "completar",
+      "visual": "comboio",
+      "titulo": "Comboio do dobro do dobro",
+      "instrucao": "Faz o dobro do dobro: primeiro o dobro, depois o dobro outra vez.",
+      "consulta": "dobro",
+      "itens": [
+        { "frase": "O dobro de 2 é 4. O dobro de 4 é ___.", "certa": "8", "erradas": ["6", "16"], "explicacao": "2 → 4 → 8. O dobro do dobro de 2 é 8 = 4 × 2." },
+        { "frase": "O dobro de 3 é 6. O dobro de 6 é ___.", "certa": "12", "erradas": ["9", "8"], "explicacao": "3 → 6 → 12. O dobro do dobro de 3 é 12 = 4 × 3." },
+        { "frase": "O dobro de 5 é 10. O dobro de 10 é ___.", "certa": "20", "erradas": ["15", "12"], "explicacao": "5 → 10 → 20. O dobro do dobro de 5 é 20 = 4 × 5." },
+        { "frase": "O dobro de 6 é 12. O dobro de 12 é ___.", "certa": "24", "erradas": ["18", "14"], "explicacao": "6 → 12 → 24. O dobro do dobro de 6 é 24 = 4 × 6." },
+        { "frase": "O dobro de 7 é 14. O dobro de 14 é ___.", "certa": "28", "erradas": ["21", "16"], "explicacao": "7 → 14 → 28. O dobro do dobro de 7 é 28 = 4 × 7." },
+        { "frase": "O dobro de 8 é 16. O dobro de 16 é ___.", "certa": "32", "erradas": ["24", "18"], "explicacao": "8 → 16 → 32. O dobro do dobro de 8 é 32 = 4 × 8." },
+        { "frase": "O dobro de 9 é 18. O dobro de 18 é ___.", "certa": "36", "erradas": ["27", "20"], "explicacao": "9 → 18 → 36. O dobro do dobro de 9 é 36 = 4 × 9." },
+        { "frase": "O dobro do dobro de 10 é ___.", "certa": "40", "erradas": ["20", "30"], "explicacao": "10 → 20 → 40 = 4 × 10." }
+      ]
+    },
+    {
+      "tipo": "escolher",
+      "visual": "buracos",
+      "titulo": "Toque rápido: tabuada do 4",
+      "instrucao": "O Ticl@s salta dos buracos. Toca quando aparecer o resultado certo!",
+      "baralhar": true,
+      "consulta": "tabuada4",
+      "itens": [
+        { "pergunta": "1 × 4 =", "certa": "4", "erradas": ["5", "8"] },
+        { "pergunta": "2 × 4 =", "certa": "8", "erradas": ["6", "12"] },
+        { "pergunta": "3 × 4 =", "certa": "12", "erradas": ["7", "16"] },
+        { "pergunta": "4 × 4 =", "certa": "16", "erradas": ["8", "12"] },
+        { "pergunta": "5 × 4 =", "certa": "20", "erradas": ["9", "24"] },
+        { "pergunta": "6 × 4 =", "certa": "24", "erradas": ["10", "20"] },
+        { "pergunta": "7 × 4 =", "certa": "28", "erradas": ["11", "24"] },
+        { "pergunta": "8 × 4 =", "certa": "32", "erradas": ["12", "36"] },
+        { "pergunta": "9 × 4 =", "certa": "36", "erradas": ["13", "32"] },
+        { "pergunta": "10 × 4 =", "certa": "40", "erradas": ["14", "44"] }
+      ]
+    },
+    {
+      "tipo": "verdadeiro_falso",
+      "titulo": "Detetive da tabuada",
+      "instrucao": "Lê com atenção. É verdadeiro ou falso?",
+      "baralhar": true,
+      "consulta": "dobro",
+      "itens": [
+        { "afirmacao": "6 × 4 = 24", "verdade": true, "explicacao": "4 + 4 + 4 + 4 + 4 + 4 = 24" },
+        { "afirmacao": "3 × 4 = 7", "verdade": false, "explicacao": "3 + 4 = 7 é uma adição. 3 × 4 = 4 + 4 + 4 = 12." },
+        { "afirmacao": "O dobro do dobro de 5 é 20.", "verdade": true, "explicacao": "5 → 10 → 20" },
+        { "afirmacao": "O dobro de 8 é 18.", "verdade": false, "explicacao": "8 + 8 = 16" },
+        { "afirmacao": "Para multiplicar por 4, posso fazer o dobro do dobro.", "verdade": true, "explicacao": "4 × 6: o dobro de 6 é 12, e o dobro de 12 é 24." },
+        { "afirmacao": "9 × 4 = 32", "verdade": false, "explicacao": "9 × 4 = 36. 32 é 8 × 4." },
+        { "afirmacao": "Os resultados da tabuada do 4 são todos números pares.", "verdade": true, "explicacao": "4, 8, 12, 16, 20… são todos pares." },
+        { "afirmacao": "8 é o dobro de 4.", "verdade": true, "explicacao": "4 + 4 = 8" }
+      ]
+    },
+    {
+      "tipo": "escrever",
+      "titulo": "Problemas do Ticl@s",
+      "instrucao": "Lê o problema e escreve só o número da resposta.",
+      "consulta": "dobro",
+      "itens": [
+        { "pergunta": "O Ticl@s tem 4 caixas. Em cada caixa guardou 5 castanhas. Quantas castanhas guardou?", "emoji": "🌰", "resposta": "20", "dica": "4 vezes 5: faz o dobro do dobro de 5." },
+        { "pergunta": "Na sala há 8 cadeiras. Cada cadeira tem 4 pernas. Quantas pernas há?", "emoji": "🪑", "resposta": "32", "dica": "8 × 4: conta de 4 em 4 ou faz o dobro do dobro de 8." },
+        { "pergunta": "A árvore de Natal tem 7 ramos. Em cada ramo há 4 bolas. Quantas bolas há?", "emoji": "🎄", "resposta": "28", "dica": "7 × 4: o dobro de 7 é 14, e o dobro de 14 é…" },
+        { "pergunta": "A Rita tem 9 euros. O irmão tem o dobro. Quantos euros tem o irmão?", "emoji": "💶", "resposta": "18", "dica": "O dobro de 9 é 9 + 9." },
+        { "pergunta": "O Tomás leu 3 páginas. A Inês leu o dobro do dobro. Quantas páginas leu a Inês?", "emoji": "📖", "resposta": "12", "dica": "3 → 6 → ?" },
+        { "pergunta": "O Ticl@s deu 6 saltos de 4 em 4, a partir do 0. Em que número ficou?", "emoji": "🐿️", "resposta": "24", "dica": "4, 8, 12… conta 6 saltos." }
+      ]
+    },
+    {
+      "fase": "escrita",
+      "tipo": "escrever",
+      "titulo": "Investigador matemático",
+      "instrucao": "Escreve uma frase completa: começa com letra maiúscula e acaba com ponto final.",
+      "consulta": "dobro",
+      "itens": [
+        { "pergunta": "Explica como calculas 4 × 6 com o dobro do dobro.", "palavra": "dobro", "minPalavras": 6 },
+        { "pergunta": "Escreve uma frase com a palavra «quatro» sobre um animal que tenha quatro patas.", "emoji": "🐶", "palavra": "quatro", "minPalavras": 5 },
+        { "pergunta": "Inventa um problema com a tabuada do 4. Por exemplo, com rodas de carros ou patas de gatos.", "emoji": "🚗", "minPalavras": 7 }
+      ]
+    },
+    {
+      "fase": "bonus",
+      "tipo": "pares",
+      "visual": "memoria",
+      "titulo": "Memória da tabuada do 4",
+      "instrucao": "Encontra cada multiplicação e o seu resultado.",
+      "itens": [
+        ["3 × 4", "12"],
+        ["5 × 4", "20"],
+        ["6 × 4", "24"],
+        ["7 × 4", "28"],
+        ["8 × 4", "32"],
+        ["9 × 4", "36"]
+      ]
+    },
+    {
+      "fase": "bonus",
+      "tipo": "percurso",
+      "titulo": "Percurso de 4 em 4",
+      "instrucao": "Usa as setas do teclado. Apanha os números da tabuada do 4 e chega à castanha 🌰. Foge dos outros números!",
+      "itens": [
+        {
+          "alvo": "tabuada do 4",
+          "certas": ["8", "12", "16", "20", "24", "28", "32"],
+          "erradas": ["6", "10", "14", "18", "22", "26", "30", "15"]
+        }
+      ]
+    },
+    {
+      "fase": "bonus",
+      "tipo": "apanhar",
+      "titulo": "Apanha a tabuada do 4",
+      "instrucao": "Leva o cesto com o rato. Apanha só os números da tabuada do 4!",
+      "itens": [
+        {
+          "certas": ["4", "8", "12", "16", "20", "24", "28", "32", "36", "40"],
+          "erradas": ["6", "10", "14", "18", "22", "26", "30", "34", "15", "9"],
+          "meta": 10
+        }
+      ]
+    }
+  ]
+}
