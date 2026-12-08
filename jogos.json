@@ -1440,5 +1440,23 @@
       "Rato: arrastar",
       "Teclado: escrever frases"
     ]
+  },
+  {
+    "id": "2026-12-09-3ano-natal-pela-europa-adaptado",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "Natal pela Europa com o Ticl@s (versão adaptada)",
+    "descricao": "Versão adaptada de «Natal pela Europa com o Ticl@s» para alunos com NEE (por exemplo, perturbação do espetro do autismo), a usar com o adulto de apoio ao lado e no perfil «Modo apoio». Modo calmo ligado (sem confetes, sem animações e sem decoração a flutuar), frases curtas e literais, sempre a mesma forma de jogar (arrastar para o mapa), menos itens (6 países, 6 bandeiras, 4 postais), 4 perguntas e o rascunho do convite com exemplos.",
+    "disciplina": "Estudo do Meio",
+    "data": "2026-12-09",
+    "semana": "7–11 dez. 2026",
+    "url": "jogos/2026-12-07/2026-12-09_3ano_EstudoDoMeio_NatalPelaEuropa_Adaptado_v1.html",
+    "duracao": "até 40 min",
+    "estado": "em validação",
+    "resumo": "Arrasta os países, as bandeiras e os postais de Natal para o mapa da Europa.",
+    "focoTic": [
+      "Rato: arrastar",
+      "Teclado: escrever frases"
+    ]
   }
 ]

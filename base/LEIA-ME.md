@@ -156,6 +156,10 @@ O aluno arrasta o cartão para o país certo do mapa (no quadro interativo tamb�
 
 O desenho do mapa (`src/mapa-europa.json`, Natural Earth 1:50m, domínio público) só entra nos jogos com rondas de mapa; gera-se com `base/gerar_mapa.py`. As bandeiras em emoji (🇵🇹 🇫🇷 …) passam a aparecer como imagem em todos os computadores (region-flags, domínio público). Exemplo: `aulas/2026-12-09_3ano_EstudoDoMeio_NatalPelaEuropa_v1.json`.
 
+### Modo calmo (V3.11, opcional)
+
+Com `"calmo": true` na aula, o jogo abre sem confetes, sem decoração a flutuar e sem animações (útil para alunos com perturbação do espetro do autismo ou sensíveis a estímulos). O painel do professor (⚙️) tem a opção «Modo calmo» para o ligar ou desligar em qualquer jogo; a escolha fica guardada nesse computador. Exemplo: `aulas/2026-12-09_3ano_EstudoDoMeio_NatalPelaEuropa_Adaptado_v1.json`.
+
 ### Tipos de Matemática (V3.4)
 
 | Tipo | Itens | Exemplo |

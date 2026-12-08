@@ -1,0 +1,141 @@
+{
+  "id": "2026-12-09-3ano-natal-pela-europa-adaptado",
+  "titulo": "Natal pela Europa com o Ticl@s (versão adaptada)",
+  "ano": 3,
+  "turma": "3.º ano",
+  "disciplina": "Estudo do Meio",
+  "data": "2026-12-09",
+  "descricao": "Versão adaptada de «Natal pela Europa com o Ticl@s» para alunos com NEE (por exemplo, perturbação do espetro do autismo), a usar com o adulto de apoio ao lado e no perfil «Modo apoio». Modo calmo ligado (sem confetes, sem animações e sem decoração a flutuar), frases curtas e literais, sempre a mesma forma de jogar (arrastar para o mapa), menos itens (6 países, 6 bandeiras, 4 postais), 4 perguntas e o rascunho do convite com exemplos.",
+  "resumo": "Arrasta os países, as bandeiras e os postais de Natal para o mapa da Europa.",
+  "focoTic": ["Rato: arrastar", "Teclado: escrever frases"],
+  "objetivo": "Encontrar 6 países no mapa da Europa e conhecer 4 tradições de Natal.",
+  "minutos": 40,
+  "tema": "natal",
+  "calmo": true,
+  "consulta": [
+    {
+      "id": "paises",
+      "emoji": "🗺️",
+      "titulo": "Os 6 países",
+      "lista": [
+        "🇵🇹 **Portugal** fica à esquerda, junto ao mar.",
+        "🇪🇸 **Espanha** fica ao lado de Portugal.",
+        "🇫🇷 **França** fica por cima de Espanha.",
+        "🇮🇹 **Itália** tem a forma de uma bota.",
+        "🇩🇪 **Alemanha** fica ao lado de França, à direita.",
+        "🇬🇧 **Reino Unido** é uma ilha, por cima de França."
+      ],
+      "lembra": "A Madeira está no quadro pequeno, à esquerda do mapa. A Madeira é Portugal."
+    },
+    {
+      "id": "postais",
+      "emoji": "✉️",
+      "titulo": "Os postais de Natal",
+      "tabela": [
+        ["País", "No Natal…"],
+        ["🇵🇹 Portugal (Madeira)", "Há a Noite do Mercado, no Funchal, a 23 de dezembro."],
+        ["🇪🇸 Espanha", "Os Reis Magos trazem as prendas a 6 de janeiro."],
+        ["🇮🇹 Itália", "A Befana traz doces a 6 de janeiro."],
+        ["🇫🇷 França", "Come-se um bolo em forma de tronco."]
+      ]
+    },
+    {
+      "id": "convite",
+      "emoji": "✉️",
+      "titulo": "O convite",
+      "lista": [
+        "**Quem** convida? Os alunos do 3.º ano.",
+        "**O quê?** A festa de Natal.",
+        "**Quando?** O dia e a hora.",
+        "**Onde?** Na escola."
+      ],
+      "lembra": "Começa cada frase com letra maiúscula. Termina com ponto final."
+    }
+  ],
+  "rondas": [
+    {
+      "fase": "desafios",
+      "tipo": "mapa",
+      "titulo": "1. Os países",
+      "instrucao": "Arrasta o nome para o país certo.",
+      "consulta": "paises",
+      "itens": [
+        { "pais": "PT", "dica": "Portugal fica à esquerda, junto ao mar.", "explicacao": "Este é Portugal. A Madeira também é Portugal." },
+        { "pais": "ES", "dica": "Espanha fica ao lado de Portugal." },
+        { "pais": "FR", "dica": "França fica por cima de Espanha." },
+        { "pais": "IT", "dica": "Itália tem a forma de uma bota." },
+        { "pais": "DE", "dica": "Alemanha fica ao lado de França, à direita." },
+        { "pais": "GB", "dica": "Reino Unido é uma ilha, por cima de França." }
+      ]
+    },
+    {
+      "fase": "desafios",
+      "tipo": "mapa",
+      "titulo": "2. As bandeiras",
+      "instrucao": "Arrasta a bandeira para o país certo. Os nomes já estão no mapa.",
+      "consulta": "paises",
+      "nomes": true,
+      "itens": [
+        { "pais": "PT", "bandeira": true, "dica": "Verde e vermelho." },
+        { "pais": "ES", "bandeira": true, "dica": "Vermelho e amarelo." },
+        { "pais": "FR", "bandeira": true, "dica": "Azul, branco e vermelho." },
+        { "pais": "IT", "bandeira": true, "dica": "Verde, branco e vermelho." },
+        { "pais": "DE", "bandeira": true, "dica": "Preto, vermelho e amarelo." },
+        { "pais": "GB", "bandeira": true, "dica": "Azul, com cruzes vermelhas e brancas." }
+      ]
+    },
+    {
+      "fase": "desafios",
+      "tipo": "mapa",
+      "titulo": "3. Os postais de Natal",
+      "instrucao": "Lê o postal. Olha para a bandeira. Arrasta o postal para o país.",
+      "consulta": "postais",
+      "itens": [
+        { "pais": "PT", "bandeira": true, "emoji": "🎄", "titulo": "Boas Festas!", "texto": "Na Madeira, a 23 de dezembro, há a Noite do Mercado, no Funchal." },
+        { "pais": "ES", "bandeira": true, "emoji": "👑", "titulo": "¡Feliz Navidad!", "texto": "Em Espanha, os Reis Magos trazem as prendas a 6 de janeiro." },
+        { "pais": "IT", "bandeira": true, "emoji": "🧹", "titulo": "Buon Natale!", "texto": "Em Itália, a Befana traz doces a 6 de janeiro." },
+        { "pais": "FR", "bandeira": true, "emoji": "🪵", "titulo": "Joyeux Noël !", "texto": "Em França, come-se um bolo em forma de tronco." }
+      ]
+    },
+    {
+      "fase": "desafios",
+      "tipo": "escolher",
+      "titulo": "4. O que aprendi",
+      "instrucao": "Lê a pergunta. Escolhe a resposta certa.",
+      "consulta": "postais",
+      "itens": [
+        { "pergunta": "Que país fica ao lado de Portugal?", "emoji": "🗺️", "certa": "Espanha", "erradas": ["Itália"] },
+        { "pergunta": "Que país tem a forma de uma bota?", "emoji": "👢", "certa": "Itália", "erradas": ["França"] },
+        { "pergunta": "Onde há a Noite do Mercado?", "emoji": "🌙", "certa": "No Funchal", "erradas": ["Em Espanha"] },
+        { "pergunta": "Quem traz doces em Itália?", "emoji": "🧹", "certa": "A Befana", "erradas": ["Os Reis Magos"] }
+      ]
+    },
+    {
+      "fase": "escrita",
+      "tipo": "escrever",
+      "titulo": "5. O convite",
+      "instrucao": "Escreve uma frase. Começa com maiúscula. Termina com ponto final.",
+      "consulta": "convite",
+      "itens": [
+        { "pergunta": "QUEM convida?", "emoji": "👥", "minPalavras": 3, "dica": "Exemplo: Os alunos do 3.º ano convidam." },
+        { "pergunta": "O QUÊ?", "emoji": "🎄", "palavra": "festa", "minPalavras": 3, "dica": "Exemplo: Para a festa de Natal." },
+        { "pergunta": "QUANDO?", "emoji": "📅", "minPalavras": 3, "dica": "Pergunta o dia à professora. Exemplo: No dia … de dezembro." },
+        { "pergunta": "ONDE?", "emoji": "📍", "minPalavras": 3, "dica": "Exemplo: Na nossa escola." }
+      ]
+    },
+    {
+      "fase": "bonus",
+      "tipo": "pares",
+      "visual": "memoria",
+      "titulo": "Memória das bandeiras",
+      "instrucao": "Vira duas cartas. Junta a bandeira ao país.",
+      "consulta": "paises",
+      "itens": [
+        ["🇵🇹", "Portugal"],
+        ["🇪🇸", "Espanha"],
+        ["🇫🇷", "França"],
+        ["🇮🇹", "Itália"]
+      ]
+    }
+  ]
+}
