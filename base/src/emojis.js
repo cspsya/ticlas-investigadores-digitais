@@ -1,7 +1,8 @@
 /* Imagens dos emojis: Noto Emoji (Google, licença Apache 2.0).
    Troca cada emoji do texto pela imagem embutida neste ficheiro, para que apareça
    igual em todos os computadores (mesmo nos que mostram um retângulo).
-   O emoji original fica escondido ao lado da imagem: o texto do jogo não muda. */
+   O emoji original fica escondido ao lado da imagem: o texto do jogo não muda.
+   As bandeiras (🇵🇹 🇫🇷 …) vêm do region-flags, incluído no mesmo repositório (domínio público). */
 (function () {
   'use strict';
   var bloco = document.getElementById('emojis-svg');
@@ -10,12 +11,13 @@
   try { MAPA = JSON.parse(bloco.textContent); } catch (e) { return; }
   var RE;
   try {
-    RE = new RegExp('(?:[#*0-9]\\uFE0F?\\u20E3|(?:\\p{Emoji_Presentation}|\\p{Extended_Pictographic}\\uFE0F)\\p{Emoji_Modifier}?(?:\\u200D(?:\\p{Emoji_Presentation}|\\p{Extended_Pictographic}\\uFE0F?)\\p{Emoji_Modifier}?)*)', 'gu');
+    RE = new RegExp('(?:\\p{Regional_Indicator}{2}|[#*0-9]\\uFE0F?\\u20E3|(?:\\p{Emoji_Presentation}|\\p{Extended_Pictographic}\\uFE0F)\\p{Emoji_Modifier}?(?:\\u200D(?:\\p{Emoji_Presentation}|\\p{Extended_Pictographic}\\uFE0F?)\\p{Emoji_Modifier}?)*)', 'gu');
   } catch (e) { return; }
   var IGNORAR = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, OPTION: 1, SELECT: 1, TITLE: 1, NOSCRIPT: 1, CANVAS: 1, svg: 1, SVG: 1 };
   var estilo = document.createElement('style');
   estilo.textContent = '.emo{display:inline-block;position:relative;line-height:1;vertical-align:baseline}' +
     '.emo>img{height:1.15em;width:1.15em;vertical-align:-0.17em;object-fit:contain;pointer-events:none;user-select:none}' +
+    '.emo.band>img{width:1.5em;height:1.1em;vertical-align:-0.22em;filter:drop-shadow(0 0 1px rgba(0,0,0,.4))}' +
     '.emo>span{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}';
   document.head.appendChild(estilo);
   function chave(s) { return s.replace(/️/g, ''); }
@@ -32,7 +34,7 @@
       if (!src) continue;
       trocou = true;
       if (m.index > i) frag.appendChild(document.createTextNode(t.slice(i, m.index)));
-      var w = document.createElement('span'); w.className = 'emo';
+      var w = document.createElement('span'); w.className = /^[\uD83C][\uDDE6-\uDDFF]/.test(m[0]) ? 'emo band' : 'emo';
       var img = document.createElement('img'); img.src = src; img.alt = ''; img.draggable = false;
       var tx = document.createElement('span'); tx.textContent = m[0];
       w.appendChild(img); w.appendChild(tx); frag.appendChild(w);

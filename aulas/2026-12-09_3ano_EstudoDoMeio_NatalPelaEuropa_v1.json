@@ -1,0 +1,268 @@
+{
+  "id": "2026-12-09-3ano-natal-pela-europa",
+  "titulo": "Natal pela Europa com o Ticl@s",
+  "ano": 3,
+  "turma": "3.º ano",
+  "disciplina": "Estudo do Meio",
+  "data": "2026-12-09",
+  "descricao": "Estudo do Meio: localizar alguns Estados europeus no mapa da Europa (arrastar nomes, bandeiras e postais), tradições de Natal de vários países e «Feliz Natal» em várias línguas. Português: rascunho do convite para a festa de Natal (quem, o quê, quando, onde), a passar depois para o processador de texto.",
+  "resumo": "Viaja pela Europa com o Ticl@s e descobre como se festeja o Natal em cada país!",
+  "focoTic": ["Rato: arrastar", "Teclado: escrever frases"],
+  "objetivo": "Localizar alguns países da Europa no mapa, reconhecer as suas bandeiras e conhecer tradições de Natal de vários países.",
+  "minutos": 60,
+  "tema": "natal",
+  "consulta": [
+    {
+      "id": "europa",
+      "emoji": "🗺️",
+      "titulo": "Portugal e a Europa",
+      "paragrafos": [
+        "**Portugal** fica no **sudoeste da Europa**, junto ao **oceano Atlântico**. O único país que faz fronteira com Portugal é a **Espanha**.",
+        "A **Madeira** e os **Açores** são **regiões autónomas** de Portugal: são ilhas no oceano Atlântico. No mapa aparecem em quadros à parte.",
+        "A Europa tem cerca de 50 países (Estados). Cada país tem o seu nome, a sua bandeira e muitas vezes a sua língua."
+      ],
+      "lista": [
+        "A **Itália** tem a forma de uma bota e entra no mar Mediterrâneo.",
+        "O **Reino Unido** e a **Irlanda** ficam em ilhas, no noroeste da Europa.",
+        "A **Noruega**, a **Suécia** e a **Finlândia** ficam no norte da Europa.",
+        "A **Grécia** fica no sudeste e tem muitas ilhas.",
+        "A **Ucrânia** é um país muito grande, a leste da **Polónia**, junto ao mar Negro.",
+        "A **França** fica entre a Espanha e a **Alemanha**."
+      ],
+      "lembra": "Para encontrar um país, começa por Portugal e pergunta: fica a norte, a sul, a leste ou a oeste?"
+    },
+    {
+      "id": "bandeiras",
+      "emoji": "🏳️",
+      "titulo": "Bandeiras da Europa",
+      "paragrafos": ["Olha bem para as cores e para a posição das faixas: **verticais** (de pé) ou **horizontais** (deitadas)."],
+      "tabela": [
+        ["Bandeira", "País", "Como é"],
+        ["🇵🇹", "Portugal", "Verde e vermelho, com a esfera armilar e o escudo"],
+        ["🇪🇸", "Espanha", "Vermelho e amarelo, com um brasão"],
+        ["🇫🇷", "França", "Azul, branco e vermelho, em faixas verticais"],
+        ["🇮🇹", "Itália", "Verde, branco e vermelho, em faixas verticais"],
+        ["🇮🇪", "Irlanda", "Verde, branco e cor de laranja, em faixas verticais"],
+        ["🇩🇪", "Alemanha", "Preto, vermelho e amarelo, em faixas horizontais"],
+        ["🇬🇧", "Reino Unido", "Cruzes vermelhas e brancas sobre fundo azul"],
+        ["🇵🇱", "Polónia", "Branco em cima e vermelho em baixo"],
+        ["🇺🇦", "Ucrânia", "Azul em cima e amarelo em baixo"],
+        ["🇸🇪", "Suécia", "Cruz amarela sobre fundo azul"],
+        ["🇫🇮", "Finlândia", "Cruz azul sobre fundo branco"],
+        ["🇬🇷", "Grécia", "Riscas azuis e brancas, com uma cruz branca"]
+      ],
+      "lembra": "Algumas bandeiras parecem-se: a da França e a da Itália têm faixas verticais, mas só a da Itália tem verde."
+    },
+    {
+      "id": "natal",
+      "emoji": "🎄",
+      "titulo": "O Natal pela Europa",
+      "tabela": [
+        ["País", "Tradição"],
+        ["🇵🇹 Portugal (Madeira)", "Missas do Parto (16 a 24 de dezembro) e Noite do Mercado, no Funchal, a 23 de dezembro"],
+        ["🇪🇸 Espanha", "Os Reis Magos trazem as prendas na noite de 5 para 6 de janeiro"],
+        ["🇫🇷 França", "Bûche de Noël, um bolo com a forma de um tronco"],
+        ["🇮🇹 Itália", "A Befana deixa doces às crianças a 6 de janeiro"],
+        ["🇩🇪 Alemanha", "Mercados de Natal e calendário do Advento"],
+        ["🇬🇧 Reino Unido", "Crackers que se puxam a dois e fazem «pum!»"],
+        ["🇸🇪 Suécia", "Santa Lúcia, a 13 de dezembro, com uma coroa de velas"],
+        ["🇫🇮 Finlândia", "A casa do Pai Natal, na Lapónia"],
+        ["🇵🇱 Polónia", "A ceia começa quando aparece a primeira estrela"],
+        ["🇺🇦 Ucrânia", "Doze pratos sem carne na Consoada e a kutia"]
+      ],
+      "lembra": "Cada país festeja à sua maneira, mas em todos há encontros em família, luzes e partilha."
+    },
+    {
+      "id": "convite",
+      "emoji": "✉️",
+      "titulo": "O convite no processador de texto",
+      "paragrafos": ["Um convite curto responde a quatro perguntas: **quem** convida, **o quê** (para que é), **quando** e **onde**."],
+      "lista": [
+        "Abre o processador de texto (Word) e escolhe **Documento em branco**.",
+        "Escreve o título, por exemplo **Convite**. Seleciona-o e aumenta o **tamanho da letra**.",
+        "Carrega em **Enter** para mudar de linha e escreve as frases do teu rascunho.",
+        "Para escrever uma **maiúscula**, carrega em **Shift** (⇧) ao mesmo tempo que a letra.",
+        "Para centrar o texto, usa o botão **Centrar**.",
+        "No fim, relê o convite e guarda-o com o teu nome e o número (**Ficheiro → Guardar**)."
+      ],
+      "lembra": "As frases que escreveres no jogo aparecem no fim. Podes olhar para elas enquanto escreves no Word."
+    }
+  ],
+  "rondas": [
+    {
+      "fase": "aquecimento",
+      "tipo": "escolher",
+      "titulo": "Portugal na Europa",
+      "instrucao": "Aquecimento: lê com atenção e escolhe a resposta certa.",
+      "consulta": "europa",
+      "itens": [
+        { "pergunta": "Em que continente fica Portugal?", "emoji": "🌍", "certa": "Europa", "erradas": ["África", "América"], "explicacao": "Portugal fica no sudoeste da Europa." },
+        { "pergunta": "Qual é o único país que faz fronteira com Portugal?", "emoji": "🗺️", "certa": "Espanha", "erradas": ["França", "Itália"], "explicacao": "A Espanha fica a norte e a leste de Portugal." },
+        { "pergunta": "Que oceano banha Portugal?", "emoji": "🌊", "certa": "Oceano Atlântico", "erradas": ["Oceano Pacífico", "Oceano Índico"], "explicacao": "O oceano Atlântico banha Portugal continental, a Madeira e os Açores." },
+        { "pergunta": "A Madeira e os Açores são…", "emoji": "🏝️", "certa": "regiões autónomas de Portugal", "erradas": ["países da Europa", "ilhas de Espanha"], "explicacao": "São arquipélagos portugueses no oceano Atlântico." },
+        { "pergunta": "Em que parte da Europa fica Portugal?", "emoji": "🧭", "certa": "No sudoeste", "erradas": ["No nordeste", "No centro"], "explicacao": "Portugal fica no canto sudoeste da Europa, junto ao Atlântico." },
+        { "pergunta": "Qual destes países fica na Europa?", "emoji": "🔍", "certa": "França", "erradas": ["Brasil", "Angola"], "explicacao": "O Brasil fica na América e Angola em África. Ambos falam português!" }
+      ]
+    },
+    {
+      "fase": "desafios",
+      "tipo": "mapa",
+      "titulo": "Os países no mapa",
+      "instrucao": "Arrasta cada nome para o país certo do mapa.",
+      "consulta": "europa",
+      "itens": [
+        { "pais": "PT", "dica": "É o país mais a oeste da Europa continental, junto ao oceano Atlântico.", "explicacao": "Portugal! Repara também nos quadros da Madeira e dos Açores." },
+        { "pais": "ES", "dica": "É o único vizinho de Portugal." },
+        { "pais": "FR", "dica": "Fica entre a Espanha e a Alemanha." },
+        { "pais": "IT", "dica": "Tem a forma de uma bota e entra no mar Mediterrâneo." },
+        { "pais": "DE", "dica": "Fica no centro da Europa, a norte da Áustria e da Suíça." },
+        { "pais": "GB", "dica": "Fica numa ilha grande, a norte da França." },
+        { "pais": "IE", "dica": "Fica numa ilha a oeste do Reino Unido." },
+        { "pais": "GR", "dica": "Fica no sudeste da Europa e tem muitas ilhas." },
+        { "pais": "PL", "dica": "Fica a leste da Alemanha." },
+        { "pais": "UA", "dica": "É um país muito grande a leste da Polónia, junto ao mar Negro." },
+        { "pais": "NO", "dica": "É um país comprido no norte, junto ao oceano, com a costa muito recortada." },
+        { "pais": "SE", "dica": "Fica no norte, entre a Noruega e a Finlândia." }
+      ]
+    },
+    {
+      "fase": "desafios",
+      "tipo": "mapa",
+      "titulo": "Bandeiras no mapa",
+      "instrucao": "Os nomes já estão no mapa. Olha para a bandeira e arrasta-a para o país certo.",
+      "consulta": "bandeiras",
+      "nomes": true,
+      "baralhar": true,
+      "itens": [
+        { "pais": "ES", "bandeira": true, "dica": "Vermelho e amarelo, com um brasão." },
+        { "pais": "FR", "bandeira": true, "dica": "Azul, branco e vermelho, em faixas verticais." },
+        { "pais": "IT", "bandeira": true, "dica": "Verde, branco e vermelho, em faixas verticais." },
+        { "pais": "DE", "bandeira": true, "dica": "Preto, vermelho e amarelo, em faixas horizontais." },
+        { "pais": "GB", "bandeira": true, "dica": "Cruzes vermelhas e brancas sobre fundo azul." },
+        { "pais": "IE", "bandeira": true, "dica": "Verde, branco e cor de laranja, em faixas verticais." },
+        { "pais": "PL", "bandeira": true, "dica": "Branco em cima e vermelho em baixo." },
+        { "pais": "UA", "bandeira": true, "dica": "Azul em cima e amarelo em baixo.", "explicacao": "Costuma dizer-se que lembra o céu azul por cima dos campos de trigo." },
+        { "pais": "SE", "bandeira": true, "dica": "Uma cruz amarela sobre fundo azul." },
+        { "pais": "FI", "bandeira": true, "dica": "Uma cruz azul sobre fundo branco.", "explicacao": "A Finlândia fica a leste da Suécia." }
+      ]
+    },
+    {
+      "fase": "desafios",
+      "tipo": "mapa",
+      "titulo": "Os postais de Natal do Ticl@s",
+      "instrucao": "O Ticl@s enviou-te postais de Natal! Lê cada postal, olha para a bandeira e arrasta-o para o país de onde foi enviado.",
+      "consulta": "natal",
+      "itens": [
+        { "pais": "PT", "bandeira": true, "emoji": "🎄", "titulo": "Boas Festas!", "texto": "Estou na Madeira! De 16 a 24 de dezembro há as Missas do Parto, de madrugada. Na noite de 23, há a Noite do Mercado, no Funchal.", "explicacao": "Na Madeira, a época do Natal chama-se «a Festa». Também se monta a lapinha, o presépio madeirense." },
+        { "pais": "ES", "bandeira": true, "emoji": "👑", "titulo": "¡Feliz Navidad!", "texto": "Aqui, as crianças recebem as prendas dos Reis Magos, na noite de 5 para 6 de janeiro. Antes, os três Reis desfilam pelas ruas.", "explicacao": "Na passagem de ano, come-se uma uva em cada uma das 12 badaladas da meia-noite." },
+        { "pais": "FR", "bandeira": true, "emoji": "🪵", "titulo": "Joyeux Noël !", "texto": "Na ceia de Natal, provei a bûche de Noël, um bolo enrolado com a forma de um tronco de árvore.", "explicacao": "Neste país, o Pai Natal chama-se Père Noël." },
+        { "pais": "IT", "bandeira": true, "emoji": "🧹", "titulo": "Buon Natale!", "texto": "Na noite de 5 para 6 de janeiro, a Befana, uma senhora que voa numa vassoura, deixa doces nas meias das crianças.", "explicacao": "Aqui também se come o panettone, um pão doce com frutas, e fazem-se presépios muito famosos." },
+        { "pais": "DE", "bandeira": true, "emoji": "🍪", "titulo": "Frohe Weihnachten!", "texto": "Visitei um mercado de Natal cheio de luzes e de bolachas de gengibre. As crianças contam os dias com o calendário do Advento.", "explicacao": "A coroa do Advento, com quatro velas, também é uma tradição deste país: acende-se uma vela em cada domingo antes do Natal." },
+        { "pais": "GB", "bandeira": true, "emoji": "🎉", "titulo": "Merry Christmas!", "texto": "No almoço de Natal, puxámos os crackers a dois. Fazem «pum!» e têm lá dentro uma coroa de papel e uma anedota.", "explicacao": "Na véspera de Natal, as crianças penduram meias para o Father Christmas, o Pai Natal inglês." },
+        { "pais": "SE", "bandeira": true, "emoji": "🕯️", "titulo": "God jul!", "texto": "A 13 de dezembro, dia de Santa Lúcia, vi um cortejo. À frente ia uma rapariga vestida de branco, com uma coroa de velas na cabeça.", "explicacao": "Neste dia comem-se pãezinhos amarelos, feitos com açafrão." },
+        { "pais": "FI", "bandeira": true, "emoji": "🦌", "titulo": "Hyvää joulua!", "texto": "Estou na Lapónia, no norte deste país. Segundo a tradição, é aqui que vive o Pai Natal, com as suas renas!", "explicacao": "Muitas famílias deste país vão à sauna na véspera de Natal." },
+        { "pais": "PL", "bandeira": true, "emoji": "⭐", "titulo": "Wesołych Świąt!", "texto": "Na véspera de Natal, a ceia só começa quando aparece a primeira estrela no céu. Há sempre um lugar vazio à mesa para um visitante.", "explicacao": "Antes da ceia, a família partilha uma bolacha muito fina, o opłatek, e trocam votos de boas festas." },
+        { "pais": "UA", "bandeira": true, "emoji": "🌾", "titulo": "Веселого Різдва!", "texto": "Na Consoada, a família põe na mesa 12 pratos sem carne. O mais importante é a kutia, feita com trigo, mel e sementes de papoila.", "explicacao": "As casas enfeitam-se com o didukh, um molho de espigas de trigo. Desde 2023, este país festeja o Natal a 25 de dezembro." }
+      ]
+    },
+    {
+      "fase": "desafios",
+      "tipo": "escolher",
+      "titulo": "Quem tem esta tradição?",
+      "instrucao": "Lembras-te dos postais? Escolhe a resposta certa.",
+      "consulta": "natal",
+      "baralhar": true,
+      "itens": [
+        { "pergunta": "Em que país se come a bûche de Noël, um bolo com a forma de um tronco?", "emoji": "🪵", "certa": "França", "erradas": ["Alemanha", "Polónia"], "explicacao": "Em França diz-se «Joyeux Noël!»." },
+        { "pergunta": "Em Espanha, quem traz as prendas na noite de 5 para 6 de janeiro?", "emoji": "🎁", "certa": "Os Reis Magos", "erradas": ["A Befana", "Santa Lúcia"], "explicacao": "Os Reis Magos desfilam pelas ruas antes de deixarem as prendas." },
+        { "pergunta": "Em que país se festeja Santa Lúcia com uma coroa de velas?", "emoji": "🕯️", "certa": "Suécia", "erradas": ["Itália", "Irlanda"], "explicacao": "Santa Lúcia festeja-se na Suécia a 13 de dezembro." },
+        { "pergunta": "Segundo a tradição, onde vive o Pai Natal?", "emoji": "🦌", "certa": "Na Lapónia, no norte da Finlândia", "erradas": ["Numa ilha da Grécia", "No sul de Itália"], "explicacao": "Na Finlândia diz-se «Hyvää joulua!»." },
+        { "pergunta": "Na Polónia, quando começa a ceia da véspera de Natal?", "emoji": "⭐", "certa": "Quando aparece a primeira estrela no céu", "erradas": ["À meia-noite em ponto", "Ao meio-dia"], "explicacao": "Há sempre um lugar vazio à mesa para um visitante." },
+        { "pergunta": "Quantos pratos sem carne há na Consoada da Ucrânia?", "emoji": "🌾", "certa": "12", "erradas": ["3", "7"], "explicacao": "O prato mais importante é a kutia, com trigo, mel e sementes de papoila." },
+        { "pergunta": "O que se puxa a dois no Natal do Reino Unido?", "emoji": "🎉", "certa": "Os crackers", "erradas": ["As meias", "As velas"], "explicacao": "Os crackers fazem «pum!» e têm uma coroa de papel e uma anedota." },
+        { "pergunta": "Na Madeira, como se chamam as missas de madrugada de 16 a 24 de dezembro?", "emoji": "⛪", "certa": "Missas do Parto", "erradas": ["Noites do Mercado", "Missas da Lapinha"], "explicacao": "A Noite do Mercado é a 23 de dezembro, no Funchal." },
+        { "pergunta": "Que tradição alemã ajuda as crianças a contar os dias até ao Natal?", "emoji": "📅", "certa": "O calendário do Advento", "erradas": ["A bûche de Noël", "Os crackers"], "explicacao": "Abre-se uma janelinha em cada dia de dezembro, até ao Natal." }
+      ]
+    },
+    {
+      "fase": "desafios",
+      "tipo": "pares",
+      "titulo": "«Feliz Natal» em muitas línguas",
+      "instrucao": "Liga cada «Feliz Natal» ao país onde se diz assim.",
+      "consulta": "natal",
+      "itens": [
+        ["Joyeux Noël !", "🇫🇷 França"],
+        ["¡Feliz Navidad!", "🇪🇸 Espanha"],
+        ["Buon Natale!", "🇮🇹 Itália"],
+        ["Frohe Weihnachten!", "🇩🇪 Alemanha"],
+        ["Merry Christmas!", "🇬🇧 Reino Unido"],
+        ["God jul!", "🇸🇪 Suécia"],
+        ["Hyvää joulua!", "🇫🇮 Finlândia"],
+        ["Wesołych Świąt!", "🇵🇱 Polónia"],
+        ["Веселого Різдва!", "🇺🇦 Ucrânia"]
+      ]
+    },
+    {
+      "fase": "escrita",
+      "tipo": "escrever",
+      "titulo": "O meu postal de Natal",
+      "instrucao": "Escreve frases completas: começa com maiúscula e termina com ponto final.",
+      "consulta": "natal",
+      "itens": [
+        { "pergunta": "Escreve uma frase sobre a tradição de outro país de que mais gostaste. Diz o nome do país.", "emoji": "✏️", "minPalavras": 8, "dica": "Exemplo: Gostei da Befana, em Itália, porque…" },
+        { "pergunta": "Escreve uma frase sobre uma tradição desta época que conheças: da Madeira, da tua família ou de outro país.", "emoji": "🏡", "minPalavras": 8, "dica": "Podes falar de um doce, de uma festa, de uma música ou de uma decoração." }
+      ]
+    },
+    {
+      "fase": "escrita",
+      "tipo": "escrever",
+      "titulo": "Rascunho do convite",
+      "instrucao": "Prepara o convite para a festa de Natal. Depois vais passá-lo para o processador de texto.",
+      "consulta": "convite",
+      "itens": [
+        { "pergunta": "QUEM convida? Escreve quem faz o convite.", "emoji": "👥", "minPalavras": 4, "dica": "Exemplo: Os alunos do 3.º ano convidam…" },
+        { "pergunta": "O QUÊ? Escreve para que é o convite.", "emoji": "🎄", "palavra": "festa", "minPalavras": 5, "dica": "Usa a palavra «festa». Exemplo: …para a festa de Natal da escola." },
+        { "pergunta": "QUANDO? Escreve o dia e a hora da festa.", "emoji": "📅", "minPalavras": 4, "dica": "Pergunta à professora o dia e a hora. Exemplo: No dia … de dezembro, às … horas." },
+        { "pergunta": "ONDE? Escreve o local da festa.", "emoji": "📍", "minPalavras": 3, "dica": "Exemplo: No polivalente da nossa escola." }
+      ]
+    },
+    {
+      "fase": "bonus",
+      "tipo": "pares",
+      "visual": "memoria",
+      "titulo": "Memória das bandeiras",
+      "instrucao": "Vira duas cartas de cada vez e junta cada bandeira ao seu país.",
+      "consulta": "bandeiras",
+      "itens": [
+        ["🇪🇸", "Espanha"],
+        ["🇫🇷", "França"],
+        ["🇮🇹", "Itália"],
+        ["🇩🇪", "Alemanha"],
+        ["🇬🇧", "Reino Unido"],
+        ["🇮🇪", "Irlanda"],
+        ["🇵🇱", "Polónia"],
+        ["🇺🇦", "Ucrânia"]
+      ]
+    },
+    {
+      "fase": "bonus",
+      "tipo": "mapa",
+      "titulo": "Explorador da Europa",
+      "instrucao": "Desafio para exploradores: encontra mais países no mapa!",
+      "consulta": "europa",
+      "baralhar": true,
+      "itens": [
+        { "pais": "NL", "dica": "Fica a norte da Bélgica, junto ao mar do Norte." },
+        { "pais": "BE", "dica": "Fica entre a França e os Países Baixos." },
+        { "pais": "CH", "dica": "Fica entre a França, a Alemanha e a Itália, nas montanhas dos Alpes." },
+        { "pais": "AT", "dica": "Fica a sul da Alemanha e a leste da Suíça." },
+        { "pais": "DK", "dica": "Fica a norte da Alemanha, numa península e em ilhas." },
+        { "pais": "IS", "dica": "É uma ilha grande no norte do oceano Atlântico." },
+        { "pais": "CZ", "dica": "Fica entre a Alemanha, a Polónia e a Áustria." },
+        { "pais": "HU", "dica": "Fica a leste da Áustria." },
+        { "pais": "RO", "dica": "Fica junto ao mar Negro, a sul da Ucrânia." },
+        { "pais": "FI", "dica": "Fica no norte, a leste da Suécia." }
+      ]
+    }
+  ]
+}

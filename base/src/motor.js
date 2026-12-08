@@ -215,6 +215,7 @@ function validarAula(a) {
   });
   e.push(...validarExtra(a));
   e.push(...validarAlgoritmo(a));
+  e.push(...validarMapa(a));
   e.push(...validarJogos(a));
   e.push(...validarConsulta(a));
   e.push(...validarFilmes(a));
@@ -461,7 +462,7 @@ function iniciarRonda() {
     h('div', { class: 'nav' }, btAnterior,
       h('button', { class: 'btn leve', id: 'btMissoes', onclick: ecraMapa }, t('missoes')),
       btProximo));
-  const motor = { escolher: rondaItens, verdadeiro_falso: rondaItens, completar: rondaItens, escrever: rondaItens, ditado: rondaItens, copiar: rondaItens, ordenar: rondaItens, pares: rondaPares, classificar: rondaClassificar, mab: rondaItens, algoritmo: rondaItens, cadeia: rondaItens, reta: rondaItens, tabela100: rondaItens, puzzle: rondaItens, pontos: rondaItens, apanhar: rondaItens, percurso: rondaItens }[ronda.tipo];
+  const motor = { escolher: rondaItens, verdadeiro_falso: rondaItens, completar: rondaItens, escrever: rondaItens, ditado: rondaItens, copiar: rondaItens, ordenar: rondaItens, pares: rondaPares, classificar: rondaClassificar, mab: rondaItens, algoritmo: rondaItens, mapa: rondaItens, cadeia: rondaItens, reta: rondaItens, tabela100: rondaItens, puzzle: rondaItens, pontos: rondaItens, apanhar: rondaItens, percurso: rondaItens }[ronda.tipo];
   if (temCenas(ronda.animacao) && !est.vistas['r' + ri]) {
     const palco = $('#app .palco'); palco.classList.add('filme-ativo');
     btProximo.disabled = true;
@@ -2620,6 +2621,203 @@ function validarEscape(a) {
     if (ordena(chaves.join('')) !== ordena(E.palavra)) e.push(`Escape room: as chaves das salas («${chaves.join(' ')}») não têm exatamente as letras da palavra «${E.palavra}».`);
   }
   return e;
+}
+
+/* ==========================================================
+   Mapa da Europa (V3.11): "tipo": "mapa".
+   O aluno arrasta um cartão (nome, bandeira ou postal) para o país certo do mapa.
+   Item: { "pais": "FR" }                                  → cartão com o nome «França»
+         { "pais": "FR", "bandeira": true }                → cartão só com a bandeira
+         { "pais": "FR", "bandeira": true, "titulo": "Joyeux Noël!", "emoji": "🪵", "texto": "…" } → postal
+   Opcional no item: "pergunta" (frase por cima), "dica", "explicacao".
+   Opcional na ronda: "nomes": true (os nomes dos países da ronda já aparecem no mapa)
+                      ou uma lista de códigos (ex.: ["PT", "ES", "FR"]).
+   Os países colocados ficam pintados e com o nome até ao fim da ronda.
+   Computador: arrastar com o rato. Quadro interativo: também se pode tocar no país.
+   Perfil de apoio: três países ficam contornados (um deles é o certo).
+   O desenho do mapa vem do bloco JSON «mapa-europa» (Natural Earth, domínio público),
+   que o construir.py junta ao jogo quando a aula tem rondas de mapa.
+   ========================================================== */
+TIPOS.push('mapa');
+SEGUNDOS.mapa = 45;
+EXTRA_ICONES.mapa = '🗺️';
+EXTRA_ITENS.mapa = itemMapa;
+
+let MAPA_EUROPA = null;
+function dadosMapa() {
+  if (MAPA_EUROPA) return MAPA_EUROPA;
+  const b = document.getElementById('mapa-europa');
+  try { MAPA_EUROPA = b ? JSON.parse(b.textContent) : null; } catch (e) { MAPA_EUROPA = null; }
+  return MAPA_EUROPA;
+}
+const semArtigo = n => String(n).replace(/^(o|a|os|as) /, '');
+const nomePais = cod => { const p = dadosMapa() && dadosMapa().paises[cod]; return p ? semArtigo(p.nome) : cod; };
+const bandeiraEmoji = cod => String.fromCodePoint(...[...String(cod).toUpperCase()].map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
+
+Object.assign(T.pt, {
+  i_mapa: 'Arrasta o cartão para o país certo do mapa.',
+  i_mapa_quadro: 'Arrasta o cartão (ou toca no país) para o colocar no mapa.',
+  mapa_isso: 'Isso é {p}. Procura outra vez.',
+  mapa_fora: 'Isso é {p}, fora da Europa. Procura outra vez.',
+  mapa_mar: 'Larga o cartão em cima de um país.',
+  mapa_era: 'O país certo é {p}. Está a brilhar no mapa.',
+  mapa_titulo: 'Mapa da Europa',
+  mapa_candidatos: 'Pista: o país certo é um dos que têm contorno tracejado.'
+});
+Object.assign(T.en || {}, { i_mapa: 'Drag the card to the right country on the map.', i_mapa_quadro: 'Drag the card (or tap the country) to place it on the map.', mapa_mar: 'Drop the card on a country.' });
+Object.assign(T.es || {}, { i_mapa: 'Arrastra la tarjeta al país correcto del mapa.', i_mapa_quadro: 'Arrastra la tarjeta (o toca el país) para colocarla en el mapa.', mapa_mar: 'Suelta la tarjeta sobre un país.' });
+Object.assign(T.fr || {}, { i_mapa: 'Fais glisser la carte vers le bon pays de la carte.', i_mapa_quadro: 'Fais glisser la carte (ou touche le pays) pour la placer sur la carte.', mapa_mar: 'Lâche la carte sur un pays.' });
+Object.assign(T.de || {}, { i_mapa: 'Ziehe die Karte auf das richtige Land der Landkarte.', i_mapa_quadro: 'Ziehe die Karte (oder tippe auf das Land), um sie auf die Landkarte zu legen.', mapa_mar: 'Lass die Karte auf einem Land los.' });
+Object.assign(T.it || {}, { i_mapa: 'Trascina la carta sul paese giusto della mappa.', i_mapa_quadro: 'Trascina la carta (o tocca il paese) per metterla sulla mappa.', mapa_mar: 'Lascia la carta sopra un paese.' });
+Object.assign(T.uk || {}, { i_mapa: 'Перетягни картку на правильну країну на мапі.', i_mapa_quadro: 'Перетягни картку (або торкнися країни), щоб покласти її на мапу.', mapa_mar: 'Відпусти картку над країною.' });
+
+function validarMapa(a) {
+  const e = [];
+  if (!a.rondas.some(r => r && r.tipo === 'mapa')) return e;
+  const m = dadosMapa();
+  if (!m || !m.paises) return ['Esta aula tem rondas de mapa, mas falta o desenho do mapa (bloco «mapa-europa»). Gera o jogo com base/construir.py.'];
+  a.rondas.forEach((r, ri) => {
+    if (!r || r.tipo !== 'mapa' || !Array.isArray(r.itens)) return;
+    const onde = `Ronda ${ri + 1}${r.titulo ? ' («' + r.titulo + '»)' : ''}`;
+    if (r.nomes !== undefined && r.nomes !== true && !(Array.isArray(r.nomes) && r.nomes.every(c => m.paises[c]))) e.push(`${onde}: «nomes» tem de ser true ou uma lista de códigos de países do mapa.`);
+    r.itens.forEach((it, ii) => {
+      const w = `${onde}, item ${ii + 1}`;
+      if (!it || typeof it !== 'object' || Array.isArray(it)) { e.push(`${w}: tem de ser um objeto { ... }.`); return; }
+      if (!m.paises[it.pais]) e.push(`${w}: «pais» tem de ser o código de um país do mapa (ex.: "PT", "FR"). Recebi «${it.pais}».`);
+      else if (m.paises[it.pais].fora) e.push(`${w}: «${it.pais}» não é um país da Europa.`);
+    });
+  });
+  return e;
+}
+
+const MAPA_EST = { ronda: null, feitos: [] };
+
+function svgMapa(ronda) {
+  const m = dadosMapa();
+  const svg = s('svg', { viewBox: `0 0 ${m.largura} ${m.altura}`, class: 'mapa-svg', role: 'img', 'aria-label': t('mapa_titulo'), preserveAspectRatio: 'xMidYMid meet' });
+  svg.append(s('rect', { x: 0, y: 0, width: m.largura, height: m.altura, class: 'mar' }));
+  const paises = s('g', { class: 'paises' });
+  Object.entries(m.paises).forEach(([cod, p]) => {
+    paises.append(s('path', { d: p.d, class: 'pais' + (p.fora ? ' fora' : ''), 'data-pais': cod }));
+  });
+  svg.append(paises);
+  (m.quadros || []).forEach(([nome, x0, y0, x1, y1]) => {
+    svg.append(s('rect', { x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 6, class: 'quadro-ilhas' }),
+      s('text', { x: x0 + 6, y: y0 + 15, class: 'rot-ilhas' }, nome));
+  });
+  svg.append(s('g', { class: 'rotulos' }));
+  return svg;
+}
+function rotularMapa(svg, cod, classe) {
+  const p = dadosMapa().paises[cod];
+  const g = svg.querySelector('.rotulos');
+  if (!p || g.querySelector(`[data-rot="${cod}"]`)) return;
+  const nome = semArtigo(p.nome);
+  g.append(s('text', { x: p.x, y: p.y, class: 'rot-pais' + (classe ? ' ' + classe : ''), 'data-rot': cod, 'font-size': nome.length > 10 ? 19 : 22 }, nome));
+}
+
+function itemMapa(ri, ronda, it, area, contador, proximo) {
+  if (MAPA_EST.ronda !== ronda || /^1 \//.test(contador) || !contador) { MAPA_EST.ronda = ronda; MAPA_EST.feitos = []; }
+  const m = dadosMapa();
+  const quadro = prefs.modo === 'quadro';
+  const svg = svgMapa(ronda);
+  const caminhos = cod => [...svg.querySelectorAll(`[data-pais="${cod}"]`)];
+  const codRonda = ronda.itens.map(x => x && x.pais).filter(Boolean);
+  const comNomes = ronda.nomes === true ? codRonda : Array.isArray(ronda.nomes) ? ronda.nomes : [];
+  comNomes.forEach(c => rotularMapa(svg, c, 'pista'));
+  MAPA_EST.feitos.forEach(c => { caminhos(c).forEach(p => p.classList.add('colocado')); rotularMapa(svg, c); });
+
+  // perfil de apoio: o certo e mais dois países da ronda ficam contornados
+  if (apoio()) {
+    const outros = baralhar([...new Set(codRonda)].filter(c => c !== it.pais && !MAPA_EST.feitos.includes(c))).slice(0, 2);
+    [it.pais, ...outros].forEach(c => caminhos(c).forEach(p => p.classList.add('candidato')));
+  }
+
+  /* ---------- cartão ---------- */
+  const comBandeira = it.bandeira === true;
+  const postal = !!(it.texto || it.titulo);
+  const cartao = h('div', { class: 'cartao-mapa' + (postal ? ' postal' : comBandeira ? ' so-bandeira' : ' so-nome'), tabindex: '0', role: 'button', 'aria-roledescription': 'cartão para arrastar' },
+    it.emoji && postal ? h('span', { class: 'cm-emoji', 'aria-hidden': 'true' }, it.emoji) : null,
+    comBandeira ? h('span', { class: 'cm-bandeira', title: 'Bandeira' }, bandeiraEmoji(it.pais)) : null,
+    it.titulo ? h('strong', { class: 'cm-titulo' }, rico(it.titulo, false)) : null,
+    it.texto ? h('span', { class: 'cm-texto' }, rico(it.texto, false)) : null,
+    !postal && !comBandeira ? h('strong', { class: 'cm-nome' }, nomePais(it.pais)) : null,
+    h('span', { class: 'cm-pega', 'aria-hidden': 'true' }, '✋'));
+
+  const certoNome = m.paises[it.pais].nome;
+  const c = criarItem(ri, it, 0, () => {
+    svg.querySelectorAll('.candidato').forEach(p => p.classList.remove('candidato'));
+    caminhos(it.pais).forEach(p => p.classList.add('revela'));
+    rotularMapa(svg, it.pais);
+    if (!MAPA_EST.feitos.includes(it.pais)) MAPA_EST.feitos.push(it.pais);
+    cartao.classList.add('arrumado');
+    return t('mapa_era', { p: certoNome });
+  });
+  const dicaApoio = apoio() ? h('div', { class: 'dica' }, '💡 ' + t('mapa_candidatos')) : null;
+
+  function avaliar(cod) {
+    if (c.resolvido || c.bloqueado) return;
+    svg.querySelectorAll('.pais.alvo').forEach(p => p.classList.remove('alvo'));
+    if (!cod) { c.aviso(t('mapa_mar')); return; }
+    if (cod === it.pais) {
+      caminhos(cod).forEach(p => { p.classList.remove('candidato'); p.classList.add('colocado', 'acabou'); });
+      rotularMapa(svg, cod);
+      if (!MAPA_EST.feitos.includes(cod)) MAPA_EST.feitos.push(cod);
+      cartao.classList.add('arrumado');
+      svg.querySelectorAll('.candidato').forEach(p => p.classList.remove('candidato'));
+      c.acertou(null);
+      return;
+    }
+    const p = m.paises[cod];
+    caminhos(cod).forEach(x => { x.classList.remove('errou'); void x.getBBox(); x.classList.add('errou'); });
+    depois(900, () => caminhos(cod).forEach(x => x.classList.remove('errou')));
+    c.errou(null, t(p && p.fora ? 'mapa_fora' : 'mapa_isso', { p: p ? p.nome : cod }));
+  }
+
+  /* ---------- arrastar (rato, caneta ou dedo) ---------- */
+  let fantasma = null, sobre = null;
+  const paisEm = (x, y) => { const el = document.elementFromPoint(x, y); const p = el && el.closest && el.closest('[data-pais]'); return p && svg.contains(p) ? p.dataset.pais : null; };
+  const noMapa = (x, y) => { const r = svg.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
+  cartao.addEventListener('pointerdown', e => {
+    if (c.resolvido || c.bloqueado || e.button > 0) return;
+    e.preventDefault();
+    // o cartão viaja pequeno, por cima e à direita do ponteiro, para não tapar o país; o alvo é a ponta do pino
+    const r = cartao.getBoundingClientRect();
+    fantasma = h('div', { class: 'fantasma-mapa', 'aria-hidden': 'true' }, h('span', { class: 'pino' }), cartao.cloneNode(true));
+    fantasma.lastChild.classList.add('fantasma');
+    fantasma.lastChild.style.width = Math.min(r.width, 230) + 'px';
+    document.body.append(fantasma);
+    cartao.classList.add('a-arrastar');
+    const mover = ev => {
+      fantasma.style.left = ev.clientX + 'px'; fantasma.style.top = ev.clientY + 'px';
+      const cod = paisEm(ev.clientX, ev.clientY);
+      if (cod !== sobre) {
+        svg.querySelectorAll('.pais.alvo').forEach(p => p.classList.remove('alvo'));
+        sobre = cod; if (cod) caminhos(cod).forEach(p => p.classList.add('alvo'));
+      }
+    };
+    const largar = ev => {
+      document.removeEventListener('pointermove', mover); document.removeEventListener('pointerup', largar); document.removeEventListener('pointercancel', largar);
+      const cod = paisEm(ev.clientX, ev.clientY), dentro = noMapa(ev.clientX, ev.clientY);
+      if (fantasma) { fantasma.remove(); fantasma = null; }
+      cartao.classList.remove('a-arrastar'); sobre = null;
+      svg.querySelectorAll('.pais.alvo').forEach(p => p.classList.remove('alvo'));
+      if (ev.type === 'pointercancel') return;
+      if (dentro) avaliar(cod);
+    };
+    mover(e);
+    document.addEventListener('pointermove', mover); document.addEventListener('pointerup', largar); document.addEventListener('pointercancel', largar);
+  });
+  // quadro interativo: tocar diretamente no país
+  if (quadro) svg.addEventListener('click', e => { const p = e.target.closest && e.target.closest('[data-pais]'); if (p) avaliar(p.dataset.pais); });
+  c.aoContinuar(() => { if (fantasma) fantasma.remove(); proximo(); });
+
+  const palco = $('#app .palco'); if (palco) palco.classList.add('com-mapa');
+  const pergunta = it.pergunta ? h('p', { class: 'mapa-pergunta' }, rico(it.pergunta, false)) : null;
+  encher(area, cabecalhoRonda(ronda, quadro ? 'i_mapa_quadro' : 'i_mapa', contador),
+    h('div', { class: 'mapa-jogo' + (postal ? ' com-postal' : '') },
+      h('div', { class: 'mapa-lado' }, pergunta, cartao, dicaApoio, c.nos),
+      h('div', { class: 'mapa-caixa' }, svg)));
 }
 
 (function arrancar() {

@@ -146,6 +146,16 @@ Transforma o mapa de missões num castelo de salas fechadas:
 - No fim, o **cadeado final** pede a `palavra` secreta (sem distinguir maiúsculas nem acentos). As chaves podem vir baralhadas, para os alunos terem de pensar; o construtor confirma que as chaves têm exatamente as letras da palavra. Depois de 2 tentativas erradas aparece a `pista`.
 - Funciona com o Caderno do Ticl@s, as animações e os bónus (que abrem quando todas as salas estiverem feitas). Exemplo: `aulas/2026-11-25_4ano_EstudoDoMeio_1Dinastia_EscapeRoom_v1.json`.
 
+### Mapa da Europa (V3.11)
+
+| Tipo | Itens | Exemplo |
+|---|---|---|
+| `mapa` | `pais` (código de 2 letras: `PT`, `ES`, `FR`…); opcional `bandeira: true`, `titulo`, `texto`, `emoji`, `pergunta` | `{"pais":"FR"}` (cartão com o nome) · `{"pais":"FR","bandeira":true}` (só a bandeira) · `{"pais":"FR","bandeira":true,"emoji":"🪵","titulo":"Joyeux Noël !","texto":"…"}` (postal) |
+
+O aluno arrasta o cartão para o país certo do mapa (no quadro interativo também pode tocar no país). Ao errar, o Ticl@s diz que país escolheu («Isso é a França.»). Os países colocados ficam pintados e com o nome até ao fim da ronda. Na ronda, `"nomes": true` mostra desde o início os nomes dos países da ronda (útil para as bandeiras). No perfil de apoio, três países ficam contornados (um deles é o certo). A Madeira e os Açores aparecem em quadros à parte e contam como Portugal.
+
+O desenho do mapa (`src/mapa-europa.json`, Natural Earth 1:50m, domínio público) só entra nos jogos com rondas de mapa; gera-se com `base/gerar_mapa.py`. As bandeiras em emoji (🇵🇹 🇫🇷 …) passam a aparecer como imagem em todos os computadores (region-flags, domínio público). Exemplo: `aulas/2026-12-09_3ano_EstudoDoMeio_NatalPelaEuropa_v1.json`.
+
 ### Tipos de Matemática (V3.4)
 
 | Tipo | Itens | Exemplo |

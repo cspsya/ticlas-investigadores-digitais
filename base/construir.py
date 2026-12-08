@@ -33,14 +33,17 @@ SRC = BASE / "src"
 EXEMPLO = BASE / "exemplos" / "exemplo-2ano-grupos-consonanticos.json"
 AULAS = RAIZ / "aulas"
 MODELO = BASE / "modelo-jogo.html"
-TIPOS = ["escolher", "verdadeiro_falso", "completar", "escrever", "ditado", "copiar", "pares", "classificar", "ordenar", "mab", "cadeia", "reta", "tabela100", "puzzle", "pontos", "apanhar", "percurso", "algoritmo"]
+TIPOS = ["escolher", "verdadeiro_falso", "completar", "escrever", "ditado", "copiar", "pares", "classificar", "ordenar", "mab", "cadeia", "reta", "tabela100", "puzzle", "pontos", "apanhar", "percurso", "algoritmo", "mapa"]
 FASES = ["aquecimento", "desafios", "escrita", "bonus"]
 MESES = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."]
 SEGUNDOS = {"escolher": 30, "verdadeiro_falso": 25, "completar": 35, "escrever": 60, "frase": 180,
             "ditado": 45, "copiar": 60, "pares": 20, "classificar": 20, "ordenar": 45,
-            "mab": 60, "cadeia": 70, "reta": 35, "tabela100": 110, "puzzle": 70, "pontos": 50, "apanhar": 120, "percurso": 150, "algoritmo": 150}
+            "mab": 60, "cadeia": 70, "reta": 35, "tabela100": 110, "puzzle": 70, "pontos": 50, "apanhar": 120, "percurso": 150, "algoritmo": 150, "mapa": 45}
 CACHE = BASE / ".cache-emojis"
 NOTO = "https://raw.githubusercontent.com/googlefonts/noto-emoji/main/2D/svg/emoji_u{}.svg"
+NOTO_BANDEIRA = "https://raw.githubusercontent.com/googlefonts/noto-emoji/main/third_party/region-flags/svg/{}.svg"
+MAPA = SRC / "mapa-europa.json"
+BLOCO_MAPA = re.compile(r"\n?<!-- MAPA:INICIO -->.*?<!-- MAPA:FIM -->\n?", re.S)
 COPIAVEIS = re.compile(r"^[A-Za-zÇçÁÉÍÓÚáéíóúÀàÂÊÔâêôÃÕãõ .,!?-]+$")  # o mesmo que COPIAVEIS em src/motor.js
 BLOCO_EMOJIS = re.compile(r"\n?<!-- EMOJIS:INICIO -->.*?<!-- EMOJIS:FIM -->\n?", re.S)
 BLOCO = re.compile(r'(<!-- AULA:INICIO -->\s*<script type="application/json" id="aula">)(.*?)(</script>\s*<!-- AULA:FIM -->)', re.S)
@@ -157,6 +160,19 @@ def validar_algoritmo(it, w):
     return []
 
 
+def validar_mapa_item(it, w):
+    """Mapa da Europa (V3.11): as mesmas regras de validarMapa() em src/motor.js."""
+    if not isinstance(it, dict):
+        return [f"{w}: tem de ser um objeto {{ ... }}."]
+    paises = json.loads(MAPA.read_text(encoding="utf-8"))["paises"]
+    p = paises.get(it.get("pais"))
+    if not p:
+        return [f"{w}: «pais» tem de ser o código de um país do mapa (ex.: \"PT\", \"FR\"). Recebi «{it.get('pais')}»."]
+    if p.get("fora"):
+        return [f"{w}: «{it.get('pais')}» não é um país da Europa."]
+    return []
+
+
 def validar(a):
     """As mesmas regras de validarAula() em src/motor.js."""
     e = []
@@ -258,6 +274,8 @@ def validar(a):
                 e.extend(validar_matematica(tipo, it, w))
             elif tipo in ("puzzle", "pontos", "apanhar", "percurso"):
                 e.extend(validar_minijogo(tipo, it, w))
+            elif tipo == "mapa":
+                e.extend(validar_mapa_item(it, w))
             elif tipo == "algoritmo":
                 e.extend(validar_algoritmo(it, w))
         if tipo == "pares":
@@ -484,10 +502,26 @@ def atualizar_botoes_portal():
     print(f"✓ Botão do portal: {total} jogos atualizados.")
 
 
+def usa_mapa(aula):
+    return isinstance(aula, dict) and any(isinstance(r, dict) and r.get("tipo") == "mapa" for r in aula.get("rondas") or [])
+
+
+def com_mapa(html, aula):
+    """Mapa da Europa (V3.11): o desenho só entra nos jogos com rondas de mapa."""
+    html = BLOCO_MAPA.sub("\n", html)
+    if not usa_mapa(aula):
+        return html
+    bloco = ("\n<!-- MAPA:INICIO -->\n<!-- Mapa: Natural Earth 1:50m (domínio público), gerado por base/gerar_mapa.py -->\n"
+             f'<script type="application/json" id="mapa-europa">{MAPA.read_text(encoding="utf-8").strip()}</script>\n<!-- MAPA:FIM -->\n')
+    i = html.find("<!-- AULA:FIM -->")
+    i = i + len("<!-- AULA:FIM -->") if i >= 0 else 0
+    return html[:i] + bloco + html[i:]
+
+
 def com_aula(html, aula):
     if not BLOCO.search(html):
         sys.exit("Erro: o modelo não tem o bloco AULA:INICIO / AULA:FIM.")
-    return com_botao_portal(BLOCO.sub(lambda m: m.group(1) + "\n" + json_seguro(aula) + "\n" + m.group(3), html, count=1))
+    return com_mapa(com_botao_portal(BLOCO.sub(lambda m: m.group(1) + "\n" + json_seguro(aula) + "\n" + m.group(3), html, count=1)), aula)
 
 
 def ler_aula(caminho):
@@ -676,8 +710,10 @@ def svg_noto(e):
     f = CACHE / f"{nome}.svg"
     if f.exists():
         return f.read_text(encoding="utf-8") or None
+    bandeira = len(e) == 2 and all(0x1F1E6 <= ord(c) <= 0x1F1FF for c in e)
+    url = NOTO_BANDEIRA.format("".join(chr(ord(c) - 0x1F1E6 + 65) for c in e)) if bandeira else NOTO.format(nome)
     try:
-        with urllib.request.urlopen(NOTO.format(nome), timeout=30) as r:
+        with urllib.request.urlopen(url, timeout=30) as r:
             svg = r.read().decode("utf-8")
     except urllib.error.HTTPError as err:
         if err.code == 404:

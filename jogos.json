@@ -1422,5 +1422,23 @@
       "Rato: clicar e arrastar",
       "Teclado: escrita de frases"
     ]
+  },
+  {
+    "id": "2026-12-09-3ano-natal-pela-europa",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "Natal pela Europa com o Ticl@s",
+    "descricao": "Estudo do Meio: localizar alguns Estados europeus no mapa da Europa (arrastar nomes, bandeiras e postais), tradições de Natal de vários países e «Feliz Natal» em várias línguas. Português: rascunho do convite para a festa de Natal (quem, o quê, quando, onde), a passar depois para o processador de texto.",
+    "disciplina": "Estudo do Meio",
+    "data": "2026-12-09",
+    "semana": "7–11 dez. 2026",
+    "url": "jogos/2026-12-07/2026-12-09_3ano_EstudoDoMeio_NatalPelaEuropa_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Viaja pela Europa com o Ticl@s e descobre como se festeja o Natal em cada país!",
+    "focoTic": [
+      "Rato: arrastar",
+      "Teclado: escrever frases"
+    ]
   }
 ]

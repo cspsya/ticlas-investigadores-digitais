@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-09_3ano_Natal_pela_Europa",
+    "categoria": "apresentacao",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "Natal pela Europa — a viagem do Ticl@s",
+    "descricao": "Vídeo-apresentação narrada para o quadro (7 capítulos, cerca de 7 min), para mostrar antes do jogo «Natal pela Europa com o Ticl@s». Portugal na Europa (sudoeste, Atlântico, Madeira e Açores, Espanha), 11 países no mapa, bandeiras agrupadas por escudo, faixas verticais, faixas horizontais e cruzes, a viagem do Ticl@s da Madeira à Ucrânia com 10 postais de tradições de Natal, «Feliz Natal» em 9 línguas com pausa para os alunos ensinarem a língua da família, perguntas rápidas e explicação do jogo e do convite.",
+    "disciplina": "Estudo do Meio",
+    "data": "2026-12-09",
+    "semana": "7–11 dez. 2026",
+    "url": "apresentacoes/2026-12-07/Ticlas_Natal_pela_Europa_Apresentacao_3ano.html",
+    "duracao": "7 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "resumo": "Viaja com o Ticl@s pela Europa e descobre como se festeja o Natal em cada país.",
+    "focoTic": "Apresentação multimédia"
+  },
+  {
     "id": "2026-12-03_preescolar_Casa_Mil_Maneiras",
     "categoria": "apresentacao",
     "turma": "Pré",
