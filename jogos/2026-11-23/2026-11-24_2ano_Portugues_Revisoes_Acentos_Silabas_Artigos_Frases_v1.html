@@ -796,6 +796,7 @@ body.contraste .manuscrita{color:#000}
 .casa .teclas i{font-style:normal;font-weight:900;font-size:.7rem;color:var(--muted)}
 kbd.tecla{display:inline-flex;align-items:center;justify-content:center;min-width:1.75em;height:1.75em;padding:0 .3em;border-radius:7px;border:2px solid #b8c2cf;border-bottom-width:4px;background:#f7f9fc;font:900 .95rem/1 var(--ff);color:#2D3142}
 kbd.tecla.especial{background:#fff3c9;border-color:#e0b43a}
+kbd.tecla.acento{font-size:1.35rem;min-width:1.23em;height:1.23em;padding:.18em .2em 0}
 kbd.tecla.espaco{min-width:3.6em;font-size:.62rem}
 .casa .escrita-letra{min-height:1.3em;font-weight:900;font-size:1.15rem;color:var(--ok);border-top:2px dashed var(--t-1l);width:100%;text-align:center;margin-top:3px}
 .casa.atual{border-color:var(--t-2);box-shadow:0 4px 0 var(--t-2d);transform:translateY(-4px);background:#fff6ee}
@@ -809,6 +810,7 @@ kbd.tecla.espaco{min-width:3.6em;font-size:.62rem}
 .teclado-pt{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:16px;background:#e9edf3;border:2px solid #d3dae4;width:min(100%,760px);user-select:none}
 .linha-teclas{display:flex;gap:4px;justify-content:center}
 .tk{flex:1 1 0;min-width:0;height:40px;border-radius:8px;border:2px solid #c5ccd6;border-bottom-width:4px;background:#fff;font:900 .78rem/1 var(--ff);color:#3a4250;cursor:pointer;padding:0;transition:transform .1s,background .1s}
+.tk.dupla{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:.9}.tk.dupla .cima{font-size:1.5em;line-height:.8;margin-top:.2em}.tk.dupla .baixo{font-size:1.2em;line-height:.8}
 .tk.media{flex-grow:1.5}.tk.larga{flex-grow:2}.tk.espaco{flex:0 1 46%}
 .tk:active{transform:translateY(2px)}
 .tk.brilha{background:var(--t-2);border-color:var(--t-2d);color:#fff;transform:translateY(-3px) scale(1.12);box-shadow:0 6px 14px rgba(232,131,74,.5);animation:brilho 1s ease-in-out infinite;position:relative;z-index:1}
@@ -3183,7 +3185,8 @@ function teclasDe(ch) {
   const maiuscula = letra !== letra.toLowerCase();
   const antes = [...(marca ? (MORTAS[marca] || []) : [])];
   if (maiuscula) antes.push('⇧'); // acento primeiro (tecla morta), depois ⇧ + letra
-  return { antes, tecla: letra.toUpperCase(), morta: marca ? (MORTAS[marca] || []).slice(-1)[0] : null, maiuscula };
+  const MOSTRA = { '\u0302': '^', '\u0300': '`' }; // a tecla é a mesma do ~ (ou do ´), mas com ⇧ escreve ^ (ou `)
+  return { antes, tecla: letra.toUpperCase(), morta: marca ? (MORTAS[marca] || []).slice(-1)[0] : null, mostra: MOSTRA[marca] || null, maiuscula };
 }
 function itemCopiar(ri, ronda, it, area, contador, proximo) {
   const alvo = [...String(it.palavra).normalize('NFC')];
@@ -3192,7 +3195,7 @@ function itemCopiar(ri, ronda, it, area, contador, proximo) {
   // ponte: letra manuscrita → tecla(s) → letra escrita
   const casas = alvo.map(ch => {
     const tk = teclasDe(ch);
-    const cap = x => h('kbd', { class: 'tecla' + (x === '⇧' || x === '~' || x === '´' ? ' especial' : '') + (x === 'espaço' ? ' espaco' : '') }, x);
+    const cap = x => h('kbd', { class: 'tecla' + (x === '⇧' || x === '~' || x === '´' ? ' especial' : '') + (x === 'espaço' ? ' espaco' : '') + (x === tk.morta && tk.mostra ? ' acento' : '') }, x === tk.morta && tk.mostra ? tk.mostra : x);
     const teclas = h('span', { class: 'teclas' }, [...tk.antes.flatMap(x => [cap(x), h('i', null, '+')]), cap(tk.tecla)]);
     const escrita = h('span', { class: 'escrita-letra' }, '');
     return h('div', { class: 'casa' + (ch === ' ' ? ' espaco' : '') }, h('span', { class: 'manuscrita letra-manus' }, ch === ' ' ? '␣' : ch), h('span', { class: 'seta', 'aria-hidden': 'true' }, '↓'), teclas, escrita);
@@ -3207,7 +3210,8 @@ function itemCopiar(ri, ronda, it, area, contador, proximo) {
   // teclado do ecrã (também se pode tocar nas teclas, útil no quadro interativo)
   const mapaTeclas = {};
   const teclado = ronda.teclado === false ? null : h('div', { class: 'teclado-pt', 'aria-hidden': 'true' }, TECLADO_PT.map(linha => h('div', { class: 'linha-teclas' }, linha.map(([rot, nome, larg]) => {
-    const k = h('button', { class: 'tk' + (larg ? ' ' + larg : ''), tabindex: '-1', type: 'button', onmousedown: e => e.preventDefault() }, rot);
+    const duplo = { '~': '^', '´': '`' }[rot]; // como no teclado português: símbolo com ⇧ em cima, sem ⇧ em baixo
+    const k = h('button', { class: 'tk' + (larg ? ' ' + larg : '') + (duplo ? ' dupla' : ''), tabindex: '-1', type: 'button', onmousedown: e => e.preventDefault() }, duplo ? [h('span', { class: 'cima' }, duplo), h('span', { class: 'baixo' }, rot)] : rot);
     (mapaTeclas[rot] = mapaTeclas[rot] || []).push(k);
     k.onclick = () => tocarEcra(rot);
     return k;
@@ -3232,7 +3236,7 @@ function itemCopiar(ri, ronda, it, area, contador, proximo) {
   function pista(esperado) {
     const tk = teclasDe(esperado);
     if (esperado === ' ') return t('copiarEspaco');
-    if (tk.morta) return t('copiarMorta', { s: tk.morta, l: tk.tecla });
+    if (tk.morta) return t('copiarMorta', { s: tk.mostra ? '⇧ + ' + tk.mostra : tk.morta, l: tk.tecla });
     if (tk.maiuscula || (tk.antes[0] === '⇧')) return t('copiarShift', { l: tk.tecla });
     return t('copiarProcura', { l: tk.tecla });
   }
