@@ -1458,5 +1458,33 @@
       "Rato: arrastar",
       "Teclado: escrever frases"
     ]
+  },
+  {
+    "id": "2026-12-15-1ano-letras-p-t-l-d-natal-v1",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "As letras p, t, l e d no Natal",
+    "descricao": "Apresentação da letra d e consolidação das letras p, t e l, com tema de Natal: ligar os pontos (d e D), som inicial, classificar por letra, sílabas da/de/di/do/du, construir palavras e frases, escrita no teclado e desafios de pensamento computacional (padrões, códigos de setas, caça ao erro e regra secreta).",
+    "disciplina": "Português",
+    "data": "2026-12-15",
+    "semana": "14–18 dez. 2026",
+    "url": "jogos/2026-12-14/2026-12-15_1ano_Portugues_Letras_P_T_L_D_Natal_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Ajuda o Ticl@s a preparar os presentes com as letras p, t, l e d!",
+    "focoTic": [
+      "Teclado: escrever",
+      "Rato: tocar, arrastar e mover",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "p",
+        "t",
+        "l",
+        "d"
+      ]
+    }
   }
 ]
