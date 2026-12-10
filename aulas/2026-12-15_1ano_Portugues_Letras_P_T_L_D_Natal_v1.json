@@ -1,0 +1,970 @@
+{
+  "id": "2026-12-15-1ano-letras-p-t-l-d-natal-v1",
+  "titulo": "As letras p, t, l e d no Natal",
+  "ano": 1,
+  "turma": "1.º ano",
+  "disciplina": "Português",
+  "data": "2026-12-15",
+  "minutos": 60,
+  "tema": "natal",
+  "descricao": "Apresentação da letra d e consolidação das letras p, t e l, com tema de Natal: ligar os pontos (d e D), som inicial, classificar por letra, sílabas da/de/di/do/du, construir palavras e frases, escrita no teclado e desafios de pensamento computacional (padrões, códigos de setas, caça ao erro e regra secreta).",
+  "resumo": "Ajuda o Ticl@s a preparar os presentes com as letras p, t, l e d!",
+  "focoTic": [
+    "Teclado: escrever",
+    "Rato: tocar, arrastar e mover",
+    "Pensamento computacional"
+  ],
+  "objetivo": "Vamos conhecer a letra d e ler palavras com as letras p, t, l e d para ajudar o Ticl@s a preparar os presentes de Natal.",
+  "ilustracao": {
+    "tipo": "letras",
+    "letras": [
+      "p",
+      "t",
+      "l",
+      "d"
+    ]
+  },
+  "rondas": [
+    {
+      "fase": "aquecimento",
+      "tipo": "pontos",
+      "titulo": "🎄 A letra nova",
+      "instrucao": "Liga os pontos pela ordem: 1, 2, 3… Que letra vai aparecer?",
+      "itens": [
+        {
+          "pontos": [
+            [
+              [
+                66,
+                6
+              ],
+              [
+                66,
+                28
+              ],
+              [
+                66,
+                50
+              ],
+              [
+                66,
+                72
+              ],
+              [
+                66,
+                94
+              ]
+            ],
+            [
+              [
+                66,
+                50
+              ],
+              [
+                56,
+                40
+              ],
+              [
+                44,
+                38
+              ],
+              [
+                33,
+                45
+              ],
+              [
+                28,
+                60
+              ],
+              [
+                31,
+                76
+              ],
+              [
+                41,
+                86
+              ],
+              [
+                54,
+                87
+              ],
+              [
+                66,
+                72
+              ]
+            ]
+          ],
+          "letra": "d",
+          "exemplos": [
+            "🎲 dado",
+            "dia",
+            "lado"
+          ]
+        },
+        {
+          "pontos": [
+            [
+              [
+                28,
+                12
+              ],
+              [
+                28,
+                32
+              ],
+              [
+                28,
+                52
+              ],
+              [
+                28,
+                72
+              ],
+              [
+                28,
+                92
+              ]
+            ],
+            [
+              [
+                28,
+                12
+              ],
+              [
+                46,
+                12
+              ],
+              [
+                61,
+                18
+              ],
+              [
+                71,
+                32
+              ],
+              [
+                74,
+                52
+              ],
+              [
+                71,
+                72
+              ],
+              [
+                61,
+                86
+              ],
+              [
+                46,
+                92
+              ],
+              [
+                28,
+                92
+              ]
+            ]
+          ],
+          "letra": "D",
+          "exemplos": [
+            "🎲 Dado",
+            "Dia",
+            "Dália"
+          ]
+        }
+      ]
+    },
+    {
+      "fase": "desafios",
+      "tipo": "escolher",
+      "visual": "buracos",
+      "titulo": "🎁 O som do início",
+      "instrucao": "Olha para o presente. Toca no Ticl@s que tem a primeira letra.",
+      "itens": [
+        {
+          "pergunta": "Com que letra começa?",
+          "emoji": "🎲",
+          "certa": "d [[d]]",
+          "erradas": [
+            "p [[p]]",
+            "t [[t]]",
+            "l [[l]]"
+          ],
+          "explicacao": "🎲 d [[d]]"
+        },
+        {
+          "pergunta": "Com que letra começa?",
+          "emoji": "🎀",
+          "certa": "l [[l]]",
+          "erradas": [
+            "p [[p]]",
+            "t [[t]]",
+            "d [[d]]"
+          ],
+          "explicacao": "🎀 l [[l]]"
+        },
+        {
+          "pergunta": "Com que letra começa?",
+          "emoji": "🎁",
+          "certa": "p [[p]]",
+          "erradas": [
+            "t [[t]]",
+            "l [[l]]",
+            "d [[d]]"
+          ],
+          "explicacao": "🎁 p [[p]]"
+        },
+        {
+          "pergunta": "Com que letra começa?",
+          "emoji": "🥁",
+          "certa": "t [[t]]",
+          "erradas": [
+            "p [[p]]",
+            "l [[l]]",
+            "d [[d]]"
+          ],
+          "explicacao": "🥁 t [[t]]"
+        },
+        {
+          "pergunta": "Com que letra começa?",
+          "emoji": "🦷",
+          "certa": "d [[d]]",
+          "erradas": [
+            "p [[p]]",
+            "t [[t]]",
+            "l [[l]]"
+          ],
+          "explicacao": "🦷 d [[d]]"
+        },
+        {
+          "pergunta": "Com que letra começa?",
+          "emoji": "🧤",
+          "certa": "l [[l]]",
+          "erradas": [
+            "p [[p]]",
+            "t [[t]]",
+            "d [[d]]"
+          ],
+          "explicacao": "🧤 l [[l]]"
+        },
+        {
+          "pergunta": "Com que letra começa?",
+          "emoji": "🐧",
+          "certa": "p [[p]]",
+          "erradas": [
+            "t [[t]]",
+            "l [[l]]",
+            "d [[d]]"
+          ],
+          "explicacao": "🐧 p [[p]]"
+        },
+        {
+          "pergunta": "Com que letra começa?",
+          "emoji": "📱",
+          "certa": "t [[t]]",
+          "erradas": [
+            "p [[p]]",
+            "l [[l]]",
+            "d [[d]]"
+          ],
+          "explicacao": "📱 t [[t]]"
+        }
+      ]
+    },
+    {
+      "fase": "desafios",
+      "tipo": "classificar",
+      "titulo": "🎁 Os sacos do Pai Natal",
+      "instrucao": "Toca num desenho e depois no saco da letra com que começa.",
+      "caixas": [
+        "p [[p]]",
+        "t [[t]]",
+        "l [[l]]",
+        "d [[d]]"
+      ],
+      "itens": [
+        [
+          "🎲",
+          "d [[d]]"
+        ],
+        [
+          "🦆",
+          "p [[p]]"
+        ],
+        [
+          "🥁",
+          "t [[t]]"
+        ],
+        [
+          "🧶",
+          "l [[l]]"
+        ],
+        [
+          "🦷",
+          "d [[d]]"
+        ],
+        [
+          "🐧",
+          "p [[p]]"
+        ],
+        [
+          "📱",
+          "t [[t]]"
+        ],
+        [
+          "🥛",
+          "l [[l]]"
+        ]
+      ]
+    },
+    {
+      "fase": "desafios",
+      "tipo": "completar",
+      "visual": "baloes",
+      "letra": "manuscrita",
+      "titulo": "🎈 Balões de Natal",
+      "instrucao": "Que sílaba falta? Rebenta o balão certo.",
+      "itens": [
+        {
+          "frase": "___do",
+          "emoji": "🎲",
+          "certa": "da",
+          "erradas": [
+            "de",
+            "di"
+          ],
+          "explicacao": "da · do — dado"
+        },
+        {
+          "frase": "la___",
+          "emoji": "🥫",
+          "certa": "ta",
+          "erradas": [
+            "da",
+            "pa"
+          ],
+          "explicacao": "la · ta — lata"
+        },
+        {
+          "frase": "lei___",
+          "emoji": "🥛",
+          "certa": "te",
+          "erradas": [
+            "de",
+            "le"
+          ],
+          "explicacao": "lei · te — leite"
+        },
+        {
+          "frase": "___te",
+          "emoji": "🍯",
+          "certa": "po",
+          "erradas": [
+            "to",
+            "do"
+          ],
+          "explicacao": "po · te — pote"
+        },
+        {
+          "frase": "pa___",
+          "emoji": "🦆",
+          "certa": "to",
+          "erradas": [
+            "do",
+            "lo"
+          ],
+          "explicacao": "pa · to — pato"
+        },
+        {
+          "frase": "___a",
+          "emoji": "🌙",
+          "certa": "lu",
+          "erradas": [
+            "la",
+            "du"
+          ],
+          "explicacao": "lu · a — lua"
+        }
+      ]
+    },
+    {
+      "fase": "desafios",
+      "tipo": "escolher",
+      "titulo": "🤖 Padrões de Natal",
+      "instrucao": "Pensamento computacional: descobre o padrão. O que vem a seguir?",
+      "itens": [
+        {
+          "pergunta": "🎄 ⭐ 🎄 ⭐ 🎄 ___",
+          "certa": "⭐",
+          "erradas": [
+            "🎄",
+            "🔔"
+          ],
+          "explicacao": "🎄 ⭐ 🎄 ⭐ 🎄 ⭐"
+        },
+        {
+          "pergunta": "p · t · l · d · p · t · ___",
+          "certa": "l [[l]]",
+          "erradas": [
+            "d [[d]]",
+            "p [[p]]"
+          ],
+          "explicacao": "p · t · l · d · p · t · l"
+        },
+        {
+          "pergunta": "da · de · di · do · ___",
+          "certa": "du",
+          "erradas": [
+            "da",
+            "di"
+          ],
+          "explicacao": "da · de · di · do · du (a · e · i · o · u)"
+        },
+        {
+          "pergunta": "🎁 🎁 🔔 🎁 🎁 🔔 🎁 ___",
+          "certa": "🎁",
+          "erradas": [
+            "🔔",
+            "⭐"
+          ],
+          "explicacao": "🎁 🎁 🔔 · 🎁 🎁 🔔 · 🎁 🎁"
+        },
+        {
+          "pergunta": "da · ta · la · da · ta · ___",
+          "certa": "la",
+          "erradas": [
+            "da",
+            "pa"
+          ],
+          "explicacao": "da · ta · la · da · ta · la"
+        },
+        {
+          "pergunta": "🧦 🎀 🎀 🧦 🎀 🎀 🧦 ___",
+          "certa": "🎀",
+          "erradas": [
+            "🧦",
+            "🎁"
+          ],
+          "explicacao": "🧦 🎀 🎀 · 🧦 🎀 🎀 · 🧦 🎀"
+        }
+      ]
+    },
+    {
+      "fase": "desafios",
+      "tipo": "ordenar",
+      "letra": "manuscrita",
+      "juntar": "",
+      "titulo": "⭐ Constrói a palavra",
+      "instrucao": "Toca nas sílabas pela ordem certa.",
+      "itens": [
+        {
+          "emoji": "🎲",
+          "pecas": [
+            "da",
+            "do"
+          ]
+        },
+        {
+          "emoji": "🥛",
+          "pecas": [
+            "lei",
+            "te"
+          ]
+        },
+        {
+          "emoji": "🍯",
+          "pecas": [
+            "po",
+            "te"
+          ]
+        },
+        {
+          "emoji": "🦆",
+          "pecas": [
+            "pa",
+            "to"
+          ]
+        },
+        {
+          "emoji": "🌙",
+          "pecas": [
+            "lu",
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "fase": "desafios",
+      "tipo": "escolher",
+      "titulo": "🤖 Leva o presente!",
+      "instrucao": "Pensamento computacional: segue as setas, casa a casa, a partir da casa verde.",
+      "itens": [
+        {
+          "pergunta": "Segue o código: → → ↓  Onde chega o Ticl@s?",
+          "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMjkyIj48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjI4OCIgcng9IjE4IiBmaWxsPSIjZmZmYWYzIiBzdHJva2U9IiMyZTdkNGYiIHN0cm9rZS13aWR0aD0iNCIvPjxyZWN0IHg9IjExIiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNkZmYwZDgiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iNTQiIGN5PSI0OCIgcj0iMjQiIGZpbGw9IiM1YjhmMmEiLz48cGF0aCBkPSJNNDYgMzUgTDY4IDQ4IEw0NiA2MSBaIiBmaWxsPSIjZmZmIi8+PHRleHQgeD0iNTQiIHk9IjkwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzZjZiMWEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmluw61jaW88L3RleHQ+PHJlY3QgeD0iMTAzIiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTk1IiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmYmUzZTQiIHN0cm9rZT0iI2M4MzIzYyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMjU1IiB5PSIxNyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iI2M4MzIzYyIvPjxyZWN0IHg9IjI2MiIgeT0iMTciIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZkMzRkIi8+PHRleHQgeD0iMjM4IiB5PSI2NCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMmIyZjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5sw6M8L3RleHQ+PHJlY3QgeD0iMjg3IiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTEiIHk9IjEwMyIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTAzIiB5PSIxMDMiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjE5NSIgeT0iMTAzIiB3aWR0aD0iODYiIGhlaWdodD0iODYiIHJ4PSIxMiIgZmlsbD0iI2ZiZTNlNCIgc3Ryb2tlPSIjYzgzMjNjIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIyNTUiIHk9IjEwOSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iI2M4MzIzYyIvPjxyZWN0IHg9IjI2MiIgeT0iMTA5IiB3aWR0aD0iNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI2ZmZDM0ZCIvPjx0ZXh0IHg9IjIzOCIgeT0iMTU2IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyYjJmNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmRhZG88L3RleHQ+PHJlY3QgeD0iMjg3IiB5PSIxMDMiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjExIiB5PSIxOTUiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjEwMyIgeT0iMTk1IiB3aWR0aD0iODYiIGhlaWdodD0iODYiIHJ4PSIxMiIgZmlsbD0iI2ZiZTNlNCIgc3Ryb2tlPSIjYzgzMjNjIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIxNjMiIHk9IjIwMSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iI2M4MzIzYyIvPjxyZWN0IHg9IjE3MCIgeT0iMjAxIiB3aWR0aD0iNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI2ZmZDM0ZCIvPjx0ZXh0IHg9IjE0NiIgeT0iMjQ4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyYjJmNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnBvdGU8L3RleHQ+PHJlY3QgeD0iMTk1IiB5PSIxOTUiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjI4NyIgeT0iMTk1IiB3aWR0aD0iODYiIGhlaWdodD0iODYiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZTNjOWE4IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=",
+          "imagemGrande": true,
+          "certa": "dado",
+          "erradas": [
+            "lã",
+            "pote"
+          ],
+          "dica": "Começa na casa verde e anda uma casa por cada seta.",
+          "explicacao": "→ → ↓ = dado"
+        },
+        {
+          "pergunta": "Segue o código: ↑ ↑ →  Onde chega o Ticl@s?",
+          "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMjkyIj48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjI4OCIgcng9IjE4IiBmaWxsPSIjZmZmYWYzIiBzdHJva2U9IiMyZTdkNGYiIHN0cm9rZS13aWR0aD0iNCIvPjxyZWN0IHg9IjExIiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmYmUzZTQiIHN0cm9rZT0iI2M4MzIzYyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iNzEiIHk9IjE3IiB3aWR0aD0iMTgiIGhlaWdodD0iMTQiIHJ4PSIyIiBmaWxsPSIjYzgzMjNjIi8+PHJlY3QgeD0iNzgiIHk9IjE3IiB3aWR0aD0iNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI2ZmZDM0ZCIvPjx0ZXh0IHg9IjU0IiB5PSI2NCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMmIyZjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5wYXRvPC90ZXh0PjxyZWN0IHg9IjEwMyIgeT0iMTEiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmJlM2U0IiBzdHJva2U9IiNjODMyM2MiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjE2MyIgeT0iMTciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNCIgcng9IjIiIGZpbGw9IiNjODMyM2MiLz48cmVjdCB4PSIxNzAiIHk9IjE3IiB3aWR0aD0iNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI2ZmZDM0ZCIvPjx0ZXh0IHg9IjE0NiIgeT0iNjQiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzJiMmY0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+bGVpdGU8L3RleHQ+PHJlY3QgeD0iMTk1IiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmYmUzZTQiIHN0cm9rZT0iI2M4MzIzYyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMjU1IiB5PSIxNyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iI2M4MzIzYyIvPjxyZWN0IHg9IjI2MiIgeT0iMTciIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZkMzRkIi8+PHRleHQgeD0iMjM4IiB5PSI2NCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMmIyZjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5sdXBhPC90ZXh0PjxyZWN0IHg9IjI4NyIgeT0iMTEiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjExIiB5PSIxMDMiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjEwMyIgeT0iMTAzIiB3aWR0aD0iODYiIGhlaWdodD0iODYiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZTNjOWE4IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIxOTUiIHk9IjEwMyIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMjg3IiB5PSIxMDMiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjExIiB5PSIxOTUiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZGZmMGQ4IiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjU0IiBjeT0iMjMyIiByPSIyNCIgZmlsbD0iIzViOGYyYSIvPjxwYXRoIGQ9Ik00NiAyMTkgTDY4IDIzMiBMNDYgMjQ1IFoiIGZpbGw9IiNmZmYiLz48dGV4dCB4PSI1NCIgeT0iMjc0IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzZjZiMWEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmluw61jaW88L3RleHQ+PHJlY3QgeD0iMTAzIiB5PSIxOTUiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjE5NSIgeT0iMTk1IiB3aWR0aD0iODYiIGhlaWdodD0iODYiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZTNjOWE4IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIyODciIHk9IjE5NSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+",
+          "imagemGrande": true,
+          "certa": "leite",
+          "erradas": [
+            "pato",
+            "lupa"
+          ],
+          "dica": "Começa na casa verde e anda uma casa por cada seta.",
+          "explicacao": "↑ ↑ → = leite"
+        },
+        {
+          "pergunta": "Segue o código: ↓ ← ←  Onde chega o Ticl@s?",
+          "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMjkyIj48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjI4OCIgcng9IjE4IiBmaWxsPSIjZmZmYWYzIiBzdHJva2U9IiMyZTdkNGYiIHN0cm9rZS13aWR0aD0iNCIvPjxyZWN0IHg9IjExIiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTAzIiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmYmUzZTQiIHN0cm9rZT0iI2M4MzIzYyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTYzIiB5PSIxNyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iI2M4MzIzYyIvPjxyZWN0IHg9IjE3MCIgeT0iMTciIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZkMzRkIi8+PHRleHQgeD0iMTQ2IiB5PSI2NCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMmIyZjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5sYWRvPC90ZXh0PjxyZWN0IHg9IjE5NSIgeT0iMTEiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjI4NyIgeT0iMTEiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZGZmMGQ4IiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjMzMCIgY3k9IjQ4IiByPSIyNCIgZmlsbD0iIzViOGYyYSIvPjxwYXRoIGQ9Ik0zMjIgMzUgTDM0NCA0OCBMMzIyIDYxIFoiIGZpbGw9IiNmZmYiLz48dGV4dCB4PSIzMzAiIHk9IjkwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzZjZiMWEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmluw61jaW88L3RleHQ+PHJlY3QgeD0iMTEiIHk9IjEwMyIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTAzIiB5PSIxMDMiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmJlM2U0IiBzdHJva2U9IiNjODMyM2MiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjE2MyIgeT0iMTA5IiB3aWR0aD0iMTgiIGhlaWdodD0iMTQiIHJ4PSIyIiBmaWxsPSIjYzgzMjNjIi8+PHJlY3QgeD0iMTcwIiB5PSIxMDkiIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZkMzRkIi8+PHRleHQgeD0iMTQ2IiB5PSIxNTYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzJiMmY0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+dGFwZXRlPC90ZXh0PjxyZWN0IHg9IjE5NSIgeT0iMTAzIiB3aWR0aD0iODYiIGhlaWdodD0iODYiIHJ4PSIxMiIgZmlsbD0iI2ZiZTNlNCIgc3Ryb2tlPSIjYzgzMjNjIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIyNTUiIHk9IjEwOSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iI2M4MzIzYyIvPjxyZWN0IHg9IjI2MiIgeT0iMTA5IiB3aWR0aD0iNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI2ZmZDM0ZCIvPjx0ZXh0IHg9IjIzOCIgeT0iMTU2IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyYjJmNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmRpYTwvdGV4dD48cmVjdCB4PSIyODciIHk9IjEwMyIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTEiIHk9IjE5NSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTAzIiB5PSIxOTUiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjE5NSIgeT0iMTk1IiB3aWR0aD0iODYiIGhlaWdodD0iODYiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZTNjOWE4IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIyODciIHk9IjE5NSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+",
+          "imagemGrande": true,
+          "certa": "tapete",
+          "erradas": [
+            "dia",
+            "lado"
+          ],
+          "dica": "Começa na casa verde e anda uma casa por cada seta.",
+          "explicacao": "↓ ← ← = tapete"
+        },
+        {
+          "pergunta": "Segue o código: → → →  Onde chega o Ticl@s?",
+          "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMjkyIj48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjI4OCIgcng9IjE4IiBmaWxsPSIjZmZmYWYzIiBzdHJva2U9IiMyZTdkNGYiIHN0cm9rZS13aWR0aD0iNCIvPjxyZWN0IHg9IjExIiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTAzIiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTk1IiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMjg3IiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmYmUzZTQiIHN0cm9rZT0iI2M4MzIzYyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMzQ3IiB5PSIxNyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iI2M4MzIzYyIvPjxyZWN0IHg9IjM1NCIgeT0iMTciIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZkMzRkIi8+PHRleHQgeD0iMzMwIiB5PSI2NCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMmIyZjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5sYXRhPC90ZXh0PjxyZWN0IHg9IjExIiB5PSIxMDMiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZGZmMGQ4IiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjU0IiBjeT0iMTQwIiByPSIyNCIgZmlsbD0iIzViOGYyYSIvPjxwYXRoIGQ9Ik00NiAxMjcgTDY4IDE0MCBMNDYgMTUzIFoiIGZpbGw9IiNmZmYiLz48dGV4dCB4PSI1NCIgeT0iMTgyIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzZjZiMWEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmluw61jaW88L3RleHQ+PHJlY3QgeD0iMTAzIiB5PSIxMDMiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjE5NSIgeT0iMTAzIiB3aWR0aD0iODYiIGhlaWdodD0iODYiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZTNjOWE4IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIyODciIHk9IjEwMyIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmYmUzZTQiIHN0cm9rZT0iI2M4MzIzYyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMzQ3IiB5PSIxMDkiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNCIgcng9IjIiIGZpbGw9IiNjODMyM2MiLz48cmVjdCB4PSIzNTQiIHk9IjEwOSIgd2lkdGg9IjQiIGhlaWdodD0iMTQiIGZpbGw9IiNmZmQzNGQiLz48dGV4dCB4PSIzMzAiIHk9IjE1NiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMmIyZjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5wacOjbzwvdGV4dD48cmVjdCB4PSIxMSIgeT0iMTk1IiB3aWR0aD0iODYiIGhlaWdodD0iODYiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZTNjOWE4IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIxMDMiIHk9IjE5NSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTk1IiB5PSIxOTUiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjI4NyIgeT0iMTk1IiB3aWR0aD0iODYiIGhlaWdodD0iODYiIHJ4PSIxMiIgZmlsbD0iI2ZiZTNlNCIgc3Ryb2tlPSIjYzgzMjNjIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIzNDciIHk9IjIwMSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iI2M4MzIzYyIvPjxyZWN0IHg9IjM1NCIgeT0iMjAxIiB3aWR0aD0iNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI2ZmZDM0ZCIvPjx0ZXh0IHg9IjMzMCIgeT0iMjQ4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyYjJmNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmRlZG88L3RleHQ+PC9zdmc+",
+          "imagemGrande": true,
+          "certa": "pião",
+          "erradas": [
+            "lata",
+            "dedo"
+          ],
+          "dica": "Começa na casa verde e anda uma casa por cada seta.",
+          "explicacao": "→ → → = pião"
+        },
+        {
+          "pergunta": "Que código leva o Ticl@s até «dado»?",
+          "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMjkyIj48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjI4OCIgcng9IjE4IiBmaWxsPSIjZmZmYWYzIiBzdHJva2U9IiMyZTdkNGYiIHN0cm9rZS13aWR0aD0iNCIvPjxyZWN0IHg9IjExIiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNkZmYwZDgiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iNTQiIGN5PSI0OCIgcj0iMjQiIGZpbGw9IiM1YjhmMmEiLz48cGF0aCBkPSJNNDYgMzUgTDY4IDQ4IEw0NiA2MSBaIiBmaWxsPSIjZmZmIi8+PHRleHQgeD0iNTQiIHk9IjkwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzZjZiMWEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmluw61jaW88L3RleHQ+PHJlY3QgeD0iMTAzIiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTk1IiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMjg3IiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmYmUzZTQiIHN0cm9rZT0iI2M4MzIzYyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMzQ3IiB5PSIxNyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iI2M4MzIzYyIvPjxyZWN0IHg9IjM1NCIgeT0iMTciIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZkMzRkIi8+PHRleHQgeD0iMzMwIiB5PSI2NCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMmIyZjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj50aWE8L3RleHQ+PHJlY3QgeD0iMTEiIHk9IjEwMyIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTAzIiB5PSIxMDMiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjE5NSIgeT0iMTAzIiB3aWR0aD0iODYiIGhlaWdodD0iODYiIHJ4PSIxMiIgZmlsbD0iI2ZiZTNlNCIgc3Ryb2tlPSIjYzgzMjNjIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIyNTUiIHk9IjEwOSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iI2M4MzIzYyIvPjxyZWN0IHg9IjI2MiIgeT0iMTA5IiB3aWR0aD0iNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI2ZmZDM0ZCIvPjx0ZXh0IHg9IjIzOCIgeT0iMTU2IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyYjJmNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmRhZG88L3RleHQ+PHJlY3QgeD0iMjg3IiB5PSIxMDMiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjExIiB5PSIxOTUiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjEwMyIgeT0iMTk1IiB3aWR0aD0iODYiIGhlaWdodD0iODYiIHJ4PSIxMiIgZmlsbD0iI2ZiZTNlNCIgc3Ryb2tlPSIjYzgzMjNjIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIxNjMiIHk9IjIwMSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iI2M4MzIzYyIvPjxyZWN0IHg9IjE3MCIgeT0iMjAxIiB3aWR0aD0iNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI2ZmZDM0ZCIvPjx0ZXh0IHg9IjE0NiIgeT0iMjQ4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyYjJmNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnBvdGU8L3RleHQ+PHJlY3QgeD0iMTk1IiB5PSIxOTUiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjI4NyIgeT0iMTk1IiB3aWR0aD0iODYiIGhlaWdodD0iODYiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZTNjOWE4IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=",
+          "imagemGrande": true,
+          "certa": "→ → ↓",
+          "erradas": [
+            "↓ ↓ →",
+            "→ ↓"
+          ],
+          "dica": "Experimenta com o dedo: uma casa por cada seta.",
+          "explicacao": "→ → ↓ = dado"
+        },
+        {
+          "pergunta": "Que código leva o Ticl@s até «leite»?",
+          "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMjkyIj48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjI4OCIgcng9IjE4IiBmaWxsPSIjZmZmYWYzIiBzdHJva2U9IiMyZTdkNGYiIHN0cm9rZS13aWR0aD0iNCIvPjxyZWN0IHg9IjExIiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTAzIiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmYmUzZTQiIHN0cm9rZT0iI2M4MzIzYyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTYzIiB5PSIxNyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iI2M4MzIzYyIvPjxyZWN0IHg9IjE3MCIgeT0iMTciIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZkMzRkIi8+PHRleHQgeD0iMTQ2IiB5PSI2NCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMmIyZjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5sZWl0ZTwvdGV4dD48cmVjdCB4PSIxOTUiIHk9IjExIiB3aWR0aD0iODYiIGhlaWdodD0iODYiIHJ4PSIxMiIgZmlsbD0iI2ZiZTNlNCIgc3Ryb2tlPSIjYzgzMjNjIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIyNTUiIHk9IjE3IiB3aWR0aD0iMTgiIGhlaWdodD0iMTQiIHJ4PSIyIiBmaWxsPSIjYzgzMjNjIi8+PHJlY3QgeD0iMjYyIiB5PSIxNyIgd2lkdGg9IjQiIGhlaWdodD0iMTQiIGZpbGw9IiNmZmQzNGQiLz48dGV4dCB4PSIyMzgiIHk9IjY0IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyYjJmNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmx1cGE8L3RleHQ+PHJlY3QgeD0iMjg3IiB5PSIxMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTEiIHk9IjEwMyIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTAzIiB5PSIxMDMiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjE5NSIgeT0iMTAzIiB3aWR0aD0iODYiIGhlaWdodD0iODYiIHJ4PSIxMiIgZmlsbD0iI2ZiZTNlNCIgc3Ryb2tlPSIjYzgzMjNjIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIyNTUiIHk9IjEwOSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iI2M4MzIzYyIvPjxyZWN0IHg9IjI2MiIgeT0iMTA5IiB3aWR0aD0iNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI2ZmZDM0ZCIvPjx0ZXh0IHg9IjIzOCIgeT0iMTU2IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyYjJmNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnBhdG88L3RleHQ+PHJlY3QgeD0iMjg3IiB5PSIxMDMiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjExIiB5PSIxOTUiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZGZmMGQ4IiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjU0IiBjeT0iMjMyIiByPSIyNCIgZmlsbD0iIzViOGYyYSIvPjxwYXRoIGQ9Ik00NiAyMTkgTDY4IDIzMiBMNDYgMjQ1IFoiIGZpbGw9IiNmZmYiLz48dGV4dCB4PSI1NCIgeT0iMjc0IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzZjZiMWEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmluw61jaW88L3RleHQ+PHJlY3QgeD0iMTAzIiB5PSIxOTUiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlM2M5YTgiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjE5NSIgeT0iMTk1IiB3aWR0aD0iODYiIGhlaWdodD0iODYiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZTNjOWE4IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIyODciIHk9IjE5NSIgd2lkdGg9Ijg2IiBoZWlnaHQ9Ijg2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2UzYzlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+",
+          "imagemGrande": true,
+          "certa": "→ ↑ ↑",
+          "erradas": [
+            "↑ → →",
+            "↑ ↑ → →"
+          ],
+          "dica": "Experimenta com o dedo: uma casa por cada seta.",
+          "explicacao": "→ ↑ ↑ = leite"
+        }
+      ]
+    },
+    {
+      "fase": "desafios",
+      "tipo": "escolher",
+      "titulo": "🤖 Caça ao erro",
+      "instrucao": "Pensamento computacional: o Ticl@s enganou-se nas etiquetas dos presentes. Encontra a palavra certa!",
+      "itens": [
+        {
+          "pergunta": "O Ticl@s escreveu «doda». Qual é a palavra certa?",
+          "emoji": "🎲",
+          "certa": "dado",
+          "erradas": [
+            "doda",
+            "dada"
+          ],
+          "explicacao": "da-do: dado."
+        },
+        {
+          "pergunta": "O Ticl@s escreveu «tiele». Qual é a palavra certa?",
+          "emoji": "🥛",
+          "certa": "leite",
+          "erradas": [
+            "tiele",
+            "lete"
+          ],
+          "explicacao": "lei-te: leite."
+        },
+        {
+          "pergunta": "O Ticl@s escreveu «tepo». Qual é a palavra certa?",
+          "emoji": "🍯",
+          "certa": "pote",
+          "erradas": [
+            "tepo",
+            "pota"
+          ],
+          "explicacao": "po-te: pote."
+        },
+        {
+          "pergunta": "O Ticl@s escreveu «la». Qual é a palavra certa?",
+          "emoji": "🧶",
+          "certa": "lã",
+          "erradas": [
+            "la",
+            "al"
+          ],
+          "explicacao": "l-ã: lã (~)"
+        },
+        {
+          "pergunta": "O Ticl@s escreveu «tala». Qual é a palavra certa?",
+          "emoji": "🥫",
+          "certa": "lata",
+          "erradas": [
+            "tala",
+            "lada"
+          ],
+          "explicacao": "la-ta: lata."
+        },
+        {
+          "pergunta": "O Ticl@s escreveu «uap». Qual é a palavra certa?",
+          "emoji": "🦆",
+          "certa": "pato",
+          "erradas": [
+            "uap",
+            "tapo"
+          ],
+          "explicacao": "pa-to: pato."
+        }
+      ]
+    },
+    {
+      "fase": "desafios",
+      "tipo": "classificar",
+      "titulo": "🤖 A regra secreta do d",
+      "instrucao": "Pensamento computacional: lê a palavra. Tem a letra d (✅) ou não tem (❌)? Põe-na no saco certo.",
+      "caixas": [
+        "✅ d [[d]]",
+        "❌ d [[d]]"
+      ],
+      "itens": [
+        [
+          "dado",
+          "✅ d [[d]]"
+        ],
+        [
+          "pote",
+          "❌ d [[d]]"
+        ],
+        [
+          "lado",
+          "✅ d [[d]]"
+        ],
+        [
+          "lupa",
+          "❌ d [[d]]"
+        ],
+        [
+          "toda",
+          "✅ d [[d]]"
+        ],
+        [
+          "tapete",
+          "❌ d [[d]]"
+        ],
+        [
+          "dia",
+          "✅ d [[d]]"
+        ],
+        [
+          "leite",
+          "❌ d [[d]]"
+        ]
+      ]
+    },
+    {
+      "fase": "escrita",
+      "tipo": "copiar",
+      "titulo": "✏️ Da mão para o teclado",
+      "instrucao": "Olha para a palavra escrita à mão e escreve-a no teclado. A tecla que brilha é a próxima!",
+      "itens": [
+        {
+          "palavra": "dado",
+          "emoji": "🎲"
+        },
+        {
+          "palavra": "lã",
+          "emoji": "🧶"
+        },
+        {
+          "palavra": "leite",
+          "emoji": "🥛"
+        },
+        {
+          "palavra": "pote",
+          "emoji": "🍯"
+        }
+      ]
+    },
+    {
+      "fase": "escrita",
+      "tipo": "ordenar",
+      "juntar": " ",
+      "titulo": "🎄 Constrói a frase",
+      "instrucao": "Olha para o desenho. Toca nas palavras pela ordem certa.",
+      "itens": [
+        {
+          "emoji": "🎲",
+          "pecas": [
+            "O",
+            "dado",
+            "é",
+            "teu."
+          ]
+        },
+        {
+          "emoji": "🧶",
+          "pecas": [
+            "A",
+            "lã",
+            "é",
+            "tua."
+          ]
+        },
+        {
+          "emoji": "🥛",
+          "pecas": [
+            "O",
+            "leite",
+            "é",
+            "da",
+            "tia."
+          ]
+        }
+      ]
+    },
+    {
+      "fase": "escrita",
+      "tipo": "copiar",
+      "titulo": "🎄 Copia a frase",
+      "instrucao": "Copia a frase no teclado. Segue as teclas que brilham: letra grande, espaço e pontuação!",
+      "itens": [
+        {
+          "palavra": "O dado é teu.",
+          "emoji": "🎲"
+        },
+        {
+          "palavra": "A lã é tua.",
+          "emoji": "🧶"
+        },
+        {
+          "palavra": "O pião é da tia.",
+          "emoji": "🎁"
+        }
+      ]
+    },
+    {
+      "fase": "bonus",
+      "tipo": "pares",
+      "titulo": "Liga o desenho à palavra",
+      "instrucao": "Toca no desenho e depois na palavra escrita à mão.",
+      "itens": [
+        [
+          "🎲",
+          "[[dado]]"
+        ],
+        [
+          "🧶",
+          "[[lã]]"
+        ],
+        [
+          "🥛",
+          "[[leite]]"
+        ],
+        [
+          "🍯",
+          "[[pote]]"
+        ],
+        [
+          "🌙",
+          "[[lua]]"
+        ],
+        [
+          "🦆",
+          "[[pato]]"
+        ]
+      ]
+    },
+    {
+      "fase": "bonus",
+      "tipo": "apanhar",
+      "titulo": "❄️ Apanha o d",
+      "instrucao": "Mexe o rato para levar o cesto. Apanha só as letras que estão na lista verde!",
+      "itens": [
+        {
+          "certas": [
+            "d",
+            "[[d]]"
+          ],
+          "erradas": [
+            "p",
+            "[[p]]",
+            "t",
+            "[[t]]",
+            "l",
+            "a"
+          ],
+          "meta": 8
+        },
+        {
+          "certas": [
+            "D",
+            "[[D]]"
+          ],
+          "erradas": [
+            "P",
+            "[[P]]",
+            "T",
+            "L",
+            "[[L]]",
+            "O"
+          ],
+          "meta": 8
+        }
+      ]
+    },
+    {
+      "fase": "bonus",
+      "tipo": "puzzle",
+      "titulo": "🎁 Puzzles de Natal",
+      "instrucao": "Toca em duas peças para as trocar e monta o desenho. Depois escolhe a primeira letra.",
+      "itens": [
+        {
+          "emoji": "🎲",
+          "palavra": "dado",
+          "certa": "d [[d]]",
+          "erradas": [
+            "t [[t]]",
+            "p [[p]]"
+          ]
+        },
+        {
+          "emoji": "🧶",
+          "palavra": "lã",
+          "certa": "l [[l]]",
+          "erradas": [
+            "d [[d]]",
+            "t [[t]]"
+          ]
+        },
+        {
+          "emoji": "🌷",
+          "palavra": "tulipa",
+          "certa": "t [[t]]",
+          "erradas": [
+            "d [[d]]",
+            "l [[l]]"
+          ]
+        },
+        {
+          "emoji": "🦆",
+          "palavra": "pato",
+          "certa": "p [[p]]",
+          "erradas": [
+            "d [[d]]",
+            "t [[t]]"
+          ]
+        }
+      ]
+    },
+    {
+      "fase": "bonus",
+      "tipo": "percurso",
+      "titulo": "⭐ Percurso do d",
+      "instrucao": "Usa as setas do teclado. Apanha as letras d e chega à castanha 🌰. Foge das outras letras!",
+      "itens": [
+        {
+          "alvo": "d [[d]]",
+          "certas": [
+            "d",
+            "[[d]]",
+            "d",
+            "[[d]]",
+            "d"
+          ],
+          "erradas": [
+            "p",
+            "[[p]]",
+            "t",
+            "[[t]]",
+            "l",
+            "[[l]]"
+          ]
+        }
+      ]
+    },
+    {
+      "fase": "bonus",
+      "tipo": "apanhar",
+      "titulo": "🔔 Apanha as sílabas do d",
+      "instrucao": "Apanha só as sílabas que estão na lista verde!",
+      "itens": [
+        {
+          "certas": [
+            "da",
+            "de",
+            "di",
+            "do",
+            "du"
+          ],
+          "erradas": [
+            "ta",
+            "te",
+            "pa",
+            "po",
+            "lu",
+            "pu"
+          ],
+          "meta": 10,
+          "velocidade": 0.9
+        }
+      ]
+    },
+    {
+      "fase": "bonus",
+      "tipo": "pares",
+      "visual": "memoria",
+      "titulo": "Memória: à mão e no teclado",
+      "instrucao": "Vira duas cartas e encontra a mesma palavra escrita à mão e no teclado.",
+      "itens": [
+        [
+          "dado",
+          "[[dado]]"
+        ],
+        [
+          "lã",
+          "[[lã]]"
+        ],
+        [
+          "leite",
+          "[[leite]]"
+        ],
+        [
+          "pote",
+          "[[pote]]"
+        ],
+        [
+          "dia",
+          "[[dia]]"
+        ],
+        [
+          "toda",
+          "[[toda]]"
+        ]
+      ]
+    }
+  ]
+}
