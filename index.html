@@ -702,8 +702,7 @@ Promise.all([
  dados=[...jogos,...apresentacoes].filter(d=>d&&d.url&&d.data&&ANOS[d.ano]!==undefined&&!['rascunho','arquivada'].includes(d.publicacao)&&(d.publicacao!=='agendada'||(typeof d.publicarEm==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.publicarEm)&&d.publicarEm<=diaMadeira())));
  const v=new Set();dados=dados.filter(d=>{const k=d.id||d.url;if(v.has(k))return false;v.add(k);return true});
  const n=dados.filter(eApresentacao).length;
- const teste=dados.filter(d=>d.estado==='em validação').length;
- $('#estado-catalogo').textContent=(dados.length-n)+' atividades e '+n+' apresentações publicadas'+(teste?(teste===dados.length?', todas em versão de teste.':', '+teste+' em versão de teste.'):'.');
+ $('#estado-catalogo').textContent=(dados.length-n)+' atividades e '+n+' apresentações publicadas'+'.';
  chips();focos();tabela();
  const m=location.hash.match(/ano-(\d)/);
  if(!portalConfig.manutencao&&m&&ANOS[m[1]])escolher(Number(m[1]),{rolar:false});else mostrar();
