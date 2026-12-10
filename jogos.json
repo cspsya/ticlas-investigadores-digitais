@@ -1515,5 +1515,37 @@
     "modalidade": [
       "curricular"
     ]
+  },
+  {
+    "id": "2026-12-10-1ano-vogais-ditongos-natal",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "Natal com o Ticl@s — Vamos rever as vogais e os ditongos",
+    "descricao": "Revisão das vogais maiúsculas e minúsculas e dos ditongos orais e nasais, com 16 missões de reconhecimento, associação, escrita, memória e pensamento computacional.",
+    "disciplina": "Português",
+    "data": "2026-12-10",
+    "semana": "7–11 dez. 2026",
+    "url": "jogos/2026-12-07/Ticlas_Natal_Vogais_Ditongos_1ano_v3.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "publicacao": "publicada",
+    "resumo": "Revê as vogais e os ditongos com o Ticl@s nas missões de Natal!",
+    "focoTic": [
+      "Teclado: escrever",
+      "Rato: tocar e arrastar",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "a",
+        "e",
+        "ai",
+        "ão"
+      ]
+    },
+    "modalidade": [
+      "curricular"
+    ]
   }
 ]
