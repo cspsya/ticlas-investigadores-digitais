@@ -526,7 +526,7 @@ function cartao(d){
   if(d.duracao){const s=el('span');s.innerHTML=ICONE_TEMPO;s.append(d.duracao);info.append(s)}
   {const s=el('span');s.innerHTML=ICONE_JOGO;s.append(d.tipo||'Jogo interativo');info.append(s)}
   const ac=el('div','acoes');
-  const a=el('a','comecar');a.href=d.url;a.innerHTML=(eApresentacao(d)?'Abrir aula ':'Começar ')+ICONE_PLAY;a.setAttribute('aria-label','Começar '+d.titulo+', turma '+turmaBonita(d.turma));ac.append(a);
+  const a=el('a','comecar');a.href=d.url;a.innerHTML=(eApresentacao(d)?'Abrir aula ':'Começar ')+ICONE_PLAY;a.setAttribute('aria-label','Começar '+d.titulo);ac.append(a);
   corpo.append(info,ac);c.append(il,corpo);return c}
 
 /* Atividades da semana: fichas afixadas (fita-cola na cor do ano). Permanentes, apresentações e catálogo: botões simples. */
@@ -579,16 +579,17 @@ function pista(d){
  if(p.icone)s.innerHTML='<svg viewBox="0 0 48 48">'+ICONES_PISTA[p.icone]+'</svg>';else s.textContent=p.texto;
  return s;
 }
-function infoLinha(d,extra){return [d.disciplina,eTurmaAno(d.turma)?'':turmaBonita(d.turma),extra].filter(Boolean).join(' · ')}
+/* A turma não aparece aos alunos (é informação interna); continua no catálogo dos professores. */
+function infoLinha(d,extra){return [d.disciplina,extra].filter(Boolean).join(' · ')}
 function ficha(d){
   const a=el('a','ficha');a.href=d.url;a.dataset.ano=d.ano;
-  a.setAttribute('aria-label',(eApresentacao(d)?'Abrir aula ':'Começar ')+d.titulo+', turma '+turmaBonita(d.turma));
+  a.setAttribute('aria-label',(eApresentacao(d)?'Abrir aula ':'Começar ')+d.titulo);
   const pe=el('div','pe');pe.append(el('em','',(eApresentacao(d)?'Abrir aula':'Começar')+' ▶'));
   const pi=pista(d);if(pi)a.append(pi);
   a.append(el('small','',infoLinha(d)),el('b','',d.titulo),el('p','',d.resumo||d.descricao||''),pe);return a}
 function botaoAtiv(d){
   const a=el('a','botao-ativ');a.href=d.url;a.dataset.ano=d.ano;
-  a.setAttribute('aria-label',(eApresentacao(d)?'Abrir aula ':'Começar ')+d.titulo+', turma '+turmaBonita(d.turma));
+  a.setAttribute('aria-label',(eApresentacao(d)?'Abrir aula ':'Começar ')+d.titulo);
   const t=el('span');t.append(el('b','',d.titulo),el('small','',infoLinha(d)));
   const i=el('i','','▶');i.setAttribute('aria-hidden','true');const pi=pista(d);if(pi)a.append(pi);a.append(t,i);return a}
 function semanaRecente(lista){if(!lista.length)return null;const k=lista.map(d=>segunda(d.data)).sort().pop();return{k,itens:lista.filter(d=>segunda(d.data)===k).sort((a,b)=>a.ano-b.ano||a.turma.localeCompare(b.turma))}}
