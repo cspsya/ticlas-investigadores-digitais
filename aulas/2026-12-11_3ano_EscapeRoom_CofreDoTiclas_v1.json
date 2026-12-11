@@ -21,7 +21,8 @@
   "cadeado": "As 10 letras das chaves estão **baralhadas**! Ordena-as e escreve a palavra secreta que abre o cofre.",
   "pista": "É o que fazem os Investigadores Digitais: procurar, descobrir e saber mais. Começa por **I**.",
   "vitoria": "O cofre abriu-se e o Ticl@s já tem as bolotas para o inverno! Terminaste o 1.º período como um verdadeiro investigador.",
-  "sequencial": false
+  "sequencial": false,
+  "codigoDireto": true
  },
  "consulta": [
   {
