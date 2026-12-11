@@ -1,0 +1,637 @@
+{
+ "id": "2026-12-15-1ano-escape-aviao-ticlas",
+ "titulo": "Escape Room: O Avião do Ticl@s",
+ "ano": 1,
+ "turma": "1.º ano",
+ "disciplina": "Português, Matemática e TIC",
+ "data": "2026-12-15",
+ "descricao": "Revisões do 1.º período em escape room com 6 minijogos ao estilo Wordwall: vogais (balões), letras p, t, l e d (toupeiras), sílabas (comboio), contagens e adição até 10 (avião), códigos de setas, padrões e caça ao erro (robô) e escrita no teclado a partir da letra manuscrita. Chaves pela ordem, cadeado PILOTO e 3 bónus.",
+ "resumo": "O avião do Ticl@s está fechado! Resolve os 6 jogos e ganha as chaves.",
+ "focoTic": [
+  "Rato: tocar e arrastar",
+  "Teclado: escrever palavras",
+  "Pensamento computacional"
+ ],
+ "objetivo": "Rever as vogais, as letras p, t, l e d, os números e os códigos do robô para abrir o avião do Ticl@s.",
+ "ilustracao": {
+  "tipo": "letras",
+  "letras": [
+   "a",
+   "p",
+   "t",
+   "l",
+   "d"
+  ]
+ },
+ "minutos": 60,
+ "escape": {
+  "titulo": "✈️ O Avião do Ticl@s",
+  "historia": "O Ticl@s quer voar, mas o avião ficou **fechado no hangar**! Resolve os **6 jogos**. Em cada jogo ganhas uma **chave com uma letra** 🔑.",
+  "palavra": "PILOTO",
+  "cadeado": "Olha para as chaves e escreve as letras **pela ordem** para abrir o hangar.",
+  "pista": "As letras são **p · i · l · o · t · o**: piloto ✈️",
+  "vitoria": "O hangar abriu-se! O Ticl@s é **piloto** e já pode voar. ✈️"
+ },
+ "rondas": [
+  {
+   "fase": "aquecimento",
+   "tipo": "escolher",
+   "visual": "baloes",
+   "titulo": "Balões das vogais",
+   "icone": "🎈",
+   "chave": "P",
+   "baralhar": true,
+   "instrucao": "Olha para o desenho e rebenta o balão com a vogal do início.",
+   "itens": [
+    {
+     "pergunta": "Com que letra começa?",
+     "emoji": "🐝",
+     "certa": "a [[a]]",
+     "erradas": [
+      "e [[e]]",
+      "o [[o]]"
+     ],
+     "explicacao": "🐝 abelha começa por a."
+    },
+    {
+     "pergunta": "Com que letra começa?",
+     "emoji": "🐘",
+     "certa": "e [[e]]",
+     "erradas": [
+      "a [[a]]",
+      "i [[i]]"
+     ],
+     "explicacao": "🐘 elefante começa por e."
+    },
+    {
+     "pergunta": "Com que letra começa?",
+     "emoji": "🏝️",
+     "certa": "i [[i]]",
+     "erradas": [
+      "u [[u]]",
+      "e [[e]]"
+     ],
+     "explicacao": "🏝️ ilha começa por i."
+    },
+    {
+     "pergunta": "Com que letra começa?",
+     "emoji": "🥚",
+     "certa": "o [[o]]",
+     "erradas": [
+      "a [[a]]",
+      "u [[u]]"
+     ],
+     "explicacao": "🥚 ovo começa por o."
+    },
+    {
+     "pergunta": "Com que letra começa?",
+     "emoji": "🍇",
+     "certa": "u [[u]]",
+     "erradas": [
+      "o [[o]]",
+      "i [[i]]"
+     ],
+     "explicacao": "🍇 uvas começa por u."
+    },
+    {
+     "pergunta": "Com que letra começa?",
+     "emoji": "⭐",
+     "certa": "e [[e]]",
+     "erradas": [
+      "i [[i]]",
+      "o [[o]]"
+     ],
+     "explicacao": "⭐ estrela começa por e."
+    },
+    {
+     "pergunta": "Com que letra começa?",
+     "emoji": "✈️",
+     "certa": "a [[a]]",
+     "erradas": [
+      "u [[u]]",
+      "e [[e]]"
+     ],
+     "explicacao": "✈️ avião começa por a."
+    },
+    {
+     "pergunta": "Com que letra começa?",
+     "emoji": "👁️",
+     "certa": "o [[o]]",
+     "erradas": [
+      "a [[a]]",
+      "i [[i]]"
+     ],
+     "explicacao": "👁️ olho começa por o."
+    }
+   ]
+  },
+  {
+   "fase": "desafios",
+   "tipo": "escolher",
+   "visual": "buracos",
+   "titulo": "Toupeiras das letras",
+   "icone": "🎯",
+   "chave": "I",
+   "baralhar": true,
+   "instrucao": "Olha para o desenho e toca no Ticl@s quando ele mostrar a letra do início.",
+   "itens": [
+    {
+     "pergunta": "Com que letra começa?",
+     "emoji": "🦆",
+     "certa": "p [[p]]",
+     "erradas": [
+      "t [[t]]",
+      "d [[d]]"
+     ],
+     "explicacao": "🦆 pato começa por p."
+    },
+    {
+     "pergunta": "Com que letra começa?",
+     "emoji": "🍐",
+     "certa": "p [[p]]",
+     "erradas": [
+      "l [[l]]",
+      "t [[t]]"
+     ],
+     "explicacao": "🍐 pera começa por p."
+    },
+    {
+     "pergunta": "Com que letra começa?",
+     "emoji": "🍅",
+     "certa": "t [[t]]",
+     "erradas": [
+      "p [[p]]",
+      "d [[d]]"
+     ],
+     "explicacao": "🍅 tomate começa por t."
+    },
+    {
+     "pergunta": "Com que letra começa?",
+     "emoji": "🐢",
+     "certa": "t [[t]]",
+     "erradas": [
+      "l [[l]]",
+      "p [[p]]"
+     ],
+     "explicacao": "🐢 tartaruga começa por t."
+    },
+    {
+     "pergunta": "Com que letra começa?",
+     "emoji": "🌙",
+     "certa": "l [[l]]",
+     "erradas": [
+      "t [[t]]",
+      "d [[d]]"
+     ],
+     "explicacao": "🌙 lua começa por l."
+    },
+    {
+     "pergunta": "Com que letra começa?",
+     "emoji": "🦁",
+     "certa": "l [[l]]",
+     "erradas": [
+      "p [[p]]",
+      "d [[d]]"
+     ],
+     "explicacao": "🦁 leão começa por l."
+    },
+    {
+     "pergunta": "Com que letra começa?",
+     "emoji": "🎲",
+     "certa": "d [[d]]",
+     "erradas": [
+      "p [[p]]",
+      "t [[t]]"
+     ],
+     "explicacao": "🎲 dado começa por d."
+    },
+    {
+     "pergunta": "Com que letra começa?",
+     "emoji": "🦷",
+     "certa": "d [[d]]",
+     "erradas": [
+      "l [[l]]",
+      "t [[t]]"
+     ],
+     "explicacao": "🦷 dente começa por d."
+    }
+   ]
+  },
+  {
+   "fase": "desafios",
+   "tipo": "completar",
+   "visual": "comboio",
+   "titulo": "Comboio das sílabas",
+   "icone": "🚂",
+   "chave": "L",
+   "baralhar": true,
+   "instrucao": "Olha para o desenho e escolhe a carruagem que completa a palavra.",
+   "itens": [
+    {
+     "frase": "___to",
+     "emoji": "🦆",
+     "certa": "pa",
+     "erradas": [
+      "po",
+      "ta"
+     ],
+     "explicacao": "pa · to — pato"
+    },
+    {
+     "frase": "___a",
+     "emoji": "🌙",
+     "certa": "lu",
+     "erradas": [
+      "la",
+      "li"
+     ],
+     "explicacao": "lu · a — lua"
+    },
+    {
+     "frase": "da___",
+     "emoji": "🎲",
+     "certa": "do",
+     "erradas": [
+      "da",
+      "de"
+     ],
+     "explicacao": "da · do — dado"
+    },
+    {
+     "frase": "lu___",
+     "emoji": "🔍",
+     "certa": "pa",
+     "erradas": [
+      "po",
+      "ta"
+     ],
+     "explicacao": "lu · pa — lupa"
+    },
+    {
+     "frase": "___do",
+     "emoji": "☝️",
+     "certa": "de",
+     "erradas": [
+      "da",
+      "do"
+     ],
+     "explicacao": "de · do — dedo"
+    },
+    {
+     "frase": "le___",
+     "emoji": "🦁",
+     "certa": "ão",
+     "erradas": [
+      "ai",
+      "au"
+     ],
+     "explicacao": "le · ão — leão"
+    },
+    {
+     "frase": "___te",
+     "emoji": "🍯",
+     "certa": "po",
+     "erradas": [
+      "pa",
+      "ti"
+     ],
+     "explicacao": "po · te — pote"
+    },
+    {
+     "frase": "___ão",
+     "emoji": "🍞",
+     "certa": "p",
+     "erradas": [
+      "t",
+      "d"
+     ],
+     "explicacao": "p · ão — pão"
+    }
+   ]
+  },
+  {
+   "fase": "desafios",
+   "tipo": "escolher",
+   "visual": "aviao",
+   "titulo": "Avião dos números",
+   "icone": "✈️",
+   "chave": "O",
+   "baralhar": true,
+   "instrucao": "Conta com atenção e voa até à nuvem com o número certo.",
+   "itens": [
+    {
+     "pergunta": "Quantas castanhas?",
+     "emoji": "🌰🌰🌰🌰🌰🌰",
+     "certa": "6",
+     "erradas": [
+      "5",
+      "7"
+     ],
+     "dica": "Toca em cada castanha com o dedo e conta."
+    },
+    {
+     "pergunta": "3 + 2 = ?",
+     "emoji": "🍎🍎🍎 ➕ 🍎🍎",
+     "certa": "5",
+     "erradas": [
+      "4",
+      "6"
+     ],
+     "dica": "Começa no 3 e conta mais 2: 4, 5."
+    },
+    {
+     "pergunta": "4 + 4 = ?",
+     "emoji": "⭐⭐⭐⭐ ➕ ⭐⭐⭐⭐",
+     "certa": "8",
+     "erradas": [
+      "7",
+      "9"
+     ],
+     "dica": "Conta todas as estrelas."
+    },
+    {
+     "pergunta": "5 + 1 = ?",
+     "emoji": "🖐️ ➕ ☝️",
+     "certa": "6",
+     "erradas": [
+      "5",
+      "7"
+     ],
+     "dica": "Uma mão tem 5 dedos. Mais 1."
+    },
+    {
+     "pergunta": "2 + 7 = ?",
+     "emoji": "🦆🦆 ➕ 🦆🦆🦆🦆🦆🦆🦆",
+     "certa": "9",
+     "erradas": [
+      "8",
+      "10"
+     ],
+     "dica": "Começa no 7 e conta mais 2: 8, 9."
+    },
+    {
+     "pergunta": "Que número vem a seguir?",
+     "emoji": "5 ➡️ 6 ➡️ 7 ➡️ ❓",
+     "certa": "8",
+     "erradas": [
+      "6",
+      "9"
+     ],
+     "dica": "Conta: 5, 6, 7…"
+    },
+    {
+     "pergunta": "Que número falta?",
+     "emoji": "2 ➡️ ❓ ➡️ 4 ➡️ 5",
+     "certa": "3",
+     "erradas": [
+      "1",
+      "6"
+     ],
+     "dica": "Conta: 2, …, 4, 5."
+    },
+    {
+     "pergunta": "Quantos dedos?",
+     "emoji": "🖐️🖐️",
+     "certa": "10",
+     "erradas": [
+      "5",
+      "8"
+     ],
+     "dica": "Cada mão tem 5 dedos."
+    }
+   ]
+  },
+  {
+   "fase": "desafios",
+   "tipo": "escolher",
+   "visual": "cartoes",
+   "titulo": "Os códigos do robô",
+   "icone": "🤖",
+   "chave": "T",
+   "instrucao": "Segue as setas com o dedo, casa a casa, a partir da casa verde.",
+   "itens": [
+    {
+     "pergunta": "Segue o código: ➡️ ➡️  Onde chega o robô?",
+     "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC00IDE3NiAxNzYiIHdpZHRoPSIxNzYiIGhlaWdodD0iMTc2Ij48cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIxNzIiIGhlaWdodD0iMTcyIiByeD0iOCIgZmlsbD0iI0ZGRjhGMCIgc3Ryb2tlPSIjOGE3YTY2IiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHJ4PSI2IiBmaWxsPSIjZGZmMWQ4Ii8+PGxpbmUgeDE9IjU2IiB5MT0iMCIgeDI9IjU2IiB5Mj0iMTY4IiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIxMTIiIHkxPSIwIiB4Mj0iMTEyIiB5Mj0iMTY4IiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iNTYiIHgyPSIxNjgiIHkyPSI1NiIgc3Ryb2tlPSIjZDljYmI4IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMCIgeTE9IjExMiIgeDI9IjE2OCIgeTI9IjExMiIgc3Ryb2tlPSIjZDljYmI4IiBzdHJva2Utd2lkdGg9IjIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDAuMCwzMC4wKSI+PHBhdGggZD0iTTAgLTggQy0xMiAtMTYgLTIyIC00IC0xOCA4IEMtMTUgMTggLTYgMjAgMCAxNiBDNiAyMCAxNSAxOCAxOCA4IEMyMiAtNCAxMiAtMTYgMCAtOCBaIiBmaWxsPSIjZTA0MzNhIiBzdHJva2U9IiM5YjJhMjMiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iLTgiIHgyPSIyIiB5Mj0iLTE3IiBzdHJva2U9IiM1YTNhMWMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMyAtMTQgUTEyIC0yMCAxNSAtMTIgUTggLTkgMyAtMTQgWiIgZmlsbD0iIzZCQkY1OSIgc3Ryb2tlPSIjM2Y3ZDMzIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxlbGxpcHNlIGN4PSItOCIgY3k9IjAiIHJ4PSIzIiByeT0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4LjAsMTQxLjApIj48cGF0aCBkPSJNMCAtMTkgTDUuNiAtNi41IEwxOSAtNS45IEw4LjYgMi42IEwxMS44IDE2IEwwIDguNiBMLTExLjggMTYgTC04LjYgMi42IEwtMTkgLTUuOSBMLTUuNiAtNi41IFoiIGZpbGw9IiNGRkM4NTciIHN0cm9rZT0iI2MxOGExMiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQwLjAsMTQzLjApIj48ZWxsaXBzZSBjeD0iMCIgY3k9IjQiIHJ4PSIxMSIgcnk9IjEzIiBmaWxsPSIjQjg2QjJFIiBzdHJva2U9IiM2YjNhMTQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0tMTQgLTUgUTAgLTE5IDE0IC01IFEwIC0xIC0xNCAtNSBaIiBmaWxsPSIjN2E1MjMwIiBzdHJva2U9IiM0YTJmMTciIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iLTEzIiB4Mj0iMyIgeTI9Ii0xOSIgc3Ryb2tlPSIjNGEyZjE3IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9Ii00IiBjeT0iMiIgcng9IjIuNSIgcnk9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOC4wLDI4LjApIj48bGluZSB4MT0iMCIgeTE9Ii0yMCIgeDI9IjAiIHkyPSItMTQiIHN0cm9rZT0iIzJmNWY4MCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTIxIiByPSIzIiBmaWxsPSIjRTg4MzRBIi8+PHJlY3QgeD0iLTE2IiB5PSItMTQiIHdpZHRoPSIzMiIgaGVpZ2h0PSIyOCIgcng9IjciIGZpbGw9IiM1QkEzRDAiIHN0cm9rZT0iIzJmNWY4MCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSItNiIgY3k9Ii0zIiByPSI0LjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI2IiBjeT0iLTMiIHI9IjQuMiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9Ii02IiBjeT0iLTMiIHI9IjIiIGZpbGw9IiMxZDJiMzYiLz48Y2lyY2xlIGN4PSI2IiBjeT0iLTMiIHI9IjIiIGZpbGw9IiMxZDJiMzYiLz48cmVjdCB4PSItNyIgeT0iNiIgd2lkdGg9IjE0IiBoZWlnaHQ9IjMiIHJ4PSIxLjUiIGZpbGw9IiMxZDJiMzYiLz48L2c+PC9zdmc+",
+     "imagemGrande": true,
+     "alt": "Grelha com o robô na casa verde, uma maçã, uma estrela e uma castanha.",
+     "certa": "🍎",
+     "erradas": [
+      "⭐",
+      "🌰"
+     ],
+     "dica": "Começa na casa verde e anda uma casa por cada seta.",
+     "explicacao": "➡️ ➡️ = 🍎"
+    },
+    {
+     "pergunta": "Segue o código: ⬇️ ⬇️ ➡️  Onde chega o robô?",
+     "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC00IDE3NiAxNzYiIHdpZHRoPSIxNzYiIGhlaWdodD0iMTc2Ij48cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIxNzIiIGhlaWdodD0iMTcyIiByeD0iOCIgZmlsbD0iI0ZGRjhGMCIgc3Ryb2tlPSIjOGE3YTY2IiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHJ4PSI2IiBmaWxsPSIjZGZmMWQ4Ii8+PGxpbmUgeDE9IjU2IiB5MT0iMCIgeDI9IjU2IiB5Mj0iMTY4IiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIxMTIiIHkxPSIwIiB4Mj0iMTEyIiB5Mj0iMTY4IiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iNTYiIHgyPSIxNjgiIHkyPSI1NiIgc3Ryb2tlPSIjZDljYmI4IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMCIgeTE9IjExMiIgeDI9IjE2OCIgeTI9IjExMiIgc3Ryb2tlPSIjZDljYmI4IiBzdHJva2Utd2lkdGg9IjIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDAuMCwxNDIuMCkiPjxwYXRoIGQ9Ik0wIC04IEMtMTIgLTE2IC0yMiAtNCAtMTggOCBDLTE1IDE4IC02IDIwIDAgMTYgQzYgMjAgMTUgMTggMTggOCBDMjIgLTQgMTIgLTE2IDAgLTggWiIgZmlsbD0iI2UwNDMzYSIgc3Ryb2tlPSIjOWIyYTIzIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMCIgeTE9Ii04IiB4Mj0iMiIgeTI9Ii0xNyIgc3Ryb2tlPSIjNWEzYTFjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTMgLTE0IFExMiAtMjAgMTUgLTEyIFE4IC05IDMgLTE0IFoiIGZpbGw9IiM2QkJGNTkiIHN0cm9rZT0iIzNmN2QzMyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48ZWxsaXBzZSBjeD0iLTgiIGN5PSIwIiByeD0iMyIgcnk9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NC4wLDE0MS4wKSI+PHBhdGggZD0iTTAgLTE5IEw1LjYgLTYuNSBMMTkgLTUuOSBMOC42IDIuNiBMMTEuOCAxNiBMMCA4LjYgTC0xMS44IDE2IEwtOC42IDIuNiBMLTE5IC01LjkgTC01LjYgLTYuNSBaIiBmaWxsPSIjRkZDODU3IiBzdHJva2U9IiNjMThhMTIiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0MC4wLDMxLjApIj48ZWxsaXBzZSBjeD0iMCIgY3k9IjQiIHJ4PSIxMSIgcnk9IjEzIiBmaWxsPSIjQjg2QjJFIiBzdHJva2U9IiM2YjNhMTQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0tMTQgLTUgUTAgLTE5IDE0IC01IFEwIC0xIC0xNCAtNSBaIiBmaWxsPSIjN2E1MjMwIiBzdHJva2U9IiM0YTJmMTciIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iLTEzIiB4Mj0iMyIgeTI9Ii0xOSIgc3Ryb2tlPSIjNGEyZjE3IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9Ii00IiBjeT0iMiIgcng9IjIuNSIgcnk9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOC4wLDI4LjApIj48bGluZSB4MT0iMCIgeTE9Ii0yMCIgeDI9IjAiIHkyPSItMTQiIHN0cm9rZT0iIzJmNWY4MCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTIxIiByPSIzIiBmaWxsPSIjRTg4MzRBIi8+PHJlY3QgeD0iLTE2IiB5PSItMTQiIHdpZHRoPSIzMiIgaGVpZ2h0PSIyOCIgcng9IjciIGZpbGw9IiM1QkEzRDAiIHN0cm9rZT0iIzJmNWY4MCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSItNiIgY3k9Ii0zIiByPSI0LjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI2IiBjeT0iLTMiIHI9IjQuMiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9Ii02IiBjeT0iLTMiIHI9IjIiIGZpbGw9IiMxZDJiMzYiLz48Y2lyY2xlIGN4PSI2IiBjeT0iLTMiIHI9IjIiIGZpbGw9IiMxZDJiMzYiLz48cmVjdCB4PSItNyIgeT0iNiIgd2lkdGg9IjE0IiBoZWlnaHQ9IjMiIHJ4PSIxLjUiIGZpbGw9IiMxZDJiMzYiLz48L2c+PC9zdmc+",
+     "imagemGrande": true,
+     "alt": "Grelha com o robô na casa verde, uma maçã, uma estrela e uma castanha.",
+     "certa": "⭐",
+     "erradas": [
+      "🍎",
+      "🌰"
+     ],
+     "dica": "Começa na casa verde e anda uma casa por cada seta.",
+     "explicacao": "⬇️ ⬇️ ➡️ = ⭐"
+    },
+    {
+     "pergunta": "Segue o código: ⬅️ ⬅️ ⬆️  Onde chega o robô?",
+     "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC00IDE3NiAxNzYiIHdpZHRoPSIxNzYiIGhlaWdodD0iMTc2Ij48cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIxNzIiIGhlaWdodD0iMTcyIiByeD0iOCIgZmlsbD0iI0ZGRjhGMCIgc3Ryb2tlPSIjOGE3YTY2IiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIxMTUiIHk9IjExNSIgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iNiIgZmlsbD0iI2RmZjFkOCIvPjxsaW5lIHgxPSI1NiIgeTE9IjAiIHgyPSI1NiIgeTI9IjE2OCIgc3Ryb2tlPSIjZDljYmI4IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTEyIiB5MT0iMCIgeDI9IjExMiIgeTI9IjE2OCIgc3Ryb2tlPSIjZDljYmI4IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMCIgeTE9IjU2IiB4Mj0iMTY4IiB5Mj0iNTYiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjAiIHkxPSIxMTIiIHgyPSIxNjgiIHkyPSIxMTIiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjguMCw4Ni4wKSI+PHBhdGggZD0iTTAgLTggQy0xMiAtMTYgLTIyIC00IC0xOCA4IEMtMTUgMTggLTYgMjAgMCAxNiBDNiAyMCAxNSAxOCAxOCA4IEMyMiAtNCAxMiAtMTYgMCAtOCBaIiBmaWxsPSIjZTA0MzNhIiBzdHJva2U9IiM5YjJhMjMiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iLTgiIHgyPSIyIiB5Mj0iLTE3IiBzdHJva2U9IiM1YTNhMWMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMyAtMTQgUTEyIC0yMCAxNSAtMTIgUTggLTkgMyAtMTQgWiIgZmlsbD0iIzZCQkY1OSIgc3Ryb2tlPSIjM2Y3ZDMzIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxlbGxpcHNlIGN4PSItOCIgY3k9IjAiIHJ4PSIzIiByeT0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0MC4wLDI5LjApIj48cGF0aCBkPSJNMCAtMTkgTDUuNiAtNi41IEwxOSAtNS45IEw4LjYgMi42IEwxMS44IDE2IEwwIDguNiBMLTExLjggMTYgTC04LjYgMi42IEwtMTkgLTUuOSBMLTUuNiAtNi41IFoiIGZpbGw9IiNGRkM4NTciIHN0cm9rZT0iI2MxOGExMiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODQuMCwzMS4wKSI+PGVsbGlwc2UgY3g9IjAiIGN5PSI0IiByeD0iMTEiIHJ5PSIxMyIgZmlsbD0iI0I4NkIyRSIgc3Ryb2tlPSIjNmIzYTE0IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNLTE0IC01IFEwIC0xOSAxNCAtNSBRMCAtMSAtMTQgLTUgWiIgZmlsbD0iIzdhNTIzMCIgc3Ryb2tlPSIjNGEyZjE3IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMCIgeTE9Ii0xMyIgeDI9IjMiIHkyPSItMTkiIHN0cm9rZT0iIzRhMmYxNyIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxlbGxpcHNlIGN4PSItNCIgY3k9IjIiIHJ4PSIyLjUiIHJ5PSI1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMzUiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQwLjAsMTQwLjApIj48bGluZSB4MT0iMCIgeTE9Ii0yMCIgeDI9IjAiIHkyPSItMTQiIHN0cm9rZT0iIzJmNWY4MCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTIxIiByPSIzIiBmaWxsPSIjRTg4MzRBIi8+PHJlY3QgeD0iLTE2IiB5PSItMTQiIHdpZHRoPSIzMiIgaGVpZ2h0PSIyOCIgcng9IjciIGZpbGw9IiM1QkEzRDAiIHN0cm9rZT0iIzJmNWY4MCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSItNiIgY3k9Ii0zIiByPSI0LjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI2IiBjeT0iLTMiIHI9IjQuMiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9Ii02IiBjeT0iLTMiIHI9IjIiIGZpbGw9IiMxZDJiMzYiLz48Y2lyY2xlIGN4PSI2IiBjeT0iLTMiIHI9IjIiIGZpbGw9IiMxZDJiMzYiLz48cmVjdCB4PSItNyIgeT0iNiIgd2lkdGg9IjE0IiBoZWlnaHQ9IjMiIHJ4PSIxLjUiIGZpbGw9IiMxZDJiMzYiLz48L2c+PC9zdmc+",
+     "imagemGrande": true,
+     "alt": "Grelha com o robô na casa verde, uma maçã, uma estrela e uma castanha.",
+     "certa": "🍎",
+     "erradas": [
+      "⭐",
+      "🌰"
+     ],
+     "dica": "Começa na casa verde e anda uma casa por cada seta.",
+     "explicacao": "⬅️ ⬅️ ⬆️ = 🍎"
+    },
+    {
+     "pergunta": "Que código leva o robô até à ⭐?",
+     "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC00IDE3NiAxNzYiIHdpZHRoPSIxNzYiIGhlaWdodD0iMTc2Ij48cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIxNzIiIGhlaWdodD0iMTcyIiByeD0iOCIgZmlsbD0iI0ZGRjhGMCIgc3Ryb2tlPSIjOGE3YTY2IiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHJ4PSI2IiBmaWxsPSIjZGZmMWQ4Ii8+PGxpbmUgeDE9IjU2IiB5MT0iMCIgeDI9IjU2IiB5Mj0iMTY4IiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIxMTIiIHkxPSIwIiB4Mj0iMTEyIiB5Mj0iMTY4IiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iNTYiIHgyPSIxNjgiIHkyPSI1NiIgc3Ryb2tlPSIjZDljYmI4IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMCIgeTE9IjExMiIgeDI9IjE2OCIgeTI9IjExMiIgc3Ryb2tlPSIjZDljYmI4IiBzdHJva2Utd2lkdGg9IjIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NC4wLDE0MS4wKSI+PHBhdGggZD0iTTAgLTE5IEw1LjYgLTYuNSBMMTkgLTUuOSBMOC42IDIuNiBMMTEuOCAxNiBMMCA4LjYgTC0xMS44IDE2IEwtOC42IDIuNiBMLTE5IC01LjkgTC01LjYgLTYuNSBaIiBmaWxsPSIjRkZDODU3IiBzdHJva2U9IiNjMThhMTIiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0MC4wLDg2LjApIj48cGF0aCBkPSJNMCAtOCBDLTEyIC0xNiAtMjIgLTQgLTE4IDggQy0xNSAxOCAtNiAyMCAwIDE2IEM2IDIwIDE1IDE4IDE4IDggQzIyIC00IDEyIC0xNiAwIC04IFoiIGZpbGw9IiNlMDQzM2EiIHN0cm9rZT0iIzliMmEyMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjAiIHkxPSItOCIgeDI9IjIiIHkyPSItMTciIHN0cm9rZT0iIzVhM2ExYyIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zIC0xNCBRMTIgLTIwIDE1IC0xMiBROCAtOSAzIC0xNCBaIiBmaWxsPSIjNkJCRjU5IiBzdHJva2U9IiMzZjdkMzMiIHN0cm9rZS13aWR0aD0iMS41Ii8+PGVsbGlwc2UgY3g9Ii04IiBjeT0iMCIgcng9IjMiIHJ5PSI1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMzUiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjguMCwxNDMuMCkiPjxlbGxpcHNlIGN4PSIwIiBjeT0iNCIgcng9IjExIiByeT0iMTMiIGZpbGw9IiNCODZCMkUiIHN0cm9rZT0iIzZiM2ExNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTS0xNCAtNSBRMCAtMTkgMTQgLTUgUTAgLTEgLTE0IC01IFoiIGZpbGw9IiM3YTUyMzAiIHN0cm9rZT0iIzRhMmYxNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjAiIHkxPSItMTMiIHgyPSIzIiB5Mj0iLTE5IiBzdHJva2U9IiM0YTJmMTciIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZWxsaXBzZSBjeD0iLTQiIGN5PSIyIiByeD0iMi41IiByeT0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4LjAsMjguMCkiPjxsaW5lIHgxPSIwIiB5MT0iLTIwIiB4Mj0iMCIgeTI9Ii0xNCIgc3Ryb2tlPSIjMmY1ZjgwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgY3g9IjAiIGN5PSItMjEiIHI9IjMiIGZpbGw9IiNFODgzNEEiLz48cmVjdCB4PSItMTYiIHk9Ii0xNCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iIzVCQTNEMCIgc3Ryb2tlPSIjMmY1ZjgwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgY3g9Ii02IiBjeT0iLTMiIHI9IjQuMiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjYiIGN5PSItMyIgcj0iNC4yIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iLTYiIGN5PSItMyIgcj0iMiIgZmlsbD0iIzFkMmIzNiIvPjxjaXJjbGUgY3g9IjYiIGN5PSItMyIgcj0iMiIgZmlsbD0iIzFkMmIzNiIvPjxyZWN0IHg9Ii03IiB5PSI2IiB3aWR0aD0iMTQiIGhlaWdodD0iMyIgcng9IjEuNSIgZmlsbD0iIzFkMmIzNiIvPjwvZz48L3N2Zz4=",
+     "imagemGrande": true,
+     "alt": "Grelha com o robô na casa verde, uma maçã, uma estrela e uma castanha.",
+     "certa": "➡️ ⬇️ ⬇️",
+     "erradas": [
+      "⬇️ ⬇️",
+      "➡️ ➡️ ⬇️"
+     ],
+     "dica": "Experimenta com o dedo: uma casa por cada seta.",
+     "explicacao": "➡️ ⬇️ ⬇️ = ⭐"
+    },
+    {
+     "pergunta": "Que código leva o robô até à 🍎?",
+     "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC00IDE3NiAxNzYiIHdpZHRoPSIxNzYiIGhlaWdodD0iMTc2Ij48cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIxNzIiIGhlaWdodD0iMTcyIiByeD0iOCIgZmlsbD0iI0ZGRjhGMCIgc3Ryb2tlPSIjOGE3YTY2IiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIzIiB5PSI1OSIgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iNiIgZmlsbD0iI2RmZjFkOCIvPjxsaW5lIHgxPSI1NiIgeTE9IjAiIHgyPSI1NiIgeTI9IjE2OCIgc3Ryb2tlPSIjZDljYmI4IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTEyIiB5MT0iMCIgeDI9IjExMiIgeTI9IjE2OCIgc3Ryb2tlPSIjZDljYmI4IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMCIgeTE9IjU2IiB4Mj0iMTY4IiB5Mj0iNTYiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjAiIHkxPSIxMTIiIHgyPSIxNjgiIHkyPSIxMTIiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQwLjAsMzAuMCkiPjxwYXRoIGQ9Ik0wIC04IEMtMTIgLTE2IC0yMiAtNCAtMTggOCBDLTE1IDE4IC02IDIwIDAgMTYgQzYgMjAgMTUgMTggMTggOCBDMjIgLTQgMTIgLTE2IDAgLTggWiIgZmlsbD0iI2UwNDMzYSIgc3Ryb2tlPSIjOWIyYTIzIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMCIgeTE9Ii04IiB4Mj0iMiIgeTI9Ii0xNyIgc3Ryb2tlPSIjNWEzYTFjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTMgLTE0IFExMiAtMjAgMTUgLTEyIFE4IC05IDMgLTE0IFoiIGZpbGw9IiM2QkJGNTkiIHN0cm9rZT0iIzNmN2QzMyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48ZWxsaXBzZSBjeD0iLTgiIGN5PSIwIiByeD0iMyIgcnk9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDAuMCwxNDEuMCkiPjxwYXRoIGQ9Ik0wIC0xOSBMNS42IC02LjUgTDE5IC01LjkgTDguNiAyLjYgTDExLjggMTYgTDAgOC42IEwtMTEuOCAxNiBMLTguNiAyLjYgTC0xOSAtNS45IEwtNS42IC02LjUgWiIgZmlsbD0iI0ZGQzg1NyIgc3Ryb2tlPSIjYzE4YTEyIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NC4wLDg3LjApIj48ZWxsaXBzZSBjeD0iMCIgY3k9IjQiIHJ4PSIxMSIgcnk9IjEzIiBmaWxsPSIjQjg2QjJFIiBzdHJva2U9IiM2YjNhMTQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0tMTQgLTUgUTAgLTE5IDE0IC01IFEwIC0xIC0xNCAtNSBaIiBmaWxsPSIjN2E1MjMwIiBzdHJva2U9IiM0YTJmMTciIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iLTEzIiB4Mj0iMyIgeTI9Ii0xOSIgc3Ryb2tlPSIjNGEyZjE3IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9Ii00IiBjeT0iMiIgcng9IjIuNSIgcnk9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOC4wLDg0LjApIj48bGluZSB4MT0iMCIgeTE9Ii0yMCIgeDI9IjAiIHkyPSItMTQiIHN0cm9rZT0iIzJmNWY4MCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTIxIiByPSIzIiBmaWxsPSIjRTg4MzRBIi8+PHJlY3QgeD0iLTE2IiB5PSItMTQiIHdpZHRoPSIzMiIgaGVpZ2h0PSIyOCIgcng9IjciIGZpbGw9IiM1QkEzRDAiIHN0cm9rZT0iIzJmNWY4MCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSItNiIgY3k9Ii0zIiByPSI0LjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI2IiBjeT0iLTMiIHI9IjQuMiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9Ii02IiBjeT0iLTMiIHI9IjIiIGZpbGw9IiMxZDJiMzYiLz48Y2lyY2xlIGN4PSI2IiBjeT0iLTMiIHI9IjIiIGZpbGw9IiMxZDJiMzYiLz48cmVjdCB4PSItNyIgeT0iNiIgd2lkdGg9IjE0IiBoZWlnaHQ9IjMiIHJ4PSIxLjUiIGZpbGw9IiMxZDJiMzYiLz48L2c+PC9zdmc+",
+     "imagemGrande": true,
+     "alt": "Grelha com o robô na casa verde, uma maçã, uma estrela e uma castanha.",
+     "certa": "⬆️ ➡️ ➡️",
+     "erradas": [
+      "⬇️ ➡️ ➡️",
+      "➡️ ➡️"
+     ],
+     "dica": "Experimenta com o dedo: uma casa por cada seta.",
+     "explicacao": "⬆️ ➡️ ➡️ = 🍎"
+    },
+    {
+     "pergunta": "🍎 🍐 🍎 🍐 🍎 ___",
+     "certa": "🍐",
+     "erradas": [
+      "🍎",
+      "⭐"
+     ],
+     "explicacao": "🍎 🍐 · 🍎 🍐 · 🍎 🍐"
+    },
+    {
+     "pergunta": "🦆 🦆 🌙 🦆 🦆 🌙 🦆 🦆 ___",
+     "certa": "🌙",
+     "erradas": [
+      "🦆",
+      "⭐"
+     ],
+     "explicacao": "🦆 🦆 🌙 · 🦆 🦆 🌙 · 🦆 🦆 🌙"
+    },
+    {
+     "pergunta": "O robô escreveu «pota». Qual é a palavra certa?",
+     "emoji": "🦆",
+     "certa": "pato",
+     "erradas": [
+      "pota",
+      "tapo"
+     ],
+     "explicacao": "pa · to — pato"
+    }
+   ]
+  },
+  {
+   "fase": "escrita",
+   "tipo": "copiar",
+   "titulo": "Da mão para o teclado",
+   "icone": "⌨️",
+   "chave": "O",
+   "instrucao": "Escreve a palavra letra a letra. A tecla seguinte brilha no teclado.",
+   "itens": [
+    {
+     "palavra": "pato",
+     "emoji": "🦆"
+    },
+    {
+     "palavra": "lua",
+     "emoji": "🌙"
+    },
+    {
+     "palavra": "dado",
+     "emoji": "🎲"
+    },
+    {
+     "palavra": "tulipa",
+     "emoji": "🌷"
+    },
+    {
+     "palavra": "piloto",
+     "emoji": "✈️"
+    }
+   ]
+  },
+  {
+   "fase": "bonus",
+   "tipo": "apanhar",
+   "titulo": "Bónus: apanha as vogais",
+   "instrucao": "Leva o cesto com o rato ou com as setas e apanha só as vogais.",
+   "itens": [
+    {
+     "certas": [
+      "a",
+      "e",
+      "i",
+      "o",
+      "u",
+      "[[a]]",
+      "[[o]]"
+     ],
+     "erradas": [
+      "p",
+      "t",
+      "l",
+      "d",
+      "[[p]]",
+      "[[t]]"
+     ],
+     "meta": 8
+    }
+   ]
+  },
+  {
+   "fase": "bonus",
+   "tipo": "classificar",
+   "titulo": "Bónus: arruma os sólidos",
+   "baralhar": true,
+   "caixas": [
+    "⚽ esfera",
+    "🥫 cilindro"
+   ],
+   "instrucao": "Arrasta cada objeto para a caixa da sua forma.",
+   "itens": [
+    [
+     "🏀",
+     "⚽ esfera"
+    ],
+    [
+     "🍊",
+     "⚽ esfera"
+    ],
+    [
+     "🌍",
+     "⚽ esfera"
+    ],
+    [
+     "🔋",
+     "🥫 cilindro"
+    ],
+    [
+     "🕯️",
+     "🥫 cilindro"
+    ],
+    [
+     "🥁",
+     "🥫 cilindro"
+    ]
+   ]
+  },
+  {
+   "fase": "bonus",
+   "tipo": "pares",
+   "visual": "memoria",
+   "titulo": "Bónus: memória das palavras",
+   "instrucao": "Vira duas cartas e encontra o desenho e a palavra.",
+   "itens": [
+    [
+     "🦆",
+     "[[pato]]"
+    ],
+    [
+     "🌙",
+     "[[lua]]"
+    ],
+    [
+     "🎲",
+     "[[dado]]"
+    ],
+    [
+     "🔍",
+     "[[lupa]]"
+    ],
+    [
+     "🦁",
+     "[[leão]]"
+    ],
+    [
+     "🌷",
+     "[[tulipa]]"
+    ]
+   ]
+  }
+ ]
+}
