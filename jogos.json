@@ -1547,5 +1547,24 @@
     "modalidade": [
       "curricular"
     ]
+  },
+  {
+    "id": "2026-12-11-3ano-escape-cofre-ticlas",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "Escape Room: O Cofre do Ticl@s",
+    "descricao": "Revisões do 1.º período em escape room com 10 minijogos ao estilo Wordwall (letras baralhadas, balões, comboio, toupeiras, escrever a resposta, avião, verdadeiro ou falso, agrupar, quiz dos robôs e diário): Português, Matemática, Estudo do Meio, Cidadania, pensamento computacional e escrita. Chaves com letras, cadeado final e 3 desafios bónus.",
+    "disciplina": "Português, Matemática, Estudo do Meio, Cidadania e TIC",
+    "data": "2026-12-11",
+    "semana": "7–11 dez. 2026",
+    "url": "jogos/2026-12-07/2026-12-11_3ano_EscapeRoom_CofreDoTiclas_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "O Ticl@s esqueceu-se do código do cofre! Resolve os 10 minijogos e descobre a palavra secreta.",
+    "focoTic": [
+      "Teclado: escrever palavras e frases",
+      "Rato: clicar e arrastar",
+      "Pensamento computacional"
+    ]
   }
 ]

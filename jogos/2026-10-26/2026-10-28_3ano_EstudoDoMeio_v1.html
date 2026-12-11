@@ -881,6 +881,22 @@ body.contraste .cad-linha,body.contraste .cad-linha.feita .cad-txt,body.contrast
   .proxima-ticlas{width:58px}
   .proxima{padding:8px 10px;gap:8px}
 }
+
+/* escape rooms (V3.13): as atividades abrem numa pasta de caso, com as cores do mapa de casos.
+   O tema da época fica só na mascote e em duas decorações paradas. */
+body.escape-room:not(.contraste){--t-1:#7a5a30;--t-1d:#3b2a1d;--t-1l:#e6d3aa;--t-2:#b5432f;--t-2d:#7e2b1d;--t-fundo:#fbf4e4;--t-fundo2:#efe2c4}
+body.escape-room .decor span{animation:none;opacity:.16;font-size:2rem}
+body.escape-room #app:has(> .caso-aba){position:relative;margin-top:26px;background:#ecd9b0;border:0;border-radius:4px 20px 20px 20px;box-shadow:0 3px 0 #cfb684,0 12px 26px rgba(59,42,29,.16);padding:14px 16px 16px}
+body.escape-room .caso-aba{position:absolute;left:0;top:-25px;height:26px;padding:0 18px;background:#ecd9b0;border-radius:10px 10px 0 0;font-size:.6rem;font-weight:800;letter-spacing:.14em;color:#7b6440;line-height:27px}
+body.escape-room #app:has(> .caso-aba) .etiqueta > span:first-child{visibility:hidden}
+body.escape-room #app:has(> .caso-aba) .fase{background:transparent;color:#b5432f;border:2px solid currentColor;border-radius:5px;transform:rotate(-4deg);letter-spacing:.12em;font-size:.6rem;padding:1px 8px}
+body.escape-room #app:has(> .caso-aba) .progresso i{background:#d9c398;height:8px}
+body.escape-room #app:has(> .caso-aba) .progresso i.feito{background:#2f7a45}
+body.escape-room #app:has(> .caso-aba) .progresso i.atual{background:#b5432f}
+body.escape-room #app:has(> .caso-aba) .palco{background:#fffcf4;border-radius:6px;padding:16px;box-shadow:0 1px 0 #d8c39a,0 4px 12px rgba(59,42,29,.08)}
+body.escape-room #app:has(> .caso-aba) .mascote .balao{background:#f6ecd6;color:#3b2a1d}
+body.escape-room #app:has(> .caso-aba) .pergunta{background:#fbf4e4;border-color:#e0c995}
+body.escape-room #app:has(> .caso-aba) .nav .btn.leve{background:#fffcf4}
 /* ==========================================================
    Investigadores Digitais · Jogo-base V3 · letra manuscrita e tipo «copiar»
    Letra: Playwrite PT (TypeTogether / Google Fonts, SIL Open Font License 1.1),
@@ -2753,10 +2769,12 @@ function aplicarAparencia() {
   b.classList.toggle('contraste', !!prefs.contraste); b.classList.toggle('legivel', !!prefs.legivel);
   b.classList.toggle('quadro', prefs.modo === 'quadro');
   b.classList.toggle('calmo', calmo());
+  const escape = !!(AULA && AULA.escape && typeof AULA.escape === 'object');
+  b.classList.toggle('escape-room', escape); // escape rooms: atividades em pastas de casos e decoração pontual
   b.className = b.className.replace(/\bano-\d\b/g, '').trim(); if (AULA && AULA.ano) b.classList.add('ano-' + AULA.ano);
   document.documentElement.lang = prefs.lingua === 'pt' ? 'pt-PT' : prefs.lingua;
   const decor = $('#decor'); decor.innerHTML = '';
-  const pos = [[4, 12], [90, 18], [8, 70], [86, 76], [48, 92], [70, 6], [24, 40], [94, 48]];
+  const pos = escape ? [[3, 10], [95, 84]] : [[4, 12], [90, 18], [8, 70], [86, 76], [48, 92], [70, 6], [24, 40], [94, 48]];
   if (!calmo()) pos.forEach(([x, y], i) => decor.append(h('span', { style: `left:${x}%;top:${y}%;animation-delay:${-i * 1.3}s` }, tema.d[i % tema.d.length])));
   atualizarBotaoSom();
 }
@@ -3016,7 +3034,11 @@ function iniciarRonda() {
   const area = h('div', { class: 'area', id: 'area' });
   const btAnterior = h('button', { class: 'btn leve', id: 'btAnterior', disabled: est.p === 0, onclick: () => { est.p--; iniciarRonda(); } }, t('anterior'));
   const btProximo = h('button', { class: 'btn azul', id: 'btProximo', disabled: !prefs.livre, onclick: () => { est.p++; guardarProgresso(); iniciarRonda(); } }, est.p === lista.length - 1 ? t('terminar') : t('proximo'));
+  const dois = n => String(n).padStart(2, '0');
+  const aba = modoEscape() ? h('div', { class: 'caso-aba', 'aria-hidden': 'true' },
+    est.seq === 'bonus' ? `BÓNUS ${est.p + 1} / ${lista.length}` : `CASO ${dois(est.p + 1)} / ${dois(lista.length)}`) : null;
   $('#app').replaceChildren(
+    ...(aba ? [aba] : []),
     progresso,
     h('div', { class: 'etiqueta' },
       h('span', null, t(est.seq === 'bonus' ? 'rondaBonus' : 'ronda', { a: est.p + 1, b: lista.length })),
