@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para professores · Investigadores Digitais com o Ticl@s</title>
+<meta name="description" content="Catálogo de todos os recursos TIC publicados no portal Investigadores Digitais, com filtros por ano, modalidade e domínio.">
+<meta name="theme-color" content="#fff7e9">
+<link rel="icon" href="../assets/ticlas-ola.webp" type="image/webp">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fontes/andika-latin-400-normal.woff2" crossorigin>
+<style>
+/* Fontes alojadas no próprio site (sem pedidos à Google: RGPD e funciona sem Internet externa). Licença SIL OFL em assets/fontes/. */
+@font-face{font-family:"Andika";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fontes/andika-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Andika";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fontes/andika-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Grandstander";font-style:normal;font-weight:800;font-display:swap;src:url("../assets/fontes/grandstander-latin-800-normal.woff2") format("woff2")}
+/* As mesmas cores do portal dos alunos: papel, tinta, uma cor de ação e a cor de cada ano. */
+:root{
+  --tinta:#233553;--tinta-2:#54657d;--fundo:#fff7e9;--papel:#fffefb;--linha:#e9dfd0;
+  --acao:#bb501f;--destaque:#237e79;
+  --ano0:#8f6d1f;--ano1:#208b83;--ano2:#a8589e;--ano3:#526fba;--ano4:#d16e3e;
+  --titulo:"Grandstander","Comic Sans MS","Trebuchet MS",sans-serif;
+  --texto:"Andika","Trebuchet MS","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:4px solid #ffcf3a;outline-offset:3px;border-radius:12px}
+.contentor{width:min(1220px,calc(100% - 40px));margin-inline:auto}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 0}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--tinta)}
+.marca img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#e8f5f3}
+.marca b{font-family:var(--titulo);font-weight:800;font-size:20px;line-height:1.1;display:block}
+.marca span span{font-size:14px;color:var(--tinta-2)}
+.voltar{color:var(--acao);font-weight:700;text-decoration:none}
+.voltar:hover{text-decoration:underline;text-underline-offset:4px}
+main{background:var(--papel);border-top:1px solid var(--linha);padding:40px 0 64px}
+h1{font-family:var(--titulo);font-weight:800;font-size:clamp(30px,3.4vw,42px);line-height:1.1;margin:0 0 8px}
+.intro{color:var(--tinta-2);max-width:68ch;margin:0 0 22px;line-height:1.6}
+.intro a{color:var(--acao)}
+.aviso{padding:16px 20px;background:#fff2ce;border:1px solid #e1c47c;border-radius:12px;color:#604711}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px;margin-bottom:12px;background:var(--fundo);border:1px solid var(--linha);border-radius:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--linha);background:#fff;border-radius:999px;padding:7px 15px;font-size:14px;font-weight:700;cursor:pointer;color:var(--tinta-2)}
+.chip:hover{border-color:var(--tinta-2)}
+.chip[aria-pressed="true"]{background:var(--destaque);border-color:var(--destaque);color:#fff}
+.filtros select,.filtros input{border:1.5px solid var(--linha);border-radius:12px;padding:9px 12px;font-size:16px;background:#fff;min-height:46px;max-width:100%}
+.filtros input{flex:1;min-width:220px}
+.filtros select:focus-visible,.filtros input:focus-visible{outline:none;border-color:var(--tinta)}
+#limpar{min-height:46px}
+.nota{font-size:15px;color:var(--tinta-2);margin:8px 0 12px}
+.tabela-scroll{overflow-x:auto;border:1px solid var(--linha);border-radius:16px;background:#fff}
+.tabela{width:100%;border-collapse:collapse;font-size:16px;min-width:510px}
+.tabela thead{background:var(--fundo)}
+.tabela th{text-align:left;font-weight:700;color:var(--tinta-2);padding:10px 12px;border-bottom:1.5px solid var(--linha);font-size:15px}
+.tabela td{padding:12px;border-bottom:1px solid #f0ebe2;vertical-align:middle}
+.tabela tbody tr:hover{background:#fffaf0}
+.tabela .ponto{display:inline-grid;place-items:center;min-width:44px;height:34px;padding:0 10px;border-radius:999px;white-space:nowrap;background:var(--c);color:#fff;font-weight:700;font-size:15px}
+.tabela a{color:var(--acao);font-weight:700}
+.tabela .nada{color:var(--tinta-2);text-align:center;padding:24px}
+.resumo{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;color:var(--tinta-2);margin-top:3px;max-width:62ch}
+.etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.etiqueta{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:3px 9px;border-radius:999px;background:#eef4f2;color:#1f6b66}
+.etiqueta.dominio{background:#f6efe2;color:#6b4a1c}
+[data-ano="0"]{--c:var(--ano0)}[data-ano="1"]{--c:var(--ano1)}[data-ano="2"]{--c:var(--ano2)}[data-ano="3"]{--c:var(--ano3)}[data-ano="4"]{--c:var(--ano4)}
+footer{padding:22px 0 30px;font-size:15px;color:var(--tinta-2)}
+footer .contentor{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media (max-width:640px){
+  .contentor{width:calc(100% - 28px)}
+  .filtros{padding:12px}
+  .filtros select,.filtros input{width:100%;flex:1 1 100%}
+  .tabela{min-width:0}
+  .tabela .col-semana,.tabela .col-disc{display:none}
+}
+</style>
+</head>
+<body>
+<header class="contentor topo">
+  <a class="marca" href="../"><img src="../assets/ticlas-ola.webp" alt=""><span><b>Investigadores Digitais</b><span>com o Ticl@s</span></span></a>
+  <a class="voltar" href="../">← Voltar ao portal dos alunos</a>
+</header>
+
+<main>
+  <div class="contentor">
+    <h1>Para professores</h1>
+    <p class="intro">Catálogo de todos os recursos publicados. Filtre pelos quatro domínios do DoTIC, por competências instrumentais ou por pensamento computacional (categorias complementares). A classificação baseia-se nas competências registadas no catálogo. Cada missão é um ficheiro HTML que funciona no browser, no painel ou no computador. Para abrir um ano diretamente no portal dos alunos, use o endereço com o ano no fim, por exemplo <a href="../#ano-2">#ano-2</a>.</p>
+    <p class="aviso" id="indisponivel" hidden>O catálogo não está disponível de momento.</p>
+    <div id="catalogo">
+      <div class="filtros">
+        <div class="chips" id="chips" role="group" aria-label="Filtrar por disciplina"></div>
+        <label class="so-leitor" for="f-tipo">Tipo</label>
+        <select id="f-tipo"><option value="todos">Todos os recursos</option><option value="atividade">Atividades</option><option value="apresentacao">Apresentações</option></select>
+        <label class="so-leitor" for="f-ano">Ano</label>
+        <select id="f-ano"><option value="">Todos os anos</option><option value="0">Pré-escolar</option><option value="1">1.º ano</option><option value="2">2.º ano</option><option value="3">3.º ano</option><option value="4">4.º ano</option></select>
+        <label class="so-leitor" for="f-modalidade">Modalidade</label>
+        <select id="f-modalidade"><option value="">Todas as modalidades</option><option value="curricular">TIC Curricular</option><option value="aec">TIC AEC</option></select>
+        <label class="so-leitor" for="f-dominio">Domínio curricular TIC</label>
+        <select id="f-dominio"><option value="">Todos os domínios TIC</option><option>Cidadania Digital</option><option>Investigar e Pesquisar</option><option>Comunicar e Colaborar</option><option>Criar e Inovar</option><option value="pc">Pensamento Computacional</option><option value="transversal">Competências instrumentais / articulação</option><option value="pendente">Por classificar</option></select>
+        <label class="so-leitor" for="f-foco">Competência TIC</label>
+        <select id="f-foco" hidden><option value="">Todas as competências TIC</option></select>
+        <label class="so-leitor" for="f-texto">Procurar</label>
+        <input id="f-texto" type="search" placeholder="Procurar por turma, título ou conteúdo" autocomplete="off">
+        <button type="button" class="chip" id="limpar">Limpar filtros</button>
+      </div>
+      <p class="nota" id="contagem" role="status"></p>
+      <div class="tabela-scroll"><table class="tabela">
+        <thead><tr><th>Turma</th><th>Missão</th><th class="col-disc">Disciplina</th><th class="col-semana">Semana</th><th><span class="so-leitor">Abrir</span></th></tr></thead>
+        <tbody id="linhas"></tbody>
+      </table></div>
+      <p class="nota" id="estado"></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="contentor"><span id="portal-footer">Investigadores Digitais, TIC no 1.º ciclo</span><span id="portal-signature">Coordenadora TIC C. Sofia O.</span></div>
+</footer>
+
+<script>
+'use strict';
+const ANOS={0:'Pré-escolar',1:'1.º ano',2:'2.º ano',3:'3.º ano',4:'4.º ano'};
+const DOMINIOS=['Cidadania Digital','Investigar e Pesquisar','Comunicar e Colaborar','Criar e Inovar'];
+const RAIZ=new URL('../',location.href);
+const $=s=>document.querySelector(s);
+let dados=[],disc='';
+
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function norm(s){return String(s||'').toLocaleLowerCase('pt-PT').normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function modalidadesDe(d){const m=Array.isArray(d.modalidade)?d.modalidade:d.modalidade?[d.modalidade]:[];const valid=m.map(norm).filter(x=>x==='curricular'||x==='aec');if(valid.length)return [...new Set(valid)];return /portugues|matematica|estudo do meio/.test(norm(d.disciplina))?['curricular']:['aec']}
+function ePermanente(d){return d.permanente===true}
+function eApresentacao(d){return /apresenta|aula/i.test(String(d.categoria||d.tipo||''))}
+function turmaBonita(t){const m=String(t).match(/^(\d)\s*\.?º?\s*([A-Z])$/i);return m?m[1]+'.º '+m[2].toUpperCase():t}
+function focosDe(d){const f=d.focoTic;return (Array.isArray(f)?f:f?[f]:[]).map(x=>String(x).trim()).filter(Boolean)}
+function segunda(d){const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-(x.getDay()+6)%7);return x.toISOString().slice(0,10)}
+function diaMadeira(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Madeira',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-')}
+function ligacao(u){try{return new URL(u,RAIZ).href}catch(e){return '#'}}
+
+function dominiosDe(d){
+ const explicitos=Array.isArray(d.dominiosTic)?d.dominiosTic:d.dominiosTic?[d.dominiosTic]:null;
+ if(explicitos)return explicitos.filter(x=>DOMINIOS.includes(x));
+ const f=norm(focosDe(d).join(' ')),t=norm(d.titulo),disciplina=norm(d.disciplina);
+ const resultado=[];
+ if(/cidadania digital/.test(disciplina)||/seguranca digital|regras da sala tic/.test(f)||/sala tic com o ticl@s/.test(t))resultado.push(DOMINIOS[0]);
+ if(/pesquisa/.test(f)&&!/video-apresentacao/.test(t))resultado.push(DOMINIOS[1]);
+ if(/correio eletronico|comunicacao digital|colaboracao digital/.test(f))resultado.push(DOMINIOS[2]);
+ if(/construcao 3d|projetos digitais/.test(f))resultado.push(DOMINIOS[3]);
+ return resultado;
+}
+function pcDe(d){return /pensamento computacional|programacao|algoritmos e repeticoes/.test(norm([d.disciplina,...focosDe(d)].join(' ')))}
+function transversalDe(d){return /rato|teclado|computador|perifericos/.test(norm(focosDe(d).join(' ')))||/portugues|matematica|estudo do meio|educacao financeira/.test(norm(d.disciplina))}
+function categoriaDominio(d,k){const ds=dominiosDe(d);return !k||ds.includes(k)||(k==='pc'&&pcDe(d))||(k==='transversal'&&transversalDe(d))||(k==='pendente'&&!ds.length&&!pcDe(d)&&!transversalDe(d))}
+
+function disciplinas(){const s=new Set();dados.forEach(d=>String(d.disciplina||'').split(/\s+e\s+|,\s*/).forEach(x=>x.trim()&&s.add(x.trim())));return [...s].sort((a,b)=>a.localeCompare(b,'pt'))}
+function chips(){const box=$('#chips');box.replaceChildren();['',...disciplinas()].forEach(nome=>{const b=el('button','chip',nome||'Todas');b.type='button';b.setAttribute('aria-pressed',String(nome===disc));b.onclick=()=>{disc=nome;chips();tabela()};box.append(b)})}
+function focos(){
+  const s=new Set();dados.forEach(d=>focosDe(d).forEach(x=>s.add(x)));
+  const sel=$('#f-foco');[...s].sort((a,b)=>a.localeCompare(b,'pt')).forEach(x=>{const o=el('option','',x);o.value=x;sel.append(o)});
+  sel.hidden=!s.size;
+}
+function tabela(){
+  const fav=$('#f-ano').value,fa=Number(fav),ft=$('#f-tipo').value,fm=$('#f-modalidade').value,fd=$('#f-dominio').value,ff=$('#f-foco').value,q=norm($('#f-texto').value.trim()),tb=$('#linhas');tb.replaceChildren();
+  const r=dados.filter(d=>(fav===''||Number(d.ano)===fa)&&(ft==='todos'||eApresentacao(d)===(ft==='apresentacao'))&&(!disc||String(d.disciplina).includes(disc))&&(!fm||modalidadesDe(d).includes(fm))&&categoriaDominio(d,fd)&&(!ff||focosDe(d).includes(ff))&&(!q||norm([d.titulo,d.descricao,d.resumo,d.disciplina,d.turma,turmaBonita(d.turma),d.semana,...focosDe(d),...dominiosDe(d)].join(' ')).includes(q)))
+    .sort((a,b)=>segunda(b.data).localeCompare(segunda(a.data))||a.ano-b.ano||String(a.turma).localeCompare(String(b.turma)));
+  $('#contagem').textContent=r.length+' de '+dados.length+' recursos';
+  if(!r.length){const tr=el('tr'),td=el('td','nada','Nenhuma missão com estes filtros.');td.colSpan=5;tr.append(td);tb.append(tr);return}
+  r.forEach(d=>{const tr=el('tr');const t1=el('td');const p=el('span','ponto',turmaBonita(d.turma));p.dataset.ano=d.ano;t1.append(p);
+    const t2=el('td');t2.append(el('b','',d.titulo));
+    if(d.descricao)t2.append(el('span','resumo',d.descricao));
+    const dt=el('div','etiquetas');modalidadesDe(d).forEach(m=>dt.append(el('span','etiqueta',m==='curricular'?'TIC Curricular':'TIC AEC')));dominiosDe(d).forEach(x=>dt.append(el('span','etiqueta dominio',x)));if(pcDe(d))dt.append(el('span','etiqueta dominio','Pensamento Computacional'));if(transversalDe(d))dt.append(el('span','etiqueta','Competências instrumentais / articulação'));if(dt.childElementCount===modalidadesDe(d).length)dt.append(el('span','etiqueta','Por classificar'));t2.append(dt);
+    const et=el('div','etiquetas');focosDe(d).forEach(x=>et.append(el('span','etiqueta',x)));if(et.childElementCount)t2.append(et);
+    const t5=el('td');const a=el('a','','Abrir');a.href=ligacao(d.url);a.setAttribute('aria-label','Abrir '+d.titulo);t5.append(a);
+    tr.append(t1,t2,el('td','col-disc',d.disciplina||''),el('td','col-semana',ePermanente(d)?'Todo o ano letivo':d.semana||''),t5);tb.append(tr)})}
+
+['#f-tipo','#f-ano','#f-modalidade','#f-dominio','#f-foco'].forEach(s=>$(s).addEventListener('change',tabela));
+$('#f-texto').addEventListener('input',tabela);
+$('#limpar').addEventListener('click',()=>{disc='';['#f-ano','#f-foco','#f-dominio','#f-modalidade','#f-texto'].forEach(s=>$(s).value='');$('#f-tipo').value='todos';chips();tabela()});
+
+Promise.all([
+ fetch(new URL('portal-config.json',RAIZ),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),
+ fetch(new URL('jogos.json',RAIZ),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),
+ fetch(new URL('apresentacoes.json',RAIZ),{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])
+]).then(([config,jogos,apresentacoes])=>{
+ const c=config&&typeof config==='object'&&!Array.isArray(config)?config:{};
+ if(c.rodape)$('#portal-footer').textContent=c.rodape;
+ if(c.assinatura)$('#portal-signature').textContent=c.assinatura;
+ if(c.mostrarProfessores===false||c.manutencao===true){$('#catalogo').hidden=true;$('#indisponivel').hidden=false;return}
+ if(!Array.isArray(jogos)||!Array.isArray(apresentacoes))throw Error('formato');
+ const hoje=diaMadeira();
+ dados=[...jogos,...apresentacoes].filter(d=>d&&d.url&&d.data&&ANOS[d.ano]!==undefined&&!['rascunho','arquivada'].includes(d.publicacao)&&(d.publicacao!=='agendada'||(typeof d.publicarEm==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.publicarEm)&&d.publicarEm<=hoje)));
+ const v=new Set();dados=dados.filter(d=>{const k=d.id||d.url;if(v.has(k))return false;v.add(k);return true});
+ const n=dados.filter(eApresentacao).length;
+ $('#estado').textContent=(dados.length-n)+' atividades e '+n+' apresentações publicadas.';
+ chips();focos();tabela();
+}).catch(()=>{$('#estado').textContent='Não foi possível carregar o catálogo.'});
+</script>
+</body>
+</html>
