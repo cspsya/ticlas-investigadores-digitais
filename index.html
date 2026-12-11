@@ -391,6 +391,14 @@ footer .contentor{align-items:center}
 .botao-ativ b{display:block;font-size:18px;line-height:1.25}
 .botao-ativ small{display:block;color:var(--tinta-3);font-size:14px}
 .botao-ativ i{font-style:normal;color:var(--acao);font-size:22px;flex:0 0 auto}
+/* Pista visual (Pré-escolar, 1.º e 2.º ano): uma só, fácil de dizer em voz alta («a ficha do P», «a do cadeado»). */
+.pista{display:flex;align-items:center;color:var(--c,#237e79);font-family:var(--titulo);font-weight:800;line-height:1;letter-spacing:.06em;white-space:nowrap}
+.pista svg{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ficha .pista{min-height:54px;margin:0 0 10px;font-size:44px}
+.ficha .pista svg{width:54px;height:54px}
+.botao-ativ .pista{flex:0 0 64px;justify-content:center;font-size:22px;letter-spacing:.02em}
+.botao-ativ .pista svg{width:34px;height:34px}
+.botao-ativ>span:not(.pista){flex:1}
 @media (prefers-reduced-motion:reduce){.ficha,.ficha:nth-child(2n),.ficha:hover{transform:none}}
 </style>
 </head>
@@ -522,17 +530,67 @@ function cartao(d){
   corpo.append(info,ac);c.append(il,corpo);return c}
 
 /* Atividades da semana: fichas afixadas (fita-cola na cor do ano). Permanentes, apresentações e catálogo: botões simples. */
+/* Pista visual para quem ainda não lê (Pré-escolar, 1.º e 2.º ano). Pode ser escrita à mão no catálogo com o campo «pista»:
+   um texto curto («P T», «10») ou o nome de um ícone (computador, setas, escudo, coracao, cubo, formas, cadeado, folha). */
+const ICONES_PISTA={
+ computador:'<rect x="6" y="8" width="36" height="24" rx="3"/><path d="M18 40h12M24 32v8"/>',
+ setas:'<path d="M8 36h14V20h12"/><path d="M30 14l6 6-6 6"/><circle cx="8" cy="36" r="2"/>',
+ escudo:'<path d="M24 6l14 5v11c0 10-6 17-14 20-8-3-14-10-14-20V11z"/><path d="M18 24l5 5 8-9"/>',
+ coracao:'<path d="M24 40S8 30 8 18a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 12-16 22-16 22z"/>',
+ cubo:'<path d="M24 6l16 8v20l-16 8-16-8V14z"/><path d="M8 14l16 8 16-8M24 22v20"/>',
+ formas:'<path d="M6 38l10-18 10 18z"/><rect x="28" y="20" width="14" height="18" rx="1"/>',
+ cadeado:'<rect x="10" y="22" width="28" height="20" rx="3"/><path d="M16 22v-6a8 8 0 0 1 16 0v6"/><circle cx="24" cy="32" r="2.5"/>',
+ folha:'<path d="M10 38C10 18 22 8 40 8c0 18-10 30-30 30z"/><path d="M10 38L28 20"/>'
+};
+function pistaDe(d){
+ if(d.pista){const p=String(d.pista).trim();return ICONES_PISTA[norm(p)]?{icone:norm(p)}:{texto:p}}
+ const t=String(d.titulo||''),n=norm(t),disc=norm(d.disciplina),tudo=n+' '+disc;
+ const por=/portugu/.test(disc),mat=/matem/.test(disc);
+ if(/escape/.test(n))return{icone:'cadeado'};
+ if(por){
+  const letras=(t.match(/(?<![\p{L}@])\p{L}(?![\p{L}@])/gu)||[]).filter(x=>!/^[aoeàé]$/i.test(x));
+  if(letras.length)return{texto:[...new Set(letras.map(x=>x.toLocaleUpperCase('pt-PT')))].slice(0,4).join(' ')};
+  if(/ditong/.test(n))return{texto:'ai ei oi'};
+  if(/vogai/.test(n))return{texto:'a e i o u'};
+  if(/alfabet/.test(n))return{texto:'A B C'};
+  if(/acento|\btil\b/.test(n))return{texto:'á ã â'};
+ }
+ if(mat){
+  let m=n.match(/tabuada do (\d+)/);if(m)return{texto:'× '+m[1]};
+  if(/lugares|ordina/.test(n))return{texto:'1.º 2.º 3.º'};
+  if(/solido/.test(n))return{icone:'cubo'};
+  if(/poligono|figura/.test(n))return{icone:'formas'};
+  m=t.match(/\d+/);if(m)return{texto:m[0]};
+  if(/soma|subtra|calculo/.test(n))return{texto:'+ −'};
+  return{texto:'1 2 3'};
+ }
+ if(por)return{texto:'Aa'};
+ if(/programa|percurso|codigo|pensamento computacional/.test(tudo))return{icone:'setas'};
+ if(/bloco|construc/.test(tudo))return{icone:'cubo'};
+ if(/computador|teclado|\brato\b/.test(n))return{icone:'computador'};
+ if(/cidadania digital|internet|guardi|seguran/.test(tudo))return{icone:'escudo'};
+ if(/cidadania|desenvolvimento|pessoal|social/.test(disc))return{icone:'coracao'};
+ if(/meio|natureza|ciencia/.test(disc))return{icone:'folha'};
+ return{icone:'computador'};
+}
+function pista(d){
+ if(Number(d.ano)>2)return null;
+ const p=pistaDe(d),s=el('span','pista');s.setAttribute('aria-hidden','true');
+ if(p.icone)s.innerHTML='<svg viewBox="0 0 48 48">'+ICONES_PISTA[p.icone]+'</svg>';else s.textContent=p.texto;
+ return s;
+}
 function infoLinha(d,extra){return [d.disciplina,eTurmaAno(d.turma)?'':turmaBonita(d.turma),extra].filter(Boolean).join(' · ')}
 function ficha(d){
   const a=el('a','ficha');a.href=d.url;a.dataset.ano=d.ano;
   a.setAttribute('aria-label',(eApresentacao(d)?'Abrir aula ':'Começar ')+d.titulo+', turma '+turmaBonita(d.turma));
   const pe=el('div','pe');pe.append(el('em','',(eApresentacao(d)?'Abrir aula':'Começar')+' ▶'));
+  const pi=pista(d);if(pi)a.append(pi);
   a.append(el('small','',infoLinha(d)),el('b','',d.titulo),el('p','',d.resumo||d.descricao||''),pe);return a}
 function botaoAtiv(d){
   const a=el('a','botao-ativ');a.href=d.url;a.dataset.ano=d.ano;
   a.setAttribute('aria-label',(eApresentacao(d)?'Abrir aula ':'Começar ')+d.titulo+', turma '+turmaBonita(d.turma));
   const t=el('span');t.append(el('b','',d.titulo),el('small','',infoLinha(d)));
-  const i=el('i','','▶');i.setAttribute('aria-hidden','true');a.append(t,i);return a}
+  const i=el('i','','▶');i.setAttribute('aria-hidden','true');const pi=pista(d);if(pi)a.append(pi);a.append(t,i);return a}
 function semanaRecente(lista){if(!lista.length)return null;const k=lista.map(d=>segunda(d.data)).sort().pop();return{k,itens:lista.filter(d=>segunda(d.data)===k).sort((a,b)=>a.ano-b.ano||a.turma.localeCompare(b.turma))}}
 
 function mostrar(){
