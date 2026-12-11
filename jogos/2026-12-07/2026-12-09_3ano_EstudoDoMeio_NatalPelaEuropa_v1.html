@@ -5147,10 +5147,12 @@ function ecraMapaEscape() {
       feita ? h('span', { class: 'missao-estado' }, `🔑 ${r.chave !== undefined ? r.chave : '✔'} · ${est.pontos[ri] ?? 0}/${est.maximos[ri] ?? 0} ⭐`)
         : fechada ? h('span', { class: 'missao-estado' }, t('escFechada')) : h('span', { class: 'missao-estado' }, atual ? t('sugestao') : t('escPorAbrir')));
   };
-  const final = h('button', { class: 'missao sala cadeado-final' + (est.escapou ? ' feita' : todas ? ' sugerida' : ' fechada'), disabled: (!todas && !prefs.livre) || null, onclick: ecraCadeado },
-    h('span', { class: 'missao-icone', 'aria-hidden': 'true' }, est.escapou ? '🏆' : todas ? '🔐' : '🔒'),
+  // «codigoDireto»: o cadeado final abre-se a qualquer momento com a palavra secreta (para quem já a descobriu noutra aula)
+  const direto = E.codigoDireto === true && !todas && !est.escapou;
+  const final = h('button', { class: 'missao sala cadeado-final' + (est.escapou ? ' feita' : todas ? ' sugerida' : direto ? '' : ' fechada'), disabled: (!todas && !direto && !prefs.livre) || null, onclick: ecraCadeado },
+    h('span', { class: 'missao-icone', 'aria-hidden': 'true' }, est.escapou ? '🏆' : todas || direto ? '🔐' : '🔒'),
     h('strong', null, t('escCadeado')),
-    h('small', null, est.escapou ? t('escLivre') : t('escCadeadoSub')));
+    h('small', null, est.escapou ? t('escLivre') : direto ? 'Já sabes a palavra secreta? Escreve-a aqui.' : t('escCadeadoSub')));
   $('#app').replaceChildren(h('div', { class: 'escape' },
     h('div', { class: 'mapa-topo' }, mascote(est.escapou ? 'trofeu' : 'aponta'),
       h('div', null, h('h2', { class: 'titulo-ronda' }, E.titulo || AULA.titulo), E.historia ? h('p', { class: 'instrucao' }, textoRico(E.historia)) : null)),
@@ -5159,10 +5161,10 @@ function ecraMapaEscape() {
       h('span', null, h('strong', null, t('consulta')), h('small', null, t('consultaSub')))) : null,
     barraChaves(principais),
     h('div', { class: 'mapa' }, principais.map((ri, k) => sala(ri, k)), final),
-    bonus.length ? h('div', { class: 'grupo-titulo' }, todas ? nomeFase('bonus') : t('bonusFechado')) : null,
+    bonus.length ? h('div', { class: 'grupo-titulo' }, todas || est.escapou ? nomeFase('bonus') : t('bonusFechado')) : null,
     bonus.length ? h('div', { class: 'mapa' }, bonus.map((ri, k) => h('button', {
-      class: 'missao' + (est.feitas[ri] ? ' feita' : ''), disabled: !todas || null, onclick: () => { est.seq = 'bonus'; est.p = k; iniciarRonda(); }
-    }, h('span', { class: 'missao-num' }, '★'), h('span', { class: 'missao-icone', 'aria-hidden': 'true' }, todas ? iconeRonda(AULA.rondas[ri]) : '🔒'),
+      class: 'missao' + (est.feitas[ri] ? ' feita' : ''), disabled: !(todas || est.escapou) || null, onclick: () => { est.seq = 'bonus'; est.p = k; iniciarRonda(); }
+    }, h('span', { class: 'missao-num' }, '★'), h('span', { class: 'missao-icone', 'aria-hidden': 'true' }, todas || est.escapou ? iconeRonda(AULA.rondas[ri]) : '🔒'),
       h('strong', null, AULA.rondas[ri].titulo || nomeFase('bonus')), h('small', null, nomeFase('bonus'))))) : null,
     h('div', { class: 'nav' },
       h('button', { class: 'btn leve', onclick: ecraInicio }, t('inicio')),
