@@ -307,10 +307,12 @@ function aplicarAparencia() {
   b.classList.toggle('contraste', !!prefs.contraste); b.classList.toggle('legivel', !!prefs.legivel);
   b.classList.toggle('quadro', prefs.modo === 'quadro');
   b.classList.toggle('calmo', calmo());
+  const escape = !!(AULA && AULA.escape && typeof AULA.escape === 'object');
+  b.classList.toggle('escape-room', escape); // escape rooms: atividades em pastas de casos e decoração pontual
   b.className = b.className.replace(/\bano-\d\b/g, '').trim(); if (AULA && AULA.ano) b.classList.add('ano-' + AULA.ano);
   document.documentElement.lang = prefs.lingua === 'pt' ? 'pt-PT' : prefs.lingua;
   const decor = $('#decor'); decor.innerHTML = '';
-  const pos = [[4, 12], [90, 18], [8, 70], [86, 76], [48, 92], [70, 6], [24, 40], [94, 48]];
+  const pos = escape ? [[3, 10], [95, 84]] : [[4, 12], [90, 18], [8, 70], [86, 76], [48, 92], [70, 6], [24, 40], [94, 48]];
   if (!calmo()) pos.forEach(([x, y], i) => decor.append(h('span', { style: `left:${x}%;top:${y}%;animation-delay:${-i * 1.3}s` }, tema.d[i % tema.d.length])));
   atualizarBotaoSom();
 }
@@ -570,7 +572,11 @@ function iniciarRonda() {
   const area = h('div', { class: 'area', id: 'area' });
   const btAnterior = h('button', { class: 'btn leve', id: 'btAnterior', disabled: est.p === 0, onclick: () => { est.p--; iniciarRonda(); } }, t('anterior'));
   const btProximo = h('button', { class: 'btn azul', id: 'btProximo', disabled: !prefs.livre, onclick: () => { est.p++; guardarProgresso(); iniciarRonda(); } }, est.p === lista.length - 1 ? t('terminar') : t('proximo'));
+  const dois = n => String(n).padStart(2, '0');
+  const aba = modoEscape() ? h('div', { class: 'caso-aba', 'aria-hidden': 'true' },
+    est.seq === 'bonus' ? `BÓNUS ${est.p + 1} / ${lista.length}` : `CASO ${dois(est.p + 1)} / ${dois(lista.length)}`) : null;
   $('#app').replaceChildren(
+    ...(aba ? [aba] : []),
     progresso,
     h('div', { class: 'etiqueta' },
       h('span', null, t(est.seq === 'bonus' ? 'rondaBonus' : 'ronda', { a: est.p + 1, b: lista.length })),

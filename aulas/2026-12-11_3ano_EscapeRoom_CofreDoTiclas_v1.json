@@ -1,0 +1,974 @@
+{
+ "id": "2026-12-11-3ano-escape-cofre-ticlas",
+ "titulo": "Escape Room: O Cofre do Ticl@s",
+ "ano": 3,
+ "turma": "3.º ano",
+ "disciplina": "Português, Matemática, Estudo do Meio, Cidadania e TIC",
+ "data": "2026-12-11",
+ "descricao": "Revisões do 1.º período em escape room com 10 minijogos ao estilo Wordwall (letras baralhadas, balões, comboio, toupeiras, escrever a resposta, avião, verdadeiro ou falso, agrupar, quiz dos robôs e diário): Português, Matemática, Estudo do Meio, Cidadania, pensamento computacional e escrita. Chaves com letras, cadeado final e 3 desafios bónus.",
+ "resumo": "O Ticl@s esqueceu-se do código do cofre! Resolve os 10 minijogos e descobre a palavra secreta.",
+ "focoTic": [
+  "Teclado: escrever palavras e frases",
+  "Rato: clicar e arrastar",
+  "Pensamento computacional"
+ ],
+ "objetivo": "Rever o 1.º período: resolve os 10 casos, junta as chaves e descobre a palavra secreta que abre o cofre do Ticl@s.",
+ "minutos": 60,
+ "escape": {
+  "titulo": "🔐 O Cofre do Ticl@s",
+  "historia": "O Ticl@s guardou no cofre as bolotas para o inverno… e esqueceu-se do código! Resolve os **10 casos** pela ordem que quiseres: cada um é um minijogo. Cada caso resolvido dá-te uma **chave com uma letra**.",
+  "palavra": "INVESTIGAR",
+  "cadeado": "As 10 letras das chaves estão **baralhadas**! Ordena-as e escreve a palavra secreta que abre o cofre.",
+  "pista": "É o que fazem os Investigadores Digitais: procurar, descobrir e saber mais. Começa por **I**.",
+  "vitoria": "O cofre abriu-se e o Ticl@s já tem as bolotas para o inverno! Terminaste o 1.º período como um verdadeiro investigador.",
+  "sequencial": false
+ },
+ "consulta": [
+  {
+   "id": "portugues",
+   "emoji": "📚",
+   "titulo": "Português",
+   "paragrafos": [
+    "O som **s** escreve-se de várias maneiras: **s** (sapo), **ss** entre vogais (passeio), **c** antes de e e i (cidade) e **ç** antes de a, o e u (almoço)."
+   ],
+   "tabela": [
+    [
+     "Número de sílabas",
+     "Nome",
+     "Exemplo"
+    ],
+    [
+     "1",
+     "monossílaba",
+     "mar"
+    ],
+    [
+     "2",
+     "dissílaba",
+     "ca-sa"
+    ],
+    [
+     "3",
+     "trissílaba",
+     "ja-ne-la"
+    ],
+    [
+     "4 ou mais",
+     "polissílaba",
+     "bi-ci-cle-ta"
+    ]
+   ],
+   "lembra": "Sinónimos querem dizer o mesmo (começar = iniciar). Antónimos querem dizer o contrário (alegre ≠ triste)."
+  },
+  {
+   "id": "matematica",
+   "emoji": "🔢",
+   "titulo": "Matemática",
+   "paragrafos": [
+    "No número **1 845**: 1 milhar, **8** centenas, 4 dezenas e 5 unidades.",
+    "Na fração **3/5**, o **numerador** (3) diz quantas partes se tomam e o **denominador** (5) diz em quantas partes iguais se dividiu a unidade."
+   ],
+   "tabela": [
+    [
+     "Tabuada do 3",
+     "Tabuada do 4",
+     "Tabuada do 6"
+    ],
+    [
+     "3 × 6 = 18",
+     "4 × 6 = 24",
+     "6 × 6 = 36"
+    ],
+    [
+     "3 × 7 = 21",
+     "4 × 7 = 28",
+     "6 × 7 = 42"
+    ],
+    [
+     "3 × 8 = 24",
+     "4 × 8 = 32",
+     "6 × 8 = 48"
+    ],
+    [
+     "3 × 9 = 27",
+     "4 × 9 = 36",
+     "6 × 9 = 54"
+    ]
+   ],
+   "lembra": "O dobro é duas vezes o número: o dobro de 35 é 35 + 35 = 70."
+  },
+  {
+   "id": "meio",
+   "emoji": "🌍",
+   "titulo": "Estudo do Meio",
+   "lista": [
+    "Uma **década** tem 10 anos, um **século** tem 100 anos e um **milénio** tem 1000 anos.",
+    "O **Funchal** é a capital da Região Autónoma da Madeira. O arquipélago tem as ilhas da Madeira, do Porto Santo, as Desertas e as Selvagens.",
+    "Na **Roda dos Alimentos**, o grupo maior é o dos cereais e derivados e tubérculos. A água está no centro: bebe-se ao longo do dia.",
+    "Em caso de emergência, liga-se para o **112** e diz-se onde estamos e o que aconteceu.",
+    "Numa **queimadura**, põe-se a pele em água fresca a correr."
+   ]
+  },
+  {
+   "id": "cidadania",
+   "emoji": "🤝",
+   "titulo": "Cidadania",
+   "lista": [
+    "Todas as crianças têm **direito a aprender** e a ir à escola.",
+    "**Rampas** e **piso tátil** ajudam pessoas com deficiência: devem estar sempre livres.",
+    "**Ecopontos:** azul — papel e cartão; amarelo — plástico e metal; verde — vidro.",
+    "Os **dados pessoais** (morada, telefone, palavra-passe) não se partilham na Internet.",
+    "Poupar é guardar uma parte do dinheiro para o que é mesmo **preciso**."
+   ]
+  },
+  {
+   "id": "programar",
+   "emoji": "🤖",
+   "titulo": "Pensamento computacional",
+   "paragrafos": [
+    "Um **algoritmo** é uma sequência de passos pela ordem certa. Cada seta faz o robô andar **uma casa**.",
+    "O bloco **REPETIR** faz os mesmos passos várias vezes e deixa o programa mais curto.",
+    "**Depurar** é encontrar e corrigir o erro de um programa.",
+    "**SE… ENTÃO… SENÃO:** se a condição for verdadeira, faz-se o ENTÃO; se não for, faz-se o SENÃO."
+   ],
+   "lembra": "Testa sempre o programa com o dedo, casa a casa, antes de escolher."
+  }
+ ],
+ "rondas": [
+  {
+   "fase": "aquecimento",
+   "tipo": "ordenar",
+   "juntar": "",
+   "titulo": "Letras baralhadas",
+   "icone": "🔤",
+   "chave": "G",
+   "instrucao": "As letras fugiram! Toca nelas pela ordem certa para formar a palavra.",
+   "itens": [
+    {
+     "emoji": "⏳",
+     "pecas": [
+      "s",
+      "é",
+      "c",
+      "u",
+      "l",
+      "o"
+     ],
+     "explicacao": "Um século tem 100 anos."
+    },
+    {
+     "emoji": "🏝️",
+     "pecas": [
+      "F",
+      "u",
+      "n",
+      "c",
+      "h",
+      "a",
+      "l"
+     ],
+     "explicacao": "O Funchal é a capital da Região Autónoma da Madeira."
+    },
+    {
+     "emoji": "🍕",
+     "pecas": [
+      "f",
+      "r",
+      "a",
+      "ç",
+      "ã",
+      "o"
+     ],
+     "explicacao": "Na fração 3/5, o 3 é o numerador e o 5 é o denominador."
+    },
+    {
+     "emoji": "🏃",
+     "pecas": [
+      "v",
+      "e",
+      "r",
+      "b",
+      "o"
+     ],
+     "explicacao": "O verbo diz o que se faz: correr, ler, dormir."
+    },
+    {
+     "emoji": "🌍",
+     "pecas": [
+      "E",
+      "u",
+      "r",
+      "o",
+      "p",
+      "a"
+     ],
+     "explicacao": "Portugal fica na Europa."
+    },
+    {
+     "emoji": "🤖",
+     "pecas": [
+      "r",
+      "o",
+      "b",
+      "ô"
+     ],
+     "explicacao": "O robô segue um programa: uma sequência de passos."
+    }
+   ]
+  },
+  {
+   "fase": "desafios",
+   "tipo": "completar",
+   "visual": "baloes",
+   "titulo": "Rebenta os balões",
+   "icone": "🎈",
+   "chave": "I",
+   "consulta": "portugues",
+   "baralhar": true,
+   "instrucao": "Lê a frase e rebenta o balão com a palavra bem escrita.",
+   "itens": [
+    {
+     "frase": "Lavei as mãos antes do ___.",
+     "emoji": "🍽️",
+     "certa": "almoço",
+     "erradas": [
+      "almosso",
+      "almoso"
+     ],
+     "explicacao": "Antes de o, o som s escreve-se com ç: almoço."
+    },
+    {
+     "frase": "Demos um ___ pelo jardim.",
+     "emoji": "🌳",
+     "certa": "passeio",
+     "erradas": [
+      "paseio",
+      "paceio"
+     ],
+     "explicacao": "Entre duas vogais, o som s escreve-se com ss: passeio."
+    },
+    {
+     "frase": "O Funchal é uma ___ com muitas flores.",
+     "emoji": "🏙️",
+     "certa": "cidade",
+     "erradas": [
+      "sidade",
+      "çidade"
+     ],
+     "explicacao": "Antes de i, o som s pode escrever-se com c. O ç nunca se usa antes de e ou i."
+    },
+    {
+     "frase": "O ___ fez o ninho na árvore.",
+     "emoji": "🐦",
+     "certa": "pássaro",
+     "erradas": [
+      "pásaro",
+      "páçaro"
+     ],
+     "explicacao": "Entre duas vogais, o som s escreve-se com ss: pássaro."
+    },
+    {
+     "frase": "Comi uma ___ vermelha ao lanche.",
+     "emoji": "🍎",
+     "certa": "maçã",
+     "erradas": [
+      "massã",
+      "masã"
+     ],
+     "explicacao": "Antes de a, o som s escreve-se com ç: maçã."
+    },
+    {
+     "frase": "O bolo leva farinha, ovos e ___.",
+     "emoji": "🎂",
+     "certa": "açúcar",
+     "erradas": [
+      "assúcar",
+      "asúcar"
+     ],
+     "explicacao": "Antes de u, o som s escreve-se com ç: açúcar."
+    }
+   ]
+  },
+  {
+   "fase": "desafios",
+   "tipo": "escolher",
+   "visual": "comboio",
+   "titulo": "Comboio das palavras",
+   "icone": "🚂",
+   "chave": "R",
+   "consulta": "portugues",
+   "baralhar": true,
+   "instrucao": "Lê a pergunta e escolhe a carruagem certa.",
+   "itens": [
+    {
+     "pergunta": "«Bicicleta» é uma palavra…",
+     "certa": "polissílaba",
+     "erradas": [
+      "trissílaba",
+      "dissílaba"
+     ],
+     "emoji": "🚲",
+     "explicacao": "bi-ci-cle-ta: 4 sílabas, por isso é polissílaba."
+    },
+    {
+     "pergunta": "«Mar» é uma palavra…",
+     "certa": "monossílaba",
+     "erradas": [
+      "dissílaba",
+      "trissílaba"
+     ],
+     "emoji": "🌊",
+     "explicacao": "mar: uma só sílaba."
+    },
+    {
+     "pergunta": "«Janela» é uma palavra…",
+     "certa": "trissílaba",
+     "erradas": [
+      "dissílaba",
+      "polissílaba"
+     ],
+     "emoji": "🏠",
+     "explicacao": "ja-ne-la: 3 sílabas."
+    },
+    {
+     "pergunta": "Qual é o contrário de «alegre»?",
+     "certa": "triste",
+     "erradas": [
+      "contente",
+      "feliz"
+     ],
+     "emoji": "🙂",
+     "explicacao": "Alegre e triste são antónimos."
+    },
+    {
+     "pergunta": "Qual é o sinónimo de «começar»?",
+     "certa": "iniciar",
+     "erradas": [
+      "acabar",
+      "terminar"
+     ],
+     "emoji": "🏁",
+     "explicacao": "Começar e iniciar querem dizer o mesmo."
+    },
+    {
+     "pergunta": "Um pão, dois…",
+     "certa": "pães",
+     "erradas": [
+      "pãos",
+      "pões"
+     ],
+     "emoji": "🍞",
+     "explicacao": "O plural de pão é pães, como cão → cães."
+    },
+    {
+     "pergunta": "Em «O gato preto dorme», que palavra é um adjetivo?",
+     "certa": "preto",
+     "erradas": [
+      "gato",
+      "dorme"
+     ],
+     "emoji": "🐈",
+     "explicacao": "«Preto» diz como é o gato: é um adjetivo. «Gato» é um nome e «dorme» é um verbo."
+    }
+   ]
+  },
+  {
+   "fase": "desafios",
+   "tipo": "escolher",
+   "visual": "buracos",
+   "titulo": "Toupeiras da tabuada",
+   "icone": "🎯",
+   "chave": "A",
+   "consulta": "matematica",
+   "baralhar": true,
+   "instrucao": "Calcula e toca no Ticl@s quando ele mostrar o resultado certo.",
+   "itens": [
+    {
+     "pergunta": "6 × 7 = ?",
+     "certa": "42",
+     "erradas": [
+      "48",
+      "36"
+     ],
+     "dica": "6 × 5 = 30. Junta mais 6 × 2."
+    },
+    {
+     "pergunta": "4 × 8 = ?",
+     "certa": "32",
+     "erradas": [
+      "36",
+      "28"
+     ],
+     "dica": "É o dobro de 2 × 8 = 16."
+    },
+    {
+     "pergunta": "3 × 9 = ?",
+     "certa": "27",
+     "erradas": [
+      "24",
+      "30"
+     ],
+     "dica": "3 × 10 = 30. Tira 3."
+    },
+    {
+     "pergunta": "6 × 6 = ?",
+     "certa": "36",
+     "erradas": [
+      "30",
+      "42"
+     ],
+     "dica": "É o dobro de 3 × 6 = 18."
+    },
+    {
+     "pergunta": "4 × 7 = ?",
+     "certa": "28",
+     "erradas": [
+      "24",
+      "32"
+     ],
+     "dica": "É o dobro de 2 × 7 = 14."
+    },
+    {
+     "pergunta": "3 × 8 = ?",
+     "certa": "24",
+     "erradas": [
+      "21",
+      "27"
+     ],
+     "dica": "Conta de 3 em 3 oito vezes."
+    },
+    {
+     "pergunta": "6 × 9 = ?",
+     "certa": "54",
+     "erradas": [
+      "48",
+      "56"
+     ],
+     "dica": "6 × 10 = 60. Tira 6."
+    },
+    {
+     "pergunta": "Qual é o dobro de 35?",
+     "certa": "70",
+     "erradas": [
+      "60",
+      "75"
+     ],
+     "dica": "35 + 35"
+    }
+   ]
+  },
+  {
+   "fase": "desafios",
+   "tipo": "escrever",
+   "titulo": "Escreve a resposta",
+   "icone": "⌨️",
+   "chave": "N",
+   "consulta": "matematica",
+   "instrucao": "Calcula, escreve só o número e carrega em Enter.",
+   "itens": [
+    {
+     "pergunta": "No número 1 845, qual é o algarismo das centenas?",
+     "emoji": "🧱",
+     "resposta": "8",
+     "dica": "Da direita para a esquerda: unidades, dezenas, centenas."
+    },
+    {
+     "pergunta": "Escreve com algarismos: mil trezentos e seis.",
+     "emoji": "✏️",
+     "resposta": [
+      "1306",
+      "1 306"
+     ],
+     "dica": "1 milhar, 3 centenas, 0 dezenas e 6 unidades."
+    },
+    {
+     "pergunta": "Que número vem logo a seguir a 1 999?",
+     "emoji": "➡️",
+     "resposta": [
+      "2000",
+      "2 000"
+     ],
+     "dica": "1 999 + 1"
+    },
+    {
+     "pergunta": "1 250 + 100 = ?",
+     "emoji": "➕",
+     "resposta": [
+      "1350",
+      "1 350"
+     ],
+     "dica": "Só mudam as centenas."
+    },
+    {
+     "pergunta": "1 000 + 400 + 20 + 7 = ?",
+     "emoji": "🧮",
+     "resposta": [
+      "1427",
+      "1 427"
+     ],
+     "dica": "1 milhar, 4 centenas, 2 dezenas e 7 unidades."
+    },
+    {
+     "pergunta": "Na fração 3/5, qual é o denominador?",
+     "emoji": "🍕",
+     "resposta": "5",
+     "dica": "O denominador fica em baixo e diz em quantas partes iguais se dividiu."
+    },
+    {
+     "pergunta": "O Ticl@s tem 50 €. Compra um livro de 18 €. Quantos euros lhe sobram?",
+     "emoji": "💶",
+     "resposta": [
+      "32",
+      "32 €",
+      "32€"
+     ],
+     "dica": "50 − 18. Experimenta: 18 + ? = 50."
+    }
+   ]
+  },
+  {
+   "fase": "desafios",
+   "tipo": "escolher",
+   "visual": "aviao",
+   "titulo": "Voo do explorador",
+   "icone": "✈️",
+   "chave": "T",
+   "consulta": "meio",
+   "baralhar": true,
+   "instrucao": "Lê a pergunta e voa até à nuvem com a resposta certa.",
+   "itens": [
+    {
+     "pergunta": "Qual é a capital da Região Autónoma da Madeira?",
+     "certa": "Funchal",
+     "erradas": [
+      "Machico",
+      "Porto Santo"
+     ],
+     "emoji": "🏝️"
+    },
+    {
+     "pergunta": "Quantos anos tem um século?",
+     "certa": "100",
+     "erradas": [
+      "10",
+      "1000"
+     ],
+     "emoji": "⏳"
+    },
+    {
+     "pergunta": "Quantos anos tem uma década?",
+     "certa": "10",
+     "erradas": [
+      "100",
+      "12"
+     ],
+     "emoji": "📅"
+    },
+    {
+     "pergunta": "Quantos anos tem um milénio?",
+     "certa": "1000",
+     "erradas": [
+      "100",
+      "10"
+     ],
+     "emoji": "🏛️"
+    },
+    {
+     "pergunta": "Em que oceano fica a Madeira?",
+     "certa": "Atlântico",
+     "erradas": [
+      "Pacífico",
+      "Índico"
+     ],
+     "emoji": "🌊"
+    },
+    {
+     "pergunta": "Com que país faz fronteira Portugal?",
+     "certa": "Espanha",
+     "erradas": [
+      "França",
+      "Itália"
+     ],
+     "emoji": "🗺️"
+    },
+    {
+     "pergunta": "Em que continente fica Portugal?",
+     "certa": "Europa",
+     "erradas": [
+      "África",
+      "América"
+     ],
+     "emoji": "🌍"
+    }
+   ]
+  },
+  {
+   "fase": "desafios",
+   "tipo": "verdadeiro_falso",
+   "titulo": "Verdade ou mito?",
+   "icone": "✅",
+   "chave": "E",
+   "consulta": "meio",
+   "baralhar": true,
+   "instrucao": "Lê com atenção. É verdadeiro ou falso?",
+   "itens": [
+    {
+     "afirmacao": "A Madeira e o Porto Santo são as únicas ilhas do arquipélago da Madeira.",
+     "verdade": false,
+     "explicacao": "Falso. Também fazem parte do arquipélago as ilhas Desertas e as ilhas Selvagens."
+    },
+    {
+     "afirmacao": "Na Roda dos Alimentos, o grupo maior é o dos cereais e derivados e tubérculos.",
+     "verdade": true,
+     "explicacao": "Verdadeiro. É o grupo de que devemos comer mais ao longo do dia."
+    },
+    {
+     "afirmacao": "Só se deve beber água quando se tem muita sede.",
+     "verdade": false,
+     "explicacao": "Falso. A água está no centro da Roda dos Alimentos: bebe-se ao longo de todo o dia."
+    },
+    {
+     "afirmacao": "Em caso de emergência, ligo para o 112.",
+     "verdade": true,
+     "explicacao": "Verdadeiro. O 112 é o número europeu de emergência."
+    },
+    {
+     "afirmacao": "Quando ligo para o 112, digo onde estou e o que aconteceu.",
+     "verdade": true,
+     "explicacao": "Verdadeiro. Assim a ajuda chega mais depressa ao sítio certo."
+    },
+    {
+     "afirmacao": "Numa queimadura, põe-se manteiga na pele.",
+     "verdade": false,
+     "explicacao": "Falso. Põe-se a pele em água fresca a correr durante alguns minutos."
+    },
+    {
+     "afirmacao": "Uma década tem 100 anos.",
+     "verdade": false,
+     "explicacao": "Falso. Uma década tem 10 anos."
+    },
+    {
+     "afirmacao": "Numa ferida que sangra, carrega-se com uma compressa limpa.",
+     "verdade": true,
+     "explicacao": "Verdadeiro. Carregar com uma compressa limpa ajuda a parar o sangue."
+    }
+   ]
+  },
+  {
+   "fase": "desafios",
+   "tipo": "classificar",
+   "titulo": "Arruma as atitudes",
+   "icone": "🧺",
+   "chave": "S",
+   "consulta": "cidadania",
+   "baralhar": true,
+   "caixas": [
+    "👍 Boa atitude",
+    "🔄 Atitude a mudar"
+   ],
+   "instrucao": "Arrasta cada atitude para a caixa certa.",
+   "itens": [
+    [
+     "Ajudo um colega novo a conhecer a escola.",
+     "👍 Boa atitude"
+    ],
+    [
+     "Ponho o papel e o cartão no ecoponto azul.",
+     "👍 Boa atitude"
+    ],
+    [
+     "Guardo a minha palavra-passe só para mim.",
+     "👍 Boa atitude"
+    ],
+    [
+     "Deixo a rampa livre para quem usa cadeira de rodas.",
+     "👍 Boa atitude"
+    ],
+    [
+     "Junto dinheiro no mealheiro para comprar um livro.",
+     "👍 Boa atitude"
+    ],
+    [
+     "Deixo a luz da sala acesa quando todos saem.",
+     "🔄 Atitude a mudar"
+    ],
+    [
+     "Digo a minha morada a alguém que conheci num jogo online.",
+     "🔄 Atitude a mudar"
+    ],
+    [
+     "Deixo a bicicleta em cima do piso tátil.",
+     "🔄 Atitude a mudar"
+    ],
+    [
+     "Deito as garrafas de vidro no ecoponto amarelo.",
+     "🔄 Atitude a mudar"
+    ],
+    [
+     "Não deixo um colega brincar porque fala outra língua.",
+     "🔄 Atitude a mudar"
+    ]
+   ]
+  },
+  {
+   "fase": "desafios",
+   "tipo": "escolher",
+   "visual": "cartoes",
+   "titulo": "Quiz dos robôs",
+   "icone": "🤖",
+   "chave": "V",
+   "consulta": "programar",
+   "instrucao": "Lê o programa e segue-o com o dedo, casa a casa, antes de escolher.",
+   "itens": [
+    {
+     "pergunta": "Leva o robô até à bolota. Qual é o programa certo?",
+     "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC00IDIzMiA2NCIgd2lkdGg9IjIzMiIgaGVpZ2h0PSI2NCI+PHJlY3QgeD0iLTIiIHk9Ii0yIiB3aWR0aD0iMjI4IiBoZWlnaHQ9IjYwIiByeD0iOCIgZmlsbD0iI0ZGRjhGMCIgc3Ryb2tlPSIjOGE3YTY2IiBzdHJva2Utd2lkdGg9IjMiLz48bGluZSB4MT0iNTYiIHkxPSIwIiB4Mj0iNTYiIHkyPSI1NiIgc3Ryb2tlPSIjZDljYmI4IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTEyIiB5MT0iMCIgeDI9IjExMiIgeTI9IjU2IiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIxNjgiIHkxPSIwIiB4Mj0iMTY4IiB5Mj0iNTYiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTk2LjAsMzEuMCkiPjxlbGxpcHNlIGN4PSIwIiBjeT0iNCIgcng9IjExIiByeT0iMTMiIGZpbGw9IiNCODZCMkUiIHN0cm9rZT0iIzZiM2ExNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTS0xNCAtNSBRMCAtMTkgMTQgLTUgUTAgLTEgLTE0IC01IFoiIGZpbGw9IiM3YTUyMzAiIHN0cm9rZT0iIzRhMmYxNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjAiIHkxPSItMTMiIHgyPSIzIiB5Mj0iLTE5IiBzdHJva2U9IiM0YTJmMTciIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZWxsaXBzZSBjeD0iLTQiIGN5PSIyIiByeD0iMi41IiByeT0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4LjAsMjguMCkiPjxsaW5lIHgxPSIwIiB5MT0iLTIwIiB4Mj0iMCIgeTI9Ii0xNCIgc3Ryb2tlPSIjMmY1ZjgwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgY3g9IjAiIGN5PSItMjEiIHI9IjMiIGZpbGw9IiNFODgzNEEiLz48cmVjdCB4PSItMTYiIHk9Ii0xNCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iIzVCQTNEMCIgc3Ryb2tlPSIjMmY1ZjgwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgY3g9Ii02IiBjeT0iLTMiIHI9IjQuMiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjYiIGN5PSItMyIgcj0iNC4yIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iLTYiIGN5PSItMyIgcj0iMiIgZmlsbD0iIzFkMmIzNiIvPjxjaXJjbGUgY3g9IjYiIGN5PSItMyIgcj0iMiIgZmlsbD0iIzFkMmIzNiIvPjxyZWN0IHg9Ii03IiB5PSI2IiB3aWR0aD0iMTQiIGhlaWdodD0iMyIgcng9IjEuNSIgZmlsbD0iIzFkMmIzNiIvPjwvZz48L3N2Zz4=",
+     "imagemGrande": true,
+     "alt": "Grelha de 4 casas em linha: o robô na 1.ª casa e a bolota na 4.ª.",
+     "certa": "➡️ ➡️ ➡️",
+     "erradas": [
+      "➡️ ➡️",
+      "➡️ ➡️ ➡️ ➡️"
+     ],
+     "explicacao": "O robô está a 3 casas da bolota: são precisas 3 setas ➡️.",
+     "dica": "Conta as casas entre o robô e a bolota."
+    },
+    {
+     "pergunta": "Leva o robô até à bolota sem passar pelas pedras.",
+     "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC00IDE3NiAxNzYiIHdpZHRoPSIxNzYiIGhlaWdodD0iMTc2Ij48cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIxNzIiIGhlaWdodD0iMTcyIiByeD0iOCIgZmlsbD0iI0ZGRjhGMCIgc3Ryb2tlPSIjOGE3YTY2IiBzdHJva2Utd2lkdGg9IjMiLz48bGluZSB4MT0iNTYiIHkxPSIwIiB4Mj0iNTYiIHkyPSIxNjgiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjExMiIgeTE9IjAiIHgyPSIxMTIiIHkyPSIxNjgiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjAiIHkxPSI1NiIgeDI9IjE2OCIgeTI9IjU2IiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iMTEyIiB4Mj0iMTY4IiB5Mj0iMTEyIiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg0LjAsMTQwLjApIj48cGF0aCBkPSJNLTE4IDEyIFEtMjAgLTQgLTggLTEyIFE0IC0xOCAxNCAtOCBRMjIgMiAxNyAxMiBaIiBmaWxsPSIjOWFhM2FiIiBzdHJva2U9IiM1ZDY2NmUiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0iTS02IC02IFEwIC0xMCA2IC02IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOGNlZDMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODQuMCw4NC4wKSI+PHBhdGggZD0iTS0xOCAxMiBRLTIwIC00IC04IC0xMiBRNCAtMTggMTQgLTggUTIyIDIgMTcgMTIgWiIgZmlsbD0iIzlhYTNhYiIgc3Ryb2tlPSIjNWQ2NjZlIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0tNiAtNiBRMCAtMTAgNiAtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzhjZWQzIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0MC4wLDMxLjApIj48ZWxsaXBzZSBjeD0iMCIgY3k9IjQiIHJ4PSIxMSIgcnk9IjEzIiBmaWxsPSIjQjg2QjJFIiBzdHJva2U9IiM2YjNhMTQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0tMTQgLTUgUTAgLTE5IDE0IC01IFEwIC0xIC0xNCAtNSBaIiBmaWxsPSIjN2E1MjMwIiBzdHJva2U9IiM0YTJmMTciIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iLTEzIiB4Mj0iMyIgeTI9Ii0xOSIgc3Ryb2tlPSIjNGEyZjE3IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9Ii00IiBjeT0iMiIgcng9IjIuNSIgcnk9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOC4wLDE0MC4wKSI+PGxpbmUgeDE9IjAiIHkxPSItMjAiIHgyPSIwIiB5Mj0iLTE0IiBzdHJva2U9IiMyZjVmODAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0yMSIgcj0iMyIgZmlsbD0iI0U4ODM0QSIvPjxyZWN0IHg9Ii0xNiIgeT0iLTE0IiB3aWR0aD0iMzIiIGhlaWdodD0iMjgiIHJ4PSI3IiBmaWxsPSIjNUJBM0QwIiBzdHJva2U9IiMyZjVmODAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSBjeD0iLTYiIGN5PSItMyIgcj0iNC4yIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNiIgY3k9Ii0zIiByPSI0LjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSItNiIgY3k9Ii0zIiByPSIyIiBmaWxsPSIjMWQyYjM2Ii8+PGNpcmNsZSBjeD0iNiIgY3k9Ii0zIiByPSIyIiBmaWxsPSIjMWQyYjM2Ii8+PHJlY3QgeD0iLTciIHk9IjYiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzIiByeD0iMS41IiBmaWxsPSIjMWQyYjM2Ii8+PC9nPjwvc3ZnPg==",
+     "imagemGrande": true,
+     "alt": "Grelha 3 por 3: robô no canto de baixo à esquerda, bolota no canto de cima à direita, duas pedras na coluna do meio (em baixo e no centro).",
+     "certa": "⬆️ ⬆️ ➡️ ➡️",
+     "erradas": [
+      "➡️ ➡️ ⬆️ ⬆️",
+      "⬆️ ➡️ ➡️ ⬆️"
+     ],
+     "explicacao": "As pedras estão no meio e em baixo: o robô tem de subir primeiro e só depois andar para a direita.",
+     "dica": "Experimenta cada programa com o dedo no ecrã, casa a casa."
+    },
+    {
+     "pergunta": "Leva o robô até à bolota sem passar pelas pedras.",
+     "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC00IDIzMiAxNzYiIHdpZHRoPSIyMzIiIGhlaWdodD0iMTc2Ij48cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIyMjgiIGhlaWdodD0iMTcyIiByeD0iOCIgZmlsbD0iI0ZGRjhGMCIgc3Ryb2tlPSIjOGE3YTY2IiBzdHJva2Utd2lkdGg9IjMiLz48bGluZSB4MT0iNTYiIHkxPSIwIiB4Mj0iNTYiIHkyPSIxNjgiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjExMiIgeTE9IjAiIHgyPSIxMTIiIHkyPSIxNjgiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjE2OCIgeTE9IjAiIHgyPSIxNjgiIHkyPSIxNjgiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjAiIHkxPSI1NiIgeDI9IjIyNCIgeTI9IjU2IiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iMTEyIiB4Mj0iMjI0IiB5Mj0iMTEyIiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg0LjAsMjguMCkiPjxwYXRoIGQ9Ik0tMTggMTIgUS0yMCAtNCAtOCAtMTIgUTQgLTE4IDE0IC04IFEyMiAyIDE3IDEyIFoiIGZpbGw9IiM5YWEzYWIiIHN0cm9rZT0iIzVkNjY2ZSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cGF0aCBkPSJNLTYgLTYgUTAgLTEwIDYgLTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4Y2VkMyIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDAuMCw4NC4wKSI+PHBhdGggZD0iTS0xOCAxMiBRLTIwIC00IC04IC0xMiBRNCAtMTggMTQgLTggUTIyIDIgMTcgMTIgWiIgZmlsbD0iIzlhYTNhYiIgc3Ryb2tlPSIjNWQ2NjZlIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0tNiAtNiBRMCAtMTAgNiAtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzhjZWQzIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5Ni4wLDE0My4wKSI+PGVsbGlwc2UgY3g9IjAiIGN5PSI0IiByeD0iMTEiIHJ5PSIxMyIgZmlsbD0iI0I4NkIyRSIgc3Ryb2tlPSIjNmIzYTE0IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNLTE0IC01IFEwIC0xOSAxNCAtNSBRMCAtMSAtMTQgLTUgWiIgZmlsbD0iIzdhNTIzMCIgc3Ryb2tlPSIjNGEyZjE3IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMCIgeTE9Ii0xMyIgeDI9IjMiIHkyPSItMTkiIHN0cm9rZT0iIzRhMmYxNyIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxlbGxpcHNlIGN4PSItNCIgY3k9IjIiIHJ4PSIyLjUiIHJ5PSI1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMzUiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjguMCwyOC4wKSI+PGxpbmUgeDE9IjAiIHkxPSItMjAiIHgyPSIwIiB5Mj0iLTE0IiBzdHJva2U9IiMyZjVmODAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0yMSIgcj0iMyIgZmlsbD0iI0U4ODM0QSIvPjxyZWN0IHg9Ii0xNiIgeT0iLTE0IiB3aWR0aD0iMzIiIGhlaWdodD0iMjgiIHJ4PSI3IiBmaWxsPSIjNUJBM0QwIiBzdHJva2U9IiMyZjVmODAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSBjeD0iLTYiIGN5PSItMyIgcj0iNC4yIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNiIgY3k9Ii0zIiByPSI0LjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSItNiIgY3k9Ii0zIiByPSIyIiBmaWxsPSIjMWQyYjM2Ii8+PGNpcmNsZSBjeD0iNiIgY3k9Ii0zIiByPSIyIiBmaWxsPSIjMWQyYjM2Ii8+PHJlY3QgeD0iLTciIHk9IjYiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzIiByeD0iMS41IiBmaWxsPSIjMWQyYjM2Ii8+PC9nPjwvc3ZnPg==",
+     "imagemGrande": true,
+     "alt": "Grelha de 4 colunas e 3 linhas: robô em cima à esquerda, bolota em baixo à direita, pedras na 2.ª casa de cima e no centro da linha do meio.",
+     "certa": "⬇️ ⬇️ ➡️ ➡️ ➡️",
+     "erradas": [
+      "⬇️ ➡️ ➡️ ➡️ ⬇️",
+      "⬇️ ⬇️ ➡️ ➡️"
+     ],
+     "explicacao": "Descer 2 casas e andar 3 para a direita. O último programa tem só 2 setas ➡️ e fica a uma casa da bolota.",
+     "dica": "Segue cada programa com o dedo. Conta também as setas."
+    },
+    {
+     "pergunta": "Com o bloco REPETIR, o programa fica mais curto. Qual leva o robô até à bolota?",
+     "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC00IDM0NCA2NCIgd2lkdGg9IjM0NCIgaGVpZ2h0PSI2NCI+PHJlY3QgeD0iLTIiIHk9Ii0yIiB3aWR0aD0iMzQwIiBoZWlnaHQ9IjYwIiByeD0iOCIgZmlsbD0iI0ZGRjhGMCIgc3Ryb2tlPSIjOGE3YTY2IiBzdHJva2Utd2lkdGg9IjMiLz48bGluZSB4MT0iNTYiIHkxPSIwIiB4Mj0iNTYiIHkyPSI1NiIgc3Ryb2tlPSIjZDljYmI4IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTEyIiB5MT0iMCIgeDI9IjExMiIgeTI9IjU2IiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIxNjgiIHkxPSIwIiB4Mj0iMTY4IiB5Mj0iNTYiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjIyNCIgeTE9IjAiIHgyPSIyMjQiIHkyPSI1NiIgc3Ryb2tlPSIjZDljYmI4IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMjgwIiB5MT0iMCIgeDI9IjI4MCIgeTI9IjU2IiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwOC4wLDMxLjApIj48ZWxsaXBzZSBjeD0iMCIgY3k9IjQiIHJ4PSIxMSIgcnk9IjEzIiBmaWxsPSIjQjg2QjJFIiBzdHJva2U9IiM2YjNhMTQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0tMTQgLTUgUTAgLTE5IDE0IC01IFEwIC0xIC0xNCAtNSBaIiBmaWxsPSIjN2E1MjMwIiBzdHJva2U9IiM0YTJmMTciIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iLTEzIiB4Mj0iMyIgeTI9Ii0xOSIgc3Ryb2tlPSIjNGEyZjE3IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9Ii00IiBjeT0iMiIgcng9IjIuNSIgcnk9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOC4wLDI4LjApIj48bGluZSB4MT0iMCIgeTE9Ii0yMCIgeDI9IjAiIHkyPSItMTQiIHN0cm9rZT0iIzJmNWY4MCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTIxIiByPSIzIiBmaWxsPSIjRTg4MzRBIi8+PHJlY3QgeD0iLTE2IiB5PSItMTQiIHdpZHRoPSIzMiIgaGVpZ2h0PSIyOCIgcng9IjciIGZpbGw9IiM1QkEzRDAiIHN0cm9rZT0iIzJmNWY4MCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSItNiIgY3k9Ii0zIiByPSI0LjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI2IiBjeT0iLTMiIHI9IjQuMiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9Ii02IiBjeT0iLTMiIHI9IjIiIGZpbGw9IiMxZDJiMzYiLz48Y2lyY2xlIGN4PSI2IiBjeT0iLTMiIHI9IjIiIGZpbGw9IiMxZDJiMzYiLz48cmVjdCB4PSItNyIgeT0iNiIgd2lkdGg9IjE0IiBoZWlnaHQ9IjMiIHJ4PSIxLjUiIGZpbGw9IiMxZDJiMzYiLz48L2c+PC9zdmc+",
+     "imagemGrande": true,
+     "alt": "Grelha de 6 casas em linha: o robô na 1.ª e a bolota na 6.ª.",
+     "certa": "🔁 Repetir 5 vezes: ➡️",
+     "erradas": [
+      "🔁 Repetir 6 vezes: ➡️",
+      "🔁 Repetir 4 vezes: ➡️"
+     ],
+     "explicacao": "O robô precisa de andar 5 casas: repetir 5 vezes a seta ➡️.",
+     "dica": "Conta os passos, não as casas: a casa onde o robô está não conta."
+    },
+    {
+     "pergunta": "Os degraus! Qual destes programas com REPETIR leva o robô até à bolota?",
+     "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC00IDIzMiAyMzIiIHdpZHRoPSIyMzIiIGhlaWdodD0iMjMyIj48cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIyMjgiIGhlaWdodD0iMjI4IiByeD0iOCIgZmlsbD0iI0ZGRjhGMCIgc3Ryb2tlPSIjOGE3YTY2IiBzdHJva2Utd2lkdGg9IjMiLz48bGluZSB4MT0iNTYiIHkxPSIwIiB4Mj0iNTYiIHkyPSIyMjQiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjExMiIgeTE9IjAiIHgyPSIxMTIiIHkyPSIyMjQiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjE2OCIgeTE9IjAiIHgyPSIxNjgiIHkyPSIyMjQiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjAiIHkxPSI1NiIgeDI9IjIyNCIgeTI9IjU2IiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iMTEyIiB4Mj0iMjI0IiB5Mj0iMTEyIiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iMTY4IiB4Mj0iMjI0IiB5Mj0iMTY4IiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4LjAsMTQwLjApIj48cGF0aCBkPSJNLTE4IDEyIFEtMjAgLTQgLTggLTEyIFE0IC0xOCAxNCAtOCBRMjIgMiAxNyAxMiBaIiBmaWxsPSIjOWFhM2FiIiBzdHJva2U9IiM1ZDY2NmUiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0iTS02IC02IFEwIC0xMCA2IC02IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOGNlZDMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQwLjAsMTk2LjApIj48cGF0aCBkPSJNLTE4IDEyIFEtMjAgLTQgLTggLTEyIFE0IC0xOCAxNCAtOCBRMjIgMiAxNyAxMiBaIiBmaWxsPSIjOWFhM2FiIiBzdHJva2U9IiM1ZDY2NmUiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0iTS02IC02IFEwIC0xMCA2IC02IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOGNlZDMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODQuMCw4NC4wKSI+PHBhdGggZD0iTS0xOCAxMiBRLTIwIC00IC04IC0xMiBRNCAtMTggMTQgLTggUTIyIDIgMTcgMTIgWiIgZmlsbD0iIzlhYTNhYiIgc3Ryb2tlPSIjNWQ2NjZlIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0tNiAtNiBRMCAtMTAgNiAtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzhjZWQzIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5Ni4wLDE0MC4wKSI+PHBhdGggZD0iTS0xOCAxMiBRLTIwIC00IC04IC0xMiBRNCAtMTggMTQgLTggUTIyIDIgMTcgMTIgWiIgZmlsbD0iIzlhYTNhYiIgc3Ryb2tlPSIjNWQ2NjZlIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0tNiAtNiBRMCAtMTAgNiAtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzhjZWQzIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5Ni4wLDMxLjApIj48ZWxsaXBzZSBjeD0iMCIgY3k9IjQiIHJ4PSIxMSIgcnk9IjEzIiBmaWxsPSIjQjg2QjJFIiBzdHJva2U9IiM2YjNhMTQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0tMTQgLTUgUTAgLTE5IDE0IC01IFEwIC0xIC0xNCAtNSBaIiBmaWxsPSIjN2E1MjMwIiBzdHJva2U9IiM0YTJmMTciIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iLTEzIiB4Mj0iMyIgeTI9Ii0xOSIgc3Ryb2tlPSIjNGEyZjE3IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9Ii00IiBjeT0iMiIgcng9IjIuNSIgcnk9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOC4wLDE5Ni4wKSI+PGxpbmUgeDE9IjAiIHkxPSItMjAiIHgyPSIwIiB5Mj0iLTE0IiBzdHJva2U9IiMyZjVmODAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSBjeD0iMCIgY3k9Ii0yMSIgcj0iMyIgZmlsbD0iI0U4ODM0QSIvPjxyZWN0IHg9Ii0xNiIgeT0iLTE0IiB3aWR0aD0iMzIiIGhlaWdodD0iMjgiIHJ4PSI3IiBmaWxsPSIjNUJBM0QwIiBzdHJva2U9IiMyZjVmODAiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSBjeD0iLTYiIGN5PSItMyIgcj0iNC4yIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNiIgY3k9Ii0zIiByPSI0LjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSItNiIgY3k9Ii0zIiByPSIyIiBmaWxsPSIjMWQyYjM2Ii8+PGNpcmNsZSBjeD0iNiIgY3k9Ii0zIiByPSIyIiBmaWxsPSIjMWQyYjM2Ii8+PHJlY3QgeD0iLTciIHk9IjYiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzIiByeD0iMS41IiBmaWxsPSIjMWQyYjM2Ii8+PC9nPjwvc3ZnPg==",
+     "imagemGrande": true,
+     "alt": "Grelha 4 por 4: robô em baixo à esquerda, bolota em cima à direita, e pedras a formar uma escada.",
+     "certa": "🔁 Repetir 3 vezes: ➡️ ⬆️",
+     "erradas": [
+      "🔁 Repetir 3 vezes: ⬆️ ➡️",
+      "🔁 Repetir 2 vezes: ➡️ ⬆️"
+     ],
+     "explicacao": "O caminho é uma escada: ➡️ ⬆️, ➡️ ⬆️, ➡️ ⬆️. Começar por ⬆️ faz o robô bater na pedra.",
+     "dica": "Faz o 1.º passo de cada programa: há um que bate logo na pedra."
+    },
+    {
+     "pergunta": "O robô seguiu o programa ➡️ ➡️ ➡️ ⬇️ ➡️ e bateu numa pedra. Em que passo está o erro?",
+     "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC00IDI4OCAxMjAiIHdpZHRoPSIyODgiIGhlaWdodD0iMTIwIj48cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIyODQiIGhlaWdodD0iMTE2IiByeD0iOCIgZmlsbD0iI0ZGRjhGMCIgc3Ryb2tlPSIjOGE3YTY2IiBzdHJva2Utd2lkdGg9IjMiLz48bGluZSB4MT0iNTYiIHkxPSIwIiB4Mj0iNTYiIHkyPSIxMTIiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjExMiIgeTE9IjAiIHgyPSIxMTIiIHkyPSIxMTIiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjE2OCIgeTE9IjAiIHgyPSIxNjgiIHkyPSIxMTIiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjIyNCIgeTE9IjAiIHgyPSIyMjQiIHkyPSIxMTIiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjAiIHkxPSI1NiIgeDI9IjI4MCIgeTI9IjU2IiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5Ni4wLDI4LjApIj48cGF0aCBkPSJNLTE4IDEyIFEtMjAgLTQgLTggLTEyIFE0IC0xOCAxNCAtOCBRMjIgMiAxNyAxMiBaIiBmaWxsPSIjOWFhM2FiIiBzdHJva2U9IiM1ZDY2NmUiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0iTS02IC02IFEwIC0xMCA2IC02IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOGNlZDMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjUyLjAsODcuMCkiPjxlbGxpcHNlIGN4PSIwIiBjeT0iNCIgcng9IjExIiByeT0iMTMiIGZpbGw9IiNCODZCMkUiIHN0cm9rZT0iIzZiM2ExNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTS0xNCAtNSBRMCAtMTkgMTQgLTUgUTAgLTEgLTE0IC01IFoiIGZpbGw9IiM3YTUyMzAiIHN0cm9rZT0iIzRhMmYxNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjAiIHkxPSItMTMiIHgyPSIzIiB5Mj0iLTE5IiBzdHJva2U9IiM0YTJmMTciIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZWxsaXBzZSBjeD0iLTQiIGN5PSIyIiByeD0iMi41IiByeT0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4LjAsMjguMCkiPjxsaW5lIHgxPSIwIiB5MT0iLTIwIiB4Mj0iMCIgeTI9Ii0xNCIgc3Ryb2tlPSIjMmY1ZjgwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgY3g9IjAiIGN5PSItMjEiIHI9IjMiIGZpbGw9IiNFODgzNEEiLz48cmVjdCB4PSItMTYiIHk9Ii0xNCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iIzVCQTNEMCIgc3Ryb2tlPSIjMmY1ZjgwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgY3g9Ii02IiBjeT0iLTMiIHI9IjQuMiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjYiIGN5PSItMyIgcj0iNC4yIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iLTYiIGN5PSItMyIgcj0iMiIgZmlsbD0iIzFkMmIzNiIvPjxjaXJjbGUgY3g9IjYiIGN5PSItMyIgcj0iMiIgZmlsbD0iIzFkMmIzNiIvPjxyZWN0IHg9Ii03IiB5PSI2IiB3aWR0aD0iMTQiIGhlaWdodD0iMyIgcng9IjEuNSIgZmlsbD0iIzFkMmIzNiIvPjwvZz48L3N2Zz4=",
+     "imagemGrande": true,
+     "alt": "Grelha de 5 colunas e 2 linhas: robô em cima à esquerda, bolota em baixo à direita, pedra na 4.ª casa de cima.",
+     "certa": "No 3.º passo",
+     "erradas": [
+      "No 2.º passo",
+      "No 4.º passo"
+     ],
+     "explicacao": "Ao 3.º passo ➡️ o robô entra na casa da pedra. Encontrar o passo errado chama-se depurar."
+    },
+    {
+     "pergunta": "Este programa tem um erro: ➡️ ➡️ ⬇️ ⬇️ ➡️ (o robô bate na pedra). Qual é o programa corrigido?",
+     "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC00IDIzMiAxNzYiIHdpZHRoPSIyMzIiIGhlaWdodD0iMTc2Ij48cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIyMjgiIGhlaWdodD0iMTcyIiByeD0iOCIgZmlsbD0iI0ZGRjhGMCIgc3Ryb2tlPSIjOGE3YTY2IiBzdHJva2Utd2lkdGg9IjMiLz48bGluZSB4MT0iNTYiIHkxPSIwIiB4Mj0iNTYiIHkyPSIxNjgiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjExMiIgeTE9IjAiIHgyPSIxMTIiIHkyPSIxNjgiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjE2OCIgeTE9IjAiIHgyPSIxNjgiIHkyPSIxNjgiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjAiIHkxPSI1NiIgeDI9IjIyNCIgeTI9IjU2IiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iMTEyIiB4Mj0iMjI0IiB5Mj0iMTEyIiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0MC4wLDI4LjApIj48cGF0aCBkPSJNLTE4IDEyIFEtMjAgLTQgLTggLTEyIFE0IC0xOCAxNCAtOCBRMjIgMiAxNyAxMiBaIiBmaWxsPSIjOWFhM2FiIiBzdHJva2U9IiM1ZDY2NmUiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0iTS02IC02IFEwIC0xMCA2IC02IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOGNlZDMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODQuMCwxNDAuMCkiPjxwYXRoIGQ9Ik0tMTggMTIgUS0yMCAtNCAtOCAtMTIgUTQgLTE4IDE0IC04IFEyMiAyIDE3IDEyIFoiIGZpbGw9IiM5YWEzYWIiIHN0cm9rZT0iIzVkNjY2ZSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cGF0aCBkPSJNLTYgLTYgUTAgLTEwIDYgLTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4Y2VkMyIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOTYuMCwxNDMuMCkiPjxlbGxpcHNlIGN4PSIwIiBjeT0iNCIgcng9IjExIiByeT0iMTMiIGZpbGw9IiNCODZCMkUiIHN0cm9rZT0iIzZiM2ExNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTS0xNCAtNSBRMCAtMTkgMTQgLTUgUTAgLTEgLTE0IC01IFoiIGZpbGw9IiM3YTUyMzAiIHN0cm9rZT0iIzRhMmYxNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjAiIHkxPSItMTMiIHgyPSIzIiB5Mj0iLTE5IiBzdHJva2U9IiM0YTJmMTciIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZWxsaXBzZSBjeD0iLTQiIGN5PSIyIiByeD0iMi41IiByeT0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4LjAsMjguMCkiPjxsaW5lIHgxPSIwIiB5MT0iLTIwIiB4Mj0iMCIgeTI9Ii0xNCIgc3Ryb2tlPSIjMmY1ZjgwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgY3g9IjAiIGN5PSItMjEiIHI9IjMiIGZpbGw9IiNFODgzNEEiLz48cmVjdCB4PSItMTYiIHk9Ii0xNCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iIzVCQTNEMCIgc3Ryb2tlPSIjMmY1ZjgwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgY3g9Ii02IiBjeT0iLTMiIHI9IjQuMiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjYiIGN5PSItMyIgcj0iNC4yIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iLTYiIGN5PSItMyIgcj0iMiIgZmlsbD0iIzFkMmIzNiIvPjxjaXJjbGUgY3g9IjYiIGN5PSItMyIgcj0iMiIgZmlsbD0iIzFkMmIzNiIvPjxyZWN0IHg9Ii03IiB5PSI2IiB3aWR0aD0iMTQiIGhlaWdodD0iMyIgcng9IjEuNSIgZmlsbD0iIzFkMmIzNiIvPjwvZz48L3N2Zz4=",
+     "imagemGrande": true,
+     "alt": "Grelha de 4 colunas e 3 linhas: robô em cima à esquerda, bolota em baixo à direita, pedras na 3.ª casa de cima e na 2.ª casa de baixo.",
+     "certa": "➡️ ⬇️ ➡️ ⬇️ ➡️",
+     "erradas": [
+      "⬇️ ⬇️ ➡️ ➡️ ➡️",
+      "➡️ ⬇️ ⬇️ ➡️ ➡️"
+     ],
+     "explicacao": "Ziguezague: ➡️ ⬇️ ➡️ ⬇️ ➡️. Os outros dois batem na pedra de baixo.",
+     "dica": "Corrigir um programa também é programar! Testa cada um casa a casa."
+    },
+    {
+     "pergunta": "A pedra está no caminho! Qual é o programa mais curto que leva o robô até à bolota?",
+     "imagem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC00IDI4OCAxNzYiIHdpZHRoPSIyODgiIGhlaWdodD0iMTc2Ij48cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIyODQiIGhlaWdodD0iMTcyIiByeD0iOCIgZmlsbD0iI0ZGRjhGMCIgc3Ryb2tlPSIjOGE3YTY2IiBzdHJva2Utd2lkdGg9IjMiLz48bGluZSB4MT0iNTYiIHkxPSIwIiB4Mj0iNTYiIHkyPSIxNjgiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjExMiIgeTE9IjAiIHgyPSIxMTIiIHkyPSIxNjgiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjE2OCIgeTE9IjAiIHgyPSIxNjgiIHkyPSIxNjgiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjIyNCIgeTE9IjAiIHgyPSIyMjQiIHkyPSIxNjgiIHN0cm9rZT0iI2Q5Y2JiOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjAiIHkxPSI1NiIgeDI9IjI4MCIgeTI9IjU2IiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIwIiB5MT0iMTEyIiB4Mj0iMjgwIiB5Mj0iMTEyIiBzdHJva2U9IiNkOWNiYjgiIHN0cm9rZS13aWR0aD0iMiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0MC4wLDg0LjApIj48cGF0aCBkPSJNLTE4IDEyIFEtMjAgLTQgLTggLTEyIFE0IC0xOCAxNCAtOCBRMjIgMiAxNyAxMiBaIiBmaWxsPSIjOWFhM2FiIiBzdHJva2U9IiM1ZDY2NmUiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0iTS02IC02IFEwIC0xMCA2IC02IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOGNlZDMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjUyLjAsODcuMCkiPjxlbGxpcHNlIGN4PSIwIiBjeT0iNCIgcng9IjExIiByeT0iMTMiIGZpbGw9IiNCODZCMkUiIHN0cm9rZT0iIzZiM2ExNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTS0xNCAtNSBRMCAtMTkgMTQgLTUgUTAgLTEgLTE0IC01IFoiIGZpbGw9IiM3YTUyMzAiIHN0cm9rZT0iIzRhMmYxNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjAiIHkxPSItMTMiIHgyPSIzIiB5Mj0iLTE5IiBzdHJva2U9IiM0YTJmMTciIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZWxsaXBzZSBjeD0iLTQiIGN5PSIyIiByeD0iMi41IiByeT0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4LjAsODQuMCkiPjxsaW5lIHgxPSIwIiB5MT0iLTIwIiB4Mj0iMCIgeTI9Ii0xNCIgc3Ryb2tlPSIjMmY1ZjgwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgY3g9IjAiIGN5PSItMjEiIHI9IjMiIGZpbGw9IiNFODgzNEEiLz48cmVjdCB4PSItMTYiIHk9Ii0xNCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjI4IiByeD0iNyIgZmlsbD0iIzVCQTNEMCIgc3Ryb2tlPSIjMmY1ZjgwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgY3g9Ii02IiBjeT0iLTMiIHI9IjQuMiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjYiIGN5PSItMyIgcj0iNC4yIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iLTYiIGN5PSItMyIgcj0iMiIgZmlsbD0iIzFkMmIzNiIvPjxjaXJjbGUgY3g9IjYiIGN5PSItMyIgcj0iMiIgZmlsbD0iIzFkMmIzNiIvPjxyZWN0IHg9Ii03IiB5PSI2IiB3aWR0aD0iMTQiIGhlaWdodD0iMyIgcng9IjEuNSIgZmlsbD0iIzFkMmIzNiIvPjwvZz48L3N2Zz4=",
+     "imagemGrande": true,
+     "alt": "Grelha de 5 colunas e 3 linhas: robô na linha do meio à esquerda, bolota na linha do meio à direita, pedra no centro.",
+     "certa": "➡️ ⬆️ ➡️ ➡️ ⬇️ ➡️",
+     "erradas": [
+      "➡️ ➡️ ➡️ ➡️",
+      "⬆️ ➡️ ➡️ ➡️ ➡️"
+     ],
+     "explicacao": "O robô contorna a pedra por cima e volta a descer. «⬆️ ➡️ ➡️ ➡️ ➡️» não bate em nada, mas fica na linha de cima, longe da bolota.",
+     "dica": "O robô tem de dar a volta à pedra e voltar à linha do meio."
+    },
+    {
+     "pergunta": "Descobre o padrão. Que figura vem a seguir?  🔺 🔷 🔺 🔷 🔷 🔺 🔷 🔷 🔷 …",
+     "certa": "🔺",
+     "erradas": [
+      "🔷",
+      "⭐"
+     ],
+     "explicacao": "Depois de cada 🔺 há sempre mais um 🔷: 1, 2, 3… Depois dos 3 quadrados vem outra vez o triângulo.",
+     "dica": "Conta os quadrados entre os triângulos."
+    },
+    {
+     "pergunta": "Regra do robô: SE o semáforo estiver vermelho, ENTÃO para. SENÃO, avança. O semáforo está verde. O que faz o robô?",
+     "emoji": "🚦",
+     "certa": "Avança",
+     "erradas": [
+      "Para",
+      "Volta para trás"
+     ],
+     "explicacao": "A condição «vermelho» não é verdadeira, por isso o robô faz o que está no SENÃO: avança."
+    }
+   ]
+  },
+  {
+   "fase": "escrita",
+   "tipo": "escrever",
+   "titulo": "Diário do Ticl@s",
+   "icone": "✍️",
+   "chave": "I",
+   "instrucao": "O último caso só abre com frases bem escritas: letra maiúscula no início, ideia completa e ponto final.",
+   "itens": [
+    {
+     "pergunta": "O que aprendeste neste período? Escreve uma frase com a palavra «aprendi».",
+     "emoji": "📓",
+     "palavra": "aprendi",
+     "minPalavras": 6,
+     "dica": "Começa assim: Neste período, aprendi…"
+    },
+    {
+     "pergunta": "Qual foi o minijogo de que gostaste mais? Escreve porquê, com a palavra «porque».",
+     "emoji": "🗂️",
+     "palavra": "porque",
+     "minPalavras": 7,
+     "dica": "Gostei mais do… porque…"
+    },
+    {
+     "pergunta": "Escreve uma frase com um conselho para quem usa a Internet.",
+     "emoji": "💻",
+     "palavra": "Internet",
+     "minPalavras": 6,
+     "dica": "Na Internet, devemos…"
+    }
+   ]
+  },
+  {
+   "fase": "bonus",
+   "tipo": "percurso",
+   "titulo": "Bónus: labirinto da tabuada do 4",
+   "consulta": "matematica",
+   "instrucao": "Leva o Ticl@s com as setas: apanha só os números da tabuada do 4 e foge dos outros.",
+   "itens": [
+    {
+     "certas": [
+      "8",
+      "12",
+      "16",
+      "20",
+      "24",
+      "28",
+      "32"
+     ],
+     "erradas": [
+      "6",
+      "10",
+      "14",
+      "18",
+      "22",
+      "27",
+      "30",
+      "34"
+     ],
+     "alvo": "Números da tabuada do 4"
+    }
+   ]
+  },
+  {
+   "fase": "bonus",
+   "tipo": "pares",
+   "visual": "memoria",
+   "titulo": "Bónus: memória das tabuadas",
+   "consulta": "matematica",
+   "instrucao": "Jogo da memória: encontra cada conta e o seu resultado.",
+   "itens": [
+    [
+     "3 × 8",
+     "24"
+    ],
+    [
+     "4 × 9",
+     "36"
+    ],
+    [
+     "6 × 8",
+     "48"
+    ],
+    [
+     "3 × 7",
+     "21"
+    ],
+    [
+     "4 × 7",
+     "28"
+    ],
+    [
+     "6 × 9",
+     "54"
+    ]
+   ]
+  },
+  {
+   "fase": "bonus",
+   "tipo": "apanhar",
+   "titulo": "Bónus: o cesto da fruta",
+   "consulta": "meio",
+   "instrucao": "Leva o cesto com o rato ou com as setas e apanha só os frutos.",
+   "itens": [
+    {
+     "certas": [
+      "maçã",
+      "banana",
+      "laranja",
+      "pera",
+      "uvas",
+      "kiwi",
+      "morango"
+     ],
+     "erradas": [
+      "pão",
+      "arroz",
+      "queijo",
+      "peixe",
+      "feijão",
+      "ovo"
+     ],
+     "meta": 8
+    }
+   ]
+  }
+ ]
+}

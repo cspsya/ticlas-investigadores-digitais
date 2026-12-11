@@ -870,3 +870,19 @@ body.contraste .cad-linha,body.contraste .cad-linha.feita .cad-txt,body.contrast
   .proxima-ticlas{width:58px}
   .proxima{padding:8px 10px;gap:8px}
 }
+
+/* escape rooms (V3.13): as atividades abrem numa pasta de caso, com as cores do mapa de casos.
+   O tema da época fica só na mascote e em duas decorações paradas. */
+body.escape-room:not(.contraste){--t-1:#7a5a30;--t-1d:#3b2a1d;--t-1l:#e6d3aa;--t-2:#b5432f;--t-2d:#7e2b1d;--t-fundo:#fbf4e4;--t-fundo2:#efe2c4}
+body.escape-room .decor span{animation:none;opacity:.16;font-size:2rem}
+body.escape-room #app:has(> .caso-aba){position:relative;margin-top:26px;background:#ecd9b0;border:0;border-radius:4px 20px 20px 20px;box-shadow:0 3px 0 #cfb684,0 12px 26px rgba(59,42,29,.16);padding:14px 16px 16px}
+body.escape-room .caso-aba{position:absolute;left:0;top:-25px;height:26px;padding:0 18px;background:#ecd9b0;border-radius:10px 10px 0 0;font-size:.6rem;font-weight:800;letter-spacing:.14em;color:#7b6440;line-height:27px}
+body.escape-room #app:has(> .caso-aba) .etiqueta > span:first-child{visibility:hidden}
+body.escape-room #app:has(> .caso-aba) .fase{background:transparent;color:#b5432f;border:2px solid currentColor;border-radius:5px;transform:rotate(-4deg);letter-spacing:.12em;font-size:.6rem;padding:1px 8px}
+body.escape-room #app:has(> .caso-aba) .progresso i{background:#d9c398;height:8px}
+body.escape-room #app:has(> .caso-aba) .progresso i.feito{background:#2f7a45}
+body.escape-room #app:has(> .caso-aba) .progresso i.atual{background:#b5432f}
+body.escape-room #app:has(> .caso-aba) .palco{background:#fffcf4;border-radius:6px;padding:16px;box-shadow:0 1px 0 #d8c39a,0 4px 12px rgba(59,42,29,.08)}
+body.escape-room #app:has(> .caso-aba) .mascote .balao{background:#f6ecd6;color:#3b2a1d}
+body.escape-room #app:has(> .caso-aba) .pergunta{background:#fbf4e4;border-color:#e0c995}
+body.escape-room #app:has(> .caso-aba) .nav .btn.leve{background:#fffcf4}
