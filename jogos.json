@@ -1566,5 +1566,34 @@
       "Rato: clicar e arrastar",
       "Pensamento computacional"
     ]
+  },
+  {
+    "id": "2026-12-15-1ano-escape-aviao-ticlas",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "Escape Room: O Avião do Ticl@s",
+    "descricao": "Revisões do 1.º período em escape room com 6 minijogos ao estilo Wordwall: vogais (balões), letras p, t, l e d (toupeiras), sílabas (comboio), contagens e adição até 10 (avião), códigos de setas, padrões e caça ao erro (robô) e escrita no teclado a partir da letra manuscrita. Chaves pela ordem, cadeado PILOTO e 3 bónus.",
+    "disciplina": "Português, Matemática e TIC",
+    "data": "2026-12-15",
+    "semana": "14–18 dez. 2026",
+    "url": "jogos/2026-12-14/2026-12-15_1ano_EscapeRoom_AviaoDoTiclas_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "O avião do Ticl@s está fechado! Resolve os 6 jogos e ganha as chaves.",
+    "focoTic": [
+      "Rato: tocar e arrastar",
+      "Teclado: escrever palavras",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "a",
+        "p",
+        "t",
+        "l",
+        "d"
+      ]
+    }
   }
 ]
