@@ -185,20 +185,36 @@ Nas aulas com rondas `mab` aparece no cabeçalho o botão **🧱 MAB**, um MAB l
 
 As respostas podem ser só emojis (ex.: `"certa": "🔵"`) ou grupos de emojis para contar (ex.: `"🌼🌼🌼"`), o que é ideal para o 1.º ano. Em `ordenar`, `"juntar": ""` junta as peças sem espaço (sílabas e letras); por omissão junta com espaço (frases).
 
+### Mapa de missões por ano e ecrã inicial simples (V3.12)
+
+- **Ecrã inicial:** só o Ticl@s, o título e «Começar» (e «Continuar onde parei», quando há progresso). Por baixo, uma linha discreta mostra as opções em uso (ex.: «⚙ Computador, sem som · Modo turma»); tocar nela abre as opções do professor.
+- **Mapa de missões, conforme o `ano` da aula:**
+  - 1.º ano — **caminho que abre aos poucos**: só se veem a missão atual (com o Ticl@s a apontar), a seguinte e um «?»; as feitas ficam fechadas numa barra «✓ N missões feitas».
+  - 2.º ano — **serpentina**: o percurso todo num ecrã, as feitas encolhem com ✓ e as que faltam aparecem com «?».
+  - 3.º e 4.º anos — **caderno**: uma linha por missão, uma só cor de tinta; as feitas ficam riscadas e a atual tem ▸. Aqui o aluno pode escolher qualquer missão.
+  - Para usar outra vista, acrescenta `"mapa": "caminho"`, `"serpentina"` ou `"caderno"` à aula.
+  - No 1.º e 2.º anos as missões abrem uma a uma (com «Navegação livre» no painel ficam todas abertas). Em todas as vistas, o **bónus fica fechado até ao fim** das missões.
+  - O ícone de cada missão é o emoji do início do título; `"icone": "👂"` na ronda escolhe outro.
+- **Escape rooms (`escape`)** usam o mesmo mapa de salas, com o aspeto de **pastas de casos** (CASO 01, carimbos RESOLVIDO / A INVESTIGAR / SELADO).
+- **Barra superior:** «← Ticl@s», estrelas, 🌐 língua e ⚙️. O 🔊 só aparece no modo quadro interativo; o MAB e o Caderno do Ticl@s aparecem quando a aula os usa.
+- **⚙️ Opções do professor (sem palavra-passe):** onde (quadro / computador), modo (turma / apoio), letra (normal / maior), n.º do aluno e uma **ligação já configurada** para copiar. «Mais opções 🔒» abre o painel completo, com palavra-passe (tema, língua, som, contraste, letra mais legível, ecrã inteiro, navegação livre, modo calmo, ir para a ronda e resultados).
+- **Ligação já configurada:** acrescentar ao endereço do jogo `#quadro` ou `#computador`, `#turma` ou `#apoio` e, se for preciso, `#maior`, separados por `&` (ex.: `…_v1.html#computador&apoio`). O jogo abre já assim, sem os alunos verem as opções.
+- **Letras:** Andika (texto) e Grandstander (títulos), as mesmas do portal, embutidas em cada jogo (SIL Open Font License 1.1).
+
 ## O que o motor faz sozinho
 
 - **Imagens iguais em todos os computadores:** todos os emojis são trocados por imagens Noto Emoji (Google, licença Apache 2.0) embutidas no próprio ficheiro. Assim, a escada, o xadrez e os outros emojis recentes deixam de aparecer como um retângulo nos computadores da escola.
 - **Leitura em voz alta:** com o som ligado, o 🔊 lê a pergunta e depois cada opção, destacando-a enquanto a lê. No 1.º e 2.º anos, em modo quadro, isto acontece sozinho. Nos pares, caixas e peças, o 🔊 do título lê as peças. O botão 🔇/🔊 do cabeçalho liga e desliga o som em qualquer computador.
 - **Línguas da interface (🌐):** português, inglês, espanhol, francês, alemão, italiano, ucraniano, hindi e nepalês. Mudam os botões, as instruções e as mensagens; o conteúdo da aula fica em português. As traduções devem ser confirmadas por falantes nativos, sobretudo hindi e nepalês.
-- **Mapa de missões:** depois de «Começar», cada ronda é uma missão. O aluno escolhe por onde começar, pode parar e retomar, e vê as estrelas de cada missão feita; a missão sugerida pulsa. As rondas de bónus abrem quando todas as missões estiverem feitas. Os botões «Anterior» e «Próximo» continuam a seguir a ordem da aula.
+- **Mapa de missões:** depois de «Começar», cada ronda é uma missão, com uma vista por idade (ver V3.12). O aluno pode parar e retomar; «Jogar» abre sempre a próxima missão. As rondas de bónus abrem quando todas as missões estiverem feitas. Os botões «Anterior» e «Próximo» continuam a seguir a ordem da aula.
 - **Celebrações:** confetes em cada resposta certa e no fim de cada missão (desligam-se se o computador pedir menos animação).
 - **Pensar antes de clicar:** 3 estrelas à primeira, 1 à segunda e 0 depois disso. Após 2 erros (3 no modo apoio) mostra a resposta certa e a explicação. Cada opção errada fica bloqueada e há uma pausa curta depois de cada erro.
 - **Modos:** quadro interativo (botões e letra maiores, som e narração em pt-PT) ou computador (sem som por omissão).
 - **Perfis:** turma ou apoio (2 opções em vez de 3, 3 pares/peças por ecrã em vez de 6, 1.ª peça do `ordenar` já colocada, botão «Pedir pista»).
 - **Temas por data**, só visuais: regresso às aulas, outono, Pão-por-Deus, São Martinho, Natal, inverno, Dia da Internet Segura, Carnaval, Páscoa, primavera, Festa da Flor, Dia da Criança, verão e neutro. Carnaval, Páscoa e Internet Segura são calculados para cada ano. As datas da Festa da Flor estão na tabela `FESTA_DA_FLOR`, em `src/motor.js` (2027: 29 abr.–30 mai.); basta acrescentar uma linha por ano. Nos anos que não estão na tabela usa-se 25 abr.–25 mai.
-- **Painel do professor (⚙️)**, com a mesma palavra-passe dos outros jogos do Ticl@s: tema manual, modo, perfil, língua, som, navegação livre e saltar para qualquer ronda. Mostra a duração estimada, se o computador tem voz em português e os **resultados guardados nesse computador** (número do aluno, estrelas, rondas, frases escritas), com um botão para copiar para o Excel. Cada computador só guarda os resultados de quem jogou nele.
-- **Acessibilidade (Aa):** tamanho da letra, alto contraste e letra mais legível.
-- **Ecrã inteiro (⛶):** se o Google Sites não o permitir, abre o jogo num separador novo.
+- **Painel do professor («Mais opções 🔒» no ⚙️)**, com a mesma palavra-passe dos outros jogos do Ticl@s: tema manual, modo, perfil, língua, som, navegação livre e saltar para qualquer ronda. Mostra a duração estimada, se o computador tem voz em português e os **resultados guardados nesse computador** (número do aluno, estrelas, rondas, frases escritas), com um botão para copiar para o Excel. Cada computador só guarda os resultados de quem jogou nele.
+- **Acessibilidade:** letra maior nas opções do professor (⚙️); alto contraste e letra mais legível em «Mais opções».
+- **Ecrã inteiro:** em «Mais opções»; se o Google Sites não o permitir, abre o jogo num separador novo.
 - **Progresso** guardado só no computador da sala, com o número do aluno (opcional), sem nomes. Botão «Continuar onde parei».
 - **Fim:** estrelas, frases escritas pelo aluno, certificado imprimível e desafios bónus.
 

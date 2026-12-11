@@ -16,6 +16,7 @@ As imagens dos emojis (Noto Emoji, Apache 2.0) precisam de: pip install emoji
 e de acesso à Internet (descarregadas uma vez e guardadas em base/.cache-emojis/).
 """
 import argparse
+import base64
 import shutil
 import urllib.error
 import urllib.parse
@@ -424,9 +425,23 @@ def json_seguro(aula):
     return json.dumps(aula, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
+FONTES = RAIZ / "assets" / "fontes"
+
+
+def fontes_css():
+    """Andika (texto) e Grandstander (títulos), as letras do portal, embutidas em cada jogo (SIL OFL 1.1)."""
+    regras = []
+    for familia, peso, ficheiro in (("Andika", 400, "andika-latin-400-normal.woff2"), ("Andika", 700, "andika-latin-700-normal.woff2"),
+                                    ("Grandstander", 800, "grandstander-latin-800-normal.woff2")):
+        dados = base64.b64encode((FONTES / ficheiro).read_bytes()).decode("ascii")
+        regras.append(f"@font-face{{font-family:'{familia}';font-style:normal;font-weight:{peso};font-display:swap;src:url(data:font/woff2;base64,{dados}) format('woff2')}}")
+    return "\n".join(regras)
+
+
 def montar_modelo():
     molde = (SRC / "molde.html").read_text(encoding="utf-8")
-    return (molde.replace("/*ESTILO*/", (SRC / "estilo.css").read_text(encoding="utf-8").strip())
+    return (molde.replace("/*FONTES*/", fontes_css())
+                 .replace("/*ESTILO*/", (SRC / "estilo.css").read_text(encoding="utf-8").strip())
                  .replace("/*MANUSCRITA*/", (SRC / "manuscrita.css").read_text(encoding="utf-8").strip())
                  .replace("__MASCOTE__", (SRC / "mascote.json").read_text(encoding="utf-8").strip())
                  .replace("/*LINGUAS*/", (SRC / "linguas.js").read_text(encoding="utf-8").strip())

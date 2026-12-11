@@ -4,7 +4,7 @@
    muda-se apenas o bloco AULA (JSON) no ficheiro HTML.
    ========================================================== */
 
-const VERSAO = 'V3.8';
+const VERSAO = 'V3.12';
 const PASS_HASH = '0ab6d63e627eaf2f63a43514d1722ec6de93c49fc7452a9de39fe1882e2f0d98'; // a mesma palavra-passe dos outros jogos do Ticl@s
 const TIPOS = ['escolher', 'verdadeiro_falso', 'completar', 'escrever', 'ditado', 'copiar', 'pares', 'classificar', 'ordenar', 'mab', 'cadeia', 'reta', 'tabela100', 'puzzle', 'pontos', 'apanhar', 'percurso'];
 const FASES = ['aquecimento', 'desafios', 'escrita', 'bonus'];
@@ -295,7 +295,7 @@ function lerSequencia(partes, lento) {
 }
 const falar = (texto, lento) => lerSequencia([texto], lento);
 function calar() { try { if (temFala()) speechSynthesis.cancel(); } catch (e) { } document.querySelectorAll('.a-ler').forEach(x => x.classList.remove('a-ler')); }
-function atualizarBotaoSom() { const b = $('#btSom'); if (b) { b.textContent = somLigado() ? '🔊' : '🔇'; b.setAttribute('aria-pressed', String(somLigado())); } }
+function atualizarBotaoSom() { const b = $('#btSom'); if (b) { b.textContent = somLigado() ? '🔊' : '🔇'; b.setAttribute('aria-pressed', String(somLigado())); b.hidden = prefs.modo !== 'quadro'; } }
 
 /* ---------- aparência: tema, acessibilidade, modo, língua ---------- */
 function temaAtual() { if (prefs.tema && prefs.tema !== 'auto' && TEMAS[prefs.tema]) return prefs.tema; if (AULA && TEMAS[AULA.tema]) return AULA.tema; return temaDoDia(); }
@@ -347,47 +347,25 @@ function ecraErros(erros) {
     h('ul', { class: 'erros' }, erros.map(x => h('li', null, x)))));
 }
 
-/* ---------- ecrã inicial ---------- */
+/* ---------- ecrã inicial (V3.12): só o que o aluno precisa ----------
+   As opções (onde, modo, letra, n.º do aluno) passaram para o ⚙️ do professor.
+   Ficam numa linha discreta por baixo de «Começar», para o professor confirmar de relance. */
+function resumoOpcoes() {
+  return '⚙ ' + [prefs.modo === 'quadro' ? 'Quadro interativo' : 'Computador' + (somLigado() ? '' : ', sem som'),
+    prefs.perfil === 'apoio' ? 'Modo apoio' : 'Modo turma', est.numero ? 'aluno n.º ' + est.numero : ''].filter(Boolean).join(' · ');
+}
 function ecraInicio() {
   limparTimers(); calar(); aplicarAparencia(); atualizarEstrelas();
   const guardado = ler(chaveProgresso());
   const temGuardado = guardado && !guardado.concluido && (Object.keys(guardado.feitas || {}).length || guardado.p > 0);
-  const escolha = (grupo, valor, titulo, sub) => h('button', {
-    class: 'escolha', 'aria-pressed': String(prefs[grupo] === valor),
-    onclick: () => { prefs[grupo] = valor; if (grupo === 'modo') delete prefs.som; guardarPrefs(); ecraInicio(); }
-  }, titulo, h('small', null, sub));
-  const tags = [AULA.ano + '.º ano', AULA.turma, AULA.disciplina, '≈ ' + (AULA.minutos || minutosEstimados(listaRondas('principal').map(i => AULA.rondas[i]))) + ' min'].filter((x, k, a) => x && a.indexOf(x) === k); // sem etiquetas repetidas (ex.: turma «3.º ano»)
-  const numero = h('input', { id: 'numAluno', inputmode: 'numeric', maxlength: '3', value: est.numero, 'aria-label': t('numero'), placeholder: 'ex.: 7' });
-  numero.addEventListener('input', () => { numero.value = numero.value.replace(/\D/g, ''); est.numero = numero.value; });
-  // Não redesenhar o ecrã: se o aluno escreve o número e carrega logo em «Começar», o clique perdia-se.
-  // Só se mostra (ou esconde) o botão «Continuar onde parei» para esse número.
-  numero.addEventListener('change', () => {
-    const g = ler(chaveProgresso()), tem = g && !g.concluido && (Object.keys(g.feitas || {}).length || g.p > 0), bt = $('#btContinuar');
-    if (tem && !bt) $('#btComecar').after(h('button', { class: 'btn leve', id: 'btContinuar', onclick: () => comecar(true) }, t('continuarOnde')));
-    else if (!tem && bt) bt.remove();
-  });
-  const lingua = h('select', { id: 'lingua', 'aria-label': t('lingua'), onchange: e => { prefs.lingua = e.target.value; guardarPrefs(); ecraInicio(); } },
-    Object.entries(LINGUAS).map(([k, nome]) => h('option', { value: k, selected: k === prefs.lingua || null }, nome)));
-  $('#app').replaceChildren(h('div', { class: 'inicio' },
-    mascote('ola', h('div', { class: 'balao', id: 'balao' }, t('ola'))),
-    h('section', null,
-      h('div', { class: 'linha-topo' },
-        h('div', { class: 'tags' }, tags.map(x => h('span', { class: 'tag' }, x))),
-        h('label', { class: 'seletor-lingua' }, '🌐', lingua)),
-      h('h1', null, AULA.titulo),
-      AULA.objetivo ? h('p', { class: 'instrucao' }, AULA.objetivo) : null,
-      h('div', { class: 'grupo-titulo' }, t('ondeJogar')),
-      h('div', { class: 'escolhas' },
-        escolha('modo', 'quadro', t('quadro'), t('quadroSub')),
-        escolha('modo', 'computador', t('computador'), t('computadorSub'))),
-      h('div', { class: 'grupo-titulo' }, t('comoJogar')),
-      h('div', { class: 'escolhas' },
-        escolha('perfil', 'turma', t('turma'), t('turmaSub')),
-        escolha('perfil', 'apoio', t('apoio'), t('apoioSub'))),
-      prefs.modo === 'computador' ? h('label', { class: 'numero' }, t('numero'), numero) : null,
-      h('div', { class: 'linha', style: 'justify-content:flex-start;margin-top:12px' },
-        h('button', { class: 'btn', id: 'btComecar', onclick: () => comecar(false) }, t('comecar')),
-        temGuardado ? h('button', { class: 'btn leve', id: 'btContinuar', onclick: () => comecar(true) }, t('continuarOnde')) : null))));
+  $('#app').replaceChildren(h('div', { class: 'inicio simples' },
+    h('div', { class: 'balao', id: 'balao' }, t('ola')),
+    mascote('ola'),
+    h('h1', null, AULA.titulo),
+    h('div', { class: 'linha inicio-botoes' },
+      h('button', { class: 'btn grande', id: 'btComecar', onclick: () => comecar(false) }, t('comecar')),
+      temGuardado ? h('button', { class: 'btn leve', id: 'btContinuar', onclick: () => comecar(true) }, t('continuarOnde')) : null),
+    h('button', { class: 'resumo-opcoes', type: 'button', title: 'Opções do professor', onclick: abrirRapido }, resumoOpcoes())));
 }
 function comecar(continuar) {
   const g = continuar ? ler(chaveProgresso()) : null;
@@ -398,43 +376,180 @@ function comecar(continuar) {
   if (temCenas(AULA.abertura) && !est.vistas.abertura) ecraAbertura(); else ecraMapa();
 }
 
-/* ---------- mapa de missões: escolha livre, pausa e retoma ---------- */
+/* ---------- mapa de missões (V3.12): uma vista por idade ----------
+   1.º ano: caminho que abre aos poucos · 2.º ano: serpentina · 3.º e 4.º anos: caderno.
+   "mapa": "caminho" | "serpentina" | "caderno" na aula escolhe outra vista.
+   Bónus fechado até ao fim das missões. Os escape rooms têm o seu próprio mapa (pastas de casos). */
 function iconeRonda(r) {
-  if (r.tipo === 'escolher' || (r.tipo === 'completar' && r.visual)) return { baloes: '🎈', comboio: '🚂', buracos: '🕳️', aviao: '✈️' }[r.visual] || (r.tipo === 'completar' ? '🧩' : '🃏');
-  return { verdadeiro_falso: '✅', completar: '🧩', escrever: '✏️', ditado: '🎧', copiar: '⌨️', pares: r.visual === 'memoria' ? '🃏' : '🔗', classificar: '🗂️', ordenar: '🔢' }[r.tipo] || EXTRA_ICONES[r.tipo] || '⭐';
+  if (r.tipo === 'escolher' || (r.tipo === 'completar' && r.visual)) return { baloes: '🎈', comboio: '🚂', buracos: '🎯', aviao: '✈️' }[r.visual] || (r.tipo === 'completar' ? '🧩' : '🃏');
+  return { verdadeiro_falso: '✅', completar: '🧩', escrever: '✏️', ditado: '🎧', copiar: '⌨️', pares: r.visual === 'memoria' ? '🃏' : '🔗', classificar: '🧺', ordenar: '🔢' }[r.tipo] || EXTRA_ICONES[r.tipo] || '⭐';
 }
+const EMOJI_INICIAL = /^\s*(\p{Extended_Pictographic}️?(?:‍\p{Extended_Pictographic}️?)*)\s*/u;
+const tituloMissao = r => { const x = String(r.titulo || nomeFase(r.fase)).replace(EMOJI_INICIAL, '').trim(); return x || nomeFase(r.fase); };
+const iconeMissao = r => r.icone || ((String(r.titulo || '').match(EMOJI_INICIAL) || [])[1]) || iconeRonda(r);
+function vistaMapa() {
+  if (['caminho', 'serpentina', 'caderno'].includes(AULA.mapa)) return AULA.mapa;
+  return AULA.ano <= 1 ? 'caminho' : AULA.ano === 2 ? 'serpentina' : 'caderno';
+}
+function avisoBreve(texto) {
+  const a = h('div', { class: 'aviso-breve', role: 'status' }, texto);
+  document.body.append(a); setTimeout(() => a.remove(), 2200);
+}
+let verFeitas = false;
 function ecraMapa() {
   limparTimers(); calar();
   est.seq = 'principal'; guardarProgresso(); atualizarEstrelas();
   if (modoEscape()) { ecraMapaEscape(); return; }
-  const principais = listaRondas('principal'), bonus = listaRondas('bonus');
-  const todas = principais.every(ri => est.feitas[ri]);
-  const sugestao = principais.findIndex(ri => !est.feitas[ri]);
-  const cartao = (ri, k, seq, bloqueado) => {
-    const r = AULA.rondas[ri], feita = est.feitas[ri], sugerida = seq === 'principal' && k === sugestao;
-    return h('button', {
-      class: 'missao' + (feita ? ' feita' : '') + (sugerida ? ' sugerida' : ''), disabled: bloqueado || null,
-      onclick: () => { est.seq = seq; est.p = k; iniciarRonda(); }
-    },
-      h('span', { class: 'missao-num' }, seq === 'bonus' ? '★' : k + 1),
-      h('span', { class: 'missao-icone', 'aria-hidden': 'true' }, bloqueado ? '🔒' : iconeRonda(r)),
-      h('strong', null, r.titulo || nomeFase(r.fase)),
-      h('small', null, nomeFase(r.fase)),
-      feita ? h('span', { class: 'missao-estado' }, `✔ ${est.pontos[ri] ?? 0}/${est.maximos[ri] ?? 0} ⭐`) : sugerida ? h('span', { class: 'missao-estado' }, t('sugestao')) : null);
-  };
-  $('#app').replaceChildren(h('div', null,
-    h('div', { class: 'mapa-topo' }, mascote(todas ? 'trofeu' : 'aponta'),
-      h('div', null, h('h2', { class: 'titulo-ronda' }, t('escolheMissao')), h('p', { class: 'instrucao' }, AULA.titulo))),
+  const vista = vistaMapa();
+  const principais = listaRondas('principal').map((ri, k) => ({ ri, k, seq: 'principal' }));
+  const bonus = listaRondas('bonus').map((ri, k) => ({ ri, k, seq: 'bonus' }));
+  const todas = principais.every(x => est.feitas[x.ri]);
+  const proxima = principais.find(x => !est.feitas[x.ri]) || (todas ? bonus.find(x => !est.feitas[x.ri]) : null);
+  const abrir = x => { est.seq = x.seq; est.p = x.k; iniciarRonda(); };
+  const total = principais.length;
+  // cartão do topo: a próxima missão e um só botão
+  const topo = h('div', { class: 'proxima' },
+    h('img', { src: MASCOTE[proxima ? 'aponta' : 'trofeu'] || MASCOTE.ola, alt: '', class: 'proxima-ticlas' }),
+    h('div', { class: 'proxima-txt' },
+      h('small', null, proxima ? (vista === 'caderno' && proxima.seq === 'principal' ? t('missaoDe', { n: proxima.k + 1, t: total }) : t('aSeguir')) : ''),
+      h('strong', null, proxima ? tituloMissao(AULA.rondas[proxima.ri]) : t('tudoFeito'))),
+    proxima ? h('button', { class: 'btn', id: 'btJogar', onclick: () => abrir(proxima) }, t('jogar'))
+      : h('button', { class: 'btn', id: 'btResultado', onclick: () => { est.seq = 'principal'; ecraFim(); } }, t('resultado')));
+  const corpo = h('div', { class: 'missoes-corpo' });
+  $('#app').replaceChildren(h('div', { class: 'missoes vista-' + vista },
+    topo,
     temConsulta() ? h('button', { class: 'consulta-faixa', onclick: () => abrirConsulta() },
       h('span', { class: 'consulta-faixa-icone', 'aria-hidden': 'true' }, '📖'),
       h('span', null, h('strong', null, t('consulta')), h('small', null, t('consultaSub')))) : null,
-    h('div', { class: 'mapa' }, principais.map((ri, k) => cartao(ri, k, 'principal', false))),
-    bonus.length ? h('div', { class: 'grupo-titulo' }, todas ? nomeFase('bonus') : t('bonusFechado')) : null,
-    bonus.length ? h('div', { class: 'mapa' }, bonus.map((ri, k) => cartao(ri, k, 'bonus', !todas))) : null,
+    corpo,
     h('div', { class: 'nav' },
       h('button', { class: 'btn leve', onclick: ecraInicio }, t('inicio')),
       temCenas(AULA.abertura) ? h('button', { class: 'btn leve', onclick: () => verFilme(AULA.abertura, AULA.titulo) }, '🎬 ' + t('filmeAbertura')) : null,
-      todas ? h('button', { class: 'btn', id: 'btResultado', onclick: () => { est.seq = 'principal'; ecraFim(); } }, t('resultado')) : h('span'))));
+      todas && proxima ? h('button', { class: 'btn leve', id: 'btResultado', onclick: () => { est.seq = 'principal'; ecraFim(); } }, t('resultado')) : h('span'))));
+  const ctx = { principais, bonus, todas, proxima, abrir, corpo };
+  if (vista === 'caderno') desenharCaderno(ctx);
+  else desenharTrilho(ctx, vista);
+}
+
+/* caderno (3.º e 4.º anos): uma linha por missão, uma só cor de tinta */
+function desenharCaderno({ principais, bonus, todas, proxima, abrir, corpo }) {
+  const folha = h('div', { class: 'folha-missoes' }, h('h2', { class: 'caderno-titulo' }, t('minhasMissoes')));
+  const linha = x => {
+    const r = AULA.rondas[x.ri], feita = !!est.feitas[x.ri], atual = proxima && proxima.ri === x.ri;
+    return h('button', { class: 'cad-linha' + (feita ? ' feita' : '') + (atual ? ' atual' : ''), onclick: () => abrir(x), 'aria-label': `${x.seq === 'bonus' ? '★' : x.k + 1}. ${tituloMissao(r)}${feita ? ' · ' + t('feita') : ''}` },
+      h('span', { class: 'cad-marg', 'aria-hidden': 'true' }, feita ? '✓' : atual ? '▸' : ''),
+      h('span', { class: 'cad-num' }, x.seq === 'bonus' ? '★' : (x.k + 1) + '.'),
+      h('span', { class: 'cad-txt', title: tituloMissao(r) }, tituloMissao(r)));
+  };
+  let fase = null;
+  principais.forEach(x => {
+    const f = AULA.rondas[x.ri].fase || 'desafios';
+    if (f !== fase) { fase = f; folha.append(h('div', { class: 'cad-etapa' }, nomeFase(f))); }
+    folha.append(linha(x));
+  });
+  if (bonus.length) {
+    folha.append(h('div', { class: 'cad-etapa' }, nomeFase('bonus')));
+    if (todas || prefs.livre) bonus.forEach(x => folha.append(linha(x)));
+    else folha.append(h('button', { class: 'cad-linha fechada', onclick: () => avisoBreve(t('bonusFim')) },
+      h('span', { class: 'cad-marg', 'aria-hidden': 'true' }, '–'), h('span', { class: 'cad-txt' }, t('extraFim', { n: bonus.length }))));
+  }
+  corpo.append(folha);
+}
+
+/* caminho (1.º ano) e serpentina (2.º ano): as missões abrem uma a uma */
+function desenharTrilho(ctx, vista) {
+  const { principais, bonus, todas, proxima, abrir, corpo } = ctx;
+  const livre = !!prefs.livre;
+  // no caminho, depois das missões, o caminho continua pelo bónus
+  const lista = vista === 'caminho' && todas && bonus.length ? bonus : principais;
+  const iAtual = proxima ? lista.findIndex(x => x.ri === proxima.ri) : -1;
+  const estado = (x, i) => est.feitas[x.ri] ? 'feita' : i === iAtual ? 'atual' : (livre ? 'livre' : i === iAtual + 1 ? 'espreita' : 'bloq');
+  const mapa = h('div', { class: 'trilho' }), chip = h('button', { class: 'feitas-chip', hidden: true });
+  corpo.append(chip, mapa);
+  const no = (x, i) => {
+    const r = AULA.rondas[x.ri], e = estado(x, i), ver = e !== 'bloq';
+    return h('button', {
+      class: 'no ' + e, 'aria-label': `${x.seq === 'bonus' ? '★' : x.k + 1}. ${ver ? tituloMissao(r) : '?'}`,
+      onclick: () => (e === 'bloq' || e === 'espreita') ? avisoBreve(t('abreDepois')) : abrir(x)
+    },
+      h('span', { class: 'bola' }, h('span', { class: 'num' }, x.seq === 'bonus' ? '★' : x.k + 1), h('span', { class: 'ic', 'aria-hidden': 'true' }, ver ? iconeMissao(r) : '?')),
+      e === 'atual' ? h('span', { class: 'rot' }, tituloMissao(r)) : null);
+  };
+  const desenhar = () => {
+    const W = mapa.clientWidth || 340, R = parseFloat(getComputedStyle(document.documentElement).fontSize) || 20;
+    const pts = [], els = [];
+    let y = R * 3.4;
+    const pos = (el, x, yy) => { el.style.left = x + 'px'; el.style.top = yy + 'px'; els.push(el); pts.push([x, yy]); };
+    const guia = (x, yy) => {
+      const lado = x > W / 2 ? -1 : 1, gx = x + lado * Math.min(R * 5.4, W * .3);
+      els.push(h('img', { class: 'guia' + (lado > 0 ? ' vira' : ''), src: MASCOTE.aponta || MASCOTE.ola, alt: '', style: `left:${gx}px;top:${yy + R * .7}px` }),
+        h('div', { class: 'guia-balao', style: `left:${gx}px;top:${yy - R * 1.3}px` }, t('aqui')));
+    };
+    if (vista === 'caminho') {
+      const feitas = lista.filter(x => est.feitas[x.ri]).length;
+      chip.hidden = feitas === 0 || iAtual < 0;
+      chip.replaceChildren(h('span', null, '✓ ' + (feitas === 1 ? t('missaoFeita') : t('missoesFeitas', { n: feitas }))), h('span', { 'aria-hidden': 'true' }, verFeitas ? '▲' : '▼'));
+      chip.onclick = () => { verFeitas = !verFeitas; desenhar(); };
+      const xs = [.5, .74, .5, .26]; let k = 0;
+      const ini = iAtual < 0 ? 0 : (verFeitas ? 0 : iAtual), fim = iAtual < 0 ? lista.length : Math.min(lista.length, iAtual + 3);
+      for (let i = ini; i < fim; i++) {
+        const x = Math.round(W * xs[k++ % 4]), e = estado(lista[i], i);
+        pos(no(lista[i], i), x, y);
+        if (e === 'atual') guia(x, y);
+        y += e === 'feita' ? R * 4.2 : e === 'atual' ? R * 7 : R * 5.6;
+      }
+      const resto = lista.length - fim;
+      if (iAtual >= 0) {
+        els.push(h('p', { class: 'falta', style: `top:${y - R * 2}px` },
+          resto > 0 ? t('maisMissoes', { n: resto }) : (lista === principais && bonus.length ? t('depoisTesouro') : '')));
+        y += R * 1.5;
+      }
+    } else {
+      const cols = W > 620 ? 4 : 3, rh = R * 5.9, cx = cols === 4 ? [.14, .38, .62, .86] : [.18, .5, .82];
+      y = R * 4.4;
+      const itens = [...lista.map((x, i) => ({ x, i }))];
+      if (!todas && bonus.length) itens.push({ tesouro: true });
+      itens.forEach((it, n) => {
+        const r = Math.floor(n / cols), c = n % cols, col = r % 2 ? cols - 1 - c : c, x = Math.round(W * cx[col]), yy = y + r * rh;
+        if (it.tesouro) pos(h('button', { class: 'no tesouro', 'aria-label': t('bonusNome'), onclick: () => avisoBreve(t('bonusFim')) },
+          h('span', { class: 'bola' }, h('span', { class: 'ic', 'aria-hidden': 'true' }, '🔒')), h('span', { class: 'rot' }, t('bonusNome'))), x, yy);
+        else pos(no(it.x, it.i), x, yy);
+        if (!it.tesouro && it.i === iAtual) els.push(h('div', { class: 'guia-balao', style: `left:${x}px;top:${yy - R * 2.7}px` }, t('aqui')));
+      });
+      if (todas && bonus.length) {
+        // terminadas as missões, o bónus aparece por baixo, também em serpentina
+        let y2 = y + Math.ceil(itens.length / cols) * rh;
+        bonus.forEach((x, n) => {
+          const r = Math.floor(n / cols), c = n % cols, col = r % 2 ? cols - 1 - c : c;
+          const e = est.feitas[x.ri] ? 'feita' : proxima && proxima.ri === x.ri ? 'atual' : 'livre';
+          const el = h('button', { class: 'no bonus ' + e, onclick: () => abrir(x), 'aria-label': '★ ' + tituloMissao(AULA.rondas[x.ri]) },
+            h('span', { class: 'bola' }, h('span', { class: 'num' }, '★'), h('span', { class: 'ic', 'aria-hidden': 'true' }, iconeMissao(AULA.rondas[x.ri]))));
+          pos(el, Math.round(W * cx[col]), y2 + r * rh);
+        });
+      }
+      y = pts.length ? pts[pts.length - 1][1] + R * 3.2 : y;
+    }
+    mapa.style.height = Math.max(y, R * 6) + 'px';
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'trilho-svg'); svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('viewBox', `0 0 ${W} ${mapa.style.height.replace('px', '')}`); svg.setAttribute('preserveAspectRatio', 'none');
+    if (pts.length > 1) {
+      let d = `M${pts[0][0]} ${pts[0][1]}`;
+      for (let j = 1; j < pts.length; j++) {
+        const [a, b] = pts[j - 1], [c, e] = pts[j];
+        if (vista === 'caminho') { const my = (b + e) / 2; d += ` C${a} ${my} ${c} ${my} ${c} ${e}`; }
+        else if (Math.abs(b - e) < 2) d += ` L${c} ${e}`;
+        else { const out = a > W / 2 ? W * .16 : -W * .16; d += ` C${a + out} ${b} ${c + out} ${e} ${c} ${e}`; }
+      }
+      const linha = (cor, largura, tracejado) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', cor); p.setAttribute('stroke-width', largura); p.setAttribute('stroke-linecap', 'round'); if (tracejado) p.setAttribute('stroke-dasharray', tracejado); return p; };
+      svg.append(linha('#dccaa4', R * 1.05), linha('#fff', R * .2, `${R * .1} ${R * .7}`));
+    }
+    mapa.replaceChildren(svg, ...els);
+  };
+  desenhar();
+  requestAnimationFrame(() => { if (mapa.isConnected) desenhar(); });
+  const aoMudar = () => { if (!mapa.isConnected) { removeEventListener('resize', aoMudar); return; } desenhar(); };
+  addEventListener('resize', aoMudar);
 }
 
 /* ---------- moldura de cada ronda ---------- */
@@ -1127,6 +1242,53 @@ async function sha256(texto) {
   const r = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
   return [...new Uint8Array(r)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
+/* ---------- ⚙️ opções do professor (V3.12): o essencial, sem palavra-passe ----------
+   Onde, modo, letra e n.º do aluno (que antes estavam no ecrã inicial) e uma ligação já configurada.
+   O resto (tema, resultados, ir para a ronda…) continua em «Mais opções», com palavra-passe. */
+const OPCOES_LIGACAO = { quadro: ['modo', 'quadro'], computador: ['modo', 'computador'], turma: ['perfil', 'turma'], apoio: ['perfil', 'apoio'] };
+function ligacaoConfigurada() {
+  const partes = [prefs.modo, prefs.perfil]; if (prefs.escala > 1) partes.push('maior');
+  return location.href.split('#')[0] + '#' + partes.join('&');
+}
+function aplicarLigacao() { // #computador&apoio&maior — abre o jogo já configurado, sem os alunos verem as opções
+  const pedidos = decodeURIComponent(location.hash.slice(1)).toLowerCase().split(/[&,;+ ]+/).filter(Boolean);
+  pedidos.forEach(x => { const o = OPCOES_LIGACAO[x]; if (o) { prefs[o[0]] = o[1]; if (o[0] === 'modo') delete prefs.som; } if (x === 'maior') prefs.escala = 1.3; if (x === 'normal') prefs.escala = 1; });
+}
+function abrirRapido() {
+  const seg = (chave, opcoes) => h('div', { class: 'seg' }, opcoes.map(([v, txt]) => h('button', {
+    type: 'button', 'aria-pressed': String(chave === 'escala' ? (v > 1) === (prefs.escala > 1) : prefs[chave] === v),
+    onclick: e => { prefs[chave] = v; if (chave === 'modo') delete prefs.som; guardarPrefs(); aplicarAparencia(); e.target.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.target))); url.textContent = '…#' + ligacaoConfigurada().split('#')[1]; }
+  }, txt)));
+  const url = h('code', null, '…#' + ligacaoConfigurada().split('#')[1]);
+  const copiar = h('button', { class: 'btn leve pequeno', type: 'button', onclick: async () => {
+    try { await navigator.clipboard.writeText(ligacaoConfigurada()); copiar.textContent = 'Copiada ✓'; }
+    catch (e) { const ta = h('input', { value: ligacaoConfigurada(), style: 'width:100%' }); copiar.replaceWith(ta); ta.select(); }
+  } }, 'Copiar');
+  const numero = h('input', { inputmode: 'numeric', maxlength: '3', value: est.numero, placeholder: 'opcional', 'aria-label': 'N.º do aluno' });
+  numero.addEventListener('input', () => { numero.value = numero.value.replace(/\D/g, ''); est.numero = numero.value; });
+  const fechar = () => { j.remove(); if ($('.inicio.simples')) ecraInicio(); else if ($('.missoes')) ecraMapa(); };
+  const j = janela(
+    h('div', { class: 'rapido-topo' }, h('h3', null, 'Professor'), h('button', { class: 'fechar', type: 'button', 'aria-label': 'Fechar', onclick: fechar }, '×')),
+    h('div', { class: 'campo' }, h('span', null, 'Onde'), seg('modo', [['quadro', 'Quadro'], ['computador', 'Computador']])),
+    h('div', { class: 'campo' }, h('span', null, 'Modo'), seg('perfil', [['turma', 'Turma'], ['apoio', 'Apoio']])),
+    h('div', { class: 'campo' }, h('span', null, 'Letra'), seg('escala', [[1, 'Normal'], [1.3, 'Maior']])),
+    h('div', { class: 'campo' }, h('span', null, 'N.º do aluno'), numero),
+    h('div', { class: 'campo' }, h('span', null, 'Ligação'), h('div', { class: 'ligacao' }, url, copiar)),
+    h('div', { class: 'linha rapido-fim' },
+      h('button', { class: 'btn leve pequeno', type: 'button', onclick: () => { j.remove(); abrirProfessor(); } }, 'Mais opções 🔒'),
+      h('button', { class: 'btn', type: 'button', onclick: fechar }, 'Pronto')));
+  j.classList.add('rapido');
+  j.onclick = e => { if (e.target === j) fechar(); };
+}
+function abrirLingua() {
+  const j = janela(
+    h('div', { class: 'rapido-topo' }, h('h3', null, '🌐 ' + t('lingua')), h('button', { class: 'fechar', type: 'button', 'aria-label': 'Fechar', onclick: () => j.remove() }, '×')),
+    h('div', { class: 'linguas' }, Object.entries(LINGUAS).map(([k, nome]) => h('button', {
+      type: 'button', class: 'btn leve', 'aria-pressed': String(k === prefs.lingua),
+      onclick: () => { prefs.lingua = k; guardarPrefs(); j.remove(); aplicarAparencia(); if ($('.missoes')) ecraMapa(); else if ($('.inicio.simples')) ecraInicio(); }
+    }, nome))));
+  j.classList.add('rapido');
+}
 function abrirProfessor() {
   if (est.profOk) return painelProfessor();
   const campo = h('input', { type: 'password', placeholder: 'Palavra-passe', autocomplete: 'off', 'aria-label': 'Palavra-passe' });
@@ -1197,6 +1359,9 @@ function painelProfessor() {
     h('label', null, 'Modo', sel(prefs.modo, [['quadro', 'Quadro interativo'], ['computador', 'Computador']], v => { delete prefs.som; mudar('modo', v); })),
     h('label', null, 'Perfil', sel(prefs.perfil, [['turma', 'Turma'], ['apoio', 'Apoio']], v => mudar('perfil', v))),
     h('label', null, 'Língua da interface', sel(prefs.lingua, Object.entries(LINGUAS), v => mudar('lingua', v))),
+    h('label', null, 'Alto contraste', h('input', { type: 'checkbox', checked: prefs.contraste || null, onchange: e => mudar('contraste', e.target.checked) })),
+    h('label', null, 'Letra mais legível', h('input', { type: 'checkbox', checked: prefs.legivel || null, onchange: e => mudar('legivel', e.target.checked) })),
+    h('label', null, 'Ecrã inteiro', h('button', { class: 'btn leve pequeno', type: 'button', onclick: ecraInteiro }, '⛶ Ecrã inteiro')),
     h('label', null, 'Som e narração', h('input', { type: 'checkbox', checked: somLigado() || null, onchange: e => mudar('som', e.target.checked) })),
     h('label', null, 'Navegação livre (Próximo sempre ativo)', h('input', { type: 'checkbox', checked: prefs.livre || null, onchange: e => { mudar('livre', e.target.checked); const b = $('#btProximo'); if (b && e.target.checked) b.disabled = false; } })),
     h('label', null, 'Modo calmo (sem confetes nem animações)', h('input', { type: 'checkbox', checked: calmo() || null, onchange: e => mudar('calmo', e.target.checked) })),
@@ -2828,9 +2993,12 @@ function itemMapa(ri, ronda, it, area, contador, proximo) {
 }
 
 (function arrancar() {
-  $('#btAcess').onclick = abrirAcessibilidade;
-  $('#btProf').onclick = abrirProfessor;
-  $('#btEcra').onclick = ecraInteiro;
+  // V3.12: «Aa» e «Ecrã inteiro» passaram para as opções do professor; jogos antigos podem ainda ter os botões
+  if ($('#btAcess')) $('#btAcess').onclick = abrirAcessibilidade;
+  if ($('#btEcra')) $('#btEcra').onclick = ecraInteiro;
+  if ($('#btLingua')) $('#btLingua').onclick = abrirLingua;
+  $('#btProf').onclick = abrirRapido;
+  aplicarLigacao();
   if ($('#btMab')) $('#btMab').onclick = abrirFerramentaMAB;
   $('#btSom').onclick = () => { prefs.som = !somLigado(); guardarPrefs(); atualizarBotaoSom(); if (!prefs.som) calar(); };
   if (!T[prefs.lingua]) prefs.lingua = 'pt';

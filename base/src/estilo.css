@@ -744,3 +744,129 @@ body.quadro .mapa-svg .pais:not(.fora):hover{fill:#ffe9b8;cursor:pointer}
 body.calmo *,body.calmo *::before,body.calmo *::after{animation:none!important;transition:none!important}
 body.calmo .decor{display:none}
 body.calmo .acessorio{display:none}
+
+/* ==========================================================
+   V3.12 · menos é mais
+   Letras do portal (Andika e Grandstander), barra com o essencial,
+   ecrã inicial só com o que o aluno precisa, mapa de missões por idade,
+   opções do professor simples e escape rooms em pastas de casos.
+   ========================================================== */
+:root{--ff:'Andika','Nunito','Segoe UI','Trebuchet MS',Verdana,system-ui,sans-serif;--ft:'Grandstander','Andika','Trebuchet MS',sans-serif;--tinta:#24427a}
+
+/* barra: voltar ao Ticl@s à esquerda; estrelas, língua e professor à direita */
+.bar{justify-content:flex-end}
+.bar .marca{display:none}
+.bar #ticlas-voltar-portal{order:-1;margin-right:auto;font-size:0;gap:6px}
+.bar #ticlas-voltar-portal span{font-size:20px}
+.bar #ticlas-voltar-portal:after{content:'Ticl@s';font-size:16px}
+.bar{flex-wrap:nowrap;gap:8px}
+
+/* ecrã inicial */
+.inicio.simples{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 8px 18px}
+.inicio.simples .balao,body .inicio.simples .balao{display:block;position:relative;margin:0;background:#fff;border:2px solid var(--line);color:var(--t-1d);font-size:.9rem;border-radius:18px;padding:8px 18px}
+.inicio.simples .balao:before{top:auto;bottom:-11px;border:11px solid transparent;border-bottom:0;border-top-color:var(--line);margin-left:-11px}
+.inicio.simples .balao:after{content:'';position:absolute;bottom:-8px;left:50%;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#fff}
+.inicio.simples .mascote img{width:210px}
+.inicio.simples h1{font-family:var(--ft);font-weight:800;color:var(--t-1d);font-size:2rem;line-height:1.1;margin:.25em 0 .35em;max-width:22ch}
+.inicio-botoes{justify-content:center;flex-wrap:wrap;gap:12px}
+.btn.grande{font-size:1.3rem;padding:14px 40px;border-radius:20px}
+.resumo-opcoes{margin-top:14px;background:none;border:0;border-bottom:1px dashed var(--muted);color:var(--muted);font-size:.66rem;font-weight:700;padding:2px 0;cursor:pointer}
+body.legivel .inicio.simples h1{font-family:var(--ff)}
+
+/* mapa de missões: cartão da próxima missão */
+.proxima{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--t-1l);border-radius:20px;padding:10px 14px;margin-bottom:10px}
+.proxima-ticlas{width:78px;height:auto;flex:0 0 auto;filter:drop-shadow(0 4px 5px rgba(0,0,0,.12))}
+.proxima-txt{flex:1;min-width:0}
+.proxima-txt small{display:block;color:var(--muted);font-size:.7rem;font-weight:700}
+.proxima-txt strong{display:block;color:var(--t-1d);font-size:1rem;line-height:1.2}
+.proxima .btn{white-space:nowrap}
+.aviso-breve{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:.75rem;font-weight:700;z-index:60;max-width:90vw;text-align:center}
+
+/* caminho (1.º ano) e serpentina (2.º ano) */
+.feitas-chip{display:flex;justify-content:space-between;align-items:center;width:100%;border:2px solid var(--ok);background:var(--okl);color:#1f5a15;border-radius:14px;padding:8px 14px;font-weight:800;font-size:.8rem;cursor:pointer}
+.trilho{position:relative;margin-top:10px;border-radius:24px;background:linear-gradient(var(--t-fundo2),var(--t-fundo));overflow:hidden}
+.trilho-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.no{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;width:7rem;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.no .bola{position:relative;width:3.7rem;height:3.7rem;border-radius:50%;background:#fff;border:3px solid #cfe0cf;box-shadow:0 5px 0 #b9cfb9;display:grid;place-items:center;font-size:1.7rem}
+.no .num{position:absolute;top:-.35rem;left:-.35rem;min-width:1.3rem;height:1.3rem;border-radius:99px;background:var(--t-1d);color:#fff;font-size:.65rem;font-weight:700;display:grid;place-items:center;padding:0 3px}
+.no .rot{font-size:.72rem;font-weight:700;line-height:1.15;background:#ffffffd9;border-radius:8px;padding:1px 6px;color:var(--ink)}
+.no.feita .bola{width:2.6rem;height:2.6rem;font-size:1.2rem;background:var(--okl);border-color:#7fb48f;box-shadow:0 3px 0 #5f9a70}
+.no.feita .bola:after{content:'✓';position:absolute;bottom:-.3rem;right:-.3rem;width:1.05rem;height:1.05rem;border-radius:50%;background:#fff;color:var(--ok);border:2px solid #7fb48f;font-size:.6rem;font-weight:900;display:grid;place-items:center}
+.no.feita .num{min-width:1rem;height:1rem;font-size:.55rem}
+.no.atual .bola{width:4.5rem;height:4.5rem;font-size:2.1rem;border-color:var(--t-2);box-shadow:0 6px 0 var(--t-2d);animation:pulsa-no 1.6s ease-in-out infinite}
+@keyframes pulsa-no{50%{transform:scale(1.06)}}
+.no.espreita .bola,.no.bloq .bola{width:2.9rem;height:2.9rem;font-size:1.2rem;background:#eef1ee;border-color:#d6ded6;box-shadow:0 4px 0 #cfd8cf;color:#9aa79a;font-weight:900}
+.no.espreita .ic{opacity:.7}
+.no.tesouro .bola{width:4.1rem;height:4.1rem;font-size:1.9rem;background:#fff4d6;border-color:#e8c56a;box-shadow:0 5px 0 #c9a23e}
+.guia{position:absolute;width:4.4rem;transform:translate(-50%,-62%);pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.15))}
+.guia.vira{transform:translate(-50%,-62%) scaleX(-1)}
+.guia-balao{position:absolute;transform:translate(-50%,-100%);background:#fff;border:2px solid var(--line);border-radius:12px;padding:2px 9px;font-size:.7rem;font-weight:800;color:var(--t-2d);white-space:nowrap;pointer-events:none}
+.falta{position:absolute;left:50%;transform:translateX(-50%);width:90%;margin:0;text-align:center;font-size:.75rem;font-weight:700;color:var(--muted)}
+body.calmo .no.atual .bola{animation:none}
+
+/* caderno (3.º e 4.º anos): uma só cor de tinta, vermelho só na missão atual */
+.folha-missoes{position:relative;background:#fffdf8;border-radius:6px 6px 16px 16px;box-shadow:0 2px 0 #e8e1cc,0 6px 14px rgba(60,50,20,.08);padding:14px 14px 18px 2.7rem;
+  background-image:linear-gradient(#fffdf8 0 0),repeating-linear-gradient(#fffdf8 0 calc(1.8rem - 1px),#e6eaf1 calc(1.8rem - 1px) 1.8rem);
+  background-size:100% 3.2rem,100% 100%;background-repeat:no-repeat,repeat;background-position:0 0,0 1.1rem}
+.folha-missoes:before{content:'';position:absolute;top:0;bottom:0;left:2rem;width:2px;background:#e6eaf1}
+.caderno-titulo{font-family:var(--ft);font-weight:800;font-size:1.2rem;color:var(--tinta);margin:0;line-height:1.8rem;height:2.6rem}
+.cad-etapa{height:1.8rem;line-height:2.3rem;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a93a8}
+.cad-linha{display:flex;align-items:center;gap:8px;width:100%;height:1.8rem;border:0;background:none;padding:0;text-align:left;font:inherit;font-size:.85rem;color:var(--tinta);position:relative;cursor:pointer}
+.cad-marg{position:absolute;left:-2.3rem;width:1.7rem;text-align:center;color:#8a93a8}
+.cad-num{color:#8a93a8;font-size:.7rem;min-width:1.2rem;flex:0 0 auto}
+.cad-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cad-linha.feita .cad-txt{text-decoration:line-through;text-decoration-color:#8a93a8;text-decoration-thickness:2px;color:#8a93a8}
+.cad-linha.atual .cad-txt{font-weight:700}
+.cad-linha.atual .cad-marg{color:var(--t-2);font-size:1rem;font-weight:900}
+.cad-linha.fechada{color:#8a93a8;font-style:italic;cursor:default}
+.cad-linha:hover:not(.fechada) .cad-txt{text-decoration-line:underline;text-decoration-color:#c5cddc}
+.cad-linha.feita:hover .cad-txt{text-decoration-line:line-through}
+body.contraste .folha-missoes{background:#fff;background-image:none}
+body.contraste .cad-linha,body.contraste .cad-linha.feita .cad-txt,body.contraste .cad-etapa,body.contraste .cad-num{color:#000}
+
+/* ⚙️ opções do professor e língua */
+.janela.rapido .cartao{max-width:460px;font-size:.8rem}
+.rapido-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.rapido-topo h3{margin:0;color:var(--ink);font-size:1rem}
+.janela .fechar{width:36px;height:36px;border-radius:50%;border:0;background:#f1f3f1;font-size:1.1rem;cursor:pointer}
+.janela .campo{display:grid;grid-template-columns:5.4rem minmax(0,1fr);align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #edf0ed}
+.janela .campo>span{color:var(--muted);font-weight:700}
+.janela .campo input{font:inherit;width:7rem;border:1px solid #cfd8cf;border-radius:10px;padding:6px 9px}
+.janela .seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid #cfd8cf;border-radius:10px;overflow:hidden;justify-self:start}
+.janela .seg button{border:0;background:#fff;padding:6px 10px;font-weight:700;cursor:pointer;font-size:.78rem}
+.janela .seg button+button{border-left:1px solid #cfd8cf}
+.janela .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.ligacao{display:flex;align-items:center;gap:8px;background:#f5f7f5;border-radius:10px;padding:5px 8px;min-width:0}
+.ligacao code{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.7rem}
+.btn.pequeno{padding:6px 12px;font-size:.72rem;border-radius:10px;box-shadow:none}
+.rapido-fim{justify-content:space-between;margin-top:12px}
+.linguas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.linguas .btn[aria-pressed="true"]{border-color:var(--t-2);color:var(--t-2d)}
+
+/* escape rooms: pastas de casos */
+.escape .mapa{counter-reset:caso;gap:26px 12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:18px}
+.escape .missao.sala{counter-increment:caso;border:0;border-radius:0 10px 10px 10px;background:#ecd9b0;box-shadow:0 2px 0 #cfb684;align-items:flex-start;text-align:left;padding:12px 10px 30px;min-height:96px;color:#3b2f1c;overflow:visible}
+.escape .missao.sala:hover:not(:disabled){transform:none;filter:brightness(1.03)}
+.escape .missao.sala:before{content:'CASO ' counter(caso,decimal-leading-zero);position:absolute;left:0;top:-15px;height:16px;padding:0 10px;background:inherit;border-radius:7px 7px 0 0;font-size:.5rem;font-weight:700;letter-spacing:.1em;color:#7b6440;line-height:17px}
+.escape .missao.sala .missao-num,.escape .missao.sala .missao-icone,.escape .missao.sala small{display:none}
+.escape .missao.sala strong{font-size:.8rem;line-height:1.2}
+.escape .missao.sala .missao-estado{font-size:.62rem;color:#7b6440}
+.escape .missao.sala:after{position:absolute;right:8px;bottom:8px;transform:rotate(-10deg);border:2px solid currentColor;border-radius:5px;padding:0 6px;font-size:.5rem;font-weight:800;letter-spacing:.1em;opacity:.85}
+.escape .missao.sala.feita{background:#e6dcc8;box-shadow:0 2px 0 #c9bb9c;filter:none}
+.escape .missao.sala.feita strong{color:#7c7160}
+.escape .missao.sala.feita:after{content:'RESOLVIDO';color:#2f7a45}
+.escape .missao.sala.sugerida{background:#f6e3b4;outline:3px solid #b5432f;outline-offset:2px;animation:none;box-shadow:0 2px 0 #cfb684}
+.escape .missao.sala.sugerida:after{content:'A INVESTIGAR';color:#b5432f}
+.escape .missao.sala.fechada{background:#d9d4ca;box-shadow:0 2px 0 #bdb6a8;filter:none;opacity:1}
+.escape .missao.sala.fechada:after{content:'SELADO';color:#7a7368}
+.escape .missao.sala.cadeado-final{counter-increment:none;align-items:center;text-align:center;padding-bottom:12px;color:#5c4210}
+.escape .missao.sala.cadeado-final:before,.escape .missao.sala.cadeado-final:after{display:none}
+.escape .missao.sala.cadeado-final .missao-icone{display:block}
+.escape .missao.sala.cadeado-final small{display:block;color:#7b6440}
+
+@media (max-width:760px){
+  .inicio.simples .mascote img{width:170px}
+  .inicio.simples h1{font-size:1.6rem}
+  .proxima-ticlas{width:58px}
+  .proxima{padding:8px 10px;gap:8px}
+}

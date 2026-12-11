@@ -627,3 +627,20 @@ T.it.escPorAbrir = 'Da aprire';
 T.uk.escPorAbrir = 'Ще не відчинено';
 T.hi.escPorAbrir = 'अभी खोलना है';
 T.ne.escPorAbrir = 'खोल्न बाँकी';
+
+/* ---------- mapa de missões por ano (V3.12): caminho, serpentina e caderno ---------- */
+(function () {
+  const K = ['aSeguir', 'jogar', 'missaoDe', 'missoesFeitas', 'missaoFeita', 'maisMissoes', 'depoisTesouro', 'aqui', 'minhasMissoes', 'extraFim', 'abreDepois', 'tudoFeito', 'bonusFim', 'bonusNome'];
+  const V = {
+    pt: ['A seguir', '▶ Jogar', 'Missão {n} de {t}', '{n} missões feitas', '1 missão feita', 'Mais {n} missões até ao tesouro', 'A seguir: o tesouro 🎁', 'É aqui!', 'As minhas missões', '{n} missões extra · abrem no fim', 'Esta missão abre depois da anterior.', 'Missões concluídas!', 'O bónus abre no fim.', 'Bónus'],
+    en: ['Next', '▶ Play', 'Mission {n} of {t}', '{n} missions done', '1 mission done', '{n} more missions to the treasure', 'Next: the treasure 🎁', "It's here!", 'My missions', '{n} extra missions · open at the end', 'This mission opens after the previous one.', 'Missions complete!', 'The bonus opens at the end.', 'Bonus'],
+    es: ['Siguiente', '▶ Jugar', 'Misión {n} de {t}', '{n} misiones hechas', '1 misión hecha', '{n} misiones más hasta el tesoro', 'Después: el tesoro 🎁', '¡Es aquí!', 'Mis misiones', '{n} misiones extra · se abren al final', 'Esta misión se abre después de la anterior.', '¡Misiones completadas!', 'El bonus se abre al final.', 'Bonus'],
+    fr: ['Ensuite', '▶ Jouer', 'Mission {n} sur {t}', '{n} missions terminées', '1 mission terminée', 'Encore {n} missions jusqu’au trésor', 'Ensuite : le trésor 🎁', 'C’est ici !', 'Mes missions', '{n} missions bonus · à la fin', 'Cette mission s’ouvre après la précédente.', 'Missions terminées !', 'Le bonus s’ouvre à la fin.', 'Bonus'],
+    de: ['Als Nächstes', '▶ Spielen', 'Mission {n} von {t}', '{n} Missionen geschafft', '1 Mission geschafft', 'Noch {n} Missionen bis zum Schatz', 'Dann: der Schatz 🎁', 'Hier ist es!', 'Meine Missionen', '{n} Extra-Missionen · am Ende', 'Diese Mission öffnet sich nach der vorherigen.', 'Missionen geschafft!', 'Der Bonus öffnet sich am Ende.', 'Bonus'],
+    it: ['Prossima', '▶ Gioca', 'Missione {n} di {t}', '{n} missioni fatte', '1 missione fatta', 'Ancora {n} missioni fino al tesoro', 'Poi: il tesoro 🎁', 'È qui!', 'Le mie missioni', '{n} missioni extra · alla fine', 'Questa missione si apre dopo la precedente.', 'Missioni completate!', 'Il bonus si apre alla fine.', 'Bonus'],
+    uk: ['Далі', '▶ Грати', 'Місія {n} з {t}', 'Виконано місій: {n}', 'Виконано 1 місію', 'Ще {n} місій до скарбу', 'Далі: скарб 🎁', 'Ось тут!', 'Мої місії', 'Додаткові місії: {n} · у кінці', 'Ця місія відкриється після попередньої.', 'Місії виконано!', 'Бонус відкриється в кінці.', 'Бонус'],
+    hi: ['अगला', '▶ खेलो', 'मिशन {n} / {t}', '{n} मिशन पूरे', '1 मिशन पूरा', 'खज़ाने तक {n} मिशन और', 'फिर: खज़ाना 🎁', 'यहाँ है!', 'मेरे मिशन', '{n} अतिरिक्त मिशन · अंत में', 'यह मिशन पिछले के बाद खुलेगा।', 'मिशन पूरे!', 'बोनस अंत में खुलेगा।', 'बोनस'],
+    ne: ['अर्को', '▶ खेल', 'मिसन {n} / {t}', '{n} मिसन सकियो', '1 मिसन सकियो', 'खजानासम्म अझै {n} मिसन', 'त्यसपछि: खजाना 🎁', 'यहाँ छ!', 'मेरा मिसनहरू', '{n} थप मिसन · अन्त्यमा', 'यो मिसन अघिल्लोपछि खुल्छ।', 'मिसनहरू सकियो!', 'बोनस अन्त्यमा खुल्छ।', 'बोनस']
+  };
+  Object.entries(V).forEach(([l, vals]) => { if (T[l]) K.forEach((k, i) => { T[l][k] = vals[i]; }); });
+})();
