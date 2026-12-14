@@ -97,6 +97,30 @@ button:focus-visible{outline:.35cqw solid var(--dourado);outline-offset:.3cqw}
 .nv:disabled{opacity:.35;cursor:default}
 .niveis-cod .pilula{margin-left:auto}
 
+/* Ecrãs por cima do jogo (Barbearia e Tela): só o painel recebe toques */
+.ecra.sobre{background:transparent;pointer-events:none;align-items:flex-end;justify-content:center;padding:1.6cqw}
+.ecra.sobre .painel{pointer-events:auto}
+#ecra-barbearia .painel{width:31cqw}
+#ecra-tela .painel{width:28cqw;gap:.75cqw;padding:1.3cqw 1.5cqw}
+.ferramentas{display:grid;grid-template-columns:1fr 1fr;gap:.6cqw}
+#tl-ferr{grid-template-columns:1fr 1fr 1fr}
+.ferr{font:inherit;font-size:1.4cqw;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:.25cqw;padding:.6cqw .4cqw;
+  border-radius:.9cqw;border:.22cqw solid #ffffff44;background:#ffffff12;color:#fff;cursor:pointer}
+.ferr .i{font-size:2.3cqw;line-height:1}
+.ferr[aria-pressed="true"]{background:var(--dourado);color:var(--tinta);border-color:var(--dourado)}
+#ecra-tela .amostra{width:2.5cqw;height:2.5cqw}
+#ecra-tela .pilula,#ecra-barbearia .pilula{font-size:1.25cqw;padding:.35cqw .9cqw}
+#ecra-tela .botao,#ecra-barbearia .botao{font-size:1.4cqw;padding:.6cqw 1.3cqw}
+#ecra-tela .opcao-linha>span{width:5.2cqw;font-size:1.3cqw}
+#ecra-barbearia .amostra{width:2.8cqw;height:2.8cqw}
+.botao:disabled{opacity:.4;cursor:default}
+#ecra-oficina .painel{width:52cqw;gap:.7cqw;padding:1.4cqw 2cqw}
+#ecra-oficina .amostra{width:2.9cqw;height:2.9cqw}
+#ecra-oficina .pilula{font-size:1.3cqw;padding:.38cqw 1.05cqw}
+#ecra-oficina .opcao-linha>span{width:6.4cqw;font-size:1.45cqw}
+#ecra-oficina .botao{font-size:1.5cqw;padding:.7cqw 1.6cqw}
+#ruas .pilula{font-size:1.5cqw}
+
 /* Viagem: mapa, resultado, postal, caderneta */
 .rota{display:flex;justify-content:space-between;align-items:flex-start;width:100%;position:relative;margin:1.5cqw 0}
 .rota::before{content:"";position:absolute;left:5%;right:5%;top:2.6cqw;border-top:.4cqw dashed #ffffff66}
@@ -181,6 +205,10 @@ body:not(.em-jogo) #comandos .jogar{opacity:.35}
       <h1>Aldeia do Pai Natal</h1>
       <p class="contagem" id="aldeia-contagem"></p>
       <p class="pequeno" id="aldeia-dica">Escolhe uma casa para jogar.</p>
+      <div class="linha" id="ruas" role="group" aria-label="Ruas da aldeia">
+        <button class="pilula" data-rua="0">🛷 Rua do Trenó</button>
+        <button class="pilula" data-rua="1">🎨 Rua das Oficinas</button>
+      </div>
       <div id="casas"></div>
       <p class="autoria">Autoria: C. Sofia</p>
     </section>
@@ -222,17 +250,55 @@ body:not(.em-jogo) #comandos .jogar{opacity:.35}
     <section class="ecra lateral" id="ecra-oficina">
       <div class="painel">
         <h2>Oficina dos Duendes</h2>
-        <p class="pequeno">Cria o teu duende. Ele acompanha-te nos jogos da aldeia!</p>
         <div class="opcao-linha"><span>Pele</span><div class="amostras" data-campo="pele"></div></div>
         <div class="opcao-linha"><span>Cabelo</span><div class="amostras" data-campo="cabelo"></div></div>
         <div class="opcao-linha"><span>Gorro</span><div class="amostras" data-campo="gorro"></div></div>
+        <div class="opcao-linha"><span>Forma</span><div class="amostras" data-campo="estilo"></div></div>
         <div class="opcao-linha"><span>Roupa</span><div class="amostras" data-campo="roupa"></div></div>
+        <div class="opcao-linha"><span>Padrão</span><div class="amostras" data-campo="padrao"></div></div>
         <div class="opcao-linha"><span>Extra</span><div class="amostras" data-campo="acess"></div></div>
+        <div class="opcao-linha"><span>Pose</span><div class="amostras" data-campo="pose"></div></div>
         <input class="campo" id="duende-nome" maxlength="16" placeholder="Nome do teu duende" autocomplete="off">
         <div class="linha">
           <button class="botao" id="duende-guardar">Guardar</button>
           <button class="botao sec" id="duende-surpresa">Surpresa!</button>
+          <button class="botao sec" id="duende-foto">📷 Fotografia</button>
           <button class="botao sec" data-aldeia>Sair</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Barbearia do Pai Natal ===== -->
+    <section class="ecra sobre" id="ecra-barbearia">
+      <div class="painel">
+        <h2>Barbearia</h2>
+        <div class="amostras" id="bb-clientes" role="group" aria-label="Cliente"></div>
+        <div class="ferramentas" id="bb-ferr"></div>
+        <div class="amostras" id="bb-opcoes"></div>
+        <div class="linha">
+          <button class="botao sec" id="bb-nova">Barba nova</button>
+          <button class="botao sec" id="bb-foto">📷 Fotografia</button>
+          <button class="botao sec" data-aldeia>Aldeia</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Tela do Pai Natal ===== -->
+    <section class="ecra sobre" id="ecra-tela">
+      <div class="painel">
+        <div class="ferramentas" id="tl-ferr"></div>
+        <div class="opcao-linha"><span>Tamanho</span><div class="amostras" id="tl-tam"></div></div>
+        <div class="amostras" id="tl-cores" role="group" aria-label="Cores"></div>
+        <div class="opcao-linha" id="tl-linha-carimbos"><span>Carimbo</span><div class="amostras" id="tl-carimbos"></div></div>
+        <div class="opcao-linha"><span>Fundo</span><div class="amostras" id="tl-fundos"></div></div>
+        <div class="opcao-linha"><span>Colorir</span><div class="amostras" id="tl-colorir"></div></div>
+        <div class="linha">
+          <button class="botao sec" id="tl-desfazer">↶ Desfazer</button>
+          <button class="botao sec" id="tl-limpar">Limpar</button>
+        </div>
+        <div class="linha">
+          <button class="botao" id="tl-guardar">Guardar</button>
+          <button class="botao sec" data-aldeia>Aldeia</button>
         </div>
       </div>
     </section>
@@ -529,7 +595,7 @@ function som(n){ try { SONS[n] && SONS[n](); } catch(e){} }
    CANVAS E AMBIENTE PARTILHADO
    ============================================================ */
 const W = 960, H = 540, CHAO = 470, TRENO_X = 230;
-const cv = $("jogo"), ctx = cv.getContext("2d");
+const cv = $("jogo"); let ctx = cv.getContext("2d");
 let escala = 1;
 function ajustar(){
   const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
@@ -753,11 +819,15 @@ function desenharChao(){
 function desenharFundo(){ desenharCeu(); desenharMontes(); desenharMarcos(); desenharChao(); }
 
 /* ---------- Personagens e objetos ---------- */
-const DUENDE_BASE = { pele:"#f6d2b8", cabelo:"#b5652b", gorro:"#2f7d5b", roupa:"#c8323a", acess:"nenhum", nome:"" };
+const DUENDE_BASE = { pele:"#f6d2b8", cabelo:"#b5652b", gorro:"#2f7d5b", roupa:"#c8323a", acess:"nenhum", estilo:"classico", padrao:"liso", pose:"normal", nome:"" };
 function desenharDuende(x, y, s, dd, o={}){
   const d = Object.assign({}, DUENDE_BASE, dd || {});
+  const pose = o.bracosCima ? "vitoria" : (o.pose || "normal");
+  const t = o.t || 0;
   ctx.save(); ctx.translate(x,y); ctx.scale(o.vira ? -s : s, s);
-  const t = o.t || 0, passo = o.andar ? Math.sin(t*9)*4 : 0, escuro = escurecer(d.roupa,.3);
+  if (pose === "saltar") ctx.translate(0, -Math.abs(Math.sin(t*5))*14);
+  if (pose === "danca") ctx.rotate(Math.sin(t*5)*.08);
+  const passo = o.andar ? Math.sin(t*9)*4 : 0, escuro = escurecer(d.roupa,.3);
   ctx.lineCap = "round"; ctx.lineJoin = "round";
   if (o.jetpack){
     ctx.fillStyle = "#8a94a8"; retArred(-23,-60,12,30,4); ctx.fill();
@@ -767,19 +837,34 @@ function desenharDuende(x, y, s, dd, o={}){
       ctx.fillStyle = "#fff3b0"; ctx.beginPath(); ctx.moveTo(-20,-30); ctx.lineTo(-14,-30); ctx.lineTo(-17,-20-Math.random()*5); ctx.closePath(); ctx.fill();
     }
   }
+  // pernas e sapatos com guizos
   ctx.strokeStyle = escuro; ctx.lineWidth = 6;
   ctx.beginPath(); ctx.moveTo(-6,-26); ctx.lineTo(-7+passo,-6); ctx.moveTo(6,-26); ctx.lineTo(7-passo,-6); ctx.stroke();
   ctx.fillStyle = "#6b3d2a"; elipse(-9+passo,-4,7,3.8); elipse(9-passo,-4,7,3.8);
   ctx.fillStyle = "#f2c14e"; circulo(-16+passo,-6,2); circulo(16-passo,-6,2);
-  const br = o.bracosCima ? [[-11,-52,-21,-72],[11,-52,21,-72]] : [[-11,-52,-18,-33],[11,-52,18,-33]];
+  // braços conforme a pose
+  let br;
+  if (pose === "vitoria") br = [[-11,-52,-21,-72],[11,-52,21,-72]];
+  else if (pose === "acenar") br = [[-11,-52,-18,-33],[11,-52,22+Math.sin(t*8)*4,-72]];
+  else if (pose === "saltar") br = [[-11,-52,-24,-64],[11,-52,24,-64]];
+  else if (pose === "danca"){ const a = Math.sin(t*5); br = [[-11,-52,-21,-40-Math.max(0,a)*30],[11,-52,21,-40-Math.max(0,-a)*30]]; }
+  else br = [[-11,-52,-18,-33],[11,-52,18,-33]];
   ctx.strokeStyle = d.roupa; ctx.lineWidth = 6; ctx.beginPath();
   for (const b of br){ ctx.moveTo(b[0],b[1]); ctx.lineTo(b[2],b[3]); }
   ctx.stroke();
   ctx.fillStyle = d.pele; for (const b of br) circulo(b[2],b[3],3.6);
-  ctx.fillStyle = d.roupa; ctx.beginPath(); ctx.moveTo(-11,-57); ctx.lineTo(11,-57); ctx.lineTo(17,-24); ctx.lineTo(-17,-24); ctx.closePath(); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(-17,-24);
-  for (let k=0;k<5;k++){ ctx.lineTo(-17+k*6.8+3.4,-18); ctx.lineTo(-17+(k+1)*6.8,-24); }
-  ctx.closePath(); ctx.fill();
+  // túnica com padrão
+  const tun = new Path2D();
+  tun.moveTo(-11,-57); tun.lineTo(11,-57); tun.lineTo(17,-24);
+  for (let k=0;k<5;k++){ tun.lineTo(17-k*6.8-3.4,-18); tun.lineTo(17-(k+1)*6.8,-24); }
+  tun.closePath();
+  ctx.fillStyle = d.roupa; ctx.fill(tun);
+  if (d.padrao !== "liso"){
+    ctx.save(); ctx.clip(tun); ctx.fillStyle = "rgba(255,255,255,.45)";
+    if (d.padrao === "riscas") for (let yy=-56; yy<-16; yy+=7) ctx.fillRect(-20,yy,40,3);
+    else for (let yy=-53; yy<-18; yy+=7) for (let xx=-16 + ((yy+53)/7%2)*3.5; xx<18; xx+=7) circulo(xx,yy,1.7);
+    ctx.restore();
+  }
   ctx.fillStyle = "#2b2b33"; ctx.fillRect(-14,-37,28,5); ctx.fillStyle = "#f2c14e"; ctx.fillRect(-3,-38,6,7);
   ctx.fillStyle = d.gorro; ctx.beginPath(); ctx.moveTo(-13,-58);
   for (let k=0;k<4;k++){ ctx.lineTo(-13+k*6.5+3.25,-51); ctx.lineTo(-13+(k+1)*6.5,-58); }
@@ -788,6 +873,7 @@ function desenharDuende(x, y, s, dd, o={}){
     ctx.fillStyle = "#f4f8ff"; retArred(-13,-62,26,6,3); ctx.fill(); ctx.fillRect(5,-58,6,15);
     ctx.fillStyle = "#c8323a"; ctx.fillRect(5,-50,6,2.5); ctx.fillRect(-6,-62,3,6); ctx.fillRect(3,-62,3,6);
   }
+  // cabeça e orelhas pontiagudas
   ctx.fillStyle = d.pele;
   ctx.beginPath(); ctx.moveTo(-11,-74); ctx.lineTo(-25,-80); ctx.lineTo(-11,-66); ctx.closePath(); ctx.fill();
   ctx.beginPath(); ctx.moveTo(11,-74); ctx.lineTo(25,-80); ctx.lineTo(11,-66); ctx.closePath(); ctx.fill();
@@ -802,13 +888,34 @@ function desenharDuende(x, y, s, dd, o={}){
     ctx.strokeStyle = "#1b2440"; ctx.lineWidth = 1.5; ctx.beginPath();
     ctx.arc(-4.8,-71,4.4,0,Math.PI*2); ctx.moveTo(9.2,-71); ctx.arc(4.8,-71,4.4,0,Math.PI*2); ctx.moveTo(-.4,-71); ctx.lineTo(.4,-71); ctx.stroke();
   }
-  ctx.fillStyle = d.gorro; ctx.beginPath(); ctx.moveTo(-13,-79); ctx.quadraticCurveTo(-5,-103,19,-107); ctx.quadraticCurveTo(5,-97,13,-79); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = "#f4f8ff"; retArred(-15,-84,30,7,3.5); ctx.fill();
-  ctx.fillStyle = "#f2c14e"; circulo(19,-107,4);
+  // gorro (ou cabelo, ou hastes de rena)
+  if (d.estilo === "rena" || d.estilo === "sem"){
+    ctx.fillStyle = d.cabelo; ctx.beginPath(); ctx.ellipse(0,-79,13.5,7.5,0,Math.PI,0); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-5,-85); ctx.quadraticCurveTo(1,-95,8,-85); ctx.closePath(); ctx.fill();
+    if (d.estilo === "rena"){
+      ctx.strokeStyle = "#8b5a35"; ctx.lineWidth = 3; ctx.beginPath();
+      for (const l of [-1,1]){ ctx.moveTo(l*9,-84); ctx.lineTo(l*14,-100); ctx.lineTo(l*21,-104); ctx.moveTo(l*13,-96); ctx.lineTo(l*8,-103); }
+      ctx.stroke();
+      ctx.strokeStyle = d.gorro; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(0,-74,13.5,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
+    }
+  } else {
+    ctx.fillStyle = d.gorro; ctx.beginPath(); ctx.moveTo(-13,-79); ctx.quadraticCurveTo(-5,-103,19,-107); ctx.quadraticCurveTo(5,-97,13,-79); ctx.closePath(); ctx.fill();
+    let px = 19, py = -107;
+    if (d.estilo === "comprido"){
+      ctx.strokeStyle = d.gorro; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(16,-106); ctx.quadraticCurveTo(33,-104,31,-84); ctx.stroke();
+      px = 31; py = -82;
+    }
+    ctx.fillStyle = "#f4f8ff"; retArred(-15,-84,30,7,3.5); ctx.fill();
+    ctx.fillStyle = "#f2c14e"; circulo(px,py,4);
+  }
   if (d.acess === "laco"){
     ctx.fillStyle = "#e84393"; ctx.beginPath();
     ctx.moveTo(-8,-81); ctx.lineTo(-16,-86); ctx.lineTo(-16,-76); ctx.closePath();
     ctx.moveTo(-8,-81); ctx.lineTo(0,-86); ctx.lineTo(0,-76); ctx.closePath(); ctx.fill(); circulo(-8,-81,2);
+  }
+  if (d.acess === "auscultadores"){
+    ctx.strokeStyle = "#2b2b33"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0,-72,16,Math.PI*1.05,Math.PI*1.95); ctx.stroke();
+    ctx.fillStyle = d.gorro === "#2b2b33" ? "#c8323a" : d.gorro; retArred(-20,-77,7,13,3); ctx.fill(); retArred(13,-77,7,13,3); ctx.fill();
   }
   ctx.restore();
 }
@@ -866,7 +973,7 @@ function mostrar(id){
 let cmd = null;
 function definirComandos(c){
   cmd = c;
-  $("btn-1").hidden = $("btn-2").hidden = !c;
+  $("btn-1").hidden = $("btn-2").hidden = !(c && c.b1);
   $("btn-acao").hidden = !(c && c.acao);
   if (c){ $("btn-1").textContent = c.b1; $("btn-2").textContent = c.b2; if (c.acao) $("btn-acao").textContent = c.acao; }
   $("ajuda").textContent = (c && c.ajuda) || "";
@@ -914,14 +1021,21 @@ function retomarGeral(){ if (pausado){ pausado = false; ultimo = performance.now
 /* ============================================================
    CENA: ALDEIA
    ============================================================ */
+const LUGARES = [ {x:40,w:140,h:122}, {x:197,w:128,h:100}, {x:342,w:128,h:132}, {x:490,w:128,h:106}, {x:638,w:132,h:120}, {x:790,w:130,h:98} ];
 const CASAS_ALDEIA = [
-  { cena:"viagem",  rotulo:"A Viagem",  nome:"A Viagem do Pai Natal", emoji:"🛷", x:40,  w:140, h:122, parede:"#9b2f2f", telhado:"#3a2a22" },
-  { cena:"oficina", rotulo:"Oficina",   nome:"Oficina dos Duendes",  emoji:"🎨", x:197, w:128, h:100, parede:"#c9a15a", telhado:"#2b2b33" },
-  { cena:"codigo",  rotulo:"Código",    nome:"Código do Duende",     emoji:"🧩", x:342, w:128, h:132, parede:"#3f5f7f", telhado:"#2b2b33" },
-  { cena:"apanha",  rotulo:"Apanha!",   nome:"Apanha-Presentes",     emoji:"🎁", x:490, w:128, h:106, parede:"#2f7d5b", telhado:"#3a2a22" },
-  { cena:"neve",    rotulo:"Bolas de Neve", nome:"Bolas de Neve",    emoji:"⛄", x:638, w:132, h:120, parede:"#8a6b4a", telhado:"#2b2b33" },
-  { cena:"memoria", rotulo:"Memória",   nome:"Memória de Natal",     emoji:"🔔", x:790, w:130, h:98,  parede:"#7a3f6a", telhado:"#3a2a22" }
-];
+  ["viagem",   "A Viagem",      "A Viagem do Pai Natal",  "🛷", "#9b2f2f", "#3a2a22"],
+  ["apanha",   "Apanha!",       "Apanha-Presentes",       "🎁", "#2f7d5b", "#3a2a22"],
+  ["neve",     "Bolas de Neve", "Bolas de Neve",          "⛄", "#8a6b4a", "#2b2b33"],
+  ["labirinto","Labirinto",     "Labirinto das bolinhas", "🍬", "#b0507a", "#2b2b33"],
+  ["expresso", "Expresso",      "Expresso dos elfos",     "🚂", "#3f5f7f", "#3a2a22"],
+  ["salto",    "Salto",         "Salto dos presentes",    "🦘", "#c9a15a", "#2b2b33"],
+  ["oficina",  "Oficina",       "Oficina dos Duendes",    "🎨", "#c9a15a", "#2b2b33"],
+  ["barbearia","Barbearia",     "Barbearia do Pai Natal", "💈", "#2f5d9a", "#3a2a22"],
+  ["tela",     "Tela",          "Tela do Pai Natal",      "🖍️", "#7a3f6a", "#2b2b33"],
+  ["codigo",   "Código",        "Código do Duende",       "🧩", "#3f5f7f", "#2b2b33"],
+  ["fabrica",  "Fábrica",       "Fábrica de brinquedos",  "🔧", "#8a6b4a", "#3a2a22"],
+  ["memoria",  "Memória",       "Memória de Natal",       "🔔", "#9b2f2f", "#3a2a22"]
+].map(([cena,rotulo,nome,emoji,parede,telhado],k) => Object.assign({ cena, rotulo, nome, emoji, parede, telhado, rua:Math.floor(k/6) }, LUGARES[k%6]));
 function desenharEdificio(b){
   const yW = CHAO - b.h, cx = b.x + b.w/2, chx = b.x + b.w*.72;
   ctx.fillStyle = "#7a4a3a"; ctx.fillRect(chx, yW-48, 18, 44);
@@ -947,15 +1061,22 @@ function desenharEdificio(b){
   ctx.fillStyle = b.parede; ctx.fillRect(b.x+21, CHAO-44, 2, 20); ctx.fillRect(b.x+b.w-23, CHAO-44, 2, 20);
 }
 CENAS.aldeia = {
+  rua:0,
   entrar(){
-    tema = ETAPAS[2]; scroll = 0; prepararCenario();
     this.ex = 480; this.ev = 38; this.treno = -300;
     definirComandos(null);
     $("aldeia-contagem").textContent = mensagemNatal();
     const nome = dados.duende && dados.duende.nome;
     $("aldeia-dica").textContent = nome ? `Olá, ${nome}! Escolhe uma casa para jogar.` : "Escolhe uma casa para jogar. Começa por criar o teu duende na Oficina!";
+    this.mostrarRua();
     mostrar("ecra-aldeia");
   },
+  mostrarRua(){
+    tema = this.rua ? ETAPAS[3] : ETAPAS[2]; scroll = 0; prepararCenario(); criarCasasAldeia();
+    document.querySelectorAll("#ruas [data-rua]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.rua === this.rua)));
+  },
+  mudarRua(r){ if (r === this.rua) return; this.rua = r; this.mostrarRua(); som("clique"); },
+  tecla(k){ if (k === "ArrowRight"){ this.mudarRua(1); return true; } if (k === "ArrowLeft"){ this.mudarRua(0); return true; } return false; },
   atualizar(dt){
     this.ex += this.ev*dt; if (this.ex > 910 || this.ex < 50) this.ev *= -1;
     this.treno += dt*130; if (this.treno > W+300) this.treno = -1600;
@@ -963,15 +1084,16 @@ CENAS.aldeia = {
   },
   desenhar(){
     iniciarDesenho(); scroll = 0; desenharFundo();
-    for (const b of CASAS_ALDEIA) desenharEdificio(b);
+    for (const b of CASAS_ALDEIA) if (b.rua === this.rua) desenharEdificio(b);
     ctx.save(); ctx.translate(this.treno, 215 + Math.sin(tempo*1.2)*10); ctx.scale(.6,.6); desenharTreno(0,0,tempo); ctx.restore();
     desenharDuende(this.ex, 536, .42, dados.duende, { t:tempo, andar:true, vira:this.ev < 0 });
     desenharAmbiente();
   }
 };
 function criarCasasAldeia(){
-  const box = $("casas");
+  const box = $("casas"); box.innerHTML = "";
   for (const b of CASAS_ALDEIA){
+    if (b.rua !== CENAS.aldeia.rua) continue;
     const el = document.createElement("button");
     el.className = "casa"; el.title = b.nome; el.setAttribute("aria-label", b.nome);
     const topo = CHAO - b.h - 56;
@@ -989,12 +1111,15 @@ const OPCOES_DUENDE = {
   pele:["#f6d2b8","#e8b48f","#c68a5e","#8d5a3b"],
   cabelo:["#f3d36b","#e2603c","#b5652b","#5a3a22","#1f1b18","#d9d9d9"],
   gorro:["#2f7d5b","#c8323a","#2f5d9a","#8e44ad","#f2c14e","#e67e22"],
+  estilo:[["classico","Gorro"],["comprido","Gorro comprido"],["rena","Hastes de rena"],["sem","Sem gorro"]],
   roupa:["#c8323a","#2f7d5b","#2f5d9a","#8e44ad","#f2c14e","#e67e22"],
-  acess:[["nenhum","Nada"],["oculos","Óculos"],["cachecol","Cachecol"],["laco","Laço"]]
+  padrao:[["liso","Lisa"],["riscas","Às riscas"],["bolinhas","Às bolinhas"]],
+  acess:[["nenhum","Nada"],["oculos","Óculos"],["cachecol","Cachecol"],["laco","Laço"],["auscultadores","Auscultadores"]],
+  pose:[["normal","Parado"],["acenar","Acenar"],["vitoria","Vitória"],["saltar","Saltar"],["danca","Dançar"]]
 };
 function duendeAleatorio(){
-  return { pele:pick(OPCOES_DUENDE.pele), cabelo:pick(OPCOES_DUENDE.cabelo), gorro:pick(OPCOES_DUENDE.gorro),
-    roupa:pick(OPCOES_DUENDE.roupa), acess:pick(OPCOES_DUENDE.acess)[0] };
+  const v = k => { const op = pick(OPCOES_DUENDE[k]); return Array.isArray(op) ? op[0] : op; };
+  return { pele:v("pele"), cabelo:v("cabelo"), gorro:v("gorro"), roupa:v("roupa"), acess:v("acess"), estilo:v("estilo"), padrao:v("padrao") };
 }
 CENAS.oficina = {
   entrar(){
@@ -1005,29 +1130,35 @@ CENAS.oficina = {
   },
   render(){
     document.querySelectorAll("#ecra-oficina .amostras").forEach(box => {
-      const campo = box.dataset.campo; box.innerHTML = "";
-      for (const op of OPCOES_DUENDE[campo]){
-        const b = document.createElement("button");
-        if (campo === "acess"){ b.className = "pilula"; b.textContent = op[1]; b.setAttribute("aria-pressed", String(this.d.acess === op[0])); b.onclick = () => { this.d.acess = op[0]; this.render(); }; }
-        else { b.className = "amostra"; b.style.background = op; b.setAttribute("aria-label", campo + " " + op); b.setAttribute("aria-pressed", String(this.d[campo] === op)); b.onclick = () => { this.d[campo] = op; this.render(); }; }
-        box.appendChild(b);
-      }
+      const campo = box.dataset.campo, lista = OPCOES_DUENDE[campo];
+      if (Array.isArray(lista[0])) opcoes(box, lista, this.d[campo], v => { this.d[campo] = v; this.render(); });
+      else opcoes(box, lista.map(c => [c, campo + " " + c, c]), this.d[campo], v => { this.d[campo] = v; this.render(); }, "cor");
     });
   },
-  surpresa(){ Object.assign(this.d, duendeAleatorio()); this.render(); faiscas(270, 280, "#f2c14e", 24); },
+  surpresa(){ Object.assign(this.d, duendeAleatorio(), { pose:pick(OPCOES_DUENDE.pose)[0] }); this.render(); faiscas(230, 280, "#f2c14e", 24); },
   guardar(){ this.d.nome = $("duende-nome").value.trim(); dados.duende = Object.assign({}, this.d); gravar(); som("acerto"); irCena("aldeia"); },
+  foto(){
+    this.d.nome = $("duende-nome").value.trim();
+    const c = desenharNoutroCanvas(800, 900, 1, () => {
+      const g = ctx.createLinearGradient(0,0,0,900); g.addColorStop(0,"#173d5c"); g.addColorStop(1,"#3a6ea5");
+      ctx.fillStyle = g; ctx.fillRect(0,0,800,900);
+      ctx.fillStyle = "#fff"; for (let k=0;k<80;k++){ ctx.globalAlpha = Math.random()*.6+.3; circulo(Math.random()*800, Math.random()*720, Math.random()*3+1); }
+      ctx.globalAlpha = 1; ctx.fillStyle = "#eef4ff"; elipse(400, 880, 560, 140);
+      desenharDuende(400, 830, 6, this.d, { t:tempo, pose:this.d.pose });
+      if (this.d.nome){ ctx.font = `bold 60px ${FONTE}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff"; ctx.fillText(this.d.nome, 400, 80); }
+    });
+    guardarImagem(c, (this.d.nome || "o-meu-duende") + ".png");
+  },
   atualizar(dt){ atualizarAmbiente(dt); },
   desenhar(){
     iniciarDesenho(); scroll = 0; desenharFundo();
-    const g = ctx.createRadialGradient(270,330,20,270,330,230);
+    const g = ctx.createRadialGradient(230,330,20,230,330,230);
     g.addColorStop(0,"rgba(255,230,160,.35)"); g.addColorStop(1,"rgba(255,230,160,0)");
-    ctx.fillStyle = g; ctx.fillRect(0,80,560,460);
-    ctx.fillStyle = "rgba(0,0,0,.18)"; elipse(270, 478, 90, 14);
-    desenharDuende(270, 476 + Math.sin(tempo*2)*2, 2.85, this.d, { t:tempo });
-    if ($("duende-nome").value.trim()){
-      ctx.font = `bold 26px ${FONTE}`; ctx.textAlign = "center"; ctx.fillStyle = "#fff";
-      ctx.fillText($("duende-nome").value.trim(), 270, 112);
-    }
+    ctx.fillStyle = g; ctx.fillRect(0,80,470,460);
+    ctx.fillStyle = "rgba(0,0,0,.18)"; elipse(230, 478, 90, 14);
+    desenharDuende(230, 476 + Math.sin(tempo*2)*2, 2.85, this.d, { t:tempo, pose:this.d.pose });
+    const nome = $("duende-nome").value.trim();
+    if (nome){ ctx.font = `bold 26px ${FONTE}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff"; ctx.fillText(nome, 230, 100); }
     desenharAmbiente();
   }
 };
@@ -1362,7 +1493,7 @@ CENAS.neve = {
   entrar(){
     tema = ETAPAS[2]; scroll = 0; prepararCenario(); this.ativo = false;
     this.alvos = BURACOS.map(() => ({ estado:"baixo", f:0 })); this.bolas = [];
-    definirComandos({ ajuda:"Toca nos duendes · teclas 1 a 6 · P para pausa", b1:"", b2:"" }); $("btn-1").hidden = $("btn-2").hidden = true;
+    definirComandos({ ajuda:"Toca nos duendes · teclas 1 a 6 · P para pausa" });
     abrirIntro("neve");
   },
   comecar(){
@@ -1469,7 +1600,7 @@ CENAS.memoria = {
   recorde(){ return recordeTexto("memoria","jogadas"); },
   entrar(){
     tema = ETAPAS[5]; scroll = 0; prepararCenario(); this.ativo = false; this.cartas = [];
-    definirComandos({ ajuda:"Clica nas cartas · setas e espaço · P para pausa", b1:"", b2:"" }); $("btn-1").hidden = $("btn-2").hidden = true;
+    definirComandos({ ajuda:"Clica nas cartas · setas e espaço · P para pausa" });
     abrirIntro("memoria");
   },
   comecar(){
@@ -1535,6 +1666,996 @@ CENAS.memoria = {
       if (this.teclado && k === this.cur && this.ativo){ ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; retArred(c.x-6, c.y-6, c.w+12, c.h+12, 16); ctx.stroke(); }
     });
     if (this.ativo || pausado){ const s = Math.floor(this.t); hudMini(`Jogadas: ${this.jogadas}`, `Pares: ${this.pares} de ${this.total}`, `Tempo: ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`); }
+    desenharAmbiente();
+  }
+};
+
+/* ============================================================
+   UTILITÁRIOS PARA OS JOGOS DE CRIAR
+   ============================================================ */
+function guardarImagem(canvas, nome){
+  try {
+    const a = document.createElement("a"); a.href = canvas.toDataURL("image/png"); a.download = nome;
+    document.body.appendChild(a); a.click(); a.remove(); som("acerto");
+  } catch(e){ alert("Não foi possível guardar a imagem neste computador."); }
+}
+function desenharNoutroCanvas(largura, altura, esc, fn){
+  const c = document.createElement("canvas"); c.width = largura; c.height = altura;
+  const antigo = ctx; ctx = c.getContext("2d"); ctx.setTransform(esc,0,0,esc,0,0);
+  try { fn(); } finally { ctx = antigo; }
+  return c;
+}
+function opcoes(box, lista, atual, aoEscolher, tipo){
+  box.innerHTML = "";
+  for (const op of lista){
+    const [valor, rotulo, cor] = Array.isArray(op) ? op : [op, op, op];
+    const b = document.createElement("button");
+    if (tipo === "cor"){ b.className = "amostra"; b.style.background = cor; b.setAttribute("aria-label", rotulo); b.title = rotulo; }
+    else { b.className = "pilula"; b.textContent = rotulo; }
+    b.setAttribute("aria-pressed", String(valor === atual));
+    b.onclick = () => aoEscolher(valor);
+    box.appendChild(b);
+  }
+}
+function botoesFerramenta(box, lista, atual, aoEscolher){
+  box.innerHTML = "";
+  for (const [id, ico, nome] of lista){
+    const b = document.createElement("button"); b.className = "ferr"; b.setAttribute("aria-pressed", String(atual === id));
+    const i = document.createElement("span"); i.className = "i"; i.textContent = ico;
+    b.append(i, document.createTextNode(nome)); b.onclick = () => aoEscolher(id); box.appendChild(b);
+  }
+}
+function desenharEnfeite(tipo, x, y, cor, s=1){
+  ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  if (tipo === "laco"){
+    ctx.fillStyle = "#e84393"; ctx.beginPath();
+    ctx.moveTo(0,0); ctx.lineTo(-18,-11); ctx.lineTo(-18,11); ctx.closePath();
+    ctx.moveTo(0,0); ctx.lineTo(18,-11); ctx.lineTo(18,11); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#c2185b"; circulo(0,0,5);
+  } else if (tipo === "sino"){
+    ctx.fillStyle = "#f2c14e"; ctx.beginPath(); ctx.moveTo(-14,8); ctx.quadraticCurveTo(-13,-16,0,-16); ctx.quadraticCurveTo(13,-16,14,8); ctx.closePath(); ctx.fill();
+    ctx.fillRect(-16,6,32,4); ctx.fillStyle = "#b8860b"; circulo(0,13,4); circulo(0,-17,3);
+  } else if (tipo === "bola"){
+    ctx.fillStyle = cor || "#2f5d9a"; circulo(0,3,12); ctx.fillStyle = "#f2c14e"; ctx.fillRect(-4,-12,8,5);
+    ctx.fillStyle = "rgba(255,255,255,.55)"; circulo(-4,-1,3.5);
+  } else if (tipo === "estrela"){
+    estrela(0,0,15,"#f2c14e");
+  } else {
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.lineCap = "round";
+    for (let k=0;k<6;k++){ const a = k*Math.PI/3; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(Math.cos(a)*13, Math.sin(a)*13); ctx.stroke(); }
+    ctx.strokeStyle = "#9fd3ff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(0,0,4,0,Math.PI*2); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* ============================================================
+   CENA: BARBEARIA DO PAI NATAL
+   ============================================================ */
+const barbaCv = document.createElement("canvas"); barbaCv.width = W; barbaCv.height = H;
+const bctx = barbaCv.getContext("2d");
+const CXB = 285;
+function tufo(c2, x, y, r, cor, sombra){
+  for (let k=0;k<9;k++){
+    const a = Math.random()*Math.PI*2, d = Math.random()*r;
+    c2.fillStyle = k%3 === 0 ? sombra : cor;
+    c2.beginPath(); c2.ellipse(x+Math.cos(a)*d, y+Math.sin(a)*d, r*.36, r*.2, a, 0, Math.PI*2); c2.fill();
+  }
+}
+const naBarbaPadrao = (x,y) => (y > 236 && ((x-CXB)/138)**2 + ((y-305)/165)**2 < 1) || ((Math.abs(x-CXB)-34)/36)**2 + ((y-262)/15)**2 < 1;
+function bocaCliente(){ ctx.fillStyle = "#5a2b2b"; ctx.beginPath(); ctx.ellipse(CXB,288,30,22,0,0,Math.PI); ctx.fill();
+  ctx.fillStyle = "#e57373"; ctx.beginPath(); ctx.ellipse(CXB,300,15,7,0,0,Math.PI); ctx.fill(); }
+function olhosCliente(y){ ctx.fillStyle = "#1b1b1b"; circulo(CXB-38,y,9); circulo(CXB+38,y,9); ctx.fillStyle = "#fff"; circulo(CXB-35,y-3,3); circulo(CXB+41,y-3,3); }
+const duendeCliente = () => Object.assign({}, DUENDE_BASE, dados.duende || {});
+const CLIENTES = [
+  { id:"pai", nome:"Pai Natal", pelo:"#ffffff", sombra:"#e2e8f2", naBarba:naBarbaPadrao, zona:{x:CXB,y:335,rx:185,ry:205},
+    base(){
+      ctx.fillStyle = "#c8323a"; elipse(CXB,610,235,200);
+      ctx.fillStyle = "#f0bfa0"; circulo(CXB-108,218,24); circulo(CXB+108,218,24);
+      ctx.fillStyle = "#f6c9a8"; elipse(CXB,205,108,118);
+      ctx.fillStyle = "rgba(232,110,110,.35)"; circulo(CXB-64,248,22); circulo(CXB+64,248,22);
+      bocaCliente();
+    },
+    topo(){
+      olhosCliente(200);
+      ctx.fillStyle = "#fff"; retArred(CXB-64,168,46,12,6); ctx.fill(); retArred(CXB+18,168,46,12,6); ctx.fill();
+      ctx.fillStyle = "#e8a090"; elipse(CXB,240,25,20);
+      ctx.fillStyle = "#c8323a"; ctx.beginPath(); ctx.moveTo(CXB-112,118); ctx.quadraticCurveTo(CXB-40,0,CXB+90,40); ctx.quadraticCurveTo(CXB+150,60,CXB+165,120); ctx.lineTo(CXB+112,118); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#fff"; retArred(CXB-122,100,244,36,18); ctx.fill(); circulo(CXB+168,124,20);
+    } },
+  { id:"duende", nome:"Duende", get pelo(){ return duendeCliente().cabelo; }, get sombra(){ return escurecer(duendeCliente().cabelo,.15); },
+    naBarba:(x,y) => (y > 240 && ((x-CXB)/125)**2 + ((y-305)/150)**2 < 1) || ((Math.abs(x-CXB)-30)/32)**2 + ((y-262)/14)**2 < 1,
+    zona:{x:CXB,y:335,rx:180,ry:200},
+    base(){
+      const d = duendeCliente();
+      ctx.fillStyle = d.roupa; elipse(CXB,610,215,195);
+      ctx.fillStyle = d.pele;
+      ctx.beginPath(); ctx.moveTo(CXB-90,185); ctx.lineTo(CXB-205,130); ctx.lineTo(CXB-92,250); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(CXB+90,185); ctx.lineTo(CXB+205,130); ctx.lineTo(CXB+92,250); ctx.closePath(); ctx.fill();
+      elipse(CXB,210,100,110);
+      ctx.fillStyle = "rgba(232,110,110,.4)"; circulo(CXB-58,250,18); circulo(CXB+58,250,18);
+      bocaCliente();
+    },
+    topo(){
+      const d = duendeCliente();
+      olhosCliente(205);
+      ctx.fillStyle = d.cabelo; retArred(CXB-60,176,40,9,5); ctx.fill(); retArred(CXB+20,176,40,9,5); ctx.fill();
+      ctx.fillStyle = escurecer(d.pele,.12); circulo(CXB,240,15);
+      ctx.fillStyle = d.gorro; ctx.beginPath(); ctx.moveTo(CXB-104,122); ctx.quadraticCurveTo(CXB-30,-30,CXB+140,30); ctx.quadraticCurveTo(CXB+40,50,CXB+104,122); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#f4f8ff"; retArred(CXB-112,104,224,32,16); ctx.fill();
+      ctx.fillStyle = "#f2c14e"; circulo(CXB+146,32,16);
+    } },
+  { id:"rena", nome:"Rena", pelo:"#f1e4cb", sombra:"#d8c6a3",
+    naBarba:(x,y) => ((x-CXB)/82)**2 + ((y-350)/85)**2 < 1 || ((Math.abs(x-CXB)-72)/28)**2 + ((y-288)/34)**2 < 1,
+    zona:{x:CXB,y:330,rx:170,ry:195},
+    base(){
+      ctx.strokeStyle = "#c9a46a"; ctx.lineWidth = 14; ctx.lineCap = "round";
+      for (const l of [-1,1]){ ctx.beginPath(); ctx.moveTo(CXB+l*45,110); ctx.lineTo(CXB+l*95,22); ctx.lineTo(CXB+l*140,4);
+        ctx.moveTo(CXB+l*80,48); ctx.lineTo(CXB+l*132,46); ctx.moveTo(CXB+l*92,28); ctx.lineTo(CXB+l*86,-6); ctx.stroke(); }
+      ctx.fillStyle = "#8b5a35"; elipse(CXB,620,200,200);
+      ctx.fillStyle = "#c79a6b"; elipse(CXB,560,90,120);
+      for (const l of [-1,1]){ ctx.save(); ctx.translate(CXB+l*100,150); ctx.rotate(l*.6); ctx.fillStyle = "#8b5a35"; elipse(0,0,40,18); ctx.fillStyle = "#e0b48a"; elipse(0,0,26,9); ctx.restore(); }
+      ctx.fillStyle = "#8b5a35"; elipse(CXB,205,92,120);
+      ctx.fillStyle = "#c79a6b"; elipse(CXB,275,72,58);
+      ctx.fillStyle = "#4a2b1a"; ctx.beginPath(); ctx.ellipse(CXB,300,22,12,0,0,Math.PI); ctx.fill();
+    },
+    topo(){
+      ctx.fillStyle = "#fff"; circulo(CXB-38,180,17); circulo(CXB+38,180,17);
+      ctx.fillStyle = "#1b1b1b"; circulo(CXB-36,183,9); circulo(CXB+36,183,9);
+      ctx.fillStyle = "#fff"; circulo(CXB-33,179,3); circulo(CXB+39,179,3);
+      ctx.fillStyle = "#3a2416"; elipse(CXB,250,26,18); ctx.fillStyle = "rgba(255,255,255,.4)"; elipse(CXB-8,244,7,4);
+    } },
+  { id:"boneco", nome:"Boneco de neve", pelo:"#bfe6ff", sombra:"#93cdf3", naBarba:naBarbaPadrao, zona:{x:CXB,y:335,rx:185,ry:205},
+    base(){
+      ctx.fillStyle = "#f4f8ff"; circulo(CXB,600,210);
+      ctx.fillStyle = "#c8323a"; retArred(CXB-150,385,300,40,20); ctx.fill(); ctx.fillRect(CXB+60,400,40,110);
+      ctx.fillStyle = "#f8fbff"; circulo(CXB,210,112);
+      ctx.strokeStyle = "#c9d6ea"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(CXB,210,112,0,Math.PI*2); ctx.stroke();
+      ctx.fillStyle = "#2b2b33"; for (let k=0;k<5;k++){ const a = Math.PI*(.25+k*.125); circulo(CXB+Math.cos(a)*48, 255+Math.sin(a)*30, 6); }
+    },
+    topo(){
+      ctx.fillStyle = "#2b2b33"; circulo(CXB-38,190,12); circulo(CXB+38,190,12);
+      ctx.fillStyle = "#e67e22"; ctx.beginPath(); ctx.moveTo(CXB-6,222); ctx.lineTo(CXB+80,240); ctx.lineTo(CXB-6,254); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#2b2b33"; ctx.fillRect(CXB-80,20,160,90); ctx.fillRect(CXB-118,100,236,18);
+      ctx.fillStyle = "#c8323a"; ctx.fillRect(CXB-80,84,160,14);
+    } }
+];
+const CORES_SPRAY = [["arco","Arco-íris","conic-gradient(#ff5252,#ffd740,#69f0ae,#40c4ff,#e040fb,#ff5252)"],["#c8323a","Vermelho","#c8323a"],
+  ["#2f7d5b","Verde","#2f7d5b"],["#2f5d9a","Azul","#2f5d9a"],["#8e44ad","Roxo","#8e44ad"],["#e67e22","Laranja","#e67e22"],
+  ["#ff9de2","Cor-de-rosa","#ff9de2"],["brilho","Brilhantes","radial-gradient(circle,#fff 15%,#f2c14e 65%)"],["#ffffff","Branco","#ffffff"]];
+const ENFEITES_B = [["laco","Laço"],["sino","Sino"],["bola","Bola"],["estrela","Estrela"],["floco","Floco"]];
+CENAS.barbearia = {
+  entrar(){
+    tema = ETAPAS[2]; scroll = 0; prepararCenario(); flocos = [];
+    definirComandos({ ajuda:"Usa o rato ou o dedo para cortar, fazer crescer, pintar e enfeitar a barba" });
+    if (!this.cli){ this.cli = CLIENTES[0]; this.ferr = "cortar"; this.cor = "arco"; this.enf = "laco"; this.construir(); }
+    this.render(); mostrar("ecra-barbearia");
+  },
+  construir(){
+    bctx.globalCompositeOperation = "source-over"; bctx.clearRect(0,0,W,H);
+    const c = this.cli, z = c.zona, pelo = c.pelo, sombra = c.sombra;
+    for (let i=0;i<2800;i++){ const x = z.x + rnd(-z.rx,z.rx), y = z.y + rnd(-z.ry,z.ry); if (c.naBarba(x,y)) tufo(bctx,x,y,12,pelo,sombra); }
+    this.enfeites = [];
+  },
+  escolherCliente(id){ this.cli = CLIENTES.find(c => c.id === id); this.construir(); this.render(); som("clique"); },
+  render(){
+    opcoes($("bb-clientes"), CLIENTES.map(c => [c.id, c.nome]), this.cli.id, v => this.escolherCliente(v));
+    botoesFerramenta($("bb-ferr"), [["cortar","✂️","Cortar"],["crescer","🌱","Crescer"],["pintar","🎨","Pintar"],["enfeitar","🎀","Enfeitar"]], this.ferr, v => { this.ferr = v; this.render(); });
+    const ob = $("bb-opcoes");
+    if (this.ferr === "pintar") opcoes(ob, CORES_SPRAY, this.cor, v => { this.cor = v; this.render(); }, "cor");
+    else if (this.ferr === "enfeitar") opcoes(ob, ENFEITES_B, this.enf, v => { this.enf = v; this.render(); });
+    else { ob.innerHTML = ""; const p = document.createElement("p"); p.className = "pequeno";
+      p.textContent = this.ferr === "cortar" ? "Passa a máquina pela barba para a cortar." : "Passa o frasco mágico onde queres que a barba cresça."; ob.appendChild(p); }
+  },
+  corSpray(){
+    if (this.cor === "arco") return `hsl(${(tempo*200 + Math.random()*40) % 360},85%,60%)`;
+    if (this.cor === "brilho") return pick(["#fff3b0","#f2c14e","#ffffff"]);
+    return this.cor;
+  },
+  naZona(x,y,f=1){ const z = this.cli.zona; return ((x-z.x)/z.rx)**2 + ((y-z.y)/z.ry)**2 < f; },
+  aplicar(x, y){
+    if (this.ferr === "cortar"){
+      bctx.save(); bctx.globalCompositeOperation = "destination-out";
+      bctx.beginPath(); bctx.arc(x,y,24,0,Math.PI*2); bctx.fill();
+      for (let k=0;k<6;k++){ const a = rnd(0,Math.PI*2); bctx.beginPath(); bctx.arc(x+Math.cos(a)*24, y+Math.sin(a)*24, rnd(3,7), 0, Math.PI*2); bctx.fill(); }
+      bctx.restore();
+      this.enfeites = this.enfeites.filter(e => dist(e.x,e.y,x,y) > 30);
+      if (Math.random() < .5) particulas.push({ x:x+rnd(-15,15), y, vx:rnd(-40,40), vy:rnd(-20,40), g:500, vida:.9, max:.9, cor:this.cli.pelo, tam:rnd(3,5) });
+    } else if (this.ferr === "crescer"){
+      if (!this.naZona(x,y)) return;
+      const pelo = this.cli.pelo, sombra = this.cli.sombra;
+      for (let k=0;k<2;k++) tufo(bctx, x+rnd(-6,6), y+rnd(-6,6), 15, pelo, sombra);
+    } else if (this.ferr === "pintar"){
+      bctx.save(); bctx.globalCompositeOperation = "source-atop"; bctx.globalAlpha = .75;
+      for (let k=0;k<22;k++){ const a = rnd(0,Math.PI*2), d = Math.random()*24; bctx.fillStyle = this.corSpray();
+        bctx.beginPath(); bctx.arc(x+Math.cos(a)*d, y+Math.sin(a)*d, rnd(2.5,5), 0, Math.PI*2); bctx.fill(); }
+      bctx.restore();
+    }
+  },
+  clique(x, y){
+    this.px = x; this.py = y; this.dentro = true;
+    if (this.ferr === "enfeitar"){ if (this.naZona(x,y,1.1)){ this.enfeites.push({ tipo:this.enf, x, y, cor:pick(CORES_PRESENTE) }); som("clique"); } return; }
+    this.ult = { x, y }; this.aplicar(x, y);
+  },
+  mover(x, y, e){
+    this.px = x; this.py = y; this.dentro = x < 640;
+    if (!e.buttons || this.ferr === "enfeitar" || !this.ult) return;
+    const n = Math.max(1, Math.ceil(dist(this.ult.x,this.ult.y,x,y)/7));
+    for (let k=1;k<=n;k++) this.aplicar(this.ult.x + (x-this.ult.x)*k/n, this.ult.y + (y-this.ult.y)*k/n);
+    this.ult = { x, y };
+  },
+  soltar(){ this.ult = null; },
+  atualizar(dt){ atualizarAmbiente(dt); },
+  poste(x, y1, y2){
+    ctx.save(); ctx.beginPath(); ctx.rect(x-14, y1, 28, y2-y1); ctx.clip();
+    ctx.fillStyle = "#fff"; ctx.fillRect(x-14, y1, 28, y2-y1);
+    const off = (tempo*40) % 48;
+    for (let yy = y1-60; yy < y2+40; yy += 48){
+      ctx.fillStyle = "#c8323a"; ctx.beginPath(); ctx.moveTo(x-14, yy+off); ctx.lineTo(x+14, yy+off-22); ctx.lineTo(x+14, yy+off-10); ctx.lineTo(x-14, yy+off+12); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#2f5d9a"; ctx.beginPath(); ctx.moveTo(x-14, yy+off+24); ctx.lineTo(x+14, yy+off+2); ctx.lineTo(x+14, yy+off+10); ctx.lineTo(x-14, yy+off+32); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+    ctx.fillStyle = "#c9ced8"; retArred(x-20, y1-16, 40, 18, 8); ctx.fill(); retArred(x-20, y2-2, 40, 18, 8); ctx.fill();
+  },
+  desenharCena(){
+    const g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,"#2f5d9a"); g.addColorStop(1,"#1b2f55");
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = "rgba(255,255,255,.05)";
+    for (let x=-H; x<W; x+=60){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x+30,0); ctx.lineTo(x+30+H,H); ctx.lineTo(x+H,H); ctx.closePath(); ctx.fill(); }
+    ctx.fillStyle = "#f2c14e"; elipse(CXB,250,215,250);
+    const e = ctx.createRadialGradient(CXB,200,40,CXB,250,240); e.addColorStop(0,"#e9f6ff"); e.addColorStop(1,"#a9d3ef");
+    ctx.fillStyle = e; elipse(CXB,250,203,238);
+    this.poste(565, 130, 400);
+    this.cli.base();
+    ctx.drawImage(barbaCv, 0, 0, W, H);
+    for (const en of this.enfeites) desenharEnfeite(en.tipo, en.x, en.y, en.cor);
+    this.cli.topo();
+  },
+  cursor(){
+    const x = this.px, y = this.py; if (x === undefined) return;
+    ctx.save(); ctx.translate(x,y);
+    if (this.ferr === "cortar"){
+      ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0,0,24,0,Math.PI*2); ctx.stroke();
+      ctx.fillStyle = "#3a3f4f"; retArred(-12,-64,24,40,6); ctx.fill(); ctx.fillStyle = "#c9ced8"; ctx.fillRect(-12,-30,24,6);
+    } else if (this.ferr === "crescer"){
+      ctx.fillStyle = "rgba(140,230,140,.9)"; retArred(-12,-60,24,34,6); ctx.fill(); ctx.fillStyle = "#2f7d5b"; ctx.fillRect(-5,-70,10,10);
+    } else if (this.ferr === "pintar"){
+      ctx.fillStyle = this.cor.startsWith("#") ? this.cor : "#f2c14e"; retArred(-11,-64,22,38,5); ctx.fill();
+      ctx.fillStyle = "#555"; ctx.fillRect(-4,-72,8,8);
+      ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.setLineDash([3,4]); ctx.beginPath(); ctx.arc(0,0,24,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+    } else { ctx.globalAlpha = .6; desenharEnfeite(this.enf, 0, 0, "#2f5d9a"); }
+    ctx.restore();
+  },
+  desenhar(){ iniciarDesenho(); this.desenharCena(); if (this.dentro) this.cursor(); desenharAmbiente(); },
+  foto(){ guardarImagem(desenharNoutroCanvas(1200, H*2, 2, () => this.desenharCena()), `barbearia-${this.cli.id}.png`); }
+};
+
+/* ============================================================
+   CENA: TELA DO PAI NATAL (desenho e pintura)
+   ============================================================ */
+const TELA = { x:18, y:62, w:640, h:460, f:1.5 };
+const telaFundo = document.createElement("canvas"), telaDes = document.createElement("canvas");
+for (const c of [telaFundo, telaDes]){ c.width = TELA.w*TELA.f; c.height = TELA.h*TELA.f; }
+const tfx = telaFundo.getContext("2d"), tdx = telaDes.getContext("2d");
+const CORES_TELA = ["#1b2440","#ffffff","#c8323a","#e84393","#e67e22","#f2c14e","#8bc34a","#2f7d5b","#40c4ff","#2f5d9a","#8e44ad","#8b5a35"];
+const FERR_TELA = [["lapis","✏️","Lápis"],["pincel","🖌️","Pincel"],["spray","💨","Spray"],["balde","🪣","Balde"],["borracha","🧽","Borracha"],["carimbo","⭐","Carimbos"]];
+const CARIMBOS = [["estrela","Estrela"],["coracao","Coração"],["presente","Presente"],["arvore","Pinheiro"],["boneco","Boneco"],["floco","Floco"],["sino","Sino"],["duende","Duende"],["painatal","Pai Natal"]];
+const FUNDOS_TELA = [["branco","Branco"],["neve","Neve"],["noite","Noite"],["embrulho","Embrulho"]];
+const COLORIR = [["arvore","Árvore"],["boneco","Boneco"],["presente","Presente"],["casa","Casa"]];
+function preencher(c2, x, y, hex){
+  x = Math.floor(x); y = Math.floor(y);
+  const w = c2.canvas.width, h = c2.canvas.height;
+  if (x < 0 || y < 0 || x >= w || y >= h) return;
+  const img = c2.getImageData(0,0,w,h), d = img.data, i0 = (y*w+x)*4;
+  const t = [d[i0], d[i0+1], d[i0+2], d[i0+3]];
+  const n = parseInt(hex.slice(1),16), c = [(n>>16)&255, (n>>8)&255, n&255];
+  if (t[3] > 200 && Math.abs(t[0]-c[0]) + Math.abs(t[1]-c[1]) + Math.abs(t[2]-c[2]) < 12) return;
+  const transparente = t[3] < 100;
+  const igual = i => transparente ? d[i+3] < 100 : (d[i+3] > 100 && Math.abs(d[i]-t[0]) + Math.abs(d[i+1]-t[1]) + Math.abs(d[i+2]-t[2]) < 90);
+  const vis = new Uint8Array(w*h), pilha = [y*w+x];
+  while (pilha.length){
+    const p = pilha.pop(); if (vis[p]) continue; vis[p] = 1;
+    const i = p*4; if (!igual(i)) continue;
+    d[i] = c[0]; d[i+1] = c[1]; d[i+2] = c[2]; d[i+3] = 255;
+    const px = p % w;
+    if (px > 0) pilha.push(p-1); if (px < w-1) pilha.push(p+1);
+    if (p >= w) pilha.push(p-w); if (p < w*(h-1)) pilha.push(p+w);
+  }
+  c2.putImageData(img, 0, 0);
+}
+CENAS.tela = {
+  entrar(){
+    tema = ETAPAS[3]; scroll = 0; prepararCenario(); flocos = [];
+    definirComandos({ ajuda:"Desenha com o rato ou com o dedo" });
+    if (!this.pronta){ this.pronta = true; this.ferr = "lapis"; this.cor = "#c8323a"; this.tam = 2; this.carimbo = "estrela"; this.fundo = "neve"; this.historia = []; this.pintarFundo(); }
+    this.render(); mostrar("ecra-tela");
+  },
+  render(){
+    botoesFerramenta($("tl-ferr"), FERR_TELA, this.ferr, v => { this.ferr = v; this.render(); });
+    opcoes($("tl-tam"), [[1,"P"],[2,"M"],[3,"G"]], this.tam, v => { this.tam = v; this.render(); });
+    opcoes($("tl-cores"), CORES_TELA.map(c => [c, "Cor", c]), this.cor, v => { this.cor = v; if (this.ferr === "borracha") this.ferr = "lapis"; this.render(); }, "cor");
+    $("tl-linha-carimbos").hidden = this.ferr !== "carimbo";
+    opcoes($("tl-carimbos"), CARIMBOS, this.carimbo, v => { this.carimbo = v; this.render(); });
+    opcoes($("tl-fundos"), FUNDOS_TELA, this.fundo, v => { this.fundo = v; this.pintarFundo(); this.render(); });
+    opcoes($("tl-colorir"), COLORIR, null, v => this.colorir(v));
+    $("tl-desfazer").disabled = !this.historia.length;
+  },
+  pintarFundo(){
+    const c = tfx, w = telaFundo.width, h = telaFundo.height;
+    c.save(); c.setTransform(1,0,0,1,0,0); c.globalAlpha = 1;
+    if (this.fundo === "branco"){ c.fillStyle = "#fff"; c.fillRect(0,0,w,h); }
+    else if (this.fundo === "neve" || this.fundo === "noite"){
+      const noite = this.fundo === "noite", g = c.createLinearGradient(0,0,0,h);
+      g.addColorStop(0, noite ? "#0b1d4a" : "#bfe3ff"); g.addColorStop(1, noite ? "#2a4a8a" : "#eef7ff");
+      c.fillStyle = g; c.fillRect(0,0,w,h);
+      c.fillStyle = "#fff";
+      for (let k=0;k<(noite?90:50);k++){ c.globalAlpha = Math.random()*.6+.4; c.beginPath(); c.arc(Math.random()*w, Math.random()*h*.72, Math.random()*(noite?2:3.5)+1, 0, Math.PI*2); c.fill(); }
+      c.globalAlpha = 1;
+      if (noite){ c.fillStyle = "#fdf6d8"; c.beginPath(); c.arc(w*.82,h*.16,40,0,Math.PI*2); c.fill(); c.fillStyle = "#13295a"; c.beginPath(); c.arc(w*.82+18,h*.16-10,36,0,Math.PI*2); c.fill(); }
+      c.fillStyle = noite ? "#dfe8f5" : "#ffffff"; c.beginPath(); c.moveTo(0,h*.8);
+      for (let x=0;x<=w;x+=20) c.lineTo(x, h*.8 + Math.sin(x*.01)*h*.04);
+      c.lineTo(w,h); c.lineTo(0,h); c.closePath(); c.fill();
+    } else {
+      c.fillStyle = "#c8323a"; c.fillRect(0,0,w,h);
+      c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 16;
+      for (let x=-h; x<w; x+=80){ c.beginPath(); c.moveTo(x,0); c.lineTo(x+h,h); c.stroke(); }
+      c.fillStyle = "#f2c14e"; for (let x=40;x<w;x+=80) for (let y=40;y<h;y+=80){ c.beginPath(); c.arc(x,y,6,0,Math.PI*2); c.fill(); }
+    }
+    c.restore();
+  },
+  guardarHistoria(){ this.historia.push(tdx.getImageData(0,0,telaDes.width,telaDes.height)); if (this.historia.length > 10) this.historia.shift(); },
+  desfazer(){ if (!this.historia.length) return; tdx.putImageData(this.historia.pop(), 0, 0); this.render(); },
+  limpar(){ this.guardarHistoria(); tdx.clearRect(0,0,telaDes.width,telaDes.height); this.render(); },
+  guardar(){
+    const c = document.createElement("canvas"); c.width = telaFundo.width; c.height = telaFundo.height;
+    const x = c.getContext("2d"); x.drawImage(telaFundo,0,0); x.drawImage(telaDes,0,0);
+    guardarImagem(c, "desenho-de-natal.png");
+  },
+  dentroTela(x,y){ return x >= TELA.x && x <= TELA.x+TELA.w && y >= TELA.y && y <= TELA.y+TELA.h; },
+  clique(x, y){
+    this.px = x; this.py = y; this.dentro = true;
+    if (!this.dentroTela(x,y)) return;
+    this.guardarHistoria();
+    const lx = x - TELA.x, ly = y - TELA.y;
+    if (this.ferr === "balde"){ preencher(tdx, lx*TELA.f, ly*TELA.f, this.cor); this.render(); som("clique"); return; }
+    if (this.ferr === "carimbo"){ this.carimbar(lx, ly); this.render(); som("clique"); return; }
+    this.ult = { x:lx, y:ly }; this.tracar(lx, ly, lx, ly); this.render();
+  },
+  mover(x, y, e){
+    this.px = x; this.py = y; this.dentro = this.dentroTela(x,y);
+    if (!this.ult || !e.buttons) return;
+    const lx = clamp(x-TELA.x, 0, TELA.w), ly = clamp(y-TELA.y, 0, TELA.h);
+    this.tracar(this.ult.x, this.ult.y, lx, ly); this.ult = { x:lx, y:ly };
+  },
+  soltar(){ this.ult = null; },
+  tracar(x1, y1, x2, y2){
+    const c = tdx, t = this.tam;
+    c.save(); c.setTransform(TELA.f,0,0,TELA.f,0,0); c.lineCap = "round"; c.lineJoin = "round";
+    if (this.ferr === "spray"){
+      c.fillStyle = this.cor; const r = [0,10,18,28][t], n = Math.max(1, Math.ceil(dist(x1,y1,x2,y2)/4));
+      for (let k=0;k<=n;k++){ const x = x1 + (x2-x1)*k/n, y = y1 + (y2-y1)*k/n;
+        for (let j=0;j<10;j++){ const a = Math.random()*Math.PI*2, d = Math.random()*r; c.fillRect(x+Math.cos(a)*d, y+Math.sin(a)*d, 1.6, 1.6); } }
+    } else {
+      if (this.ferr === "borracha") c.globalCompositeOperation = "destination-out";
+      c.strokeStyle = this.cor;
+      c.lineWidth = this.ferr === "lapis" ? [0,2.5,5,9][t] : this.ferr === "pincel" ? [0,10,18,30][t] : [0,14,26,44][t];
+      c.beginPath(); c.moveTo(x1,y1); c.lineTo(x2+.01,y2); c.stroke();
+    }
+    c.restore();
+  },
+  carimbar(x, y){
+    const s = [0,.7,1.1,1.6][this.tam], antigo = ctx;
+    ctx = tdx; ctx.save(); ctx.setTransform(TELA.f,0,0,TELA.f,0,0);
+    try {
+      switch (this.carimbo){
+        case "estrela": estrela(x, y, 24*s, this.cor); break;
+        case "coracao": ctx.fillStyle = this.cor; ctx.beginPath(); ctx.moveTo(x, y+18*s);
+          ctx.bezierCurveTo(x-34*s, y-6*s, x-14*s, y-30*s, x, y-12*s); ctx.bezierCurveTo(x+14*s, y-30*s, x+34*s, y-6*s, x, y+18*s); ctx.fill(); break;
+        case "presente": desenharPresente({ x, y, cor:this.cor, rot:0 }, 2.2*s); break;
+        case "arvore": pinheirinho(x, y+30*s, 1.6*s); break;
+        case "boneco": bonecoNeve(x, y+32*s, 1.4*s); break;
+        case "floco": ctx.strokeStyle = this.cor; ctx.lineWidth = 3*s; ctx.lineCap = "round";
+          for (let k=0;k<6;k++){ const a = k*Math.PI/3; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+Math.cos(a)*22*s, y+Math.sin(a)*22*s);
+            ctx.moveTo(x+Math.cos(a)*13*s, y+Math.sin(a)*13*s); ctx.lineTo(x+Math.cos(a+.5)*19*s, y+Math.sin(a+.5)*19*s); ctx.stroke(); } break;
+        case "sino": desenharEnfeite("sino", x, y, null, 2*s); break;
+        case "duende": desenharDuende(x, y+48*s, .85*s, dados.duende, {}); break;
+        case "painatal": desenharPaiNatal(x, y+45*s, .85*s); break;
+      }
+    } finally { ctx.restore(); ctx = antigo; }
+  },
+  colorir(id){
+    this.guardarHistoria();
+    const c = tdx; c.clearRect(0,0,telaDes.width,telaDes.height);
+    c.save(); c.setTransform(TELA.f,0,0,TELA.f,0,0);
+    c.strokeStyle = "#1b2440"; c.lineWidth = 5; c.lineJoin = "round"; c.lineCap = "round"; c.beginPath();
+    const cx = 320;
+    const circ = (x,y,r) => { c.moveTo(x+r,y); c.arc(x,y,r,0,Math.PI*2); };
+    if (id === "arvore"){
+      for (let k=0;k<3;k++){ const base = 380-k*95, hw = 170-k*42; c.moveTo(cx-hw, base); c.lineTo(cx, base-135); c.lineTo(cx+hw, base); c.closePath(); }
+      c.rect(cx-28, 380, 56, 55);
+      for (let k=0;k<10;k++){ const a = -Math.PI/2 + k*Math.PI/5, r = k%2 ? 14 : 32; k ? c.lineTo(cx+Math.cos(a)*r, 62+Math.sin(a)*r) : c.moveTo(cx+Math.cos(a)*r, 62+Math.sin(a)*r); }
+      c.closePath();
+      for (const [x,y] of [[260,330],[380,345],[300,250],[350,190],[280,155],[400,265]]) circ(x,y,13);
+    } else if (id === "boneco"){
+      circ(cx,355,92); circ(cx,215,58); circ(cx,113,44);
+      c.rect(cx-36,30,72,52); c.moveTo(cx-62,82); c.lineTo(cx+62,82);
+      circ(cx-15,105,6); circ(cx+15,105,6); c.moveTo(cx,118); c.lineTo(cx+34,125); c.lineTo(cx,131);
+      circ(cx,200,8); circ(cx,232,8); circ(cx,330,9); circ(cx,375,9);
+      c.moveTo(cx-56,205); c.lineTo(cx-150,150); c.moveTo(cx-130,162); c.lineTo(cx-140,135); c.moveTo(cx+56,205); c.lineTo(cx+150,150); c.moveTo(cx+130,162); c.lineTo(cx+140,135);
+      c.rect(cx-52,150,104,20);
+    } else if (id === "presente"){
+      c.rect(170,210,300,220); c.rect(150,165,340,50); c.rect(300,165,40,265);
+      c.moveTo(320,165); c.bezierCurveTo(250,90,220,160,320,165); c.moveTo(320,165); c.bezierCurveTo(390,90,420,160,320,165);
+      circ(320,160,12);
+    } else {
+      c.rect(170,220,300,210); c.moveTo(145,225); c.lineTo(320,90); c.lineTo(495,225); c.closePath();
+      c.moveTo(400,152); c.lineTo(400,95); c.lineTo(440,95); c.lineTo(440,183);
+      c.rect(290,325,60,105); c.rect(200,260,62,55); c.rect(378,260,62,55);
+      c.moveTo(231,260); c.lineTo(231,315); c.moveTo(200,287); c.lineTo(262,287); c.moveTo(409,260); c.lineTo(409,315); c.moveTo(378,287); c.lineTo(440,287);
+    }
+    c.stroke(); c.restore();
+    this.render(); som("clique");
+  },
+  atualizar(dt){ atualizarAmbiente(dt); },
+  desenhar(){
+    iniciarDesenho();
+    ctx.fillStyle = "#2f5d9a"; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = "rgba(255,255,255,.05)"; for (let x=0;x<W;x+=48) ctx.fillRect(x,0,24,H);
+    ctx.font = `bold 26px ${FONTE}`; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff";
+    ctx.fillText("Tela do Pai Natal", TELA.x, 32);
+    ctx.fillStyle = "rgba(0,0,0,.28)"; retArred(TELA.x+6, TELA.y+8, TELA.w, TELA.h, 10); ctx.fill();
+    ctx.save(); retArred(TELA.x, TELA.y, TELA.w, TELA.h, 10); ctx.clip();
+    ctx.drawImage(telaFundo, TELA.x, TELA.y, TELA.w, TELA.h); ctx.drawImage(telaDes, TELA.x, TELA.y, TELA.w, TELA.h);
+    if (this.dentro && this.px !== undefined && ["lapis","pincel","spray","borracha"].includes(this.ferr)){
+      const r = this.ferr === "lapis" ? [0,2.5,5,9][this.tam]/2 : this.ferr === "pincel" ? [0,10,18,30][this.tam]/2 : this.ferr === "spray" ? [0,10,18,28][this.tam] : [0,14,26,44][this.tam]/2;
+      ctx.strokeStyle = "rgba(27,36,64,.6)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(this.px, this.py, Math.max(3,r), 0, Math.PI*2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+};
+
+/* ============================================================
+   CENA: LABIRINTO DAS BOLINHAS (inclinar o tabuleiro)
+   ============================================================ */
+const LAB = { w:600, h:380, cx:480, cy:300, r:13 };
+const CORES_BOLAS = ["#2f9e6b","#e84393","#40a4ff","#f2c14e","#8e44ad"];
+const NIVEIS_LAB = [
+  { bolas:[[80,40]], canas:[[40,110,420,130],[180,235,560,215]], pinos:[] },
+  { bolas:[[90,40],[140,40]], canas:[[60,100,470,100],[560,195,190,205],[40,290,320,300]], pinos:[] },
+  { bolas:[[260,30],[300,30],[340,30]], canas:[[60,140,250,165],[350,165,540,140]], pinos:[[150,240],[250,240],[350,240],[450,240],[200,290],[300,290],[400,290]] },
+  { bolas:[[60,40],[100,40],[140,40]], canas:[[30,90,480,120],[570,170,120,200],[30,250,480,280]], pinos:[] },
+  { bolas:[[100,85],[150,85],[450,85],[500,85]], canas:[[40,110,260,110],[340,110,560,110],[40,75,40,110],[560,75,560,110],[150,220,450,220],[150,190,150,220],[450,190,450,220]], pinos:[] }
+];
+function colSegmento(b, s){
+  const [x1,y1,x2,y2,h] = s, dx = x2-x1, dy = y2-y1, L = dx*dx + dy*dy || 1;
+  const t = clamp(((b.x-x1)*dx + (b.y-y1)*dy)/L, 0, 1), qx = x1 + t*dx, qy = y1 + t*dy;
+  let nx = b.x-qx, ny = b.y-qy; const d = Math.hypot(nx,ny), min = LAB.r + h;
+  if (d >= min || d < 1e-6) return;
+  nx /= d; ny /= d; b.x = qx + nx*min; b.y = qy + ny*min;
+  const vn = b.vx*nx + b.vy*ny;
+  if (vn < 0){ b.vx -= 1.3*vn*nx; b.vy -= 1.3*vn*ny; }
+}
+function colBolas(a, b){
+  if (a.fora || b.fora) return;
+  let nx = b.x-a.x, ny = b.y-a.y; const d = Math.hypot(nx,ny), min = 2*LAB.r;
+  if (d >= min || d < 1e-6) return;
+  nx /= d; ny /= d; const o = (min-d)/2; a.x -= nx*o; a.y -= ny*o; b.x += nx*o; b.y += ny*o;
+  const rv = (b.vx-a.vx)*nx + (b.vy-a.vy)*ny;
+  if (rv < 0){ const j = -.8*rv; a.vx -= j*nx; a.vy -= j*ny; b.vx += j*nx; b.vy += j*ny; }
+}
+function canaDoce(x1, y1, x2, y2){
+  ctx.lineCap = "round"; ctx.lineWidth = 15; ctx.strokeStyle = "rgba(0,0,0,.18)";
+  ctx.beginPath(); ctx.moveTo(x1+3,y1+4); ctx.lineTo(x2+3,y2+4); ctx.stroke();
+  ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  ctx.strokeStyle = "#d63a3a"; ctx.lineCap = "butt"; ctx.setLineDash([7,9]); ctx.lineWidth = 15;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.setLineDash([]); ctx.lineCap = "round";
+}
+function engrenagem(x, y, r, rot, cor){
+  ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.fillStyle = cor;
+  for (let k=0;k<10;k++){ ctx.rotate(Math.PI/5); ctx.fillRect(-r*.16, -r-10, r*.32, 20); }
+  circulo(0,0,r); ctx.fillStyle = "rgba(0,0,0,.2)"; circulo(0,0,r*.35); ctx.restore();
+}
+CENAS.labirinto = {
+  titulo:"Labirinto das bolinhas",
+  regras:[["◀ ▶","Inclina o tabuleiro com as setas, com os botões ou arrastando o rato (ou o dedo)."],
+          ["●","Leva todas as bolinhas até ao funil, lá em baixo."],
+          ["5","São 5 níveis, cada um com tempo limitado."],
+          ["↺","Se uma bolinha ficar presa, carrega em «Recomeçar»."]],
+  recorde(){ return recordeTexto("labirinto","pontos"); },
+  entrar(){
+    tema = ETAPAS[4]; scroll = 0; prepararCenario(); flocos = []; this.ativo = false; this.carregar(0);
+    definirComandos({ b1:"◀", k1:"esq", b2:"▶", k2:"dir", acao:"↺ Recomeçar", ajuda:"Setas ← → ou arrasta para inclinar · P para pausa" });
+    abrirIntro("labirinto");
+  },
+  comecar(){ this.ativo = true; this.pontos = 0; this.carregar(0); particulas = []; textos = []; mostrar(null); audio(); },
+  tempoNivel(){ return dados.nivel === "mestre" ? 60 : 90; },
+  carregar(n){
+    this.n = n; const L = NIVEIS_LAB[n], w = LAB.w, h = LAB.h;
+    this.segs = L.canas.map(s => [...s, 7]).concat([[0,0,w,0,5],[0,0,0,h-60,5],[w,0,w,h-60,5],[0,h-60,w/2-38,h,5],[w/2+38,h,w,h-60,5]]);
+    this.canas = L.canas; this.pinos = L.pinos.map(p => [p[0],p[1],p[0],p[1],8]);
+    this.inicio = L.bolas;
+    this.bolas = L.bolas.map((b,k) => ({ x:b[0], y:b[1], vx:0, vy:0, cor:CORES_BOLAS[k % CORES_BOLAS.length], fora:false }));
+    this.recolhidas = 0; this.tempo = this.tempoNivel(); this.tTrans = 0; this.ang = 0; this.alvoP = null;
+  },
+  acao(){ if (!this.ativo || this.tTrans > 0) return; const t = this.tempo, p = this.pontos - this.recolhidas*10; this.carregar(this.n); this.tempo = t; this.pontos = p; },
+  mover(x, y, e){ if (this.ativo && e.buttons) this.alvoP = clamp((x-LAB.cx)/260, -1, 1); },
+  clique(x){ if (this.ativo) this.alvoP = clamp((x-LAB.cx)/260, -1, 1); },
+  soltar(){ this.alvoP = null; },
+  paraEcra(bx, by){ const x = bx-LAB.w/2, y = by-LAB.h/2, c = Math.cos(this.ang), s = Math.sin(this.ang); return { x:LAB.cx + x*c - y*s, y:LAB.cy + x*s + y*c }; },
+  atualizar(dt){
+    atualizarAmbiente(dt);
+    if (!this.ativo) return;
+    if (this.tTrans > 0){
+      this.tTrans -= dt;
+      if (this.tTrans <= 0){
+        if (this.n >= NIVEIS_LAB.length-1){ this.ativo = false; terminarMiniJogo("labirinto", this.pontos, true, "pontos", "Completaste os 5 níveis!", `Levaste todas as bolinhas ao funil e fizeste ${this.pontos} pontos.`); }
+        else this.carregar(this.n+1);
+      }
+      return;
+    }
+    this.tempo -= dt;
+    if (this.tempo <= 0){ this.ativo = false; terminarMiniJogo("labirinto", this.pontos, true, "pontos", "Tempo esgotado!", `Chegaste ao nível ${this.n+1} e fizeste ${this.pontos} pontos.`); return; }
+    const max = .34, dir = (teclas.dir?1:0) - (teclas.esq?1:0);
+    const alvo = this.alvoP !== null ? this.alvoP*max : dir*max;
+    this.ang += clamp(alvo - this.ang, -1.6*dt, 1.6*dt);
+    const g = dados.nivel === "mestre" ? 620 : 480, gx = g*Math.sin(this.ang), gy = g*Math.cos(this.ang), sub = 8, h = dt/sub;
+    for (let s=0;s<sub;s++){
+      for (const b of this.bolas){
+        if (b.fora) continue;
+        b.vx += gx*h; b.vy += gy*h; b.vx *= 1 - .25*h; b.vy *= 1 - .25*h;
+        const v = Math.hypot(b.vx,b.vy); if (v > 700){ b.vx *= 700/v; b.vy *= 700/v; }
+        b.x += b.vx*h; b.y += b.vy*h;
+        for (const sg of this.segs) colSegmento(b, sg);
+        for (const p of this.pinos) colSegmento(b, p);
+      }
+      for (let i=0;i<this.bolas.length;i++) for (let j=i+1;j<this.bolas.length;j++) colBolas(this.bolas[i], this.bolas[j]);
+    }
+    this.bolas.forEach((b,k) => {
+      if (b.fora) return;
+      if (b.y > LAB.h + LAB.r + 6){
+        b.fora = true; this.recolhidas++; this.pontos += 10;
+        const p = this.paraEcra(b.x, LAB.h); faiscas(p.x, p.y+20, b.cor, 16); texto("+10", p.x, p.y, "#ffe08a"); som("estrela");
+      } else if (b.x < -60 || b.x > LAB.w+60 || b.y < -80) Object.assign(b, { x:this.inicio[k][0], y:this.inicio[k][1], vx:0, vy:0 });
+    });
+    if (this.recolhidas === this.bolas.length){
+      const bonus = Math.ceil(this.tempo); this.pontos += bonus;
+      texto(`Nível concluído! +${bonus}`, W/2, 150, "#ffe08a", 30); som("jingle"); this.tTrans = 1.8;
+    }
+  },
+  desenhar(){
+    iniciarDesenho();
+    ctx.fillStyle = "#9c6b3f"; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = "rgba(0,0,0,.08)"; for (let y=0;y<H;y+=36) ctx.fillRect(0,y,W,3);
+    engrenagem(70, 200, 70, this.ang*3, "#7d5230"); engrenagem(120, 360, 46, -this.ang*4, "#86593a");
+    engrenagem(890, 230, 66, -this.ang*3, "#7d5230"); engrenagem(850, 400, 40, this.ang*4, "#86593a");
+    ctx.fillStyle = "#9aa3b5"; ctx.beginPath(); ctx.moveTo(LAB.cx-70,500); ctx.lineTo(LAB.cx+70,500); ctx.lineTo(LAB.cx+38,536); ctx.lineTo(LAB.cx-38,536); ctx.closePath(); ctx.fill();
+    ctx.save(); ctx.translate(LAB.cx, LAB.cy); ctx.rotate(this.ang); ctx.translate(-LAB.w/2, -LAB.h/2);
+    const w = LAB.w, h = LAB.h;
+    const forma = () => { ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(w,0); ctx.lineTo(w,h-60); ctx.lineTo(w/2+38,h); ctx.lineTo(w/2-38,h); ctx.lineTo(0,h-60); ctx.closePath(); };
+    ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.save(); ctx.translate(6,8); forma(); ctx.fill(); ctx.restore();
+    ctx.fillStyle = "#ecc994"; forma(); ctx.fill();
+    ctx.save(); forma(); ctx.clip(); ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 2;
+    for (let k=0;k<9;k++){ ctx.beginPath(); for (let x=0;x<=w;x+=20){ const y = 20 + k*45 + Math.sin(x*.012 + k)*14; x ? ctx.lineTo(x,y) : ctx.moveTo(x,y); } ctx.stroke(); }
+    ctx.restore();
+    ctx.strokeStyle = "#7a7f8c"; ctx.lineWidth = 10; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(w/2-38,h); ctx.lineTo(0,h-60); ctx.lineTo(0,0); ctx.lineTo(w,0); ctx.lineTo(w,h-60); ctx.lineTo(w/2+38,h); ctx.stroke();
+    for (const c of this.canas) canaDoce(c[0],c[1],c[2],c[3]);
+    for (const p of this.pinos){ ctx.fillStyle = "#c9a227"; circulo(p[0],p[1],8); ctx.fillStyle = "#fff3b0"; circulo(p[0]-2,p[1]-2,3); }
+    for (const b of this.bolas){
+      if (b.fora) continue;
+      ctx.fillStyle = b.cor; circulo(b.x, b.y, LAB.r);
+      ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(b.x, b.y, LAB.r*.55, 0, Math.PI*1.4); ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,.6)"; circulo(b.x-4, b.y-5, 3);
+    }
+    ctx.restore();
+    this.bolas.forEach((b,k) => { ctx.fillStyle = b.fora ? b.cor : "rgba(255,255,255,.2)"; circulo(40 + k*32, 515, 11); ctx.strokeStyle = "#5a3c22"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(40+k*32, 515, 11, 0, Math.PI*2); ctx.stroke(); });
+    if (this.ativo || pausado) hudMini(`Pontos: ${this.pontos}`, `Nível ${this.n+1} de ${NIVEIS_LAB.length}`, `Tempo: ${Math.ceil(this.tempo)} s`, this.tempo/this.tempoNivel());
+    desenharAmbiente();
+  }
+};
+
+/* ============================================================
+   CENA: FÁBRICA DE BRINQUEDOS
+   ============================================================ */
+const PECAS = ["carrocaria","rodas","locomotiva","cabeca_robo","corpo_robo","cabeca_urso","corpo_urso","fuselagem","asas","helice","corpo_foguetao","ponta","chamas"];
+const BRINQUEDOS = [
+  { id:"carro",    nome:"carrinho",        plural:"carrinhos",        pecas:[["carrocaria",0,-10],["rodas",0,14]] },
+  { id:"comboio",  nome:"comboio",         plural:"comboios",         pecas:[["locomotiva",0,-12],["rodas",0,16]] },
+  { id:"robo",     nome:"robô",            plural:"robôs",            pecas:[["corpo_robo",0,14],["cabeca_robo",0,-26]] },
+  { id:"urso",     nome:"urso de peluche", plural:"ursos de peluche", pecas:[["corpo_urso",0,16],["cabeca_urso",0,-24]] },
+  { id:"aviao",    nome:"avião",           plural:"aviões",           pecas:[["asas",0,4],["fuselagem",0,0],["helice",42,0]] },
+  { id:"foguetao", nome:"foguetão",        plural:"foguetões",        pecas:[["chamas",0,40],["corpo_foguetao",0,0],["ponta",0,-36]] }
+];
+function desenharPeca(id, x, y, s=1){
+  ctx.save(); ctx.translate(x,y); ctx.scale(s,s); ctx.lineJoin = "round"; ctx.lineCap = "round";
+  switch (id){
+    case "carrocaria": ctx.fillStyle = "#8e44ad"; retArred(-36,-14,72,24,8); ctx.fill(); retArred(-20,-32,40,20,8); ctx.fill();
+      ctx.fillStyle = "#bfe6ff"; retArred(-15,-28,13,13,3); ctx.fill(); retArred(2,-28,13,13,3); ctx.fill(); ctx.fillStyle = "#f2c14e"; ctx.fillRect(28,-8,7,6); break;
+    case "rodas": ctx.strokeStyle = "#555"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-22,0); ctx.lineTo(22,0); ctx.stroke();
+      for (const dx of [-22,22]){ ctx.fillStyle = "#2b2b33"; circulo(dx,0,11); ctx.fillStyle = "#c9ced8"; circulo(dx,0,5); ctx.fillStyle = "#c8323a"; circulo(dx,0,2); } break;
+    case "locomotiva": ctx.fillStyle = "#c8323a"; retArred(-38,-16,58,26,6); ctx.fill(); retArred(10,-38,28,48,5); ctx.fill();
+      ctx.fillStyle = "#2b2b33"; ctx.fillRect(-30,-34,12,18); ctx.fillStyle = "#bfe6ff"; ctx.fillRect(16,-32,16,13); ctx.fillStyle = "#f2c14e"; ctx.fillRect(-38,-4,58,4); break;
+    case "cabeca_robo": ctx.fillStyle = "#9aa3b5"; retArred(-22,-18,44,36,8); ctx.fill();
+      ctx.strokeStyle = "#9aa3b5"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0,-18); ctx.lineTo(0,-30); ctx.stroke();
+      ctx.fillStyle = "#e84393"; circulo(0,-31,4); ctx.fillStyle = "#40c4ff"; circulo(-9,-4,6); circulo(9,-4,6); ctx.fillStyle = "#2b2b33"; ctx.fillRect(-10,8,20,4); break;
+    case "corpo_robo": ctx.strokeStyle = "#7f8899"; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-26,-12); ctx.lineTo(-38,8); ctx.moveTo(26,-12); ctx.lineTo(38,8); ctx.stroke();
+      ctx.fillStyle = "#7f8899"; retArred(-26,-22,52,44,8); ctx.fill();
+      ctx.fillStyle = "#f2c14e"; circulo(-8,-6,4); ctx.fillStyle = "#2f7d5b"; circulo(8,-6,4); ctx.fillStyle = "#c9ced8"; ctx.fillRect(-14,6,28,8); break;
+    case "cabeca_urso": ctx.fillStyle = "#a0703f"; circulo(-17,-14,9); circulo(17,-14,9); circulo(0,0,22);
+      ctx.fillStyle = "#e0b48a"; elipse(0,8,11,8); ctx.fillStyle = "#2b2b33"; circulo(-8,-4,3); circulo(8,-4,3); circulo(0,5,3.5); break;
+    case "corpo_urso": ctx.fillStyle = "#a0703f"; elipse(-26,-6,9,13); elipse(26,-6,9,13); elipse(-13,24,11,8); elipse(13,24,11,8); elipse(0,0,24,26);
+      ctx.fillStyle = "#e0b48a"; elipse(0,4,13,15);
+      ctx.fillStyle = "#c8323a"; ctx.beginPath(); ctx.moveTo(0,-22); ctx.lineTo(-10,-28); ctx.lineTo(-10,-16); ctx.closePath(); ctx.moveTo(0,-22); ctx.lineTo(10,-28); ctx.lineTo(10,-16); ctx.closePath(); ctx.fill(); break;
+    case "fuselagem": ctx.fillStyle = "#2f5d9a"; elipse(0,0,40,13);
+      ctx.beginPath(); ctx.moveTo(-32,-4); ctx.lineTo(-46,-24); ctx.lineTo(-26,-8); ctx.closePath(); ctx.fill(); ctx.fillStyle = "#bfe6ff"; elipse(14,-4,9,6); break;
+    case "asas": ctx.fillStyle = "#f2c14e"; retArred(-14,-36,26,72,8); ctx.fill(); ctx.fillStyle = "#e0a72e"; ctx.fillRect(-14,-3,26,6); break;
+    case "helice": ctx.fillStyle = "#c8323a"; elipse(0,-14,4,13); elipse(0,14,4,13); ctx.fillStyle = "#2b2b33"; circulo(0,0,5); break;
+    case "corpo_foguetao": ctx.fillStyle = "#2f5d9a"; ctx.beginPath(); ctx.moveTo(-16,10); ctx.lineTo(-30,28); ctx.lineTo(-16,26); ctx.closePath(); ctx.moveTo(16,10); ctx.lineTo(30,28); ctx.lineTo(16,26); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#eef2f8"; retArred(-16,-24,32,50,10); ctx.fill(); ctx.strokeStyle = "#c9d6ea"; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = "#40c4ff"; circulo(0,-6,8); break;
+    case "ponta": ctx.fillStyle = "#c8323a"; ctx.beginPath(); ctx.moveTo(-16,12); ctx.quadraticCurveTo(-12,-16,0,-22); ctx.quadraticCurveTo(12,-16,16,12); ctx.closePath(); ctx.fill(); break;
+    case "chamas": ctx.fillStyle = "#ff9f43"; ctx.beginPath(); ctx.moveTo(-12,-12); ctx.quadraticCurveTo(-10,10,0,20); ctx.quadraticCurveTo(10,10,12,-12); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ffe08a"; ctx.beginPath(); ctx.moveTo(-6,-12); ctx.quadraticCurveTo(-4,4,0,10); ctx.quadraticCurveTo(4,4,6,-12); ctx.closePath(); ctx.fill(); break;
+  }
+  ctx.restore();
+}
+function desenharBrinquedo(b, x, y, s=1){ for (const [id,dx,dy] of b.pecas) desenharPeca(id, x+dx*s, y+dy*s, s); }
+CENAS.fabrica = {
+  titulo:"Fábrica de brinquedos",
+  regras:[["📋","Lê a encomenda: que brinquedo é e quantos são precisos."],
+          ["👆","Toca nas peças certas que passam no tapete rolante."],
+          ["＋","Junta as peças na mesa para montar o brinquedo."],
+          ["⌨","A barra de espaço apanha a peça que está na zona amarela."],
+          ["⏱","Monta o maior número de brinquedos antes de o tempo acabar!"]],
+  recorde(){ return recordeTexto("fabrica","brinquedos"); },
+  entrar(){
+    tema = ETAPAS[3]; scroll = 0; prepararCenario(); flocos = []; this.ativo = false; this.pecas = []; this.mesa = []; this.chegadas = new Set(); this.enc = null; this.belt = 0;
+    definirComandos({ acao:"✋ Apanhar", ajuda:"Toca nas peças · Espaço apanha a peça na zona amarela · P para pausa" });
+    abrirIntro("fabrica");
+  },
+  comecar(){
+    const m = dados.nivel === "mestre";
+    this.ativo = true; this.tempo = m ? 75 : 90; this.tempoTotal = this.tempo; this.pontos = 0; this.feitos = 0;
+    this.pecas = []; this.mesa = []; this.chegadas = new Set(); this.tGerar = .3; this.tMontar = 0; this.enc = null; this.novaEncomenda();
+    particulas = []; textos = []; mostrar(null); audio();
+  },
+  novaEncomenda(){
+    const m = dados.nivel === "mestre", lista = m ? BRINQUEDOS : BRINQUEDOS.slice(0,4);
+    let b; do { b = pick(lista); } while (this.enc && b === this.enc.b);
+    this.enc = { b, qtd: m ? 1 + Math.floor(Math.random()*3) : 1 + Math.floor(Math.random()*2), feitos:0 };
+    this.mesa = []; this.chegadas = new Set();
+  },
+  faltam(){ return this.enc.b.pecas.map(p => p[0]).filter(id => !this.mesa.includes(id)); },
+  posSlot(id){ const ps = this.enc.b.pecas, k = ps.findIndex(p => p[0] === id), n = ps.length; return { x:480 + (k-(n-1)/2)*110, y:455 }; },
+  apanhar(p){
+    if (p.voo || this.tMontar > 0) return;
+    if (this.faltam().includes(p.id)){
+      const sl = this.posSlot(p.id); p.voo = { t:0, x0:p.x, y0:p.y, x1:sl.x, y1:sl.y-6 }; this.mesa.push(p.id); som("clique");
+    } else {
+      p.abanar = .4; texto(this.mesa.includes(p.id) ? "Já tens essa peça!" : "Essa peça não serve!", p.x, p.y-55, "#ffd0d0", 18); som("erro");
+    }
+  },
+  clique(x, y){ if (!this.ativo) return; const p = this.pecas.find(p => !p.voo && Math.abs(p.x-x) < 46 && Math.abs(p.y-y) < 44); if (p) this.apanhar(p); },
+  acao(){ if (!this.ativo) return; const c = this.pecas.filter(p => !p.voo && Math.abs(p.x-480) < 70).sort((a,b) => Math.abs(a.x-480) - Math.abs(b.x-480))[0]; if (c) this.apanhar(c); },
+  atualizar(dt){
+    atualizarAmbiente(dt);
+    if (!this.ativo) return;
+    const m = dados.nivel === "mestre";
+    this.tempo -= dt;
+    if (this.tempo <= 0){ this.ativo = false; terminarMiniJogo("fabrica", this.feitos, true, "brinquedos", "Fim do turno na fábrica!", `Montaste ${this.feitos} brinquedos e fizeste ${this.pontos} pontos.`); return; }
+    const vel = m ? 150 : 110; this.belt = (this.belt + vel*dt) % 40;
+    this.tGerar -= dt;
+    if (this.tGerar <= 0){
+      this.tGerar = m ? .8 : 1.05;
+      const f = this.faltam(), id = (f.length && Math.random() < .6) ? pick(f) : pick(PECAS);
+      this.pecas.push({ id, x:W+50, y:282, voo:null, abanar:0 });
+    }
+    for (const p of this.pecas){
+      if (p.voo){
+        p.voo.t += dt/.45; const t = suave(Math.min(1, p.voo.t));
+        p.x = p.voo.x0 + (p.voo.x1-p.voo.x0)*t; p.y = p.voo.y0 + (p.voo.y1-p.voo.y0)*t - Math.sin(Math.PI*t)*60;
+        if (p.voo.t >= 1){ p.morta = true; this.chegadas.add(p.id); }
+      } else { p.x -= vel*dt; if (p.abanar > 0) p.abanar -= dt; if (p.x < -60) p.morta = true; }
+    }
+    this.pecas = this.pecas.filter(p => !p.morta);
+    if (this.tMontar > 0){
+      this.tMontar -= dt;
+      if (this.tMontar <= 0){
+        this.enc.feitos++; this.feitos++; this.pontos += 10; this.mesa = []; this.chegadas = new Set();
+        if (this.enc.feitos >= this.enc.qtd){ this.pontos += 5*this.enc.qtd; texto("Encomenda pronta!", 480, 385, "#ffe08a", 28); som("jingle"); this.novaEncomenda(); }
+      }
+    } else if (this.enc.b.pecas.every(p => this.chegadas.has(p[0]))){
+      this.tMontar = .7; faiscas(480, 440, "#f2c14e", 30); texto("+10", 480, 395, "#ffe08a", 26); som("acerto");
+    }
+  },
+  desenharEncomenda(){
+    const e = this.enc;
+    ctx.fillStyle = "#6c2bd9"; retArred(250,68,460,152,18); ctx.fill();
+    ctx.font = `bold 24px ${FONTE}`; ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(`Constrói ${e.qtd} ${e.qtd === 1 ? e.b.nome : e.b.plural}!`, 480, 94);
+    const ps = e.b.pecas, n = ps.length, x0 = 480 - n*55;
+    ctx.font = `bold 30px ${FONTE}`;
+    ps.forEach((p,k) => {
+      const cx = x0 + k*110; ctx.fillStyle = "rgba(255,255,255,.18)"; circulo(cx,160,34);
+      desenharPeca(p[0], cx, 162, .8); ctx.fillStyle = "#fff"; ctx.fillText(k < n-1 ? "+" : "=", cx+55, 160);
+    });
+    ctx.fillStyle = "rgba(255,255,255,.18)"; circulo(x0 + n*110, 160, 38); desenharBrinquedo(e.b, x0 + n*110, 162, .62);
+    ctx.font = `bold 17px ${FONTE}`; ctx.textAlign = "right"; ctx.fillStyle = "#fff"; ctx.fillText(`${e.feitos} de ${e.qtd}`, 698, 206);
+  },
+  desenhar(){
+    iniciarDesenho();
+    ctx.fillStyle = "#d9774a"; ctx.fillRect(0,0,W,380);
+    ctx.fillStyle = "#c4643a"; for (let y=64, r=0; y<300; y+=24, r++) for (let x=(r%2)*30-30; x<W; x+=60) ctx.fillRect(x+2, y+2, 56, 20);
+    ctx.fillStyle = "#f2c14e"; ctx.fillRect(0,380,W,H-380);
+    ctx.fillStyle = "#e5b23f"; for (let y=380, r=0; y<H; y+=40, r++) for (let x=(r%2)*40; x<W; x+=80) ctx.fillRect(x, y, 40, 40);
+    ctx.fillStyle = "#2f5d9a"; retArred(858,168,110,176,12); ctx.fill(); ctx.fillStyle = "#1b2f55"; ctx.fillRect(858,236,24,60);
+    for (let k=0;k<3;k++){ ctx.fillStyle = Math.sin(tempo*4+k) > 0 ? ["#ffd36b","#7ee0ff","#ff6b6b"][k] : "#3a4a6a"; circulo(905+k*18, 194, 6); }
+    ctx.fillStyle = "#3a3f4f"; retArred(-10,300,880,46,12); ctx.fill();
+    ctx.fillStyle = "#555b6e"; for (let x=-40 - this.belt + 40; x<870; x+=40) ctx.fillRect(x, 305, 18, 36);
+    ctx.fillStyle = "#2b2b33"; circulo(14,346,10); circulo(850,346,10);
+    ctx.strokeStyle = "rgba(242,193,78,.85)"; ctx.setLineDash([6,6]); ctx.lineWidth = 3; retArred(410,228,140,116,10); ctx.stroke(); ctx.setLineDash([]);
+    for (const p of this.pecas) if (!p.voo){ const ab = p.abanar > 0 ? Math.sin(p.abanar*40)*6 : 0; desenharPeca(p.id, p.x+ab, p.y, 1.05); }
+    ctx.fillStyle = "#8b5a35"; retArred(250,420,460,70,12); ctx.fill(); ctx.fillStyle = "#a0703f"; retArred(250,412,460,20,8); ctx.fill();
+    if (this.enc){
+      if (this.tMontar > 0) desenharBrinquedo(this.enc.b, 480, 440, 1.3 + Math.sin((.7-this.tMontar)*12)*.08);
+      else for (const [id] of this.enc.b.pecas){
+        const sl = this.posSlot(id); ctx.fillStyle = "rgba(255,255,255,.22)"; retArred(sl.x-48, sl.y-48, 96, 80, 10); ctx.fill();
+        if (!this.chegadas.has(id)) ctx.globalAlpha = .25;
+        desenharPeca(id, sl.x, sl.y-6, 1.1); ctx.globalAlpha = 1;
+      }
+      this.desenharEncomenda();
+    }
+    for (const p of this.pecas) if (p.voo) desenharPeca(p.id, p.x, p.y, 1.05);
+    desenharDuende(170, 478, .9, dados.duende, { t:tempo, pose: this.tMontar > 0 ? "vitoria" : "normal" });
+    if (this.ativo || pausado) hudMini(`Pontos: ${this.pontos}`, `Brinquedos: ${this.feitos}`, `Tempo: ${Math.ceil(this.tempo)} s`, this.tempo/this.tempoTotal);
+    desenharAmbiente();
+  }
+};
+
+/* ============================================================
+   CENA: EXPRESSO DOS ELFOS
+   ============================================================ */
+const SIMBOLO_COR = { "#c8323a":"●", "#2f7d5b":"▲", "#2f5d9a":"■", "#f2c14e":"★", "#8e44ad":"◆" };
+CENAS.expresso = {
+  titulo:"Expresso dos elfos",
+  regras:[["🎁","O duende, em cima da ponte, segura um presente de uma cor."],
+          ["👆","Toca no ecrã, no botão «Atirar» ou carrega na barra de espaço."],
+          ["🚃","Acerta no vagão da mesma cor (e do mesmo símbolo) do presente!"],
+          ["✗","Vagão errado tira 5 pontos."],
+          ["60","Tens 60 segundos."]],
+  recorde(){ return recordeTexto("expresso","pontos"); },
+  entrar(){
+    tema = ETAPAS[2]; scroll = 0; prepararCenario(); this.ativo = false; this.carros = []; this.voo = null; this.cores = ["#c8323a","#2f7d5b","#2f5d9a"];
+    definirComandos({ acao:"🎁 Atirar", ajuda:"Toca ou carrega em Espaço para atirar · P para pausa" });
+    abrirIntro("expresso");
+  },
+  comecar(){
+    const m = dados.nivel === "mestre";
+    this.cores = m ? ["#c8323a","#2f7d5b","#2f5d9a","#f2c14e","#8e44ad"] : ["#c8323a","#2f7d5b","#2f5d9a"];
+    this.ativo = true; this.tempo = 60; this.pontos = 0; this.acertos = 0; this.vel = m ? 165 : 115;
+    this.carros = []; this.novoComboio(W*.62); this.voo = null; this.espera = 0; this.proximo();
+    particulas = []; textos = []; mostrar(null); audio();
+  },
+  novoComboio(direita){
+    const wv = dados.nivel === "mestre" ? 96 : 112, gap = 12;
+    let x = direita - 120; this.carros.push({ tipo:"loco", x, w:120 });
+    const n = 4 + Math.floor(Math.random()*3);
+    for (let k=0;k<n;k++){ x -= wv + gap; this.carros.push({ tipo:"vagao", x, w:wv, cor:pick(this.cores), carga:0 }); }
+    this.esq = x;
+  },
+  proximo(){ const fut = this.carros.filter(c => c.tipo === "vagao" && c.x + c.w < 520 && c.x > -500); this.cor = fut.length ? pick(fut).cor : pick(this.cores); },
+  acao(){ if (!this.ativo || this.voo || this.espera > 0) return; this.voo = { t:0, cor:this.cor }; som("largar"); },
+  clique(){ this.acao(); },
+  atualizar(dt){
+    atualizarAmbiente(dt);
+    if (!this.ativo) return;
+    this.tempo -= dt;
+    if (this.tempo <= 0){ this.ativo = false; terminarMiniJogo("expresso", this.pontos, true, "pontos", "O último comboio partiu!", `Acertaste ${this.acertos} presentes nos vagões certos e fizeste ${this.pontos} pontos.`); return; }
+    const v = this.vel + (60-this.tempo)*1.2;
+    for (const c of this.carros) c.x += v*dt; this.esq += v*dt;
+    this.carros = this.carros.filter(c => c.x < W+40);
+    if (this.esq > -60) this.novoComboio(this.esq - 240);
+    if (this.espera > 0){ this.espera -= dt; if (this.espera <= 0) this.proximo(); }
+    if (this.voo){
+      this.voo.t += dt/.5;
+      if (this.voo.t >= 1){
+        const cor = this.voo.cor; this.voo = null; this.espera = .25;
+        const c = this.carros.find(c => 480 >= c.x+6 && 480 <= c.x+c.w-6);
+        if (c && c.tipo === "vagao"){
+          if (c.cor === cor){ c.carga++; this.pontos += 10; this.acertos++; texto("+10", 480, 330, "#ffe08a", 26); faiscas(480, 370, "#f2c14e", 18); som("acerto"); }
+          else { this.pontos = Math.max(0, this.pontos-5); texto("Vagão errado! -5", 480, 330, "#ffb3b3", 20); som("erro"); }
+        } else if (c){ texto("Na locomotiva não!", 480, 330, "#ffd0d0", 20); som("erro"); }
+        else { texto("Caiu na neve!", 480, 400, "#ffd0d0", 20); faiscas(480, 445, "#ffffff", 12, 90); som("erro"); }
+      }
+    }
+  },
+  desenharCarro(c){
+    const x = c.x, w = c.w; if (x > W+10 || x+w < -10) return;
+    ctx.fillStyle = "#555"; ctx.fillRect(x-12, 408, 12, 5);
+    for (const dx of [18, w-18]){ ctx.fillStyle = "#2b2b33"; circulo(x+dx, 428, 11); ctx.fillStyle = "#9aa3b5"; circulo(x+dx, 428, 4); }
+    if (c.tipo === "loco"){
+      ctx.fillStyle = "#2b2b33"; retArred(x, 350, w-40, 72, 8); ctx.fill();
+      ctx.fillStyle = "#c8323a"; retArred(x+w-50, 330, 50, 92, 6); ctx.fill();
+      ctx.fillStyle = "#bfe6ff"; ctx.fillRect(x+w-40, 342, 30, 24);
+      ctx.fillStyle = "#2b2b33"; ctx.fillRect(x+20, 318, 18, 34);
+      ctx.fillStyle = "#f2c14e"; circulo(x+w-2, 400, 6);
+      for (let k=0;k<3;k++){ const f = (tempo*.8 + k/3) % 1; ctx.globalAlpha = .5*(1-f); ctx.fillStyle = "#fff"; circulo(x+29 - f*40, 305 - f*60, 8 + f*12); }
+      ctx.globalAlpha = 1;
+    } else {
+      ctx.fillStyle = c.cor; retArred(x, 362, w, 58, 8); ctx.fill();
+      ctx.fillStyle = "rgba(0,0,0,.15)"; ctx.fillRect(x, 404, w, 16);
+      ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.font = `bold 26px ${FONTE}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(SIMBOLO_COR[c.cor] || "", x + w/2, 390);
+      for (let k=0;k<Math.min(c.carga,3);k++) desenharPresente({ x:x+22+k*((w-44)/2), y:352, cor:c.cor, rot:0 }, 1);
+    }
+  },
+  desenhar(){
+    iniciarDesenho(); scroll = 0; desenharCeu(); desenharMontes(); desenharMarcos();
+    ctx.fillStyle = "#eef4ff"; ctx.fillRect(0,440,W,H-440);
+    ctx.fillStyle = "#6b4a2a"; ctx.fillRect(392,292,14,150); ctx.fillRect(554,292,14,150);
+    ctx.fillStyle = "#8b6a4a"; for (let x=0;x<W;x+=30) ctx.fillRect(x,436,16,10);
+    ctx.fillStyle = "#7f8899"; ctx.fillRect(0,432,W,5);
+    for (const c of this.carros) this.desenharCarro(c);
+    ctx.fillStyle = "#8b5a35"; retArred(370,288,220,16,6); ctx.fill();
+    ctx.fillStyle = "#6b4a2a"; for (const x of [378,430,530,582]) ctx.fillRect(x-3,262,6,28); ctx.fillRect(375,262,210,5);
+    const pronto = !this.voo && this.espera <= 0;
+    desenharDuende(480, 290, .95, dados.duende, { t:tempo, pose: pronto && this.ativo ? "vitoria" : "normal" });
+    if (this.ativo && pronto){
+      desenharPresente({ x:480, y:205, cor:this.cor, rot:0 }, 1.6);
+      ctx.fillStyle = "#fff"; circulo(512, 190, 13); ctx.fillStyle = this.cor; ctx.font = `bold 17px ${FONTE}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(SIMBOLO_COR[this.cor], 512, 191);
+      ctx.strokeStyle = "rgba(255,255,255,.4)"; ctx.setLineDash([4,6]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(480,306); ctx.lineTo(480,356); ctx.stroke(); ctx.setLineDash([]);
+    }
+    if (this.voo){ const t = this.voo.t; desenharPresente({ x:480, y:205 + (380-205)*t*t, cor:this.voo.cor, rot:t*4 }, 1.6); }
+    if (this.ativo || pausado) hudMini(`Pontos: ${this.pontos}`, "Expresso dos elfos", `Tempo: ${Math.ceil(this.tempo)} s`, this.tempo/60);
+    desenharAmbiente();
+  }
+};
+
+/* ============================================================
+   CENA: SALTO DOS PRESENTES (molas)
+   ============================================================ */
+const ANG_MOLA = [-50,-25,0,25,50];
+const SALTO = { g:900, P:650, r:14 };
+const NIVEIS_SALTO = [
+  { ini:[80,130,150], meta:[520,380,120], blocos:[], molas:1 },
+  { ini:[80,130,150], meta:[700,380,120], blocos:[[430,200,34,270]], molas:1 },
+  { ini:[80,130,150], meta:[600,230,120], blocos:[[570,320,180,150]], molas:1 },
+  { ini:[80,130,150], meta:[640,380,120], blocos:[[260,60,520,100]], molas:2 },
+  { ini:[80,130,150], meta:[494,380,146], blocos:[[470,240,24,230],[640,240,24,230]], molas:1 },
+  { ini:[80,130,150], meta:[780,380,120], blocos:[[330,170,30,300],[580,120,30,350]], molas:2 }
+];
+function passoSalto(p, molas, L, h){
+  p.vy += SALTO.g*h; const yAnt = p.y; p.x += p.vx*h; p.y += p.vy*h; p.t += h;
+  for (const m of molas){
+    if (m.cd > 0){ m.cd -= h; continue; }
+    const a = ANG_MOLA[m.a]*Math.PI/180, c = Math.cos(a), s = Math.sin(a), dx = p.x-m.x, dy = p.y-m.y;
+    const lx = dx*c + dy*s, ly = -dx*s + dy*c, lvy = -p.vx*s + p.vy*c;
+    if (Math.abs(lx) <= 32 && ly >= -24-SALTO.r-6 && ly <= -12 && lvy > 0){ p.vx = Math.sin(a)*SALTO.P; p.vy = -Math.cos(a)*SALTO.P; m.cd = .25; m.mola = .3; return "mola"; }
+  }
+  const [mx,my,mw] = L.meta;
+  if (p.vy > 0 && yAnt < my && p.y >= my && p.x > mx+8 && p.x < mx+mw-8) return "ok";
+  for (const b of L.blocos){ const qx = clamp(p.x,b[0],b[0]+b[2]), qy = clamp(p.y,b[1],b[1]+b[3]); if (dist(p.x,p.y,qx,qy) < SALTO.r) return "bate"; }
+  if (p.y > my && p.y < my+90 && (Math.abs(p.x-mx) < SALTO.r || Math.abs(p.x-mx-mw) < SALTO.r)) return "bate";
+  if (p.y + SALTO.r >= CHAO) return "chao";
+  if (p.x < -30 || p.x > W+30 || p.t > 7) return "fora";
+  return null;
+}
+function simularSalto(L, molas){
+  const p = { x:L.ini[0], y:L.ini[1], vx:L.ini[2], vy:0, t:0 }, ms = molas.map(m => Object.assign({}, m, { cd:0 }));
+  for (let i=0;i<7*240;i++){ const r = passoSalto(p, ms, L, 1/240); if (r && r !== "mola") return r; }
+  return "fora";
+}
+function desenharMola(m, s=1){
+  const a = ANG_MOLA[m.a]*Math.PI/180, comp = m.mola > 0 ? 1 - m.mola*1.5 : 1;
+  ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(a); ctx.scale(s,s);
+  const hg = 20*Math.max(.4, comp);
+  ctx.strokeStyle = "#c9ced8"; ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.beginPath();
+  for (let k=0;k<=6;k++){ const y = -k*hg/6, x = k === 0 || k === 6 ? 0 : (k%2 ? 12 : -12); k ? ctx.lineTo(x,y) : ctx.moveTo(x,y); }
+  ctx.stroke();
+  ctx.fillStyle = "#2b2b33"; retArred(-16,-2,32,6,3); ctx.fill();
+  ctx.fillStyle = "#c8323a"; retArred(-30,-hg-6,60,8,4); ctx.fill();
+  ctx.restore();
+}
+CENAS.salto = {
+  titulo:"Salto dos presentes",
+  regras:[["↕","Arrasta as molas da caixa (em baixo, à direita) para o quadro."],
+          ["↻","Toca numa mola para a rodar."],
+          ["▶","Carrega em «Largar» e vê se o presente chega ao saco do Pai Natal."],
+          ["6","São 6 níveis. Para tirar uma mola, arrasta-a de volta para a caixa."]],
+  recorde(){ return recordeTexto("salto","pontos"); },
+  caixa:{ x:790, y:484, w:150, h:44 },
+  entrar(){
+    tema = ETAPAS[2]; scroll = 0; prepararCenario(); flocos = flocos.slice(0,40); this.ativo = false; this.pontos = 0; this.carregar(0);
+    definirComandos({ acao:"▶ Largar", ajuda:"Arrasta as molas · toca para rodar · Espaço para largar" });
+    abrirIntro("salto");
+  },
+  comecar(){ this.ativo = true; this.pontos = 0; this.carregar(0); particulas = []; textos = []; mostrar(null); audio(); },
+  carregar(n){ this.n = n; this.L = NIVEIS_SALTO[n]; this.molas = []; this.tent = 0; this.rasto = []; this.repor(); },
+  repor(){ const L = this.L; this.p = { x:L.ini[0], y:L.ini[1], vx:L.ini[2], vy:0, t:0 }; this.estado = "editar"; $("btn-acao").textContent = "▶ Largar"; },
+  livres(){ return this.L.molas - this.molas.length; },
+  acao(){
+    if (!this.ativo) return;
+    if (this.estado === "editar"){ this.tent++; this.estado = "voar"; this.rasto = []; this.acc = 0; this.rk = 0; for (const m of this.molas) m.cd = 0; som("largar"); }
+    else if (this.estado === "falha") this.repor();
+    else if (this.estado === "ok") this.seguinte();
+  },
+  seguinte(){
+    if (this.n >= NIVEIS_SALTO.length-1){ this.ativo = false; terminarMiniJogo("salto", this.pontos, true, "pontos", "Todos os presentes chegaram!", `Completaste os ${NIVEIS_SALTO.length} níveis com ${this.pontos} pontos.`); }
+    else this.carregar(this.n+1);
+  },
+  naCaixa(x, y){ const c = this.caixa; return x >= c.x-10 && x <= c.x+c.w+10 && y >= c.y-16; },
+  posValida(m){
+    if (m.y < 90 || m.y > CHAO-4 || m.x < 30 || m.x > W-30 || (m.x < 130 && m.y < 190)) return false;
+    for (const b of this.L.blocos) if (m.x > b[0]-30 && m.x < b[0]+b[2]+30 && m.y > b[1]-6 && m.y < b[1]+b[3]+40) return false;
+    return true;
+  },
+  clique(x, y){
+    if (!this.ativo || this.estado !== "editar") return;
+    const m = this.molas.find(m => dist(x, y, m.x, m.y-14) < 32);
+    if (m){ this.arr = { m, x0:x, y0:y, mov:false }; return; }
+    if (this.naCaixa(x,y) && this.livres() > 0){ const nm = { x, y, a:2, cd:0, mola:0 }; this.molas.push(nm); this.arr = { m:nm, x0:x, y0:y, mov:true }; }
+  },
+  mover(x, y){
+    const a = this.arr; if (!a) return;
+    if (dist(x, y, a.x0, a.y0) > 6) a.mov = true;
+    if (a.mov){ a.m.x = Math.round(x/10)*10; a.m.y = Math.round(y/10)*10; }
+  },
+  soltar(){
+    const a = this.arr; if (!a) return; this.arr = null; const m = a.m;
+    if (!a.mov){ m.a = (m.a+1) % ANG_MOLA.length; som("clique"); return; }
+    if (this.naCaixa(m.x, m.y) || !this.posValida(m)) this.molas.splice(this.molas.indexOf(m), 1);
+    else som("clique");
+  },
+  atualizar(dt){
+    atualizarAmbiente(dt);
+    for (const m of this.molas) if (m.mola > 0) m.mola -= dt;
+    if (!this.ativo || this.estado !== "voar") return;
+    this.acc += dt; const h = 1/240;
+    while (this.acc >= h){
+      this.acc -= h;
+      const r = passoSalto(this.p, this.molas, this.L, h);
+      if (++this.rk % 8 === 0) this.rasto.push([this.p.x, this.p.y]);
+      if (r === "mola") som("estrela");
+      else if (r === "ok"){
+        this.estado = "ok"; const v = Math.max(10, 30 - (this.tent-1)*5); this.pontos += v;
+        texto(`Entregue! +${v}`, this.p.x, this.p.y-40, "#ffe08a", 26); faiscas(this.p.x, this.p.y, "#f2c14e", 30); som("jingle");
+        $("btn-acao").textContent = this.n >= NIVEIS_SALTO.length-1 ? "★ Terminar" : "▶ Nível seguinte"; return;
+      } else if (r){
+        this.estado = "falha";
+        texto(r === "bate" ? "Bateu!" : r === "chao" ? "Caiu no chão!" : "Fugiu!", clamp(this.p.x,80,W-80), clamp(this.p.y-30,100,450), "#ffd0d0", 22);
+        faiscas(clamp(this.p.x,0,W), clamp(this.p.y,0,H), "#ffffff", 14, 100); som("erro");
+        $("btn-acao").textContent = "↺ Tentar outra vez"; return;
+      }
+    }
+  },
+  desenharSaco(mx, my, mw){
+    ctx.fillStyle = "#a0703f"; ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mx+mw, my); ctx.quadraticCurveTo(mx+mw+14, my+70, mx+mw-10, my+90); ctx.lineTo(mx+10, my+90); ctx.quadraticCurveTo(mx-14, my+70, mx, my); ctx.fill();
+    ctx.fillStyle = "#5a3c22"; elipse(mx+mw/2, my, mw/2, 12);
+    ctx.strokeStyle = "#f2c14e"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(mx+6, my+14); ctx.quadraticCurveTo(mx+mw/2, my+24, mx+mw-6, my+14); ctx.stroke();
+    const b = Math.sin(tempo*4)*5; ctx.fillStyle = "#f2c14e";
+    ctx.beginPath(); ctx.moveTo(mx+mw/2-14, my-46+b); ctx.lineTo(mx+mw/2+14, my-46+b); ctx.lineTo(mx+mw/2, my-24+b); ctx.closePath(); ctx.fill();
+  },
+  desenhar(){
+    iniciarDesenho(); scroll = 0; desenharFundo();
+    const L = this.L;
+    ctx.fillStyle = "#7f8899"; retArred(-20, L.ini[1]-22, L.ini[0]+16, 44, 10); ctx.fill();
+    ctx.fillStyle = "#c8323a"; ctx.fillRect(L.ini[0]-10, L.ini[1]-26, 10, 52);
+    for (const b of L.blocos){
+      ctx.fillStyle = "#9fd3ff"; ctx.fillRect(b[0], b[1], b[2], b[3]);
+      ctx.strokeStyle = "#6fb4e6"; ctx.lineWidth = 3; ctx.strokeRect(b[0]+1.5, b[1]+1.5, b[2]-3, b[3]-3);
+      ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.beginPath(); ctx.moveTo(b[0]+6, b[1]+10); ctx.lineTo(b[0]+6, b[1]+Math.min(40,b[3]-6)); ctx.stroke();
+    }
+    this.desenharSaco(L.meta[0], L.meta[1], L.meta[2]);
+    ctx.fillStyle = "rgba(255,255,255,.55)"; for (const [x,y] of this.rasto) circulo(x, y, 2.5);
+    for (const m of this.molas) desenharMola(m);
+    desenharPresente({ x:this.p.x, y:this.p.y, cor:"#c8323a", rot: this.estado === "voar" ? this.p.t*5 : 0 }, 1.5);
+    const c = this.caixa;
+    ctx.fillStyle = "#8b5a35"; retArred(c.x, c.y, c.w, c.h, 8); ctx.fill();
+    ctx.font = `bold 18px ${FONTE}`; ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(`Molas: ${this.livres()}`, c.x+58, c.y+c.h/2);
+    if (this.livres() > 0) desenharMola({ x:c.x+28, y:c.y+c.h-6, a:2, mola:0 }, .65);
+    if (this.ativo && this.estado === "editar" && !this.molas.length){
+      ctx.font = `bold 18px ${FONTE}`; ctx.fillStyle = "#1b2440"; ctx.textAlign = "right"; ctx.fillText("Arrasta uma mola da caixa →", c.x-16, c.y+c.h/2);
+    }
+    if (this.ativo || pausado) hudMini(`Pontos: ${this.pontos}`, `Nível ${this.n+1} de ${NIVEIS_SALTO.length}`, `Tentativas: ${this.tent}`);
     desenharAmbiente();
   }
 };
@@ -1912,6 +3033,13 @@ $("btn-retomar").addEventListener("click", () => cena === "viagem" ? retomar() :
 $("btn-sair").addEventListener("click", () => { if (cena === "viagem") irMapa(); else { pausado = false; CENAS[cena].ativo = false; CENAS[cena].entrar(); } });
 $("duende-guardar").addEventListener("click", () => CENAS.oficina.guardar());
 $("duende-surpresa").addEventListener("click", () => CENAS.oficina.surpresa());
+$("duende-foto").addEventListener("click", () => CENAS.oficina.foto());
+document.querySelectorAll("#ruas [data-rua]").forEach(b => b.addEventListener("click", () => CENAS.aldeia.mudarRua(+b.dataset.rua)));
+$("bb-nova").addEventListener("click", () => { CENAS.barbearia.construir(); som("clique"); });
+$("bb-foto").addEventListener("click", () => CENAS.barbearia.foto());
+$("tl-desfazer").addEventListener("click", () => CENAS.tela.desfazer());
+$("tl-limpar").addEventListener("click", () => CENAS.tela.limpar());
+$("tl-guardar").addEventListener("click", () => CENAS.tela.guardar());
 document.querySelectorAll("#ecra-codigo [data-modo]").forEach(b => b.addEventListener("click", () => CENAS.codigo.mudarModo(b.dataset.modo)));
 $("cod-executar").addEventListener("click", () => CENAS.codigo.executar());
 $("cod-limpar").addEventListener("click", () => CENAS.codigo.limpar());
@@ -1943,9 +3071,10 @@ function segurar(btn, qual){
   ["pointerup","pointercancel","lostpointercapture"].forEach(ev => btn.addEventListener(ev, () => { if (cmd && cmd[qual]) teclas[cmd[qual]] = false; }));
 }
 segurar($("btn-1"), "k1"); segurar($("btn-2"), "k2");
-$("btn-acao").addEventListener("pointerdown", e => { e.preventDefault(); if (cena === "viagem") soltar(); });
+$("btn-acao").addEventListener("pointerdown", e => { e.preventDefault(); if (cena === "viagem") soltar(); else { const c = CENAS[cena]; if (c && c.acao && !pausado) c.acao(); } });
 function pontoCanvas(e){ const r = cv.getBoundingClientRect(); return { x:(e.clientX-r.left)/r.width*W, y:(e.clientY-r.top)/r.height*H }; }
 cv.addEventListener("pointerdown", e => {
+  try { cv.setPointerCapture(e.pointerId); } catch(_){}
   if (cena === "viagem"){ soltar(); return; }
   const c = CENAS[cena]; if (pausado || !c || !c.clique) return;
   const p = pontoCanvas(e); c.clique(p.x, p.y, e);
@@ -1954,6 +3083,10 @@ cv.addEventListener("pointermove", e => {
   if (cena === "viagem" || pausado) return;
   const c = CENAS[cena]; if (c && c.mover){ const p = pontoCanvas(e); c.mover(p.x, p.y, e); }
 });
+function fimPonteiro(e){ if (cena === "viagem") return; const c = CENAS[cena]; if (c && c.soltar){ const p = pontoCanvas(e); c.soltar(p.x, p.y, e); } }
+cv.addEventListener("pointerup", fimPonteiro);
+cv.addEventListener("pointercancel", fimPonteiro);
+cv.addEventListener("pointerleave", () => { const c = CENAS[cena]; if (c && cena !== "viagem") c.dentro = false; });
 document.addEventListener("contextmenu", e => { if (e.target.closest("#comandos") || e.target === cv) e.preventDefault(); });
 
 document.addEventListener("keydown", e => {
@@ -1975,6 +3108,7 @@ document.addEventListener("keydown", e => {
   if (k === "ArrowLeft" || k === "a" || k === "A"){ teclas.esq = true; e.preventDefault(); }
   else if (k === "ArrowRight" || k === "d" || k === "D"){ teclas.dir = true; e.preventDefault(); }
   else if (k === "p" || k === "P" || k === "Escape"){ pausarGeral(); e.preventDefault(); }
+  else if ((k === " " || k === "Enter") && !(alvo && alvo.tagName === "BUTTON")){ if (c.acao && !e.repeat) c.acao(); e.preventDefault(); }
 });
 document.addEventListener("keyup", e => {
   const k = e.key;
