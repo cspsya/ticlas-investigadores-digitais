@@ -18,7 +18,7 @@ body{display:flex;align-items:center;justify-content:center;padding:8px;overflow
 #app{width:min(calc(100vw - 16px), calc((100vh - 100px) * 16 / 9));display:flex;flex-direction:column;gap:10px}
 #palco{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;border-radius:12px;overflow:hidden;
   box-shadow:0 0 0 3px #ffffff22}
-#jogo{position:absolute;inset:0;width:100%;height:100%;display:block}
+#jogo{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 
 /* Ecrãs sobrepostos */
 .ecra{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
@@ -121,6 +121,24 @@ button:focus-visible{outline:.35cqw solid var(--dourado);outline-offset:.3cqw}
 #ecra-oficina .botao{font-size:1.5cqw;padding:.7cqw 1.6cqw}
 #ruas .pilula{font-size:1.5cqw}
 
+/* Ajuda visual, passaporte e novo jogador */
+.intro-corpo{display:flex;gap:2.4cqw;align-items:center;justify-content:center;width:100%}
+.demo{width:34cqw;aspect-ratio:16/9;border-radius:1.2cqw;flex:none;box-shadow:0 0 0 .25cqw #ffffff33;background:#0b1a3a}
+.demo.grande{width:58cqw}
+#ecra-intro{gap:1.1cqw;padding-top:1.6cqw;padding-bottom:1.6cqw}
+#ecra-intro .regras{font-size:1.55cqw;line-height:1.3;max-width:48cqw}
+#ecra-intro .regras li{margin:.3cqw 0}
+#ecra-intro .regras .ico{height:2.8cqw;min-width:5cqw}
+#ecra-ajuda p{font-size:2.1cqw}
+#ecra-ajuda,#ecra-passaporte,#ecra-novo{background:rgba(8,16,40,.9)}
+.passaporte{display:grid;grid-template-columns:repeat(6,1fr);gap:1.4cqw 1cqw;width:100%}
+.carimbo{display:flex;flex-direction:column;align-items:center;gap:.5cqw;font-size:1.3cqw;line-height:1.2}
+.carimbo .selo2{width:8cqw;height:8cqw;border-radius:50%;border:.3cqw dashed #ffffff55;display:grid;place-items:center;font-size:3.4cqw;opacity:.35}
+.carimbo.tem .selo2{opacity:1;border:.35cqw solid var(--dourado);background:#ffffff14;transform:rotate(-8deg)}
+.pilula.escura{color:var(--tinta);border-color:#1b244055;background:#ffffffb0;font-size:1.2cqw}
+.canto{position:absolute;left:1.6cqw;bottom:.6cqw}
+#btn-ajuda{font-weight:bold}
+
 /* Viagem: mapa, resultado, postal, caderneta */
 .rota{display:flex;justify-content:space-between;align-items:flex-start;width:100%;position:relative;margin:1.5cqw 0}
 .rota::before{content:"";position:absolute;left:5%;right:5%;top:2.6cqw;border-top:.4cqw dashed #ffffff66}
@@ -208,15 +226,20 @@ body:not(.em-jogo) #comandos .jogar{opacity:.35}
       <div class="linha" id="ruas" role="group" aria-label="Ruas da aldeia">
         <button class="pilula" data-rua="0">🛷 Rua do Trenó</button>
         <button class="pilula" data-rua="1">🎨 Rua das Oficinas</button>
+        <button class="pilula" id="btn-passaporte">🎫 Passaporte</button>
       </div>
       <div id="casas"></div>
+      <button class="pilula escura canto" id="btn-novo">Novo jogador</button>
       <p class="autoria">Autoria: C. Sofia</p>
     </section>
 
     <!-- ===== Minijogos: introdução, fim e pausa ===== -->
     <section class="ecra" id="ecra-intro">
       <h2 id="intro-titulo"></h2>
-      <ul class="regras" id="intro-regras"></ul>
+      <div class="intro-corpo">
+        <canvas class="demo" id="intro-demo" width="640" height="360" aria-hidden="true"></canvas>
+        <ul class="regras" id="intro-regras"></ul>
+      </div>
       <div class="linha" role="group" aria-label="Nível">
         <button class="nivel" data-nivel="aprendiz" aria-pressed="true">Duende aprendiz · 1.º e 2.º anos</button>
         <button class="nivel" data-nivel="mestre" aria-pressed="false">Duende mestre · 3.º e 4.º anos</button>
@@ -228,10 +251,35 @@ body:not(.em-jogo) #comandos .jogar{opacity:.35}
       <p class="pequeno" id="intro-recorde"></p>
     </section>
 
+    <section class="ecra" id="ecra-ajuda">
+      <h2 id="aj-titulo"></h2>
+      <canvas class="demo grande" id="aj-demo" width="640" height="360" aria-hidden="true"></canvas>
+      <p id="aj-texto"></p>
+      <button class="botao" id="aj-ok">Percebi!</button>
+    </section>
+
+    <section class="ecra" id="ecra-passaporte">
+      <h2>O meu passaporte da aldeia</h2>
+      <p class="contagem" id="pp-conta"></p>
+      <div class="passaporte" id="pp-grelha"></div>
+      <p class="pequeno" id="pp-msg"></p>
+      <button class="botao" data-aldeia>Voltar à aldeia</button>
+    </section>
+
+    <section class="ecra" id="ecra-novo">
+      <h2>Novo jogador</h2>
+      <p>Vais apagar tudo o que ficou guardado neste computador: o duende, a viagem, a caderneta, o passaporte e os recordes.</p>
+      <div class="linha">
+        <button class="botao" id="novo-sim">Sim, começar do zero</button>
+        <button class="botao sec" data-aldeia>Cancelar</button>
+      </div>
+    </section>
+
     <section class="ecra" id="ecra-fimjogo">
       <h2 id="fj-titulo"></h2>
       <p class="contagem" id="fj-texto"></p>
       <p id="fj-recorde"></p>
+      <p class="pequeno" id="fj-carimbo"></p>
       <div class="linha">
         <button class="botao" id="fj-outra">Jogar outra vez</button>
         <button class="botao sec" data-aldeia>Voltar à aldeia</button>
@@ -428,6 +476,7 @@ body:not(.em-jogo) #comandos .jogar{opacity:.35}
     <div id="ajuda"></div>
     <div class="grupo">
       <button class="jogar" id="btn-acao" hidden>🎁 Largar</button>
+      <button id="btn-ajuda" aria-label="Ajuda" title="Ajuda">?</button>
       <button id="btn-pausa" aria-label="Pausa">⏸</button>
       <button id="btn-som" aria-label="Som">🔊</button>
       <button id="btn-ecra" aria-label="Ecrã inteiro">⛶</button>
@@ -545,7 +594,7 @@ const CORES_PRESENTE = ["#c8323a","#2f7d5b","#2f5d9a","#8e44ad","#e67e22"];
 const CHAVE = "viagemPaiNatal.v1";
 function lerDados(){ try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch(e){ return {}; } }
 const dados = Object.assign({ recorde:0, caderneta:{}, viagem:null, som:true, nivel:"aprendiz",
-  duende:null, recordes:{}, codigo:{setas:0, voltas:0} }, lerDados());
+  duende:null, recordes:{}, codigo:{setas:0, voltas:0}, passaporte:{}, ajudas:{} }, lerDados());
 function gravar(){ try { localStorage.setItem(CHAVE, JSON.stringify(dados)); } catch(e){} }
 const nomeNivel = () => dados.nivel === "mestre" ? "mestre" : "aprendiz";
 
@@ -654,7 +703,7 @@ function imagemEmoji(e){
     else if (document.readyState === "complete") MAPA_EMOJI = {};
     else return null;
   }
-  const uri = MAPA_EMOJI[e]; if (!uri) return null;
+  const uri = MAPA_EMOJI[e] || MAPA_EMOJI[e.replace(/\uFE0F/g, "")]; if (!uri) return null;
   let img = IMG_EMOJI[e];
   if (!img){ img = new Image(); img.src = uri; IMG_EMOJI[e] = img; }
   return img.complete ? img : null;
@@ -999,6 +1048,7 @@ function abrirIntro(nome){
     s.className = "ico"; s.textContent = ico; li.append(s, document.createTextNode(" " + txt)); ul.appendChild(li);
   }
   $("intro-recorde").textContent = c.recorde ? c.recorde() : "";
+  iniciarDemo("intro-demo", nome);
   mostrar("ecra-intro");
 }
 function recordeTexto(id, unidade){
@@ -1013,6 +1063,7 @@ function terminarMiniJogo(id, valor, maior, unidade, titulo, textoFinal){
   $("fj-titulo").textContent = titulo;
   $("fj-texto").textContent = textoFinal;
   $("fj-recorde").textContent = novo ? "Novo recorde!" : `Recorde no nível ${nomeNivel()}: ${ant} ${unidade}`;
+  $("fj-carimbo").textContent = carimbar(id) ? "Ganhaste o carimbo deste jogo no teu passaporte! ✓" : "";
   mostrar("ecra-fimjogo"); som("jingle");
 }
 function pausarGeral(){ const c = CENAS[cena]; if (c && c.ativo && !pausado){ pausado = true; definirComandos(cmd); mostrar("ecra-pausa"); } }
@@ -1054,6 +1105,10 @@ function desenharEdificio(b){
   ctx.fillStyle = "#fffaf0"; circulo(cx, yW+32, 23);
   ctx.strokeStyle = b.telhado; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, yW+32, 23, 0, Math.PI*2); ctx.stroke();
   desenharEmoji(b.emoji, cx, yW+33, 28);
+  if (dados.passaporte[b.cena]){
+    ctx.fillStyle = "#f2c14e"; circulo(cx+21, yW+13, 10);
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(cx+16, yW+13); ctx.lineTo(cx+20, yW+17); ctx.lineTo(cx+27, yW+9); ctx.stroke();
+  }
   ctx.fillStyle = "#5a3322"; retArred(cx-13, CHAO-40, 26, 40, [13,13,0,0]); ctx.fill();
   ctx.fillStyle = "#f2c14e"; circulo(cx+7, CHAO-20, 2);
   ctx.fillStyle = "#ffd77a";
@@ -1069,7 +1124,10 @@ CENAS.aldeia = {
     const nome = dados.duende && dados.duende.nome;
     $("aldeia-dica").textContent = nome ? `Olá, ${nome}! Escolhe uma casa para jogar.` : "Escolhe uma casa para jogar. Começa por criar o teu duende na Oficina!";
     this.mostrarRua();
+    const n = CASAS_ALDEIA.filter(b => dados.passaporte[b.cena]).length;
+    $("btn-passaporte").textContent = `🎫 Passaporte ${n}/${CASAS_ALDEIA.length}`;
     mostrar("ecra-aldeia");
+    ajudaPrimeiraVez("aldeia");
   },
   mostrarRua(){
     tema = this.rua ? ETAPAS[3] : ETAPAS[2]; scroll = 0; prepararCenario(); criarCasasAldeia();
@@ -1126,7 +1184,7 @@ CENAS.oficina = {
     tema = ETAPAS[3]; scroll = 0; prepararCenario(); definirComandos(null);
     this.d = Object.assign({}, DUENDE_BASE, dados.duende || {});
     $("duende-nome").value = this.d.nome || "";
-    this.render(); mostrar("ecra-oficina");
+    this.render(); mostrar("ecra-oficina"); ajudaPrimeiraVez("oficina");
   },
   render(){
     document.querySelectorAll("#ecra-oficina .amostras").forEach(box => {
@@ -1136,7 +1194,7 @@ CENAS.oficina = {
     });
   },
   surpresa(){ Object.assign(this.d, duendeAleatorio(), { pose:pick(OPCOES_DUENDE.pose)[0] }); this.render(); faiscas(230, 280, "#f2c14e", 24); },
-  guardar(){ this.d.nome = $("duende-nome").value.trim(); dados.duende = Object.assign({}, this.d); gravar(); som("acerto"); irCena("aldeia"); },
+  guardar(){ this.d.nome = $("duende-nome").value.trim(); dados.duende = Object.assign({}, this.d); carimbar("oficina"); gravar(); som("acerto"); irCena("aldeia"); },
   foto(){
     this.d.nome = $("duende-nome").value.trim();
     const c = desenharNoutroCanvas(800, 900, 1, () => {
@@ -1229,7 +1287,7 @@ CENAS.codigo = {
     tema = ETAPAS[2]; scroll = 0; prepararCenario(); definirComandos(null);
     this.modo = dados.nivel === "mestre" ? "voltas" : "setas";
     this.prog = []; this.carregar(Math.min(dados.codigo[this.modo] || 0, NIVEIS_COD.length-1));
-    mostrar("ecra-codigo");
+    mostrar("ecra-codigo"); ajudaPrimeiraVez("codigo");
   },
   mudarModo(m){ if (this.exec) return; this.modo = m; this.prog = []; this.carregar(Math.min(dados.codigo[m] || 0, NIVEIS_COD.length-1)); },
   carregar(n){
@@ -1317,6 +1375,7 @@ CENAS.codigo = {
       this.concluido = true;
       dados.codigo[this.modo] = Math.max(dados.codigo[this.modo] || 0, this.n+1); gravar();
       faiscas(GX + this.pos.x*CEL + CEL/2, GY + this.pos.y*CEL + CEL/2, "#f2c14e", 40, 220); som("jingle");
+      if (carimbar("codigo")) avisoCarimbo(78);
       const ultimo = this.n >= NIVEIS_COD.length-1;
       this.msg(ultimo ? `Fantástico! Concluíste todos os níveis com ${this.prog.length} blocos no último.` : `Muito bem! Nível concluído com ${this.prog.length} blocos.`, "#9ff0c4");
       $("cod-executar").hidden = !ultimo; $("cod-proximo").hidden = ultimo;
@@ -1828,7 +1887,7 @@ CENAS.barbearia = {
     tema = ETAPAS[2]; scroll = 0; prepararCenario(); flocos = [];
     definirComandos({ ajuda:"Usa o rato ou o dedo para cortar, fazer crescer, pintar e enfeitar a barba" });
     if (!this.cli){ this.cli = CLIENTES[0]; this.ferr = "cortar"; this.cor = "arco"; this.enf = "laco"; this.construir(); }
-    this.render(); mostrar("ecra-barbearia");
+    this.render(); mostrar("ecra-barbearia"); ajudaPrimeiraVez("barbearia");
   },
   construir(){
     bctx.globalCompositeOperation = "source-over"; bctx.clearRect(0,0,W,H);
@@ -1873,6 +1932,7 @@ CENAS.barbearia = {
   },
   clique(x, y){
     this.px = x; this.py = y; this.dentro = true;
+    this.usos = (this.usos || 0) + 1; if (this.usos >= 3 && carimbar("barbearia")) avisoCarimbo(70);
     if (this.ferr === "enfeitar"){ if (this.naZona(x,y,1.1)){ this.enfeites.push({ tipo:this.enf, x, y, cor:pick(CORES_PRESENTE) }); som("clique"); } return; }
     this.ult = { x, y }; this.aplicar(x, y);
   },
@@ -1967,7 +2027,7 @@ CENAS.tela = {
     tema = ETAPAS[3]; scroll = 0; prepararCenario(); flocos = [];
     definirComandos({ ajuda:"Desenha com o rato ou com o dedo" });
     if (!this.pronta){ this.pronta = true; this.ferr = "lapis"; this.cor = "#c8323a"; this.tam = 2; this.carimbo = "estrela"; this.fundo = "neve"; this.historia = []; this.pintarFundo(); }
-    this.render(); mostrar("ecra-tela");
+    this.render(); mostrar("ecra-tela"); ajudaPrimeiraVez("tela");
   },
   render(){
     botoesFerramenta($("tl-ferr"), FERR_TELA, this.ferr, v => { this.ferr = v; this.render(); });
@@ -2014,6 +2074,7 @@ CENAS.tela = {
   clique(x, y){
     this.px = x; this.py = y; this.dentro = true;
     if (!this.dentroTela(x,y)) return;
+    this.usos = (this.usos || 0) + 1; if (this.usos >= 3 && carimbar("tela")) avisoCarimbo(40);
     this.guardarHistoria();
     const lx = x - TELA.x, ly = y - TELA.y;
     if (this.ferr === "balde"){ preencher(tdx, lx*TELA.f, ly*TELA.f, this.cor); this.render(); som("clique"); return; }
@@ -2110,6 +2171,7 @@ CENAS.tela = {
       ctx.strokeStyle = "rgba(27,36,64,.6)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(this.px, this.py, Math.max(3,r), 0, Math.PI*2); ctx.stroke();
     }
     ctx.restore();
+    desenharAmbiente();
   }
 };
 
@@ -2219,6 +2281,7 @@ CENAS.labirinto = {
     if (this.recolhidas === this.bolas.length){
       const bonus = Math.ceil(this.tempo); this.pontos += bonus;
       texto(`Nível concluído! +${bonus}`, W/2, 150, "#ffe08a", 30); som("jingle"); this.tTrans = 1.8;
+      if (carimbar("labirinto")) texto("Novo carimbo no passaporte! ✓", W/2, 190, "#ffe08a", 22);
     }
   },
   desenhar(){
@@ -2559,12 +2622,32 @@ CENAS.salto = {
   regras:[["↕","Arrasta as molas da caixa (em baixo, à direita) para o quadro."],
           ["↻","Toca numa mola para a rodar."],
           ["▶","Carrega em «Largar» e vê se o presente chega ao saco do Pai Natal."],
-          ["6","São 6 níveis. Para tirar uma mola, arrasta-a de volta para a caixa."]],
+          ["6","São 6 níveis. Para tirar uma mola, arrasta-a de volta para a caixa."],
+          ["⌨","Teclado: M põe uma mola, as setas mexem-na, R roda-a, Tab escolhe outra, Delete tira-a."]],
   recorde(){ return recordeTexto("salto","pontos"); },
+  lugarLivre(){
+    for (const [x,y] of [[480,300],[400,300],[560,300],[300,360],[480,400],[220,300],[660,300],[480,220]]){
+      const m = { x, y, a:2, cd:0, mola:0 };
+      if (this.posValida(m) && !this.molas.some(o => dist(o.x,o.y,x,y) < 60)) return m;
+    }
+    return null;
+  },
+  tecla(k){
+    if (!this.ativo || this.estado !== "editar") return false;
+    if (k === "m" || k === "M"){ if (this.livres() > 0){ const m = this.lugarLivre(); if (m){ this.molas.push(m); this.sel = m; this.teclado = true; som("clique"); } } return true; }
+    if (!this.molas.includes(this.sel)) this.sel = this.molas[0] || null;
+    const m = this.sel; if (!m) return false;
+    const mv = { ArrowLeft:[-10,0], ArrowRight:[10,0], ArrowUp:[0,-10], ArrowDown:[0,10] }[k];
+    if (mv){ const n = Object.assign({}, m, { x:m.x+mv[0], y:m.y+mv[1] }); if (this.posValida(n)){ m.x = n.x; m.y = n.y; } this.teclado = true; return true; }
+    if (k === "r" || k === "R"){ m.a = (m.a+1) % ANG_MOLA.length; this.teclado = true; som("clique"); return true; }
+    if (k === "Tab"){ this.sel = this.molas[(this.molas.indexOf(m)+1) % this.molas.length]; this.teclado = true; return true; }
+    if (k === "Delete" || k === "Backspace"){ this.molas.splice(this.molas.indexOf(m),1); this.sel = this.molas[0] || null; return true; }
+    return false;
+  },
   caixa:{ x:790, y:484, w:150, h:44 },
   entrar(){
     tema = ETAPAS[2]; scroll = 0; prepararCenario(); flocos = flocos.slice(0,40); this.ativo = false; this.pontos = 0; this.carregar(0);
-    definirComandos({ acao:"▶ Largar", ajuda:"Arrasta as molas · toca para rodar · Espaço para largar" });
+    definirComandos({ acao:"▶ Largar", ajuda:"Arrasta as molas · toca para rodar · teclado: M, setas, R · Espaço para largar" });
     abrirIntro("salto");
   },
   comecar(){ this.ativo = true; this.pontos = 0; this.carregar(0); particulas = []; textos = []; mostrar(null); audio(); },
@@ -2590,7 +2673,8 @@ CENAS.salto = {
   clique(x, y){
     if (!this.ativo || this.estado !== "editar") return;
     const m = this.molas.find(m => dist(x, y, m.x, m.y-14) < 32);
-    if (m){ this.arr = { m, x0:x, y0:y, mov:false }; return; }
+    this.teclado = false;
+    if (m){ this.sel = m; this.arr = { m, x0:x, y0:y, mov:false }; return; }
     if (this.naCaixa(x,y) && this.livres() > 0){ const nm = { x, y, a:2, cd:0, mola:0 }; this.molas.push(nm); this.arr = { m:nm, x0:x, y0:y, mov:true }; }
   },
   mover(x, y){
@@ -2617,6 +2701,7 @@ CENAS.salto = {
       else if (r === "ok"){
         this.estado = "ok"; const v = Math.max(10, 30 - (this.tent-1)*5); this.pontos += v;
         texto(`Entregue! +${v}`, this.p.x, this.p.y-40, "#ffe08a", 26); faiscas(this.p.x, this.p.y, "#f2c14e", 30); som("jingle");
+        if (carimbar("salto")) avisoCarimbo();
         $("btn-acao").textContent = this.n >= NIVEIS_SALTO.length-1 ? "★ Terminar" : "▶ Nível seguinte"; return;
       } else if (r){
         this.estado = "falha";
@@ -2646,6 +2731,9 @@ CENAS.salto = {
     this.desenharSaco(L.meta[0], L.meta[1], L.meta[2]);
     ctx.fillStyle = "rgba(255,255,255,.55)"; for (const [x,y] of this.rasto) circulo(x, y, 2.5);
     for (const m of this.molas) desenharMola(m);
+    if (this.teclado && this.estado === "editar" && this.molas.includes(this.sel)){
+      ctx.strokeStyle = "#f2c14e"; ctx.lineWidth = 3; ctx.setLineDash([6,5]); ctx.beginPath(); ctx.arc(this.sel.x, this.sel.y-14, 36, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+    }
     desenharPresente({ x:this.p.x, y:this.p.y, cor:"#c8323a", rot: this.estado === "voar" ? this.p.t*5 : 0 }, 1.5);
     const c = this.caixa;
     ctx.fillStyle = "#8b5a35"; retArred(c.x, c.y, c.w, c.h, 8); ctx.fill();
@@ -2659,6 +2747,284 @@ CENAS.salto = {
     desenharAmbiente();
   }
 };
+
+/* ============================================================
+   AJUDA VISUAL: demonstrações animadas com uma mão
+   ============================================================ */
+const fase = (t,a,b) => clamp((t-a)/(b-a), 0, 1);
+function fundoDemo(c1, c2, chao, yc){
+  const g = ctx.createLinearGradient(0,0,0,180); g.addColorStop(0,c1); g.addColorStop(1,c2);
+  ctx.fillStyle = g; ctx.fillRect(0,0,320,180);
+  if (chao){ ctx.fillStyle = chao; ctx.fillRect(0,yc,320,180-yc); }
+}
+function mao(x, y, prem){
+  ctx.save(); ctx.translate(x,y);
+  if (prem){ ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(0,0,13,0,Math.PI*2); ctx.stroke(); }
+  ctx.rotate(-.35); if (prem) ctx.scale(.9,.9);
+  ctx.fillStyle = "#fff"; ctx.strokeStyle = "#1b2440"; ctx.lineWidth = 2; ctx.lineJoin = "round";
+  retArred(-7,15,22,22,7); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(-8,24,4.5,7,-.5,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  retArred(-4.5,-1,9,24,4.5); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+function textoDemo(t, x, y, cor="#ffe08a", tam=15){ ctx.font = `bold ${tam}px ${FONTE}`; ctx.fillStyle = cor; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(t, x, y); }
+function canaMini(x1,y1,x2,y2){
+  ctx.lineCap = "round"; ctx.lineWidth = 8; ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  ctx.strokeStyle = "#d63a3a"; ctx.setLineDash([4,5]); ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.setLineDash([]);
+}
+const DEMOS = {
+  aldeia: { texto:"Toca numa casa para entrar num jogo. Nos botões de cima mudas de rua.", desenhar(t){
+    fundoDemo("#061331","#173d5c","#eef4ff",140);
+    for (const [x,c,e] of [[40,"#9b2f2f","🛷"],[130,"#2f7d5b","🎁"],[220,"#8a6b4a","⛄"]]){
+      ctx.fillStyle = c; ctx.fillRect(x,90,60,50);
+      ctx.fillStyle = "#2b2b33"; ctx.beginPath(); ctx.moveTo(x-6,90); ctx.lineTo(x+30,62); ctx.lineTo(x+66,90); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#fffaf0"; circulo(x+30,108,12); desenharEmoji(e, x+30, 109, 15);
+    }
+    if (t > 1.9){ ctx.strokeStyle = "#f2c14e"; ctx.lineWidth = 3; ctx.strokeRect(124,58,72,86); }
+    const p = fase(t,.3,1.6); mao(260-p*90, 165-p*45, t > 1.6 && t < 2.1);
+  } },
+  viagem: { texto:"Toca no ecrã (ou carrega no Espaço) para largar o presente. Acerta na chaminé da casa com estrela!", desenhar(t){
+    fundoDemo("#0b1d4a","#2a5d8f","#eef4ff",150);
+    const hx = 300 - t*70, chx = hx+8, chy = 84, tL = 1.9, tA = tL+.6;
+    ctx.fillStyle = "#7a4a3a"; ctx.fillRect(chx, chy, 12, 30);
+    ctx.fillStyle = "#f1e3c6"; ctx.fillRect(hx-30,112,64,38);
+    ctx.fillStyle = "#b4553a"; ctx.beginPath(); ctx.moveTo(hx-36,112); ctx.lineTo(hx+2,86); ctx.lineTo(hx+40,112); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#ffd77a"; ctx.fillRect(hx-20,122,12,12); ctx.fillRect(hx+12,122,12,12);
+    if (t < tA) estrela(chx+6, chy-12+Math.sin(t*6)*2, 7, "#f2c14e");
+    else { ctx.fillStyle = "#2f7d5b"; circulo(chx+6, chy-12, 7); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(chx+3,chy-12); ctx.lineTo(chx+5,chy-9); ctx.lineTo(chx+10,chy-15); ctx.stroke(); }
+    ctx.save(); ctx.translate(70,50); ctx.scale(.42,.42); desenharTreno(0,0,tempo); ctx.restore();
+    if (t > tL && t < tA){ const q = (t-tL)/.6; desenharPresente({ x:56+(chx+6-56)*q, y:56+(chy-56)*q*q, cor:"#c8323a", rot:q*3 }, .8); }
+    if (t > tA && t < tA+.7) textoDemo("+10", chx+6, chy-30);
+    mao(250, 140, t > tL-.1 && t < tL+.35);
+  } },
+  apanha: { texto:"Arrasta o rato ou o dedo (ou usa as setas ← →) para o duende apanhar o que cai do céu. Foge do carvão!", desenhar(t){
+    fundoDemo("#0c1638","#2f3f75","#d9e3f0",155);
+    const ex = 90 + fase(t,.5,1.8)*130, mov = t > .5 && t < 1.8;
+    if (t < 2.2) desenharPresente({ x:220, y:-10 + fase(t,0,2.2)*145, cor:"#2f7d5b", rot:t*2 }, 1);
+    else if (t < 3) textoDemo("+10", 220, 95 - (t-2.2)*20);
+    desenharDuende(ex, 158, .5, dados.duende, { t:tempo, jetpack:true, chama:mov });
+    ctx.fillStyle = "#a0703f"; ctx.beginPath(); ctx.moveTo(ex-13,132); ctx.lineTo(ex+13,132); ctx.quadraticCurveTo(ex+15,151,ex,152); ctx.quadraticCurveTo(ex-15,151,ex-13,132); ctx.fill();
+    mao(ex+4, 150, mov);
+  } },
+  neve: { texto:"Toca nos duendes travessos que aparecem atrás da neve. Não acertes no Pai Natal!", desenhar(t){
+    fundoDemo("#061331","#173d5c","#dfe8f5",120);
+    const subir = (a,b) => (t < a || t > b) ? 0 : Math.min(1, (t-a)/.2, (b-t)/.2);
+    const f1 = subir(.3,1.9), f2 = subir(2.4,4.2);
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,320,140); ctx.clip();
+    if (f1 > 0){ desenharDuende(100, 140+(1-f1)*60, .55, DUENDE_BASE, { t:tempo, bracosCima:true }); if (t > 1.45){ ctx.fillStyle = "#fff"; elipse(100, 102+(1-f1)*60, 11, 8); } }
+    if (f2 > 0) desenharPaiNatal(220, 142+(1-f2)*60, .5);
+    ctx.restore();
+    ctx.fillStyle = "#f4f8ff"; elipse(100,142,50,18); elipse(220,142,50,18);
+    if (t > 1.2 && t < 1.45){ const q = (t-1.2)/.25; ctx.fillStyle = "#fff"; circulo(160+(100-160)*q, 185+(100-185)*q - Math.sin(Math.PI*q)*30, 6); }
+    if (t > 1.45 && t < 2) textoDemo("+10", 100, 62);
+    if (f2 > .9){ ctx.strokeStyle = "#ff6b6b"; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(200,85); ctx.lineTo(240,125); ctx.moveTo(240,85); ctx.lineTo(200,125); ctx.stroke(); }
+    if (t < 2.2) mao(104, 112, t > 1.1 && t < 1.35); else mao(290, 135, false);
+  } },
+  memoria: { texto:"Toca em duas cartas para as virar. Se forem iguais, ficam viradas. Encontra todos os pares!", desenhar(t){
+    fundoDemo("#0d1a42","#2d4c86");
+    const sim = ["⭐","🎄","⭐","🎄"], toques = [.5,2.6,1.3,3.3];
+    sim.forEach((s,k) => {
+      const f = clamp((t-toques[k])/.3, 0, 1), x = 65 + k*64, esc = Math.abs(Math.cos(Math.PI*f));
+      ctx.save(); ctx.translate(x, 90); ctx.scale(Math.max(esc,.03), 1);
+      if (f > .5){ const par = k%2 === 0 ? t > 1.9 : t > 3.9;
+        ctx.fillStyle = par ? "#eafbf1" : "#fffaf0"; retArred(-25,-32,50,64,7); ctx.fill();
+        if (par){ ctx.strokeStyle = "#2f7d5b"; ctx.lineWidth = 3; ctx.stroke(); }
+        desenharEmoji(s, 0, 2, 28);
+      } else { ctx.fillStyle = "#c8323a"; retArred(-25,-32,50,64,7); ctx.fill(); estrela(0,0,9,"#f2c14e"); }
+      ctx.restore();
+    });
+    const ordem = [[.5,0],[1.3,2],[2.6,1],[3.3,3]]; let alvo = ordem[0];
+    for (const o of ordem) if (t >= o[0]-.4) alvo = o;
+    mao(70 + alvo[1]*64, 112, ordem.some(o => t > o[0]-.05 && t < o[0]+.25));
+  } },
+  labirinto: { texto:"Inclina o tabuleiro com as setas ou arrastando o dedo, para a bolinha rolar até ao funil.", desenhar(t){
+    fundoDemo("#9c6b3f","#8a5c34");
+    const ang = t < 1.7 ? .22 : t < 3.4 ? -.22 : 0;
+    let bx, by;
+    if (t < 1.7){ bx = -70 + fase(t,.2,1.6)*148; by = -33; }
+    else if (t < 2.1){ bx = 78; by = -33 + fase(t,1.7,2.1)*44; }
+    else if (t < 3.4){ bx = 78 - fase(t,2.1,3.3)*136; by = 11; }
+    else { bx = -58 + fase(t,3.4,3.9)*58; by = 11 + fase(t,3.4,3.9)*52; }
+    ctx.fillStyle = "#9aa3b5"; ctx.beginPath(); ctx.moveTo(140,156); ctx.lineTo(180,156); ctx.lineTo(170,172); ctx.lineTo(150,172); ctx.closePath(); ctx.fill();
+    ctx.save(); ctx.translate(160,92); ctx.rotate(ang);
+    ctx.fillStyle = "#ecc994"; ctx.fillRect(-100,-60,200,120); ctx.strokeStyle = "#7a7f8c"; ctx.lineWidth = 5; ctx.strokeRect(-100,-60,200,120);
+    ctx.fillStyle = "#ecc994"; ctx.fillRect(-14,56,28,8);
+    canaMini(-80,-22,70,-22); canaMini(-50,22,85,22);
+    if (t < 3.9){ ctx.fillStyle = "#2f9e6b"; circulo(bx,by,7); ctx.fillStyle = "rgba(255,255,255,.6)"; circulo(bx-2,by-2,2); }
+    ctx.restore();
+    if (t > 3.9 && t < 4.4) textoDemo("+10", 160, 150);
+    const dx = t < 1.7 ? fase(t,.1,.6)*40 : t < 3.4 ? 40 - fase(t,1.7,2.2)*80 : -40 + fase(t,3.4,3.8)*40;
+    mao(160+dx, 140, t < 3.4);
+  } },
+  expresso: { texto:"Toca (ou carrega no Espaço) para atirar o presente. Tem de cair no vagão da mesma cor e do mesmo símbolo!", desenhar(t){
+    fundoDemo("#061331","#173d5c","#eef4ff",152);
+    ctx.fillStyle = "#7f8899"; ctx.fillRect(0,149,320,3);
+    const x0 = -60 + t*80;
+    ["#c8323a","#2f7d5b","#2f5d9a"].forEach((c,i) => {
+      const x = x0 - i*68; ctx.fillStyle = c; retArred(x,114,60,32,5); ctx.fill();
+      ctx.fillStyle = "#2b2b33"; circulo(x+12,148,5); circulo(x+48,148,5);
+      textoDemo(SIMBOLO_COR[c], x+30, 130, "#fff", 14);
+      if (i === 1 && t > 3.22) desenharPresente({ x:x+30, y:108, cor:c, rot:0 }, .8);
+    });
+    ctx.fillStyle = "#6b4a2a"; ctx.fillRect(124,94,5,56); ctx.fillRect(191,94,5,56);
+    ctx.fillStyle = "#8b5a35"; ctx.fillRect(118,88,84,7);
+    desenharDuende(160, 88, .4, dados.duende, { t:tempo, pose: t < 2.72 ? "vitoria" : "normal" });
+    if (t < 2.72){ desenharPresente({ x:160, y:50, cor:"#2f7d5b", rot:0 }, .8); ctx.fillStyle = "#fff"; circulo(176,42,7); textoDemo("▲", 176, 42, "#2f7d5b", 10); }
+    else if (t < 3.22){ const q = (t-2.72)/.5; desenharPresente({ x:160, y:50+60*q*q, cor:"#2f7d5b", rot:q*3 }, .8); }
+    if (t > 3.22 && t < 3.9) textoDemo("+10", 160, 100);
+    mao(262, 132, t > 2.62 && t < 2.95);
+  } },
+  salto: { texto:"Arrasta uma mola da caixa para o quadro. Toca na mola para a rodar. Depois carrega em «Largar»!", desenhar(t){
+    fundoDemo("#061331","#173d5c","#eef4ff",160);
+    ctx.fillStyle = "#7f8899"; retArred(-10,26,32,24,6); ctx.fill(); ctx.fillStyle = "#c8323a"; ctx.fillRect(20,24,5,28);
+    ctx.fillStyle = "#a0703f"; ctx.fillRect(228,126,56,34); ctx.fillStyle = "#5a3c22"; elipse(256,126,28,6);
+    ctx.fillStyle = "#8b5a35"; retArred(250,164,66,14,4); ctx.fill();
+    ctx.fillStyle = "#c8323a"; retArred(252,6,60,22,6); ctx.fill(); textoDemo("▶ Largar", 282, 17, "#fff", 11);
+    const p = fase(t,.2,1.3), mx = 283 + (90-283)*p, my = 176 + (142-176)*p;
+    if (t > .2) desenharMola({ x:mx, y:my, a: t > 1.75 ? 3 : 2, mola: (t > 2.85 && t < 3.05) ? .2 : 0 }, .55);
+    let px = 24, py = 38;
+    if (t > 2.3 && t < 2.9){ const q = (t-2.3)/.6; px = 24 + 66*q; py = 38 + 88*q*q; }
+    else if (t >= 2.9 && t < 3.9){ const q = t-2.9; px = 90 + 166*q; py = 126 - 280*q*(1-q); }
+    else if (t >= 3.9){ px = 256; py = 128; }
+    if (t < 4.3) desenharPresente({ x:px, y:py, cor:"#c8323a", rot:0 }, .8);
+    if (t > 3.9 && t < 4.4) textoDemo("Entregue!", 256, 104);
+    if (t < 1.4) mao(t < .2 ? 283 : mx, (t < .2 ? 176 : my) + 6, t > .2);
+    else if (t < 2) mao(92, 136, t > 1.65 && t < 1.85);
+    else if (t < 2.5) mao(284, 20, t > 2.15 && t < 2.35);
+  } },
+  fabrica: { texto:"Toca nas peças certas que passam no tapete. Quando a mesa estiver completa, o brinquedo fica pronto!", desenhar(t){
+    fundoDemo("#d9774a","#d9774a","#f2c14e",128);
+    ctx.fillStyle = "#6c2bd9"; retArred(85,6,150,26,8); ctx.fill(); textoDemo("Constrói 1 carrinho!", 160, 19, "#fff", 12);
+    ctx.fillStyle = "#3a3f4f"; ctx.fillRect(0,92,320,18);
+    ctx.fillStyle = "#8b5a35"; retArred(90,138,140,30,6); ctx.fill();
+    const voar = (xa, tq, alvo) => { if (t < tq) return [330-t*70 + (xa-330), 74]; const q = clamp((t-tq)/.4,0,1), x0 = 330-tq*70 + (xa-330); return [x0 + (alvo-x0)*q, 74 + (150-74)*q - Math.sin(Math.PI*q)*25]; };
+    if (t > 3.7){ desenharBrinquedo(BRINQUEDOS[0], 160, 148, .6); if (t < 4.3) textoDemo("+10", 160, 118); }
+    else {
+      const r = voar(330, 1.6, 130), c = voar(440, 3.2, 190);
+      ctx.globalAlpha = .3; if (t < 2) desenharPeca("rodas",130,150,.7); desenharPeca("carrocaria",190,150,.7); ctx.globalAlpha = 1;
+      desenharPeca("rodas", r[0], r[1], .7); desenharPeca("carrocaria", c[0], c[1], .7);
+    }
+    if (t < 2) mao(220, 86, t > 1.5 && t < 1.75); else if (t < 3.6) mao(218, 86, t > 3.1 && t < 3.35);
+  } },
+  barbearia: { texto:"Escolhe uma ferramenta: cortar, crescer, pintar ou enfeitar. Depois passa o rato ou o dedo pela barba.", desenhar(t){
+    fundoDemo("#2f5d9a","#1b2f55");
+    const cut = 140 + fase(t,.4,2.4)*320, pin = 140 + fase(t,2.8,3.8)*320;
+    ctx.save(); ctx.translate(80,8); ctx.scale(.3,.3);
+    CLIENTES[0].base();
+    for (let k=0;k<340;k++){
+      const x = CXB + (hash(k*1.3)-.5)*290, y = 232 + hash(k*7.7)*240;
+      if (!naBarbaPadrao(x,y) || (y > 400 && x < cut)) continue;
+      ctx.fillStyle = (t > 2.8 && y > 300 && y < 370 && x < pin) ? "#69f0ae" : (k%3 ? "#fff" : "#e2e8f2");
+      circulo(x, y, 17);
+    }
+    CLIENTES[0].topo();
+    ctx.restore();
+    if (t < 2.5) mao(80 + cut*.3, 131, t > .4); else if (t > 2.8 && t < 3.9) mao(80 + pin*.3, 109, true);
+    textoDemo(t < 2.6 ? "✂ Cortar" : "Pintar", 270, 24, "#fff", 14);
+  } },
+  tela: { texto:"Escolhe uma ferramenta e uma cor e desenha. Com o balde, pintas por dentro de um desenho fechado.", desenhar(t){
+    fundoDemo("#2f5d9a","#2f5d9a");
+    ctx.fillStyle = "#fff"; retArred(20,14,220,152,8); ctx.fill();
+    CORES_TELA.slice(2,8).forEach((c,k) => { ctx.fillStyle = c; circulo(272, 26+k*24, 8); });
+    ctx.strokeStyle = "#1b2440"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(180,95,34,0,Math.PI*2);
+    if (t > 2.65){ ctx.fillStyle = "#40c4ff"; ctx.fill(); }
+    ctx.stroke();
+    const p = fase(t,.4,2), n = Math.floor(40*p);
+    ctx.strokeStyle = "#c8323a"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.beginPath();
+    for (let k=0;k<=n;k++){ const x = 34 + k*2.2, y = 100 + Math.sin(k*.35)*18; k ? ctx.lineTo(x,y) : ctx.moveTo(x,y); }
+    ctx.stroke();
+    if (t < 2.1) mao(34 + n*2.2, 100 + Math.sin(n*.35)*18, t > .4);
+    else if (t < 3.3) mao(180, 98, t > 2.5 && t < 2.8);
+    textoDemo(t < 2.2 ? "Lápis" : "Balde", 272, 170, "#fff", 12);
+  } },
+  oficina: { texto:"Toca nas cores e nas opções para criar o teu duende. No fim, carrega em «Guardar».", desenhar(t){
+    fundoDemo("#0c1638","#2f3f75","#d9e3f0",160);
+    const cores = OPCOES_DUENDE.gorro.slice(0,4), toques = [.8,1.8,2.8];
+    const i = toques.filter(q => t > q).length;
+    const d = Object.assign({}, DUENDE_BASE, { gorro:cores[i%4], roupa:["#c8323a","#2f5d9a","#8e44ad","#e67e22"][i%4] });
+    desenharDuende(95, 168, 1.1, d, { t:tempo, pose: t > 3.4 ? "vitoria" : "normal" });
+    ctx.fillStyle = "rgba(8,16,40,.85)"; retArred(170,40,140,50,10); ctx.fill();
+    cores.forEach((c,k) => { ctx.fillStyle = c; circulo(195+k*30,65,10);
+      if (k === i%4){ ctx.strokeStyle = "#f2c14e"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(195+k*30,65,13,0,Math.PI*2); ctx.stroke(); } });
+    const alvo = Math.min(3, toques.filter(q => t > q-.5).length);
+    mao(195 + alvo*30, 72, toques.some(q => t > q-.1 && t < q+.2));
+  } },
+  codigo: { texto:"Toca nos blocos para construir o programa e carrega em «Executar». O duende segue os passos, um a um.", desenhar(t){
+    fundoDemo("#061331","#173d5c");
+    for (let k=0;k<5;k++){ ctx.fillStyle = k%2 ? "#e3ecf7" : "#f1f6fc"; ctx.fillRect(20+k*40,50,40,40); }
+    const passos = t < 2.2 ? 0 : Math.min(3, (t-2.2)/.4);
+    if (passos < 3) desenharPresente({ x:160, y:70, cor:"#c8323a", rot:0 }, 1.1);
+    desenharDuende(40 + passos*40, 88, .32, dados.duende, { t:tempo, andar: t > 2.2 && passos < 3 });
+    ctx.fillStyle = "#d9822b"; retArred(240,50,60,30,6); ctx.fill(); textoDemo("→", 270, 66, "#fff", 18);
+    ctx.fillStyle = "#c8323a"; retArred(236,118,68,26,13); ctx.fill(); textoDemo("▶ Executar", 270, 131, "#fff", 11);
+    ctx.fillStyle = "rgba(255,255,255,.12)"; retArred(20,116,200,34,6); ctx.fill();
+    const n = [.5,1,1.5].filter(q => t > q).length;
+    for (let k=0;k<n;k++){ ctx.fillStyle = "#d9822b"; retArred(28+k*30,121,24,24,4); ctx.fill(); textoDemo("→", 40+k*30, 133, "#fff", 14); }
+    if (passos >= 3 && t < 4.3) textoDemo("Muito bem!", 160, 30);
+    if (t < 1.8) mao(270, 70, [.5,1,1.5].some(q => t > q-.08 && t < q+.15)); else if (t < 2.4) mao(270, 134, t > 1.95 && t < 2.25);
+  } }
+};
+let demoAtivo = null;
+function iniciarDemo(id, nome){ demoAtivo = { el:$(id), nome, t:0 }; }
+function desenharDemo(dt){
+  if (!demoAtivo) return;
+  const el = demoAtivo.el, d = DEMOS[demoAtivo.nome];
+  if (!el || !d || !el.offsetParent) return;
+  demoAtivo.t += dt;
+  const antigo = ctx; ctx = el.getContext("2d");
+  try { ctx.setTransform(el.width/320,0,0,el.height/180,0,0); ctx.clearRect(0,0,320,180); d.desenhar(demoAtivo.t % 4.6); }
+  finally { ctx = antigo; }
+}
+let ajudaCtx = null;
+function abrirAjuda(nome, depois){
+  const d = DEMOS[nome]; if (!d) return;
+  let retomarDepois = false;
+  if (cena === "viagem" && modo === "jogo"){ pausar(); retomarDepois = true; }
+  else if (cena !== "viagem" && CENAS[cena] && CENAS[cena].ativo && !pausado){ pausado = true; retomarDepois = true; }
+  const ativo = document.querySelector(".ecra.ativo");
+  const anterior = ativo && !["ecra-ajuda","ecra-pausa"].includes(ativo.id) ? ativo.id : null;
+  ajudaCtx = { nome, depois, retomarDepois, anterior };
+  const casa = CASAS_ALDEIA.find(c => c.cena === nome);
+  $("aj-titulo").textContent = casa ? casa.nome : "Aldeia do Pai Natal";
+  $("aj-texto").textContent = d.texto;
+  iniciarDemo("aj-demo", nome); mostrar("ecra-ajuda");
+}
+function fecharAjuda(){
+  const a = ajudaCtx; ajudaCtx = null; if (!a) return;
+  dados.ajudas[a.nome] = true; gravar();
+  if (a.depois) a.depois();
+  else if (a.retomarDepois){ if (cena === "viagem") retomar(); else retomarGeral(); }
+  else { mostrar(a.anterior); if (a.anterior === "ecra-intro") iniciarDemo("intro-demo", cena); }
+}
+function ajudaPrimeiraVez(nome){ if (!dados.ajudas[nome]) abrirAjuda(nome); }
+
+/* ============================================================
+   PASSAPORTE DA ALDEIA E NOVO JOGADOR
+   ============================================================ */
+function carimbar(jogo){ if (dados.passaporte[jogo]) return false; dados.passaporte[jogo] = true; gravar(); return true; }
+function avisoCarimbo(y=120){ texto("Novo carimbo no passaporte! ✓", W/2, y, "#ffe08a", 24); som("estrela"); }
+function abrirPassaporte(){
+  const g = $("pp-grelha"); g.innerHTML = ""; let n = 0;
+  for (const b of CASAS_ALDEIA){
+    const ok = !!dados.passaporte[b.cena]; if (ok) n++;
+    const d = document.createElement("div"); d.className = "carimbo" + (ok ? " tem" : "");
+    const s = document.createElement("span"); s.className = "selo2"; s.textContent = b.emoji;
+    const t = document.createElement("span"); t.textContent = b.nome;
+    d.append(s, t); g.appendChild(d);
+  }
+  $("pp-conta").textContent = `${n} de ${CASAS_ALDEIA.length} carimbos`;
+  $("pp-msg").textContent = n === CASAS_ALDEIA.length ? "Parabéns! Visitaste a aldeia toda!" : "Joga em cada casa para ganhares o carimbo desse jogo.";
+  mostrar("ecra-passaporte"); if (n === CASAS_ALDEIA.length) som("jingle");
+}
+function novoJogador(){
+  const manter = { som:dados.som, nivel:dados.nivel };
+  for (const k of Object.keys(dados)) delete dados[k];
+  Object.assign(dados, { recorde:0, caderneta:{}, viagem:null, duende:null, recordes:{}, codigo:{setas:0, voltas:0}, passaporte:{}, ajudas:{} }, manter);
+  gravar();
+  CENAS.tela.pronta = false; tdx.clearRect(0,0,telaDes.width,telaDes.height);
+  CENAS.barbearia.cli = null; $("nome").value = "";
+  irCena("aldeia");
+}
 
 /* ============================================================
    A VIAGEM DO PAI NATAL
@@ -2939,6 +3305,7 @@ function irMapa(){
   mostrar("ecra-mapa");
 }
 function comecarEtapa(i){
+  if (!dados.ajudas.viagem){ abrirAjuda("viagem", () => comecarEtapa(i)); return; }
   tema = ETAPAS[i]; prepararCenario(); particulas = []; textos = [];
   nivel = criarNivel(i); teclas.cima = teclas.baixo = false;
   modo = "jogo"; mostrar(null); audio();
@@ -2984,7 +3351,7 @@ function responder(b, certa){
 }
 function depoisDoPostal(){ dados.viagem.etapa++; gravar(); if (dados.viagem.etapa >= 7) fimViagem(); else irMapa(); }
 function fimViagem(){
-  const v = dados.viagem; v.concluida = true;
+  const v = dados.viagem; v.concluida = true; carimbar("viagem");
   const est = v.estrelas.reduce((a,b) => a + (b||0), 0);
   const novo = v.pontos > (dados.recorde || 0); if (novo) dados.recorde = v.pontos;
   gravar();
@@ -3034,6 +3401,11 @@ $("btn-sair").addEventListener("click", () => { if (cena === "viagem") irMapa();
 $("duende-guardar").addEventListener("click", () => CENAS.oficina.guardar());
 $("duende-surpresa").addEventListener("click", () => CENAS.oficina.surpresa());
 $("duende-foto").addEventListener("click", () => CENAS.oficina.foto());
+$("aj-ok").addEventListener("click", fecharAjuda);
+$("btn-ajuda").addEventListener("click", () => { if (!$("ecra-ajuda").classList.contains("ativo")) abrirAjuda(cena === "viagem" ? "viagem" : cena); });
+$("btn-passaporte").addEventListener("click", abrirPassaporte);
+$("btn-novo").addEventListener("click", () => mostrar("ecra-novo"));
+$("novo-sim").addEventListener("click", novoJogador);
 document.querySelectorAll("#ruas [data-rua]").forEach(b => b.addEventListener("click", () => CENAS.aldeia.mudarRua(+b.dataset.rua)));
 $("bb-nova").addEventListener("click", () => { CENAS.barbearia.construir(); som("clique"); });
 $("bb-foto").addEventListener("click", () => CENAS.barbearia.foto());
@@ -3129,6 +3501,7 @@ function ciclo(agora){
   const dt = Math.min(.05, (agora-ultimo)/1000); ultimo = agora;
   if (cena === "viagem"){ if (modo !== "pausa"){ tempo += dt; atualizar(dt); } desenhar(); }
   else { const c = CENAS[cena]; if (!pausado){ tempo += dt; c.atualizar(dt); } c.desenhar(); }
+  desenharDemo(dt);
   requestAnimationFrame(ciclo);
 }
 ajustar(); atualizarBotaoSom(); criarCasasAldeia(); marcarNivel(dados.nivel);
