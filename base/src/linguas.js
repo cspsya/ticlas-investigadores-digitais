@@ -8,6 +8,7 @@
 const LINGUAS = { pt: 'Português', en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', it: 'Italiano', uk: 'Українська', hi: 'हिन्दी', ne: 'नेपाली' };
 const T = {
   pt: {
+    criacao: "Criação", i_desenhar: "Escolhe como te sentes e faz o teu desenho.", des_emocao: "Como te sentes?", des_tela: "A tua tela", des_limpar: "Toca outra vez para apagar tudo.", des_feito: "Já acabei", des_pronto: "O teu desenho está pronto!", des_mudar: "Mudar a emoção",
     ola: 'Olá! Eu sou o Ticl@s.', ondeJogar: 'Onde vamos jogar?', quadro: '🖥️ Quadro interativo', quadroSub: 'Botões grandes, som e narração',
     computador: '💻 Computador', computadorSub: 'Cada aluno no seu, sem som', comoJogar: 'Como vamos jogar?',
     turma: '👥 Modo turma', turmaSub: 'Todos os desafios', apoio: '🤝 Modo apoio', apoioSub: 'Menos opções e mais pistas',
@@ -40,6 +41,7 @@ const T = {
     missoes: "🗺️ Missões", escolheMissao: "Escolhe uma missão", sugestao: "Sugestão", feita: "Feita", bonusFechado: "Os desafios bónus abrem quando terminares as missões.", apanhar: "✈️ Apanhar!", i_buracos: "Toca no Ticl@s quando ele mostrar a resposta certa.", i_aviao: "Leva o avião até à resposta certa e carrega em «Apanhar!».", resultado: "🏆 Ver resultado", subir: "Subir", descer: "Descer"
   },
   en: {
+    criacao: "Create", i_desenhar: "Choose how you feel and make your drawing.", des_emocao: "How do you feel?", des_tela: "Your canvas", des_limpar: "Tap again to erase everything.", des_feito: "I'm done", des_pronto: "Your drawing is ready!", des_mudar: "Change the emotion",
     ola: "Hi! I'm Ticl@s.", ondeJogar: 'Where are we playing?', quadro: '🖥️ Interactive board', quadroSub: 'Big buttons, sound and narration',
     computador: '💻 Computer', computadorSub: 'Each pupil on their own, no sound', comoJogar: 'How are we playing?',
     turma: '👥 Class mode', turmaSub: 'All the challenges', apoio: '🤝 Support mode', apoioSub: 'Fewer options and more hints',
@@ -72,6 +74,7 @@ const T = {
     missoes: "🗺️ Missions", escolheMissao: "Choose a mission", sugestao: "Suggested", feita: "Done", bonusFechado: "Bonus challenges unlock when you finish the missions.", apanhar: "✈️ Catch!", i_buracos: "Tap Ticl@s when he shows the right answer.", i_aviao: "Fly the plane to the right answer and press «Catch!».", resultado: "🏆 See result", subir: "Up", descer: "Down"
   },
   es: {
+    criacao: "Creación", i_desenhar: "Elige cómo te sientes y haz tu dibujo.", des_emocao: "¿Cómo te sientes?", des_tela: "Tu lienzo", des_limpar: "Toca otra vez para borrar todo.", des_feito: "Ya he terminado", des_pronto: "¡Tu dibujo está listo!", des_mudar: "Cambiar la emoción",
     ola: '¡Hola! Soy Ticl@s.', ondeJogar: '¿Dónde vamos a jugar?', quadro: '🖥️ Pizarra interactiva', quadroSub: 'Botones grandes, sonido y narración',
     computador: '💻 Ordenador', computadorSub: 'Cada alumno en el suyo, sin sonido', comoJogar: '¿Cómo vamos a jugar?',
     turma: '👥 Modo clase', turmaSub: 'Todos los retos', apoio: '🤝 Modo apoyo', apoioSub: 'Menos opciones y más pistas',
@@ -104,6 +107,7 @@ const T = {
     missoes: "🗺️ Misiones", escolheMissao: "Elige una misión", sugestao: "Sugerencia", feita: "Hecha", bonusFechado: "Los retos extra se desbloquean cuando termines las misiones.", apanhar: "✈️ ¡Atrapar!", i_buracos: "Toca a Ticl@s cuando muestre la respuesta correcta.", i_aviao: "Lleva el avión hasta la respuesta correcta y pulsa «¡Atrapar!».", resultado: "🏆 Ver resultado", subir: "Subir", descer: "Bajar"
   },
   fr: {
+    criacao: "Création", i_desenhar: "Choisis ton émotion et fais ton dessin.", des_emocao: "Comment te sens-tu ?", des_tela: "Ta toile", des_limpar: "Touche encore pour tout effacer.", des_feito: "J'ai fini", des_pronto: "Ton dessin est prêt !", des_mudar: "Changer l'émotion",
     ola: 'Salut ! Je suis Ticl@s.', ondeJogar: 'Où allons-nous jouer ?', quadro: '🖥️ Tableau interactif', quadroSub: 'Grands boutons, son et narration',
     computador: '💻 Ordinateur', computadorSub: 'Chaque élève sur le sien, sans son', comoJogar: 'Comment allons-nous jouer ?',
     turma: '👥 Mode classe', turmaSub: 'Tous les défis', apoio: '🤝 Mode soutien', apoioSub: "Moins de choix et plus d'indices",
@@ -136,6 +140,7 @@ const T = {
     missoes: "🗺️ Missions", escolheMissao: "Choisis une mission", sugestao: "Conseillé", feita: "Terminée", bonusFechado: "Les défis bonus se débloquent quand tu as fini les missions.", apanhar: "✈️ Attraper !", i_buracos: "Touche Ticl@s quand il montre la bonne réponse.", i_aviao: "Emmène l’avion jusqu’à la bonne réponse et appuie sur «Attraper !».", resultado: "🏆 Voir le résultat", subir: "Monter", descer: "Descendre"
   },
   de: {
+    criacao: "Gestalten", i_desenhar: "Wähle, wie du dich fühlst, und male dein Bild.", des_emocao: "Wie fühlst du dich?", des_tela: "Deine Leinwand", des_limpar: "Tippe noch einmal, um alles zu löschen.", des_feito: "Fertig", des_pronto: "Dein Bild ist fertig!", des_mudar: "Gefühl ändern",
     ola: 'Hallo! Ich bin Ticl@s.', ondeJogar: 'Wo spielen wir?', quadro: '🖥️ Interaktive Tafel', quadroSub: 'Große Tasten, Ton und Vorlesen',
     computador: '💻 Computer', computadorSub: 'Jedes Kind an seinem, ohne Ton', comoJogar: 'Wie spielen wir?',
     turma: '👥 Klassenmodus', turmaSub: 'Alle Aufgaben', apoio: '🤝 Fördermodus', apoioSub: 'Weniger Auswahl und mehr Tipps',
@@ -168,6 +173,7 @@ const T = {
     missoes: "🗺️ Missionen", escolheMissao: "Wähle eine Mission", sugestao: "Vorschlag", feita: "Geschafft", bonusFechado: "Die Bonusaufgaben werden frei, wenn du alle Missionen geschafft hast.", apanhar: "✈️ Fangen!", i_buracos: "Tippe auf Ticl@s, wenn er die richtige Antwort zeigt.", i_aviao: "Flieg das Flugzeug zur richtigen Antwort und drücke «Fangen!».", resultado: "🏆 Ergebnis ansehen", subir: "Hoch", descer: "Runter"
   },
   it: {
+    criacao: "Creazione", i_desenhar: "Scegli come ti senti e fai il tuo disegno.", des_emocao: "Come ti senti?", des_tela: "La tua tela", des_limpar: "Tocca ancora per cancellare tutto.", des_feito: "Ho finito", des_pronto: "Il tuo disegno è pronto!", des_mudar: "Cambia l'emozione",
     ola: 'Ciao! Sono Ticl@s.', ondeJogar: 'Dove giochiamo?', quadro: '🖥️ Lavagna interattiva', quadroSub: 'Pulsanti grandi, suono e narrazione',
     computador: '💻 Computer', computadorSub: 'Ogni alunno sul suo, senza suono', comoJogar: 'Come giochiamo?',
     turma: '👥 Modalità classe', turmaSub: 'Tutte le sfide', apoio: '🤝 Modalità sostegno', apoioSub: 'Meno opzioni e più indizi',
@@ -200,6 +206,7 @@ const T = {
     missoes: "🗺️ Missioni", escolheMissao: "Scegli una missione", sugestao: "Consigliata", feita: "Fatta", bonusFechado: "Le sfide bonus si sbloccano quando finisci le missioni.", apanhar: "✈️ Prendi!", i_buracos: "Tocca Ticl@s quando mostra la risposta giusta.", i_aviao: "Porta l’aereo fino alla risposta giusta e premi «Prendi!».", resultado: "🏆 Vedi il risultato", subir: "Su", descer: "Giù"
   },
   uk: {
+    criacao: "Творчість", i_desenhar: "Обери, що ти відчуваєш, і намалюй малюнок.", des_emocao: "Як ти почуваєшся?", des_tela: "Твоє полотно", des_limpar: "Торкнися ще раз, щоб стерти все.", des_feito: "Готово", des_pronto: "Твій малюнок готовий!", des_mudar: "Змінити емоцію",
     ola: 'Привіт! Я — Ticl@s.', ondeJogar: 'Де ми граємо?', quadro: '🖥️ Інтерактивна дошка', quadroSub: 'Великі кнопки, звук і озвучення',
     computador: '💻 Комп’ютер', computadorSub: 'Кожен учень за своїм, без звуку', comoJogar: 'Як ми граємо?',
     turma: '👥 Режим класу', turmaSub: 'Усі завдання', apoio: '🤝 Режим підтримки', apoioSub: 'Менше варіантів і більше підказок',
@@ -232,6 +239,7 @@ const T = {
     missoes: "🗺️ Місії", escolheMissao: "Обери місію", sugestao: "Порада", feita: "Виконано", bonusFechado: "Бонусні завдання відкриються, коли завершиш місії.", apanhar: "✈️ Спіймати!", i_buracos: "Торкнися Ticl@s, коли він покаже правильну відповідь.", i_aviao: "Веди літак до правильної відповіді й натисни «Спіймати!».", resultado: "🏆 Подивитися результат", subir: "Вгору", descer: "Вниз"
   },
   hi: {
+    criacao: "रचना", i_desenhar: "चुनो कि तुम कैसा महसूस कर रहे हो और अपना चित्र बनाओ।", des_emocao: "तुम कैसा महसूस कर रहे हो?", des_tela: "तुम्हारा कैनवास", des_limpar: "सब मिटाने के लिए फिर से छुओ।", des_feito: "हो गया", des_pronto: "तुम्हारा चित्र तैयार है!", des_mudar: "भावना बदलो",
     ola: 'नमस्ते! मैं Ticl@s हूँ।', ondeJogar: 'हम कहाँ खेलेंगे?', quadro: '🖥️ इंटरैक्टिव बोर्ड', quadroSub: 'बड़े बटन, आवाज़ और वाचन',
     computador: '💻 कंप्यूटर', computadorSub: 'हर छात्र अपने कंप्यूटर पर, बिना आवाज़', comoJogar: 'हम कैसे खेलेंगे?',
     turma: '👥 कक्षा मोड', turmaSub: 'सभी चुनौतियाँ', apoio: '🤝 सहायता मोड', apoioSub: 'कम विकल्प और ज़्यादा संकेत',
@@ -264,6 +272,7 @@ const T = {
     missoes: "🗺️ मिशन", escolheMissao: "एक मिशन चुनो", sugestao: "सुझाव", feita: "पूरा", bonusFechado: "मिशन पूरे करने पर बोनस चुनौतियाँ खुलेंगी।", apanhar: "✈️ पकड़ो!", i_buracos: "जब Ticl@s सही उत्तर दिखाए, तब उसे छुओ।", i_aviao: "विमान को सही उत्तर तक ले जाओ और «पकड़ो!» दबाओ।", resultado: "🏆 परिणाम देखें", subir: "ऊपर", descer: "नीचे"
   },
   ne: {
+    criacao: "सिर्जना", i_desenhar: "तिमीलाई कस्तो लागेको छ छान र चित्र बनाऊ।", des_emocao: "तिमीलाई कस्तो लागेको छ?", des_tela: "तिम्रो क्यानभास", des_limpar: "सबै मेटाउन फेरि छोऊ।", des_feito: "सकियो", des_pronto: "तिम्रो चित्र तयार छ!", des_mudar: "भावना बदल",
     ola: 'नमस्ते! म Ticl@s हुँ।', ondeJogar: 'हामी कहाँ खेल्ने?', quadro: '🖥️ अन्तरक्रियात्मक बोर्ड', quadroSub: 'ठूला बटन, आवाज र वाचन',
     computador: '💻 कम्प्युटर', computadorSub: 'हरेक विद्यार्थी आफ्नै कम्प्युटरमा, आवाज बिना', comoJogar: 'हामी कसरी खेल्ने?',
     turma: '👥 कक्षा मोड', turmaSub: 'सबै चुनौतीहरू', apoio: '🤝 सहयोग मोड', apoioSub: 'कम विकल्प र धेरै सङ्केत',

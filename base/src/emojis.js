@@ -9,6 +9,9 @@
   if (!bloco || !window.MutationObserver) return;
   var MAPA;
   try { MAPA = JSON.parse(bloco.textContent); } catch (e) { return; }
+  // V3.15: ilustrações próprias da aula (AULA.desenhos) em vez do emoji
+  var PROPRIOS = {};
+  try { var DS = JSON.parse(document.getElementById('aula').textContent).desenhos || {}; Object.keys(DS).forEach(function (k) { var c = k.replace(/\uFE0F/g, ''); MAPA[c] = DS[k]; PROPRIOS[c] = 1; }); } catch (e) { }
   var RE;
   try {
     RE = new RegExp('(?:\\p{Regional_Indicator}{2}|[#*0-9]\\uFE0F?\\u20E3|(?:\\p{Emoji_Presentation}|\\p{Extended_Pictographic}\\uFE0F)\\p{Emoji_Modifier}?(?:\\u200D(?:\\p{Emoji_Presentation}|\\p{Extended_Pictographic}\\uFE0F?)\\p{Emoji_Modifier}?)*)', 'gu');
@@ -34,7 +37,7 @@
       if (!src) continue;
       trocou = true;
       if (m.index > i) frag.appendChild(document.createTextNode(t.slice(i, m.index)));
-      var w = document.createElement('span'); w.className = /^[\uD83C][\uDDE6-\uDDFF]/.test(m[0]) ? 'emo band' : 'emo';
+      var w = document.createElement('span'); w.className = /^[\uD83C][\uDDE6-\uDDFF]/.test(m[0]) ? 'emo band' : PROPRIOS[chave(m[0])] ? 'emo des' : 'emo';
       var img = document.createElement('img'); img.src = src; img.alt = ''; img.draggable = false;
       var tx = document.createElement('span'); tx.textContent = m[0];
       w.appendChild(img); w.appendChild(tx); frag.appendChild(w);

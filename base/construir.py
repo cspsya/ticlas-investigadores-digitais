@@ -34,10 +34,10 @@ SRC = BASE / "src"
 EXEMPLO = BASE / "exemplos" / "exemplo-2ano-grupos-consonanticos.json"
 AULAS = RAIZ / "aulas"
 MODELO = BASE / "modelo-jogo.html"
-TIPOS = ["escolher", "verdadeiro_falso", "completar", "escrever", "ditado", "copiar", "pares", "classificar", "ordenar", "mab", "cadeia", "reta", "tabela100", "puzzle", "pontos", "apanhar", "percurso", "algoritmo", "mapa"]
-FASES = ["aquecimento", "desafios", "escrita", "bonus"]
+TIPOS = ["escolher", "verdadeiro_falso", "completar", "escrever", "ditado", "copiar", "pares", "classificar", "ordenar", "mab", "cadeia", "reta", "tabela100", "puzzle", "pontos", "apanhar", "percurso", "algoritmo", "mapa", "desenhar"]
+FASES = ["aquecimento", "desafios", "escrita", "criacao", "bonus"]
 MESES = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."]
-SEGUNDOS = {"escolher": 30, "verdadeiro_falso": 25, "completar": 35, "escrever": 60, "frase": 180,
+SEGUNDOS = {"desenhar": 400, "escolher": 30, "verdadeiro_falso": 25, "completar": 35, "escrever": 60, "frase": 180,
             "ditado": 45, "copiar": 60, "pares": 20, "classificar": 20, "ordenar": 45,
             "mab": 60, "cadeia": 70, "reta": 35, "tabela100": 110, "puzzle": 70, "pontos": 50, "apanhar": 120, "percurso": 150, "algoritmo": 150, "mapa": 45}
 CACHE = BASE / ".cache-emojis"
