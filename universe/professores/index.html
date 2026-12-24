@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ticl@s Universe · Para professores</title>
+<meta name="description" content="Como usar o Ticl@s Universe na aula: missões, percurso, senhas e gravação.">
+<meta name="theme-color" content="#fff7e9">
+<link rel="icon" href="../../assets/ticlas-ola.webp" type="image/webp">
+<style>
+@font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url("../../assets/fontes/andika-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Andika";font-weight:700;font-display:swap;src:url("../../assets/fontes/andika-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Grandstander";font-weight:800;font-display:swap;src:url("../../assets/fontes/grandstander-latin-800-normal.woff2") format("woff2")}
+:root{--tinta:#233553;--tinta-2:#54657d;--fundo:#fff7e9;--papel:#fffefb;--linha:#e9dfd0;--acao:#bb501f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 "Andika","Trebuchet MS","Segoe UI",sans-serif}
+.contentor{width:min(900px,calc(100% - 36px));margin-inline:auto}
+header{background:var(--fundo);border-bottom:1px solid var(--linha);padding:30px 0 28px}
+h1,h2{font-family:"Grandstander","Trebuchet MS",sans-serif;font-weight:800;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,5vw,42px)}h2{font-size:25px;margin:40px 0 10px}
+p{margin:8px 0;max-width:68ch}ol,ul{margin:8px 0;padding-left:26px;max-width:68ch}li{margin:7px 0}
+a{color:var(--acao);font-weight:700}
+.jogar{display:inline-block;margin:14px 0 6px;padding:12px 24px;border-radius:14px;background:var(--acao);color:#fff;text-decoration:none;font-size:19px}
+.jogar:hover{background:#9d4117}
+:focus-visible{outline:4px solid #ffcf3a;outline-offset:3px}
+.endereco{color:var(--tinta-2);overflow-wrap:anywhere}
+.missoes>div{display:grid;grid-template-columns:150px 1fr auto;gap:4px 18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linha)}
+.senha{display:inline-flex;gap:6px;white-space:nowrap}.senha img{display:block;width:44px;height:44px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:middle;padding:13px 16px 13px 0;border-bottom:1px solid var(--linha)}
+thead th{color:var(--tinta-2);font-size:15px}tbody th{white-space:nowrap}td:last-child,th:last-child{padding-right:0}
+footer{margin-top:48px;padding:20px 0 34px;border-top:1px solid var(--linha);color:var(--tinta-2);font-size:15px}
+@media(max-width:720px){
+ .missoes>div{grid-template-columns:1fr}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ table,tbody,tr,th,td{display:block}tbody tr{padding:14px 0;border-bottom:1px solid var(--linha)}tbody th,td{border:0;padding:3px 0}tbody th{font-size:19px}
+}
+@media print{header{background:none}.jogar{display:none}h2{break-after:avoid}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="contentor">
+    <h1>Ticl@s Universe</h1>
+    <p>Um mundo em 3D para explorar, resolver desafios e construir. Todos os alunos começam no mesmo sítio e avançam ao seu ritmo.</p>
+    <a class="jogar" href="../">Abrir o jogo</a>
+    <p class="endereco">Endereço para os alunos: cspsya.github.io/ticlas-investigadores-digitais/universe/</p>
+    <p><b>Versão de teste.</b> O jogo ainda não aparece na página dos alunos. Só o encontra quem tiver o endereço.</p>
+  </div>
+</header>
+<main class="contentor">
+  <h2>Na aula</h2>
+  <ol>
+    <li>Abra o endereço em cada computador.</li>
+    <li>Quem joga pela primeira vez escolhe «Jogar». Quem já começou escolhe «Continuar».</li>
+    <li>Para fazer uma missão, escolha «Tenho uma senha» e carregue nas três imagens.</li>
+  </ol>
+  <p>Nos desafios, o botão «Pista» ajuda num passo de cada vez, e só quando o aluno o pede.</p>
+
+  <h2>Missões</h2>
+  <div class="missoes">
+      <div><b>Tabuada do 4</b><span>Matemática: o dobro do dobro.</span><span class="senha"><img src="imagens/estrela.svg" alt="Estrela" title="Estrela" width="44" height="44"><img src="imagens/coracao.svg" alt="Coração" title="Coração" width="44" height="44"><img src="imagens/arvore.svg" alt="Árvore" title="Árvore" width="44" height="44"></span></div>
+      <div><b>Letras</b><span>Teclado: escrever palavras e frases com cada vez mais teclas.</span><span class="senha"><img src="imagens/lua.svg" alt="Lua" title="Lua" width="44" height="44"><img src="imagens/barco.svg" alt="Barco" title="Barco" width="44" height="44"><img src="imagens/sol.svg" alt="Sol" title="Sol" width="44" height="44"></span></div>
+  </div>
+
+  <h2>O percurso</h2>
+  <p>São sete paragens. Pelo caminho há seis portões, que se abrem a escrever palavras. No fim de cada paragem, o aluno recebe uma senha e desenha-a no caderno.</p>
+  <table>
+    <thead><tr><th scope="col">Paragem</th><th scope="col">O que fazem</th><th scope="col">O que trabalham</th><th scope="col">Senha no fim</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Praça</th><td>Apanham madeira e pedra e começam a ponte.</td><td>Clicar, arrastar, clicar duas vezes e andar com as setas.</td><td><span class="senha"><img src="imagens/barco.svg" alt="Barco" title="Barco" width="44" height="44"><img src="imagens/arvore.svg" alt="Árvore" title="Árvore" width="44" height="44"><img src="imagens/coracao.svg" alt="Coração" title="Coração" width="44" height="44"></span></td></tr>
+        <tr><th scope="row">Vale do Vento</th><td>Levam o coelho à toca e a ave ao ninho.</td><td>Planear um caminho e prever o que vai acontecer.</td><td><span class="senha"><img src="imagens/sol.svg" alt="Sol" title="Sol" width="44" height="44"><img src="imagens/barco.svg" alt="Barco" title="Barco" width="44" height="44"><img src="imagens/peixe.svg" alt="Peixe" title="Peixe" width="44" height="44"></span></td></tr>
+        <tr><th scope="row">Nexo</th><td>Programam um robô até à caixa.</td><td>Pôr instruções por ordem, testar e corrigir.</td><td><span class="senha"><img src="imagens/casa.svg" alt="Casa" title="Casa" width="44" height="44"><img src="imagens/peixe.svg" alt="Peixe" title="Peixe" width="44" height="44"><img src="imagens/sol.svg" alt="Sol" title="Sol" width="44" height="44"></span></td></tr>
+        <tr><th scope="row">Ponte e farol</th><td>Reparam a ponte, completam uma fila de bandeiras e levam a luz ao barco.</td><td>Comparar quantidades, continuar um padrão e orientar-se no espaço.</td><td><span class="senha"><img src="imagens/flor.svg" alt="Flor" title="Flor" width="44" height="44"><img src="imagens/peixe.svg" alt="Peixe" title="Peixe" width="44" height="44"><img src="imagens/casa.svg" alt="Casa" title="Casa" width="44" height="44"></span></td></tr>
+        <tr><th scope="row">Moinho e estufa</th><td>Põem a bomba a funcionar, ligam os tubos e descobrem do que cada planta precisa.</td><td>Experimentar, observar e relacionar causas e efeitos.</td><td><span class="senha"><img src="imagens/barco.svg" alt="Barco" title="Barco" width="44" height="44"><img src="imagens/peixe.svg" alt="Peixe" title="Peixe" width="44" height="44"><img src="imagens/flor.svg" alt="Flor" title="Flor" width="44" height="44"></span></td></tr>
+        <tr><th scope="row">Academia</th><td>Programam o robô com repetições e com um sensor.</td><td>Repetições e condições.</td><td><span class="senha"><img src="imagens/flor.svg" alt="Flor" title="Flor" width="44" height="44"><img src="imagens/estrela.svg" alt="Estrela" title="Estrela" width="44" height="44"><img src="imagens/peixe.svg" alt="Peixe" title="Peixe" width="44" height="44"></span></td></tr>
+        <tr><th scope="row">Laboratório</th><td>Compram peças para duas pontes e criam uma função.</td><td>Gerir um orçamento e usar funções.</td><td><span class="senha"><img src="imagens/peixe.svg" alt="Peixe" title="Peixe" width="44" height="44"><img src="imagens/casa.svg" alt="Casa" title="Casa" width="44" height="44"><img src="imagens/estrela.svg" alt="Estrela" title="Estrela" width="44" height="44"></span></td></tr>
+    </tbody>
+  </table>
+  <p><a href="../#professora">Ver e imprimir todas as senhas</a></p>
+
+  <h2>Guardar e continuar</h2>
+  <ul>
+    <li><b>Conta da escola, no mesmo computador:</b> o jogo guarda sozinho, incluindo as construções. Na aula seguinte, basta escolher «Continuar».</li>
+    <li><b>Conta convidado:</b> tudo se apaga ao sair. A senha recupera os desafios feitos, mas não as construções.</li>
+    <li><b>Outro computador:</b> em «Guardar», escolha «Outras formas de guardar» e depois «Cópia completa .ticlas». No outro computador, abra ⚙ no ecrã inicial e escolha «Abrir uma cópia guardada».</li>
+  </ul>
+
+  <h2>No painel, com toda a turma</h2>
+  <p>O som começa desligado. Para o ligar, abra ⚙ no ecrã inicial e escolha «Som e narração». O botão «Ouvir» repete o último texto.</p>
+
+  <h2>O que observar nos testes</h2>
+  <ul>
+    <li>O jogo anda sem prender nestes computadores?</li>
+    <li>Em que momentos os alunos param sem saber o que fazer?</li>
+    <li>Na aula seguinte, aparece «Continuar»?</li>
+  </ul>
+</main>
+<footer><div class="contentor">Versão 69, de 24 de dezembro de 2026. O jogo não envia dados dos alunos: o progresso fica no computador.<br>Coordenadora TIC C. Sofia O.</div></footer>
+</body>
+</html>

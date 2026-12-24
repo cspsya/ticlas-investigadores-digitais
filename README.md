@@ -50,6 +50,12 @@ Para abrir diretamente um ano no painel: `https://cspsya.github.io/ticlas-invest
 
 A secção `#inclusao` do portal liga a recursos de apoio que não são missões semanais. A ferramenta «Olá! Português Língua Não Materna» está em `inclusao/ola-plnm.html`: para a atualizar, substituir esse ficheiro mantendo o nome.
 
+## Ticl@s Universe (em teste)
+
+O jogo 3D «A Ponte de Maré» está em `universe/index.html` e a página para professores em `universe/professores/`. Durante os testes não há ligações para ele no portal: abre-se pelo endereço `https://cspsya.github.io/ticlas-investigadores-digitais/universe/`.
+
+Para o atualizar, substituir `universe/index.html` mantendo o nome e a pasta: as aventuras dos alunos ficam guardadas no navegador, associadas a este endereço. A publicação copia a pasta `universe/` tal como está, sem embutir imagens de emojis, porque o jogo traz os seus próprios desenhos.
+
 ## Segurança e publicação
 
 Não publicar nomes de alunos, credenciais ou dados pessoais. Rever o jogo quanto a erros pedagógicos, acessibilidade e funcionamento antes de o publicar. Os jogos incluídos são protótipos de trabalho e ainda precisam de validação prática no Surface.
