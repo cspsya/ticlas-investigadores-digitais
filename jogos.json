@@ -1,5 +1,36 @@
 [
   {
+    "id": "2027-01-12-1ano-letras-p-t-l-d-m-feminino-masculino-v1",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "As letras p, t, l, d, m e os pares «o» e «a»",
+    "descricao": "Revisão das letras p, t, l, d e m e pares feminino/masculino: ligar os pontos (m e M), som inicial, procurar na paisagem, sílabas, leitura de palavras, pares de personagens e animais, artigos «o» e «a», escrita no teclado e construção de frases.",
+    "disciplina": "Português",
+    "data": "2027-01-12",
+    "semana": "11–15 jan. 2027",
+    "url": "jogos/2027-01-11/2027-01-12_1ano_Portugues_Letras_P_T_L_D_M_Pares_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Procura letras na paisagem e encontra os pares com o Ticl@s!",
+    "focoTic": [
+      "Rato: tocar, arrastar e mover",
+      "Teclado: escrever"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "p",
+        "t",
+        "l",
+        "d",
+        "m"
+      ]
+    },
+    "modalidade": [
+      "curricular"
+    ]
+  },
+  {
     "id": "2026-10-19-1A",
     "turma": "1A",
     "ano": 1,
