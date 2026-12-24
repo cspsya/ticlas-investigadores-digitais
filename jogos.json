@@ -1687,5 +1687,32 @@
       "Orientação e direção"
     ],
     "permanente": true
+  },
+  {
+    "id": "2027-02-16-1ano-volta-ao-mundo",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "À volta do mundo com o Ticl@s",
+    "descricao": "Continentes e mar no globo virtual e no mapa-mundo, sem ser preciso ler: 14 missões resolvidas pela imagem, pela cor ou pela letra isolada. Inclui vogais, letras p, t, l, d, m, v e n, números até 15, adição com fichas, reta numérica e moldura do 10, números ordinais, caminhos com setas, padrões, luzes acesas e apagadas e escrita no teclado. Três bónus. Modo apoio com 11 missões: vogais, letras p, t, l, d, m, v, n e números até 15. Guião de 60 minutos no painel do professor.",
+    "disciplina": "Estudo do Meio",
+    "data": "2027-02-16",
+    "semana": "15–19 fev. 2027",
+    "url": "jogos/2027-02-15/2027-02-16_1ano_VoltaAoMundo_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Roda o globo e dá a volta ao mundo com o Ticl@s!",
+    "focoTic": [
+      "Rato: tocar e arrastar",
+      "Teclado: escrever",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "natureza"
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-02-15"
   }
 ]
