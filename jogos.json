@@ -1802,5 +1802,33 @@
     "publicacao": "agendada",
     "publicarEm": "2027-01-19",
     "publicarHora": "08:00"
+  },
+  {
+    "id": "2027-01-26-2ano-quem-bate-a-porta",
+    "turma": "2.º ano",
+    "ano": 2,
+    "titulo": "Quem bate à porta? com o Ticl@s",
+    "descricao": "12 missões e 5 bónus. DAC «Histórias com emoção»: ordenar os acontecimentos de «Os fantasmas não batem à porta» e reconhecer as emoções da Marmota. Português: ler frases; copiar palavras, frases e um pequeno texto no teclado; escrever uma frase. Matemática: repartir igualmente e números até 600 (ler, construir, decompor, comparar e ordenar). Pensamento computacional e Ciências da Computação: código com dois sinais, repetição, programa com setas, encontrar e corrigir erros e decisões com perguntas de sim ou não. Modo apoio com 9 missões simples. Guião de 60 minutos no painel do professor.",
+    "disciplina": "Português, Matemática e TIC",
+    "data": "2027-01-26",
+    "semana": "25–29 jan. 2027",
+    "url": "jogos/2027-01-25/2027-01-26_2ano_QuemBateAPorta_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Descobre quem bate à porta: histórias, emoções e números!",
+    "focoTic": [
+      "Teclado: palavras, frases e texto",
+      "Rato: arrastar",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "natureza"
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-26",
+    "publicarHora": "08:00"
   }
 ]
