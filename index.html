@@ -675,7 +675,11 @@ Promise.all([
  portalConfig={...portalDefaults,...(config&&typeof config==='object'&&!Array.isArray(config)?config:{})};applyPortalConfig();
  if(!Array.isArray(jogos)||!Array.isArray(apresentacoes))throw Error('formato');
  function diaMadeira(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Madeira',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-')}
- dados=[...jogos,...apresentacoes].filter(d=>d&&d.url&&d.data&&ANOS[d.ano]!==undefined&&!['rascunho','arquivada'].includes(d.publicacao)&&(d.publicacao!=='agendada'||(typeof d.publicarEm==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.publicarEm)&&d.publicarEm<=diaMadeira())));
+ const hoje=diaMadeira();
+ /* «publicarHora» (HH:MM, hora da Madeira) é opcional: sem ela, o recurso aparece às 00:00 do dia «publicarEm» */
+ const horaMadeira=()=>new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Madeira',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+ const jaSaiu=d=>typeof d.publicarEm==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.publicarEm)&&(d.publicarEm<hoje||(d.publicarEm===hoje&&(!/^\d{2}:\d{2}$/.test(d.publicarHora||'')||d.publicarHora<=horaMadeira())));
+ dados=[...jogos,...apresentacoes].filter(d=>d&&d.url&&d.data&&ANOS[d.ano]!==undefined&&!['rascunho','arquivada'].includes(d.publicacao)&&(d.publicacao!=='agendada'||jaSaiu(d)));
  const v=new Set();dados=dados.filter(d=>{const k=d.id||d.url;if(v.has(k))return false;v.add(k);return true});
  const m=location.hash.match(/ano-(\d)/);
  if(!portalConfig.manutencao&&m&&ANOS[m[1]])escolher(Number(m[1]),{rolar:false});else mostrar();
