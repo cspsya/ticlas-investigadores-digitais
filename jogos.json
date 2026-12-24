@@ -214,6 +214,33 @@
     "focoTic": "Segurança digital"
   },
   {
+    "id": "2027-02-02-1ano-posso-partilhar-isto-v1",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "Posso partilhar isto?",
+    "descricao": "Dia da Internet Segura: quiz «Posso partilhar isto?» com o semáforo da partilha e escrita de uma pergunta com ponto de interrogação. Vogais e letras p, t, l, d, m, v, r e rr, números até 5 e primeiros passos de pensamento computacional e ciências da computação: fechar janelas pop-up, código do cofre, mensagens em pacotes, regras SE… ENTÃO… e sequências de setas. Inclui um percurso de apoio mais simples e som com narração no quadro.",
+    "disciplina": "Cidadania e Português",
+    "data": "2027-02-02",
+    "semana": "1–5 fev. 2027",
+    "url": "jogos/2027-02-01/2027-02-02_1ano_Cidadania_Portugues_Posso_Partilhar_Isto_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Descobre o que podes partilhar na Internet e escreve a tua pergunta!",
+    "focoTic": [
+      "Segurança na Internet",
+      "Pensamento computacional",
+      "Teclado: escrever"
+    ],
+    "ilustracao": {
+      "tipo": "digital"
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-02-02"
+  },
+  {
     "id": "2026-10-28-3ano-detetives-internet",
     "turma": "3.º ano",
     "ano": 3,
