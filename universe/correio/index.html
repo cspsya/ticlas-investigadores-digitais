@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/webp" href="../../assets/ticlas-ola.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Correio do Farol</title>
+<style>
+*{box-sizing:border-box}
+:root{--noite:#0d3350;--mar:#0f3b5c;--claro:#1c5478;--linha:#9fdcec;--papel:#fff8e3;--ouro:#ffcd55;--verde:#1f8f57;--mal:#c0392b}
+html,body{height:100%;margin:0}
+body{font:16px/1.4 system-ui,"Segoe UI",sans-serif;color:var(--noite);background:linear-gradient(#0f3b5c,#0a2c45);overflow:hidden;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+svg{display:block}
+#tudo{height:100%;display:flex;flex-direction:column}
+/* ---- topo ---- */
+#topo{display:flex;align-items:center;gap:10px;padding:8px 12px;color:#fff}
+#topo h1{flex:1;margin:0;font-size:20px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#topo button,#topo i{flex:0 0 112px}
+#topo i{height:1px}
+.azul{min-height:42px;padding:5px 14px;border-radius:14px;background:var(--claro);color:#fff;border:2px solid var(--linha);font-weight:800}
+.ouro{min-height:46px;padding:7px 18px;border-radius:15px;background:var(--ouro);color:#082942;border:2px solid #fff5b4;font-weight:900;font-size:17px}
+/* ---- cartas ---- */
+#cartas{flex:1;overflow:auto;display:grid;align-content:center;justify-items:center;gap:20px;padding:6px 14px 22px}
+#cartas>p{margin:0;color:#fff;font-size:20px;font-weight:700;text-align:center}
+.correioG{display:grid;grid-template-columns:repeat(3,minmax(0,250px));gap:20px 24px;width:min(820px,100%);justify-content:center}
+.envelope{position:relative;border:0;background:none;padding:0;color:#fff;font-weight:800;font-size:18px;display:grid;justify-items:center;gap:7px}
+.envelope svg{width:100%;height:auto;filter:drop-shadow(0 5px 0 #06223699);transition:transform .15s}
+.envelope:hover svg{transform:translateY(-4px)}
+.envelope .selo{position:absolute;left:50%;top:46%;width:27%;transform:translate(-50%,-50%)}
+.envelope.feita .carimbo{opacity:1}.carimbo{opacity:0}
+.envelope .carimbo{position:absolute;right:4%;top:6%;width:44px;height:44px;border-radius:50%;background:var(--verde);border:3px solid #fff;display:grid;place-items:center;font-size:22px;color:#fff;transform:rotate(-12deg)}
+.treino{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:14px;padding:10px 24px 10px 14px;border-radius:18px;background:var(--claro);border:2px solid var(--linha);color:#fff;font-weight:800;font-size:18px;text-align:left}
+.treino .selo{width:42px;height:42px;flex:none}.treino small{display:block;font-weight:600;font-size:14px;color:#cfe9ef}.treino b{color:#7ff0b0;font-size:22px}
+/* ---- mesa de trabalho ---- */
+#trabalho{flex:1;min-height:0;display:grid;grid-template-columns:minmax(230px,292px) 1fr;gap:12px;padding:0 12px 12px}
+#carta{background:var(--papel);border-radius:16px;display:flex;flex-direction:column;min-height:0;overflow:hidden;box-shadow:0 5px 0 #0622368c}
+#textoCarta{flex:1;overflow:auto;padding:14px 16px 8px;font-size:17px;line-height:1.45;user-select:none;-webkit-user-select:none}
+#textoCarta h2{margin:0 0 8px;font-size:19px}#textoCarta p{margin:0 0 10px}#textoCarta b{color:#a3370f}
+#textoCarta .copia{background:#fff;border:2px solid #e2cf9d;border-radius:10px;padding:8px 10px}
+#textoCarta .copia.centro{text-align:center}
+#textoCarta ol,#textoCarta ul{margin:0 0 10px;padding-left:22px}#textoCarta li{margin:0 0 6px}
+#textoCarta h3{margin:14px 0 6px;font-size:17px;border-top:2px solid #e2cf9d;padding-top:10px}
+#textoCarta p.de{color:#6b5a32;font-weight:700;margin-bottom:6px}
+#resposta{margin:0 12px 8px;border-radius:12px;padding:9px 12px;font-weight:700;font-size:15.5px;background:#fff;border:2px solid #e2cf9d;max-height:44%;overflow:auto}
+#resposta:empty{display:none}
+#resposta div{display:flex;gap:8px;margin:0 0 5px}#resposta div:last-child{margin:0}
+#resposta i{flex:0 0 22px;height:22px;border-radius:50%;color:#fff;font:900 13px/22px system-ui;text-align:center;background:var(--mal)}#resposta .sim i{background:var(--verde)}
+#resposta .sim{color:#17613c}
+#resposta.pista{background:#e8f6fb;border-color:#8ccfe2}
+#botoesCarta{display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px 12px 12px}
+#botoesCarta .azul{min-height:46px}
+/* ---- computador do farol ---- */
+#ecra{position:relative;min-width:0;min-height:0;border-radius:14px;border:6px solid #07202f;overflow:hidden;display:flex;flex-direction:column;background:#07202f}
+#area{position:relative;flex:1;min-height:0;overflow:hidden;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20220%20260%22%3E%3Cpath%20fill%3D%22%236cc08b%22%20d%3D%22M0%20260Q30%20176%20110%20176Q190%20176%20220%20260Z%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M84%2074H136L150%20190H70Z%22/%3E%3Cpath%20fill%3D%22%23d9483b%22%20d%3D%22M81%20100H139L142%20126H78ZM75%20152H145L149%20180H71Z%22/%3E%3Cpath%20fill%3D%22%23ffd75a%22%20d%3D%22M88%2046H132V74H88Z%22/%3E%3Cpath%20fill%3D%22%2324476b%22%20d%3D%22M78%2046L110%2020L142%2046Z%22/%3E%3C/svg%3E") no-repeat 94% calc(72% + 6px)/auto 46%,linear-gradient(#8fd6f2 0 58%,#2aa9c9 58% 72%,#1a86a8 72%)}
+#mesa{position:absolute;inset:0;padding:10px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,96px);grid-auto-columns:104px;align-content:start;gap:4px;overflow:hidden}
+.item{width:104px;height:96px;border-radius:9px;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 3px;text-align:center;font-size:14px;line-height:1.15;cursor:default;user-select:none;-webkit-user-select:none;touch-action:none;position:relative}
+.item i{width:44px;height:44px;flex:none;pointer-events:none}.item i svg{width:100%;height:100%}
+.item span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;pointer-events:none;padding:0 3px;border-radius:5px}
+#mesa .item span{color:#fff;font-weight:700;text-shadow:0 1px 3px #02253a,0 0 5px #02253a}
+.item:hover{background:#ffffff38}.item.escolhido{background:#ffffff66;border-color:#fff}
+.sitio .item:hover{background:#e6f3f9}.sitio .item.escolhido{background:#cbe8f5;border-color:#5fb4d4}
+.item.solta,.sitio.solta,#mesa.solta{outline:3px dashed var(--ouro);outline-offset:-3px}
+.item.cortado i{opacity:.45}
+.item input{width:98px;font-size:14px;text-align:center;border:2px solid #2a8fc0;border-radius:4px;padding:1px 2px;background:#fff;color:var(--noite);user-select:text;-webkit-user-select:text}
+.arrasto{position:fixed;left:0;top:0;z-index:9000;pointer-events:none;opacity:.88}.arrasto .item{background:#ffffffcc;color:var(--noite)}.arrasto .item span{color:var(--noite)!important;text-shadow:none!important}
+#barra{flex:0 0 46px;display:flex;align-items:center;gap:6px;padding:0 8px;background:#0a2c45;color:#fff}
+#barra button{height:38px;display:flex;align-items:center;gap:7px;padding:0 11px 0 7px;border:0;border-radius:9px;background:transparent;color:#fff;font-weight:700;font-size:15px;max-width:190px}
+#barra button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#barra svg{width:27px;height:27px;flex:none}#barra button:hover{background:#ffffff22}#barra button.aberta{box-shadow:inset 0 -3px 0 var(--ouro);background:#ffffff14}#barra button.ativa{background:#ffffff33}
+#relogio{margin-left:auto;font-weight:700;font-size:15px;padding-right:4px}
+/* ---- janelas ---- */
+.janela{position:absolute;display:flex;flex-direction:column;background:#fff;border-radius:11px;overflow:hidden;border:1px solid #06263b;box-shadow:0 12px 34px #02182b88;min-width:260px;min-height:190px}
+.janela.max{inset:0!important;width:auto!important;height:auto!important;border-radius:0;border:0}
+.janela>header{flex:0 0 40px;display:flex;align-items:center;gap:8px;padding:0 0 0 10px;background:#dcebf2;user-select:none;-webkit-user-select:none;touch-action:none;cursor:default}
+.janela.ativa>header{background:#b8ddec}
+.janela>header svg{width:22px;height:22px;flex:none}.janela>header b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.janela>header button{width:44px;height:40px;border:0;background:none;font-size:16px;font-weight:700}.janela>header button:hover{background:#ffffff88}.janela>header button.x:hover{background:var(--mal);color:#fff}
+.corpoJ{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.ferramentas{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:6px 8px;background:#f1f6f8;border-bottom:1px solid #cfdde4}
+.ferramentas button,.ferramentas select{height:36px;border:1px solid #b9ccd6;background:#fff;border-radius:7px;padding:0 9px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.ferramentas button:hover,.ferramentas select:hover{background:#e3f2f8}.ferramentas button[aria-pressed=true]{background:#bfe3f2;border-color:#3a93b8}
+.ferramentas svg{width:22px;height:22px}.ferramentas .sep{width:1px;height:26px;background:#c5d5dd;margin:0 3px}
+.sitio{flex:1;overflow:auto;padding:10px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px;outline-offset:-3px}
+.vazio{color:#5f7683;margin:auto;font-weight:600;pointer-events:none}
+.foto{flex:1;min-height:0;display:grid;place-items:center;background:#0b2233}.foto svg{width:100%;height:100%}
+/* ---- Textos ---- */
+#letraT{width:134px}#tamanhoT{width:62px}
+.papel{flex:1;min-height:0;overflow:auto;background:#d6dfe4;padding:14px}
+#folha{max-width:640px;min-height:100%;margin:0 auto;background:#fff;box-shadow:0 1px 6px #0004;padding:30px 38px;outline:none;font:11pt/1.5 Calibri,Carlito,sans-serif;color:#111;overflow-wrap:anywhere;cursor:text}
+#folha p,#folha div{margin:0 0 4px}
+#folha:focus-visible{outline:none}
+/* ---- Internet ---- */
+.enderecos{flex:1;min-width:120px;height:36px;border:1px solid #b9ccd6;border-radius:18px;padding:0 14px;background:#fff;font-size:15px}
+.pagina{flex:1;overflow:auto;padding:18px 24px;background:#fff;user-select:text;-webkit-user-select:text;font-size:16.5px;line-height:1.55}
+.pagina h2{margin:0 0 10px;font-size:25px;line-height:1.2}.pagina h3{margin:16px 0 4px;font-size:18px;color:#0f6a8c}.pagina p{margin:0 0 8px;max-width:640px}
+.pagina .topoP{height:10px;border-radius:5px;margin:0 0 16px}
+.procura{display:grid;justify-items:center;gap:18px;padding-top:min(9vh,60px)}
+.procura b{font-size:34px;letter-spacing:-.02em;color:#0f6a8c}
+.caixaProcura{display:flex;gap:8px;width:min(520px,100%)}.caixaProcura input{flex:1;min-width:0;height:46px;border:2px solid #6db6d2;border-radius:23px;padding:0 18px;font-size:17px}.caixaProcura button{height:46px;border-radius:23px;border:0;background:#0f6a8c;color:#fff;font-weight:800;padding:0 20px}
+.resultado{display:block;width:100%;max-width:640px;text-align:left;border:0;background:none;padding:9px 0;border-bottom:1px solid #e3ebef}
+.resultado strong{display:block;font-size:18px;color:#0b5a9c}.resultado:hover strong{text-decoration:underline}.resultado small{display:block;color:#23713f;font-size:14px}.resultado span{color:#3f525d;font-size:15px}
+/* ---- Correio ---- */
+.correioJ{flex:1;min-height:0;display:grid;grid-template-columns:148px 214px 1fr}
+.pastasC{background:#eef5f8;border-right:1px solid #cfdde4;padding:8px;display:grid;align-content:start;gap:5px}
+.pastasC button{border:0;border-radius:9px;background:none;text-align:left;padding:8px 10px;font-weight:700;font-size:15px}.pastasC button:hover{background:#dcedf4}.pastasC button[aria-current=true]{background:#c6e4f1}
+.pastasC .nova{background:#0f6a8c;color:#fff;text-align:center}.pastasC .nova:hover{background:#0c5876}
+.listaC{border-right:1px solid #cfdde4;overflow:auto}
+.listaC button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e1eaee;background:#fff;padding:9px 10px;font-size:14.5px}.listaC button:hover{background:#eef6fa}.listaC button[aria-current=true]{background:#d8edf6}
+.listaC b,.listaC span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.listaC .nova b::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#e08a00;margin-right:6px}
+.leitura{overflow:auto;padding:14px 16px;user-select:text;-webkit-user-select:text}.leitura h3{margin:0 0 4px;font-size:19px}.leitura .quem{color:#4c636f;font-size:14.5px;margin:0 0 12px}.leitura .corpoC{white-space:pre-wrap;font-size:16.5px}
+.leitura .acoesC{margin-top:14px;display:flex;gap:8px}
+.botaoC{height:40px;border-radius:10px;border:1px solid #b9ccd6;background:#fff;padding:0 14px;font-weight:800;display:inline-flex;align-items:center;gap:7px}.botaoC:hover{background:#e3f2f8}.botaoC.forte{background:#0f6a8c;border-color:#0f6a8c;color:#fff}.botaoC.forte:hover{background:#0c5876}
+.botaoC svg{width:21px;height:21px}
+.escreverC{display:flex;flex-direction:column;min-height:0;padding:10px 12px;gap:7px;overflow:auto}
+.escreverC label{display:grid;grid-template-columns:68px 1fr;align-items:center;font-weight:700;font-size:15px}
+.escreverC input{height:36px;border:0;border-bottom:2px solid #cfdde4;padding:0 6px;font-size:16px;min-width:0;background:#fff}.escreverC input:focus{border-color:#2a8fc0;outline:none}
+.escreverC textarea{flex:1;min-height:110px;border:2px solid #cfdde4;border-radius:9px;padding:9px;resize:none;font-size:16.5px;line-height:1.45}.escreverC textarea:focus{border-color:#2a8fc0;outline:none}
+.anexosC{display:flex;flex-wrap:wrap;gap:6px}.anexosC span{display:inline-flex;align-items:center;gap:5px;background:#e8f1f5;border-radius:9px;padding:3px 5px 3px 8px;font-weight:700;font-size:14.5px}.anexosC svg{width:20px;height:20px}.anexosC button{border:0;background:none;font-weight:800;padding:2px 6px}
+/* ---- menu e caixas de diálogo ---- */
+#menu{position:absolute;z-index:5000;background:#fff;border:1px solid #9db4bf;border-radius:10px;padding:5px;min-width:190px;box-shadow:0 8px 24px #02182b66}
+#menu button{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;text-align:left;padding:8px 11px;border-radius:7px;font-size:15.5px;font-weight:600}#menu button:hover,#menu button:focus-visible{background:#dbeef7}
+#menu button:disabled{opacity:.4;background:none;cursor:default}#menu svg{width:21px;height:21px}#menu hr{border:0;border-top:1px solid #d8e3e8;margin:4px 6px}
+#menu .dentro{padding-left:14px;border-left:3px solid #bfe3f2;margin:2px 0 2px 10px}
+#menu small{margin-left:auto;color:#6d838e;font-size:12.5px;padding-left:14px}
+.veu{position:absolute;inset:0;background:#02182b77;z-index:4000;display:grid;place-items:center;padding:10px}
+.caixa{background:#fff;border-radius:13px;width:min(520px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 40px #02182baa}
+.caixa>b{background:#b8ddec;padding:9px 14px;font-size:16px}
+.caixa .dentroX{padding:12px 14px;overflow:auto;display:grid;gap:10px}
+.caixa .fimX{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:10px 14px;background:#f1f6f8}
+.caminho{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-weight:700;font-size:15px}.caminho button{border:0;background:#e3f0f6;border-radius:7px;padding:5px 9px;font-weight:700}
+.listaX{border:1px solid #c5d5dd;border-radius:9px;height:min(190px,30vh);overflow:auto}
+.listaX button{display:flex;align-items:center;gap:9px;width:100%;border:0;background:#fff;padding:6px 10px;text-align:left;font-size:15.5px}.listaX button:hover{background:#e6f3f9}.listaX button[aria-pressed=true]{background:#cbe8f5}.listaX button:disabled{opacity:.45;background:#fff;cursor:default}.listaX svg{width:25px;height:25px;flex:none}
+.nomeX{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;font-weight:700}.nomeX input{height:38px;border:2px solid #8cc3da;border-radius:8px;padding:0 10px;font-size:16px;min-width:0}
+.erroX{color:var(--mal);font-weight:700;font-size:15px}.erroX:empty{display:none}
+#toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#0d3350;color:#fff;border-radius:12px;padding:9px 18px;font-weight:700;z-index:4500;max-width:92%;text-align:center;box-shadow:0 5px 16px #0006}
+.chama{animation:chama 1.1s ease-in-out infinite;outline:4px solid #ffb300!important;outline-offset:2px;border-radius:9px;position:relative;z-index:1}
+@keyframes chama{50%{outline-offset:7px}}
+/* ---- entrega ---- */
+#entregue{position:fixed;inset:0;z-index:9500;background:#06263be0;display:grid;place-items:center;padding:16px}
+#entregue>div{background:var(--mar);border:2px solid var(--linha);border-radius:24px;color:#fff;text-align:center;padding:22px 30px;display:grid;justify-items:center;gap:12px;max-width:430px}
+#entregue h2{margin:0;font-size:27px}#entregue p{margin:0;font-size:18px;font-weight:600}
+#entregue svg.viagem{width:min(330px,70vw);height:auto}
+#entregue .voaC{animation:voaC 1.6s ease-in-out both}
+@keyframes voaC{from{transform:translate(0,0) rotate(0)}40%{transform:translate(90px,-42px) rotate(-9deg)}to{transform:translate(196px,16px) rotate(0) scale(.62)}}
+#entregue .linhaB{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.relatorio{width:100%;text-align:left;background:#fff;color:var(--noite);border-radius:14px;padding:10px 14px;max-height:52vh;overflow:auto;font-weight:700;font-size:15.5px}
+.relatorio h3{margin:8px 0 5px;font-size:16px}.relatorio h3:first-child{margin-top:0}
+.relatorio div{display:flex;gap:8px;margin:0 0 4px;font-weight:600}.relatorio i{flex:0 0 21px;height:21px;border-radius:50%;color:#fff;font:900 12px/21px system-ui;text-align:center;background:var(--mal)}.relatorio .sim i{background:var(--verde)}
+#entregue.larga>div{max-width:640px;width:100%}
+/* Janela do correio estreita: pastas em cima, lista ao lado; ao escrever, só a mensagem. */
+.janela{container-type:inline-size}
+@container (max-width:660px){
+ .correioJ{grid-template-columns:minmax(120px,36%) 1fr;grid-template-rows:auto 1fr}.pastasC{grid-column:1/-1;display:flex;flex-wrap:wrap;border:0;border-bottom:1px solid #cfdde4;padding:6px}.pastasC .nova{padding:8px 14px}
+ .correioJ:has(.escreverC) .listaC{display:none}.escreverC{grid-column:1/-1;gap:5px}.escreverC textarea{min-height:90px}
+}
+@media(max-width:900px){#trabalho{grid-template-columns:minmax(200px,230px) 1fr;gap:8px;padding:0 8px 8px}#textoCarta{font-size:16px;padding:12px 12px 6px}#folha{padding:20px 22px}}
+@media(max-width:680px){
+ #trabalho{grid-template-columns:1fr;grid-template-rows:auto 1fr}#carta{max-height:38vh}#carta.fechada #textoCarta{display:none}
+ .correioG{grid-template-columns:repeat(2,minmax(0,170px));gap:14px}#cartas{align-content:start}
+ #barra button span{display:none}#barra button{padding:0 8px}#topo h1{font-size:17px}#topo button,#topo i{flex-basis:auto;white-space:nowrap;padding:5px 9px;font-size:14px}#topo{gap:6px;padding:8px}
+}
+@media(max-height:640px){#topo{padding:5px 12px}#cartas{gap:12px}.correioG{gap:12px 24px;grid-template-columns:repeat(3,minmax(0,190px))}#mesa{grid-template-rows:repeat(auto-fill,88px)}.item{height:88px}.item i{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="tudo"></div>
+<script>
+/* =====================================================================
+   CORREIO DO FAROL — dados: desenhos, fotografias, páginas e cartas.
+   · Cada carta diz o que é preciso conseguir; descobrir como se faz é o desafio.
+   · «provas» avalia o resultado e diz o que falta, nunca o caminho.
+   · «pista» só aparece a quem a pede e mostra um passo de cada vez.
+   · Nada do que se escreve aqui sai do computador: é tudo a fingir.
+   ===================================================================== */
+const desenho=(dentro,caixa='0 0 48 48')=>'<svg viewBox="'+caixa+'" aria-hidden="true"><g stroke="#102e48" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none">'+dentro+'</g></svg>'
+const ICONES={
+ pasta:desenho('<path fill="#ffcd55" d="M4 12Q4 8 8 8H18L23 13H40Q44 13 44 17V37Q44 41 40 41H8Q4 41 4 37Z"/><path d="M4 20H44"/>'),
+ foto:desenho('<rect fill="#fff" x="5" y="8" width="38" height="32" rx="4"/><path fill="#bfe9fb" stroke="none" d="M8 11H40V37H8Z"/><circle fill="#ffd75a" stroke="none" cx="16" cy="19" r="4"/><path fill="#6cc08b" stroke="none" d="M8 37L20 24L28 32L33 27L40 34V37Z"/><rect x="5" y="8" width="38" height="32" rx="4"/>'),
+ texto:desenho('<path fill="#fff" d="M10 4H30L39 13V44H10Z"/><path fill="#cfe6f0" d="M30 4V13H39"/><path d="M16 20H33M16 27H33M16 34H27" stroke="#5a8ba3"/>'),
+ lixo:desenho('<path fill="#dfe8ec" d="M9 13H39L36 44H12Z"/><path d="M6 12H42M18 12V7H30V12M19 20L20 37M29 20L28 37"/>'),
+ textos:desenho('<rect fill="#2f7fc1" x="4" y="4" width="40" height="40" rx="9"/><path stroke="#fff" stroke-width="3.400" d="M12 15H36M12 23H36M12 31H25"/><path fill="#ffcd55" d="M28 37L38 27L42 31L32 41L27 42Z"/>'),
+ internet:desenho('<circle fill="#7ed0ea" cx="24" cy="24" r="19"/><path d="M5 24H43M24 5Q12 24 24 43M24 5Q36 24 24 43M9 14Q24 21 39 14M9 34Q24 27 39 34"/>'),
+ correio:desenho('<rect fill="#fff8e3" x="4" y="9" width="40" height="30" rx="4"/><path d="M5 12L24 27L43 12"/>'),
+ guardar:desenho('<path fill="#4a90c9" d="M6 6H36L42 12V42H6Z"/><path fill="#fff" d="M14 6H32V17H14Z"/><path fill="#fff" d="M12 26H36V42H12Z"/>'),
+ novo:desenho('<path fill="#fff" d="M9 4H28L37 13V44H9Z"/><path d="M28 4V13H37M23 22V36M16 29H30"/>'),
+ cima:desenho('<path fill="#9fdcec" d="M24 6L42 25H31V42H17V25H6Z"/>'),
+ clipe:desenho('<path stroke-width="4" d="M33 14L18 30Q14 35 19 38Q23 41 27 36L39 22Q45 14 38 8Q31 3 25 10L11 26Q3 37 12 43Q20 47 27 40L36 30"/>'),
+ enviar:desenho('<path fill="#9fdcec" d="M4 22L44 5L34 43L22 31Z"/><path d="M44 5L22 31V42L28 36"/>'),
+ procurar:desenho('<circle fill="#fff" cx="20" cy="20" r="14"/><path stroke-width="5" d="M30 30L43 43"/>'),
+ atras:desenho('<path stroke-width="4.500" d="M22 9L7 24L22 39M8 24H42"/>'),
+ casa:desenho('<path fill="#fff" d="M9 22V42H39V22"/><path fill="#ffb26b" d="M4 24L24 6L44 24"/><path d="M20 42V30H28V42"/>'),
+ esquerda:desenho('<path stroke-width="4" d="M6 11H42M6 20H28M6 29H42M6 38H28"/>'),
+ centro:desenho('<path stroke-width="4" d="M6 11H42M13 20H35M6 29H42M13 38H35"/>'),
+ direita:desenho('<path stroke-width="4" d="M6 11H42M20 20H42M6 29H42M20 38H42"/>'),
+ festa:desenho('<path fill="#ff8a7a" d="M5 43L16 15L33 32Z"/><path stroke="#e0a100" stroke-width="4" d="M27 14Q29 6 37 5M34 21Q41 17 44 21M22 7V3M39 33H44"/>')
+}
+
+/* ----- Fotografias: o nome não diz o que lá está; é preciso abrir ----- */
+const MAR='<rect width="320" height="200" fill="#bfe9fb"/><circle cx="268" cy="40" r="18" fill="#ffd75a"/><path d="M0 128H320V200H0Z" fill="#2aa9c9"/>',ONDAS='<path d="M0 158q14 -9 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0V200H0Z" fill="#1a86a8"/>'
+const foto=d=>'<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet"><g stroke="#102e48" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g stroke="none">'+MAR+'</g>'+d+'</g></svg>'
+const FOTOS={
+ veleiro:foto('<path fill="#fff" d="M158 36L158 128L96 128Z"/><path fill="#ff8a5c" d="M168 52L168 128L214 128Z"/><path d="M163 28V140"/><path fill="#a65a30" d="M92 138H232L212 168H112Z"/><g stroke="none">'+ONDAS+'</g>'),
+ traineira:foto('<path fill="#f5f1e6" d="M176 88H224V132H176Z"/><rect fill="#7ed0ea" x="186" y="96" width="26" height="16"/><path d="M128 60V134M128 62L92 118M128 62L168 118"/><path fill="#d9483b" d="M74 128Q90 134 246 128L228 168H98Z"/><path fill="#fff" d="M78 134H242L240 141H81Z"/><g stroke="none">'+ONDAS+'</g>'),
+ navio:foto('<path fill="#f5f1e6" d="M216 72H262V126H216Z"/><path fill="#d9483b" d="M228 48H248V72H228Z"/><g fill="#ffcd55"><rect x="66" y="98" width="34" height="26"/><rect x="138" y="98" width="34" height="26"/><rect x="102" y="72" width="34" height="26"/></g><g fill="#5bc79a"><rect x="102" y="98" width="34" height="26"/><rect x="174" y="98" width="34" height="26"/><rect x="138" y="72" width="34" height="26"/></g><path fill="#24476b" d="M40 124H284L266 168H64Z"/><g stroke="none">'+ONDAS+'</g>'),
+ gaivota:foto('<path fill="#fff" d="M160 104Q128 48 62 60Q104 74 118 104Q134 122 160 124Q186 122 202 104Q216 74 258 60Q192 48 160 104Z"/><path fill="#fff" d="M142 108Q160 92 178 108Q188 132 160 140Q132 132 142 108Z"/><path fill="#ffb300" d="M155 118H165L160 130Z"/><circle fill="#102e48" stroke="none" cx="152" cy="112" r="2.600"/><circle fill="#102e48" stroke="none" cx="168" cy="112" r="2.600"/><path d="M62 60L48 56M258 60L272 56"/>'),
+ farol:foto('<path fill="#6cc08b" d="M70 172Q100 128 160 132Q226 128 252 172Z"/><path fill="#fff" d="M138 62H182L192 146H128Z"/><path fill="#d9483b" d="M136 84H184L187 104H133ZM131 124H189L192 146H128Z"/><rect fill="#ffd75a" x="142" y="40" width="36" height="22"/><path fill="#24476b" d="M136 40L160 20L184 40Z"/><g stroke="none">'+ONDAS.replace('158','172')+'</g>'),
+ caranguejo:foto('<path fill="#f1d9a0" stroke="none" d="M0 120Q160 96 320 120V200H0Z"/><path d="M112 146L88 162M118 156L100 176M208 146L232 162M202 156L220 176M116 128L92 108M204 128L228 108"/><ellipse fill="#ff7a59" cx="160" cy="138" rx="50" ry="30"/><path fill="#ff7a59" d="M92 108Q66 100 72 78Q82 92 92 86Q104 94 92 108ZM228 108Q254 100 248 78Q238 92 228 86Q216 94 228 108Z"/><path d="M146 110V98M174 110V98"/><circle fill="#fff" cx="146" cy="94" r="6"/><circle fill="#fff" cx="174" cy="94" r="6"/><path d="M146 148Q160 158 174 148"/>')
+}
+
+/* ----- Páginas da Internet da ilha (inventadas para este jogo) ----- */
+const PAGINAS=[
+ {url:'www.amigosdasaves.exemplo/ave-ferida',titulo:'Encontrei uma ave ferida. E agora?',cor:'#e07a4f',chaves:'gaivota gaivotas ave aves passaro ferida ferido asa partida ajudar ajuda tratar fazer praia salvar',resumo:'O que fazer quando se encontra uma ave que não consegue voar.',
+  partes:[['Quem somos','Somos um grupo de voluntários que cuida de aves do mar. Trabalhamos todos os dias, também ao fim de semana.'],
+   ['Porque se ferem as aves?','Muitas aves ficam presas em linhas de pesca ou em plástico. Outras batem em janelas e em fios elétricos.'],
+   ['O que deves fazer','Chama um adulto e não toques na ave com as mãos. O adulto pode tapá-la com um pano e pô-la numa caixa de cartão com buracos, num sítio escuro e calmo. Não lhe dês água nem comida. Depois, telefonem para um centro de recuperação de animais.'],
+   ['Visitas','As visitas são aos sábados, entre as 10 e as 12 horas.']]},
+ {url:'www.avesdomar.exemplo/gaivotas',titulo:'Gaivotas: onde vivem e o que comem',cor:'#4aa3c7',chaves:'gaivota gaivotas ave aves mar praia comer vivem ninho asa',resumo:'Vivem perto do mar, em ilhas e em portos.',
+  partes:[['Onde vivem','As gaivotas vivem perto do mar, em ilhas, em praias e em portos. Fazem o ninho nas rochas altas.'],['O que comem','Comem peixe, caranguejos e, muitas vezes, os restos que as pessoas deixam na praia.'],['Sabias que…','Uma gaivota pode beber água salgada.']]},
+ {url:'www.desenhafacil.exemplo/gaivota',titulo:'Desenha uma gaivota em 4 passos',cor:'#8a6fd1',chaves:'gaivota gaivotas desenhar desenho asa asas fazer ave',resumo:'Só precisas de um lápis e de uma borracha.',
+  partes:[['Material','Uma folha branca, um lápis e uma borracha.'],['Passos','Desenha o corpo. Junta duas asas abertas. Faz o bico e os olhos. Pinta as pontas das asas de cinzento.']]},
+ {url:'www.lojadafesta.exemplo/asas',titulo:'Asas de gaivota para o Carnaval!',cor:'#e0559a',chaves:'asa asas gaivota carnaval comprar loja festa',resumo:'Compra já as tuas asas de brincar. Só hoje!',
+  partes:[['Promoção','Asas de gaivota por 5 moedas. Só hoje! Tamanhos pequeno e grande.'],['Entrega','Recebes as asas em casa daqui a três dias.']]},
+ {url:'www.saudenaescola.exemplo/feridas',titulo:'Fiz uma ferida no joelho',cor:'#d9483b',chaves:'ferida ferido joelho penso tratar fazer sangue ajuda',resumo:'Cuidados com as feridas pequenas das crianças.',
+  partes:[['Feridas pequenas','Avisa um adulto. A ferida lava-se com água limpa e sabão e tapa-se com um penso.'],['Feridas grandes','Se a ferida for grande ou deitar muito sangue, chama logo um adulto.']]},
+ {url:'www.farois.exemplo/como-funciona',titulo:'Como funciona um farol?',cor:'#d9483b',chaves:'farol farois luz barco barcos mar noite',resumo:'A luz do farol avisa os barcos de que a terra está perto.',
+  partes:[['Para que serve','A luz do farol avisa os barcos de que a terra e as rochas estão perto.'],['Cada farol é diferente','Cada farol pisca à sua maneira. Pelo ritmo da luz, quem vai no mar sabe que farol está a ver.']]},
+ {url:'www.mundodosbarcos.exemplo/vela',titulo:'Barcos à vela',cor:'#2f8fb0',chaves:'barco barcos vela mar vento veleiro',resumo:'O vento empurra as velas e o barco anda.',
+  partes:[['Como andam','O vento empurra as velas e o barco anda. O leme serve para mudar de direção.'],['Segurança','No barco, todos usam colete salva-vidas.']]},
+ {url:'www.cienciaparatodos.exemplo/arco-iris',titulo:'Como se forma o arco-íris?',cor:'#57a85a',chaves:'arco iris arcoiris cores chuva sol luz ciencia',resumo:'É preciso haver sol e chuva ao mesmo tempo.',
+  partes:[['Sol e chuva','O arco-íris aparece quando há sol e chuva ao mesmo tempo. Para o veres, tens de ter o Sol atrás de ti.'],['As cores','A luz do Sol entra nas gotas de água e separa-se em sete cores: vermelho, laranja, amarelo, verde, azul, anil e violeta.']]},
+ {url:'www.lojadastintas.exemplo/arco-iris',titulo:'Tintas arco-íris para o quarto',cor:'#e08a00',chaves:'arco iris arcoiris cores tintas quarto comprar loja',resumo:'Sete cores novas para as tuas paredes.',
+  partes:[['As nossas tintas','Temos sete cores novas para as paredes do teu quarto. Peça um orçamento na loja.']]}
+]
+
+/* ----- Textos dos ficheiros ----- */
+const linhas=(...l)=>l.map(t=>'<p>'+(t||'<br>')+'</p>').join('')
+const POEMA=['O farol e a gaivota','Na ponta da ilha há um farol','que pisca de noite no mar.','A gaivota pergunta ao Sol:','«Quem te ensinou a brilhar?»']
+const AVISO='Cuidado! Há rochas junto ao farol. Passem pelo lado da boia verde.'
+
+/* ----- Ajudas para avaliar ----- */
+const simples=t=>String(t).normalize('NFC').replace(/\u200b/g,'').replace(/[\s\u00a0]+/g,' ').replace(/[“”«»„]/g,'"').replace(/[’‘]/g,"'").replace(/…/g,'...').replace(/" /g,'"').trim()
+const semAcentos=t=>simples(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+const mesmoNome=(a,b)=>simples(a).toLowerCase()===simples(b).toLowerCase()
+const palavras=t=>simples(t).split(' ')
+/* Primeira palavra do texto pedido que não está igual no texto escrito. */
+function primeiraDiferenca(pedido,escrito){let a=palavras(pedido),b=palavras(escrito),i=a.findIndex((p,i)=>p!==b[i]);return i<0?(b.length>a.length?'no fim há palavras a mais':''):i>=b.length?'faltam palavras no fim':'vê a palavra «'+a[i].replace(/[.,!?:]$/,'')+'»'}
+const CUMPRIMENTO=/^\s*(ol[aá]|bom dia|boa tarde|boa noite|car[oa]s?|querid[oa]s?|estimad[oa]s?|viva|senhor|exm)/i
+const procuraF=(tipo,nome,pai)=>ficheiros.find(f=>f.tipo===tipo&&mesmoNome(f.nome,nome)&&(pai===undefined||f.pai===pai)&&!noLixo(f))
+/* Um documento pedido: existe, com o nome certo e no sítio certo? */
+function provaFicheiro(nome,pasta){
+ let casa=pasta?procuraF('pasta',pasta):{id:'mesa'},certo=casa&&procuraF('texto',nome,casa.id),outro=procuraF('texto',nome),sitio=pasta?'na pasta «'+pasta+'»':'no ambiente de trabalho'
+ return [certo||null,certo?[true,'O documento «'+nome+'» está '+sitio+'.']:[false,outro?'O documento «'+nome+'» não está '+sitio+'.':'Não encontro nenhum documento chamado «'+nome+'».']]
+}
+
+/* ----- As cartas ----- */
+const CARTAS=[
+ {id:1,titulo:'As fotografias',icone:'pasta',de:'Maré, a faroleira',
+  texto:'<p>A tempestade misturou as fotografias todas!</p><p>Cria uma pasta chamada <b>Barcos</b> no ambiente de trabalho e guarda lá só as <b>fotografias dos barcos</b>.</p>',
+  preparar(){['gaivota','veleiro','farol','navio','caranguejo','traineira'].forEach((k,i)=>novoF('foto','foto '+(i+1),'mesa',{foto:k}))},
+  provas(){
+   let p=procuraF('pasta','Barcos'),r=[[!!p&&p.pai==='mesa',p?p.pai==='mesa'?'A pasta «Barcos» está no ambiente de trabalho.':'A pasta «Barcos» não está no ambiente de trabalho.':'Não encontro nenhuma pasta chamada «Barcos».']]
+   if(p){
+    let la=filhos(p.id),barcos=la.filter(f=>['veleiro','traineira','navio'].includes(f.foto)).length,outras=la.length-barcos
+    r.push([barcos===3,barcos===3?'As 3 fotografias de barcos estão lá.':barcos?'Ainda '+(barcos===2?'falta 1 fotografia de um barco.':'faltam 2 fotografias de barcos.'):'As fotografias dos barcos não estão lá.'])
+    if(outras)r.push([false,outras===1?'Há lá 1 coisa que não é um barco.':'Há lá '+outras+' coisas que não são barcos.'])
+   }
+   return r
+  },
+  pista(){
+   let p=procuraF('pasta','Barcos'),outra=ficheiros.find(f=>f.tipo==='pasta')
+   if(!p&&!outra)return menuAberto()?['Escolhe «Novo» e depois «Pasta».','#menu [data-m=novo]']:[(DEDO()?'Carrega com o dedo, sem largar,':'Carrega com o botão direito do rato')+' num sítio vazio do ambiente de trabalho.','#mesa']
+   if(!p)return ['O nome da pasta tem de ser «Barcos». '+(DEDO()?'Carrega nela sem largar e escolhe «Mudar o nome».':'Carrega nela com o botão direito e escolhe «Mudar o nome».'),'[data-id='+outra.id+']']
+   let porVer=ficheiros.find(f=>f.foto&&!f.vista),falta=ficheiros.some(f=>['veleiro','traineira','navio'].includes(f.foto)&&f.pai!==p.id)
+   if(falta&&porVer)return ['O nome não diz o que a fotografia mostra. Abre-a com dois cliques.','[data-id='+porVer.id+']']
+   if(falta)return ['Já viste todas as fotografias. Arrasta as que têm barcos para cima da pasta.','[data-id='+p.id+']']
+   let mais=filhos(p.id).find(f=>!['veleiro','traineira','navio'].includes(f.foto));return mais?['Abre a pasta. Há lá uma fotografia que não é de um barco.','[data-id='+p.id+']']:['Está tudo no sítio. Entrega a carta.','#entregar']
+  }},
+ {id:2,titulo:'O aviso',icone:'guardar',de:'Maré, a faroleira',
+  texto:'<p>Os barcos precisam deste aviso. Escreve-o num documento, tal e qual:</p><p class="copia">'+AVISO+'</p><p>Grava-o com o nome <b>aviso</b>, dentro da pasta <b>Barcos</b>.</p>',
+  preparar(){let p=novoF('pasta','Barcos');novoF('foto','veleiro',p.id,{foto:'veleiro'});novoF('foto','navio',p.id,{foto:'navio'});novoF('pasta','Peixes');novoF('texto','lista de compras','mesa',{html:linhas('Lista de compras','pão','laranjas','óleo para a lâmpada')})},
+  provas(){
+   let [f,r]=provaFicheiro('aviso','Barcos'),d=f||procuraF('texto','aviso'),res=[r]
+   if(d){let t=simples(textoDe(d.html)),igual=t===simples(AVISO);res.push([igual,igual?'O texto está igual ao da carta.':t?'O texto não está igual ao da carta: '+primeiraDiferenca(AVISO,t)+'.':'O documento está vazio.'])}
+   if(docPorGuardar())res.push([false,'O documento aberto tem alterações por gravar.'])
+   return res
+  },
+  pista(){
+   let j=janelaDe('textos'),d=procuraF('texto','aviso')
+   if(!d&&!j)return ['Para escrever, abre o programa «Textos», em baixo.','[data-app=textos]']
+   if(!d&&simples(textoDe(docHtml()))!==simples(AVISO))return ['Escreve o aviso na folha branca. Repara nas maiúsculas, nos acentos e na pontuação.','#folha']
+   if(!d)return document.querySelector('.caixa')?['Abre a pasta «Barcos» com dois cliques, escreve o nome e guarda.','.caixa .listaX']:['O texto está pronto. Agora guarda-o.','[data-c=guardar]']
+   let p=procuraF('pasta','Barcos');if(d.pai!==p?.id)return ['O documento existe, mas está fora da pasta. Arrasta-o para cima da pasta «Barcos».','[data-id='+d.id+']']
+   return simples(textoDe(d.html))===simples(AVISO)?['Está tudo pronto. Entrega a carta.','#entregar']:['Abre o documento, corrige o texto e guarda outra vez.','[data-id='+p.id+']']
+  }},
+ {id:3,titulo:'O cartaz',icone:'textos',de:'Maré, a faroleira',
+  texto:'<p>O poema do cartaz lê-se muito mal. Abre o documento <b>cartaz</b> e põe-no assim:</p><p><b>Título:</b> letra Arial, tamanho 14, a negrito, ao centro.</p><p><b>Resto do poema:</b> letra Arial, tamanho 12, sem negrito, ao centro.</p><p>No fim, grava o documento.</p>',
+  preparar(){novoF('texto','cartaz','mesa',{html:POEMA.map((t,i)=>'<p style="text-align:'+(i%2?'right':'left')+'"><span style="font-family:\'Comic Sans MS\';font-size:'+(i?20:10)+'pt'+(i?';font-weight:bold':'')+'">'+t+'</span></p>').join('')});novoF('foto','gaivota','mesa',{foto:'gaivota'});novoF('pasta','Barcos')},
+  provas(){
+   let f=procuraF('texto','cartaz'),res=[];if(!f)return [[false,'Não encontro o documento «cartaz».']]
+   if(docPorGuardar())res.push([false,'Há alterações por gravar.'])
+   return [...res,...provaFormato(f.html,POEMA)]
+  },
+  pista(){
+   let f=procuraF('texto','cartaz'),j=janelaDe('textos');if(!f)return ['O documento «cartaz» está na Reciclagem.','[data-id=lixo]']
+   if(!j||docId()!==f.id)return ['Abre o documento «cartaz» com dois cliques.','[data-id='+f.id+']']
+   let falha=provaFormato(docHtml(),POEMA).find(([sim])=>!sim)
+   if(!falha)return docPorGuardar()?['Já está como a Maré pediu. Falta guardar.','[data-c=guardar]']:['Está tudo pronto. Entrega a carta.','#entregar']
+   let titulo=/título/i.test(falha[1]),alvo=/negrito/.test(falha[1])?'[data-c=bold]':/centro/.test(falha[1])?'[data-c=justifyCenter]':/tamanho/.test(falha[1])?'#tamanhoT':/Arial/.test(falha[1])?'#letraT':'#folha'
+   return [(titulo?'Primeiro seleciona o título':'Primeiro seleciona o resto do poema')+', arrastando o rato por cima das palavras. Só depois carregas no botão.',alvo]
+  }},
+ {id:4,titulo:'A gaivota',icone:'internet',de:'Brisa, a guarda da praia',
+  texto:'<p>Encontrei na praia uma gaivota com uma asa ferida. <b>O que devo fazer?</b></p><p>Procura na Internet e copia para um documento novo <b>só a parte que responde</b>.</p><p>Por baixo, cola o <b>endereço</b> da página.</p><p>Grava com o nome <b>gaivota</b> no ambiente de trabalho.</p>',
+  preparar(){novoF('foto','praia','mesa',{foto:'gaivota'});novoF('pasta','Barcos')},
+  provas(){return provaPesquisa('gaivota','',PAGINAS[0],[2])},
+  pista(){return pistaPesquisa('gaivota','',PAGINAS[0],2,'gaivota ferida')}},
+ {id:5,titulo:'A capitã',icone:'correio',de:'Maré, a faroleira',
+  texto:'<p>A capitã Luísa fez-nos uma pergunta por correio eletrónico. Lê a mensagem e <b>responde-lhe</b>.</p><p>A resposta está num dos ficheiros do ambiente de trabalho.</p><p>Começa com um cumprimento e, no fim, assina.</p>',
+  preparar(){
+   novoF('texto','horário do farol','mesa',{html:linhas('Horário do farol','Sexta-feira: acende às 19 horas.','Sábado: acende às 20 horas.','Domingo: acende às 18 horas.')});novoF('texto','ementa','mesa',{html:linhas('Ementa','Sexta-feira: sopa de peixe.','Sábado: massa com atum.','Domingo: arroz de polvo.')});novoF('foto','farol','mesa',{foto:'farol'})
+   correio.recebidas=[{de:'Loja das Boias',mail:'loja@boias.exemplo',assunto:'Boias em promoção!',corpo:'Compre já a sua boia nova.\nSó esta semana!'},
+    {de:'Capitã Luísa',mail:'capita.luisa@barcos.exemplo',assunto:'A que horas acende o farol?',corpo:'Olá!\n\nVou chegar ao porto no sábado, já de noite.\nA que horas acende o farol nesse dia?\n\nObrigada,\nCapitã Luísa'}]
+  },
+  provas(){
+   let dela=correio.enviadas.filter(m=>semAcentos(m.para).includes('capita.luisa@barcos.exemplo'));if(!dela.length)return [[false,correio.enviadas.length?'A mensagem não foi enviada para a capitã Luísa.':'Ainda não enviaste nenhuma mensagem.']]
+   return melhor(dela,({corpo:t})=>{
+    let certa=/(?<!\d)20(?!\d)|vinte|(?<!\d)8(?!\d)[^.]*noite|oito da noite/i.test(t),outra=/(?<!\d)1[89](?!\d)|dezanove|dezoito/i.test(t)
+    return [[true,'A mensagem foi enviada para a capitã Luísa.'],[CUMPRIMENTO.test(t),CUMPRIMENTO.test(t)?'Começa com um cumprimento.':'Falta o cumprimento no início.'],
+     certa&&!outra?[true,'Diz a hora certa.']:[false,certa?'Ela só perguntou a hora de sábado.':/\d/.test(t)||outra?'A hora não é a de sábado.':'Falta dizer a que horas acende o farol.'],
+     assinada(t)?[true,'Está assinada.']:[false,'Falta assinar no fim.']]
+   })
+  },
+  pista(){
+   if(!janelaDe('correio'))return ['Abre o «Correio», em baixo.','[data-app=correio]']
+   if(correio.enviadas.length)return ['Vê o que falta na tua mensagem e envia outra.','.pastasC .nova']
+   if(!document.querySelector('.escreverC'))return document.querySelector('[data-c=responder]')&&/acende/.test(document.querySelector('.leitura h3')?.textContent)?['Procura a resposta nos ficheiros. Depois carrega em «Responder».','[data-c=responder]']:['Lê a mensagem da capitã Luísa.','.listaC button:nth-of-type(2)']
+   return ['A hora está no documento «horário do farol». Abre-o com dois cliques e vê o dia certo.','.escreverC textarea']
+  }},
+ {id:6,titulo:'O convite',icone:'festa',de:'Maré, a faroleira',
+  texto:'<p>Vamos fazer a festa do farol! Convida a escola por correio eletrónico.</p><p><b>Para:</b> escola@ilha.exemplo<br><b>Cc:</b> mare@farol.exemplo<br><b>Assunto:</b> Festa do Farol</p><p>Escreve um convite que diga o <b>dia</b> e a <b>hora</b>. Junta em <b>anexo</b> o cartaz deste ano.</p>',
+  preparar(){
+   novoF('texto','cartaz antigo','mesa',{html:linhas('Festa do Farol','No ano passado, a festa foi num domingo, às 11 horas.')});novoF('texto','cartaz','mesa',{html:linhas('Festa do Farol','Este ano, a festa é no sábado, às 16 horas, junto ao farol.','Há música, jogos e sumo de laranja.')});novoF('foto','farol','mesa',{foto:'farol'})
+   correio.recebidas=[{de:'Maré',mail:'mare@farol.exemplo',assunto:'Obrigada!',corpo:'Olá!\n\nObrigada pela tua ajuda com os barcos.\n\nMaré'}]
+  },
+  provas(){return provaMensagem({para:'escola@ilha.exemplo',cc:'mare@farol.exemplo',assunto:'Festa do Farol',anexo:'cartaz',diz:[[/s[aá]bado/i,'Diz o dia certo.','Falta o dia da festa, ou não é esse.'],[/(?<!\d)16(?!\d)|dezasseis|(?<!\d)4(?!\d)[^.]*tarde|quatro da tarde/i,'Diz a hora certa.','Falta a hora da festa, ou não é essa.']]})},
+  pista(){
+   if(!janelaDe('correio'))return ['O dia e a hora estão num dos cartazes. Abre-os com dois cliques e vê qual é o deste ano. Depois abre o «Correio».','[data-app=correio]']
+   let e=document.querySelector('.escreverC');if(!e)return ['Começa uma mensagem nova.','.pastasC .nova']
+   let v=n=>e.querySelector('[name='+n+']').value
+   if(!mesmoNome(v('para'),'escola@ilha.exemplo'))return ['Copia o endereço da carta para o campo «Para», letra por letra.','[name=para]']
+   if(!mesmoNome(v('cc'),'mare@farol.exemplo'))return ['«Cc» quer dizer «com conhecimento»: quem lá está recebe uma cópia.','[name=cc]']
+   if(!mesmoNome(v('assunto'),'Festa do Farol'))return ['Escreve o assunto, tal como está na carta.','[name=assunto]']
+   if(!rascunho.anexos.length)return ['Junta o cartaz com o botão «Anexar».','[data-c=anexar]']
+   return ['Lê a mensagem do princípio ao fim. Se estiver tudo, envia.','[data-c=enviar]']
+  }}
+]
+/* Treino completo: as três partes do Diploma de Competências Básicas, sem pistas.
+   De cada vez sai um texto e um tema diferentes. «partes»: as partes da página que respondem. */
+const TREINOS=[
+ {poema:POEMA,tema:'como se forma o arco-íris',pagina:7,partes:[0,1]},
+ {poema:['O barco de papel','Fiz um barco de papel','e pus-lhe um nome: Coragem.','Cabe lá dentro um pincel','e o mapa de uma viagem.'],tema:'para que serve um farol',pagina:5,partes:[0]},
+ {poema:['O caracol','O caracol vai devagar,','leva a casa às costas, contente.','Se a chuva o quiser molhar,','fecha a porta de repente.'],tema:'o que comem as gaivotas',pagina:1,partes:[1]},
+ {poema:['A chuva','A chuva bate à janela','com os seus dedos de água.','Abro a porta, falo com ela,','e vai-se embora a mágoa.'],tema:'como andam os barcos à vela',pagina:6,partes:[0]}
+]
+let ultimoTreino=-1
+function novoTreino(){
+ let i;do i=Math.random()*TREINOS.length|0;while(i===ultimoTreino);ultimoTreino=i
+ let q=TREINOS[i],assunto='Diploma de Competências Básicas em TI'
+ return {id:'treino',titulo:'Treino completo',
+  texto:'<p>Três partes, sem pistas. Entrega só quando acabares tudo.</p><h3>1.ª parte</h3><ol><li>Cria no ambiente de trabalho uma pasta com o <b>teu primeiro e último nome</b>.</li><li>Escreve num documento novo o <b>teu nome completo</b> e, por baixo, este texto:</li></ol><p class="copia centro">'+q.poema.join('<br>')+'</p><ol start="3"><li><b>Título:</b> Arial, tamanho 14, negrito, ao centro.</li><li><b>Texto:</b> Arial, tamanho 12, ao centro.</li><li>Grava com o nome <b>poema</b>, dentro da tua pasta.</li></ol>'+
+   '<h3>2.ª parte</h3><ol><li>Procura na Internet <b>'+q.tema+'</b>.</li><li>Copia para um documento novo uma parte do texto que responda.</li><li>No fim, põe o endereço da página.</li><li>Grava com o nome <b>pesquisa</b>, dentro da tua pasta.</li></ol>'+
+   '<h3>3.ª parte</h3><ol><li>Escreve uma mensagem nova.<br><b>Para:</b> professora@escola.exemplo<br><b>Cc:</b> mare@farol.exemplo<br><b>Assunto:</b> '+assunto+'</li><li>Diz como te chamas, que idade tens, em que ano andas e o que estás a fazer.</li><li>Junta em anexo o documento <b>poema</b>.</li><li>Verifica tudo e envia.</li></ol>',
+  preparar(){},
+  provas(){
+   let p=ficheiros.find(f=>f.tipo==='pasta'&&f.pai==='mesa'&&palavras(f.nome).length>=2&&!/^nova pasta/i.test(f.nome))
+   let um=[[!!p,p?'A pasta com o teu nome está no ambiente de trabalho.':'Falta a pasta com o teu primeiro e último nome.']],d=procuraF('texto','poema')
+   um.push([!!d&&!!p&&d.pai===p.id,!d?'Não encontro o documento «poema».':p&&d.pai===p.id?'O documento «poema» está dentro da pasta.':'O documento «poema» não está dentro da tua pasta.'])
+   if(d)um.push(...provaFormato(d.html,q.poema,true))
+   if(docPorGuardar())um.push([false,'O documento aberto tem alterações por gravar.'])
+   return {'1.ª parte: pasta e texto':um,'2.ª parte: pesquisa':provaPesquisa('pesquisa',p?p.nome:null,PAGINAS[q.pagina],q.partes,true),
+    '3.ª parte: mensagem':provaMensagem({para:'professora@escola.exemplo',cc:'mare@farol.exemplo',assunto,anexo:'poema',livre:true,diz:[[/chamo-?\s?me|o meu nome|sou [oa] /i,'Dizes como te chamas.','Falta dizer como te chamas.'],[/(\d+|seis|sete|oito|nove|dez|onze|doze) anos/i,'Dizes a tua idade.','Falta dizer a tua idade.'],[/\d\s?\.?\s?[ºo°]\s?\.?\s?ano|(primeiro|segundo|terceiro|quarto) ano/i,'Dizes em que ano andas.','Falta dizer em que ano andas.']]})}
+  }}
+}
+/* ===== Peças de base ===== */
+const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)]
+const h=(t,a={},...f)=>{let e=document.createElement(t);for(let k in a){let v=a[k];if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='html')e.innerHTML=v;else e.setAttribute(k,v===true?'':v)}e.append(...f.flat().filter(x=>x!=null&&x!==false));return e}
+const icone=k=>h('span',{html:ICONES[k],style:'display:contents'})
+const NOMES={pasta:'Pasta',foto:'Fotografia',texto:'Documento',lixo:'Reciclagem'}
+let ultimoRato='mouse';const DEDO=()=>ultimoRato==='touch'
+const NO_MUNDO=window.name==='mundo-ticlas'&&window.parent!==window
+const avisarMundo=(tipo,dados)=>{if(NO_MUNDO)parent.postMessage({origem:'ticlas',tipo,...dados},'*')}
+
+/* ===== Progresso: no mundo, fica na aventura do aluno; sozinho, fica neste computador ===== */
+const CHAVE='ticlas.correio'
+let feitas=new Set(),voz=''
+function lerProgresso(){if(!NO_MUNDO)try{feitas=new Set(JSON.parse(localStorage.getItem(CHAVE)||'[]'))}catch{}}
+function guardarProgresso(){if(NO_MUNDO)avisarMundo('guardar',{dados:[...feitas]});else try{localStorage.setItem(CHAVE,JSON.stringify([...feitas]))}catch{}}
+const estrelasCorreio=()=>{let n=CARTAS.filter(c=>feitas.has(c.id)).length;return n>=CARTAS.length?3:n>=3?2:n?1:0}
+/* Só fala quando o som do mundo está ligado. */
+let falar=()=>{}
+function ligarVoz(e){
+ if(!e.ligado||!e.narrar||!('speechSynthesis' in window)){falar=()=>{};return}
+ voz=e.voz||'';falar=t=>{try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(String(t).replace(/Ticl@s/g,'Tíclas').replace(/@/g,' arroba ').replace(/[«»]/g,'')),v=speechSynthesis.getVoices();u.lang='pt-PT';u.rate=.95;u.voice=v.find(x=>x.voiceURI===voz)||v.find(x=>/pt[-_]PT/i.test(x.lang))||null;speechSynthesis.speak(u)}catch{}}
+}
+window.addEventListener('message',e=>{
+ if(e.source!==parent||e.data?.origem!=='ticlas-mundo')return
+ if(e.data.tipo==='som')ligarVoz(e.data)
+ if(e.data.tipo==='dados'){feitas=new Set(e.data.dados||[]);if(!carta)ecraCartas()}
+})
+
+/* ===== Ficheiros ===== */
+let ficheiros=[],seq=0,correio={recebidas:[],enviadas:[]},rascunho=null
+let selecao=new Set(),aMudar=null,area=null // area: o que se copiou {texto} ou {ids,cortar}
+function novoF(tipo,nome,pai='mesa',dados={}){let f={id:'f'+(++seq),tipo,nome:nomeLivre(nome,tipo,pai),pai,...dados};ficheiros.push(f);return f}
+const porId=id=>ficheiros.find(f=>f.id===id),filhos=pai=>ficheiros.filter(f=>f.pai===pai)
+function noLixo(f){while(f){if(f.pai==='lixo')return true;f=porId(f.pai)}return false}
+function dentroDe(id,pai){for(let f=porId(id);f;f=porId(f.pai))if(f.id===pai)return true;return false}
+function nomeLivre(nome,tipo,pai,eu){let n=nome,i=2;while(ficheiros.some(f=>f.id!==eu&&f.pai===pai&&f.tipo===tipo&&mesmoNome(f.nome,n)))n=nome+' ('+i+++')';return n}
+const nomeSitio=id=>id==='mesa'?'Ambiente de trabalho':id==='lixo'?'Reciclagem':porId(id)?.nome||''
+function apagarF(ids){for(let id of ids){let f=porId(id);if(!f||f.fixo)continue;if(f.pai==='lixo')removerF(id);else f.pai='lixo'}selecao.clear();pintarSitios()}
+function removerF(id){for(let f of filhos(id))removerF(f.id);ficheiros=ficheiros.filter(f=>f.id!==id)}
+function moverF(ids,pai){
+ let feito=0
+ for(let id of ids){let f=porId(id);if(!f||f.fixo||f.pai===pai||id===pai)continue;if(dentroDe(pai,id)){aviso('Uma pasta não cabe dentro dela própria.');continue}f.nome=nomeLivre(f.nome,f.tipo,pai,id);f.pai=pai;feito++}
+ if(feito){selecao.clear();pintarSitios()}
+ return feito
+}
+function copiarF(id,pai){let f=porId(id);if(!f||f.fixo||dentroDe(pai,id))return;let c=novoF(f.tipo,f.nome,pai,{html:f.html,foto:f.foto});for(let g of filhos(id))if(g.id!==c.id)copiarF(g.id,c.id);return c}
+function colarF(pai){if(!area?.ids)return;if(area.cortar){moverF(area.ids,pai);area=null}else area.ids.forEach(id=>copiarF(id,pai));pintarSitios()}
+function novaPasta(pai){let f=novoF('pasta','Nova pasta',pai);selecao=new Set([f.id]);aMudar=f.id;pintarSitios()}
+function mudarNome(id){if(porId(id)?.fixo)return;aMudar=id;pintarSitios()}
+function acabarNome(id,nome,vale){
+ if(aMudar!==id)return
+ let f=porId(id);aMudar=null;nome=simples(nome)
+ if(vale&&nome&&nome!==f.nome){
+  if(/[\\/:*?"<>|]/.test(nome))aviso('Um nome não pode ter \\ / : * ? " < > |')
+  else if(ficheiros.some(g=>g.id!==id&&g.pai===f.pai&&g.tipo===f.tipo&&mesmoNome(g.nome,nome)))aviso('Já existe outro com esse nome neste sítio.')
+  else f.nome=nome
+ }
+ pintarSitios()
+}
+
+/* ===== Desenhar o ambiente de trabalho e as pastas ===== */
+function itemEl(f){
+ let e=h('div',{class:'item'+(selecao.has(f.id)?' escolhido':'')+(area?.cortar&&area.ids.includes(f.id)?' cortado':''),tabindex:0,role:'button','data-id':f.id,'data-solta':f.tipo==='pasta'||f.tipo==='lixo'?f.id:null,'aria-label':NOMES[f.tipo]+' '+f.nome},h('i',{html:ICONES[f.tipo]}))
+ if(aMudar===f.id){
+  let i=h('input',{'aria-label':'Nome',value:f.nome,maxlength:60})
+  i.onkeydown=ev=>{ev.stopPropagation();if(ev.key==='Enter'){ev.preventDefault();acabarNome(f.id,i.value,true)}if(ev.key==='Escape')acabarNome(f.id,'',false)}
+  i.onblur=()=>acabarNome(f.id,i.value,true);i.onpointerdown=ev=>ev.stopPropagation()
+  e.append(i);setTimeout(()=>{i.focus();i.select()})
+ }else e.append(h('span',{},f.nome))
+ return e
+}
+function pintarSitios(){
+ let foco=document.activeElement?.closest?.('.item')?.dataset.id
+ let mesa=$('#mesa');if(!mesa)return
+ mesa.replaceChildren(...filhos('mesa').map(itemEl))
+ for(let j of [...janelas])if(j.pasta){
+  if(!porId(j.pasta)){fecharJanela(j);continue}
+  let f=filhos(j.pasta),s=$('.sitio',j.el);s.replaceChildren(...(f.length?f.map(itemEl):[h('p',{class:'vazio'},'Esta pasta está vazia.')]));$('header b',j.el).textContent=nomeSitio(j.pasta)
+ }
+ pintarBarra();if(foco&&!aMudar)$('.item[data-id="'+foco+'"]')?.focus({preventScroll:true})
+ apagarPista()
+}
+function abrirF(id){
+ let f=porId(id);if(!f)return
+ if(f.tipo==='pasta'||f.tipo==='lixo')return abrirPasta(id)
+ if(noLixo(f))return aviso('Este ficheiro está na Reciclagem. Para o abrires, arrasta-o primeiro para fora.')
+ if(f.tipo==='foto')f.vista=true
+ if(f.tipo==='foto')return abrirJanela({chave:'foto'+id,titulo:f.nome,icone:'foto',corpo:h('div',{class:'foto',html:FOTOS[f.foto]}),l:.5,a:.62})
+ abrirDocumento(f)
+}
+function abrirPasta(id){
+ let sitio=h('div',{class:'sitio','data-solta':id,'data-sitio':id})
+ let barra=h('div',{class:'ferramentas'},h('button',{title:'Voltar à pasta de cima',onclick:()=>{let pai=porId(id).pai;fecharJanela(janelas.find(j=>j.pasta===id));if(pai!=='mesa')abrirPasta(pai)}},icone('cima'),'Subir'),id!=='lixo'&&h('button',{onclick:()=>novaPasta(id)},icone('pasta'),'Nova pasta'))
+ let j=abrirJanela({chave:'pasta'+id,titulo:nomeSitio(id),icone:id==='lixo'?'lixo':'pasta',corpo:h('div',{class:'corpoJ'},barra,sitio),l:.5,a:.62,pasta:id});pintarSitios();return j
+}
+
+/* ===== Janelas ===== */
+let janelas=[],zTopo=10
+const janelaDe=app=>janelas.find(j=>j.chave===app)||null
+function abrirJanela(o){
+ let ja=janelas.find(j=>j.chave===o.chave);if(ja){mostrarJanela(ja);return ja}
+ let a=$('#area').getBoundingClientRect(),n=janelas.length%5,estreito=a.width<620,j={...o}
+ let l=Math.min(a.width,Math.max(300,a.width*(o.l||.7))),t=Math.min(a.height,Math.max(230,a.height*(o.a||.86)))
+ j.el=h('section',{class:'janela'+(estreito?' max':''),role:'region','aria-label':o.titulo,'data-j':o.chave},h('header',{},h('span',{html:ICONES[o.icone],style:'display:contents'}),h('b',{},o.titulo),h('button',{'aria-label':'Minimizar',onclick:()=>{j.min=true;j.el.hidden=true;ativarTopo()}},'–'),h('button',{'aria-label':'Ocupar o ecrã todo',onclick:()=>j.el.classList.toggle('max')},'☐'),h('button',{class:'x','aria-label':'Fechar',onclick:()=>fecharJanela(j)},'✕')),h('div',{class:'corpoJ'},o.corpo))
+ Object.assign(j.el.style,{width:l+'px',height:t+'px',left:Math.max(0,Math.min(a.width-l,a.width-l-14-n*24))+'px',top:Math.max(0,Math.min(a.height-t,10+n*22))+'px'})
+ let cab=$('header',j.el);cab.ondblclick=e=>{if(!e.target.closest('button'))j.el.classList.toggle('max')}
+ cab.onpointerdown=e=>{
+  if(e.button||e.target.closest('button')||j.el.classList.contains('max'))return
+  let x=e.clientX-j.el.offsetLeft,y=e.clientY-j.el.offsetTop;cab.setPointerCapture(e.pointerId)
+  cab.onpointermove=f=>{let b=$('#area').getBoundingClientRect();j.el.style.left=Math.max(80-j.el.offsetWidth,Math.min(b.width-80,f.clientX-x))+'px';j.el.style.top=Math.max(0,Math.min(b.height-40,f.clientY-y))+'px'}
+  cab.onpointerup=cab.onpointercancel=()=>{cab.onpointermove=null}
+ }
+ j.el.addEventListener('pointerdown',()=>mostrarJanela(j),true);j.el.addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))j.foco=e.target})
+ janelas.push(j);$('#area').append(j.el);mostrarJanela(j);return j
+}
+function mostrarJanela(j){j.min=false;j.el.hidden=false;if(+j.el.style.zIndex!==zTopo||!zTopo)j.el.style.zIndex=++zTopo;janelas.forEach(k=>k.el.classList.toggle('ativa',k===j));pintarBarra();apagarPista()}
+function ativarTopo(){let v=janelas.filter(j=>!j.min).sort((a,b)=>b.el.style.zIndex-a.el.style.zIndex)[0];janelas.forEach(k=>k.el.classList.toggle('ativa',k===v));pintarBarra()}
+function fecharJanela(j,forcar=false){
+ if(!j)return
+ if(!forcar&&j.aoFechar&&j.aoFechar()===false)return
+ j.el.remove();janelas=janelas.filter(k=>k!==j);ativarTopo();apagarPista()
+}
+const APPS=[['textos','Textos'],['internet','Internet'],['correio','Correio']]
+function pintarBarra(){
+ let b=$('#barra');if(!b)return
+ let botao=(k,ic,nome,j,fazer)=>h('button',{'data-app':k,class:(j?'aberta':'')+(j&&!j.min&&j.el.classList.contains('ativa')?' ativa':''),title:nome,onclick:fazer},h('span',{html:ICONES[ic],style:'display:contents'}),h('span',{},nome))
+ b.replaceChildren(...APPS.map(([k,nome])=>{let j=janelaDe(k);return botao(k,k,nome,j,()=>j?alternar(j):({textos:()=>novoDocumento(),internet:abrirInternet,correio:abrirCorreio})[k]())}),
+  ...janelas.filter(j=>!APPS.some(([k])=>k===j.chave)).map(j=>botao(j.chave,j.icone,$('header b',j.el).textContent,j,()=>alternar(j))),h('span',{id:'relogio'},new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})))
+}
+/* Voltar a uma janela pela barra põe o cursor onde estava. */
+function alternar(j){
+ if(!j.min&&j.el.classList.contains('ativa')){j.min=true;j.el.hidden=true;return ativarTopo()}
+ mostrarJanela(j);if(j.chave==='textos')reporCursor();else j.foco?.isConnected&&j.foco.focus({preventScroll:true})
+}
+let relogioAviso=0
+function aviso(t){let e=$('#toast');if(!e)return;e.textContent=t;e.hidden=false;clearTimeout(relogioAviso);relogioAviso=setTimeout(()=>e.hidden=true,3600);falar(t)}
+
+/* ===== Caixas de diálogo e menu do botão direito ===== */
+function caixa(titulo,dentro,botoes){
+ let v=h('div',{class:'veu'},h('div',{class:'caixa',role:'dialog','aria-modal':'true','aria-label':titulo},h('b',{},titulo),h('div',{class:'dentroX'},dentro),h('div',{class:'fimX'},botoes.map(([t,fazer,forte])=>h('button',{class:'botaoC'+(forte?' forte':''),onclick:()=>fazer(v)},t)))))
+ v.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')v.remove();if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();botoes.find(b=>b[2])?.[1](v)}})
+ $('#area').append(v);return v
+}
+const menuAberto=()=>!!$('#menu')
+function fecharMenu(){$('#menu')?.remove()}
+function menu(x,y,linhas){
+ fecharMenu();let m=h('div',{id:'menu',role:'menu'}),a=$('#area').getBoundingClientRect()
+ const juntarM=(sitio,lista)=>{for(let l of lista){if(!l){sitio.append(h('hr'));continue}let [t,ic,fazer,op={}]=l
+  let b=h('button',{role:'menuitem',disabled:op.nao||null,'data-m':op.m||null,onclick:e=>{e.stopPropagation();if(op.sub){let d=b.nextElementSibling;d.hidden=!d.hidden;caber();return}fecharMenu();fazer()}},ic?h('span',{html:ICONES[ic],style:'display:contents'}):null,t,op.sub?h('small',{},'▾'):op.tecla?h('small',{},op.tecla):null)
+  sitio.append(b);if(op.sub){let d=h('div',{class:'dentro',hidden:true});juntarM(d,op.sub);sitio.append(d)}}}
+ juntarM(m,linhas);$('#area').append(m)
+ const caber=()=>{m.style.left=Math.max(4,Math.min(x-a.left,a.width-m.offsetWidth-6))+'px';m.style.top=Math.max(4,Math.min(y-a.top,a.height-m.offsetHeight-6))+'px'}
+ caber();m.onpointerdown=e=>e.stopPropagation()
+}
+function menuSitio(x,y,sitio){
+ if(sitio==='lixo')return menu(x,y,[['Esvaziar a Reciclagem','lixo',()=>{filhos('lixo').forEach(f=>removerF(f.id));pintarSitios()},{nao:!filhos('lixo').length}]])
+ menu(x,y,[['Novo','',null,{m:'novo',sub:[['Pasta','pasta',()=>novaPasta(sitio),{m:'pasta'}],['Documento de texto','texto',()=>{let f=novoF('texto','Novo documento',sitio,{html:''});selecao=new Set([f.id]);aMudar=f.id;pintarSitios()}]]}],['Colar','',()=>colarF(sitio),{nao:!area?.ids,tecla:'Ctrl + V'}]])
+}
+function menuItem(x,y,id){
+ if(!selecao.has(id)){selecao=new Set([id]);pintarSitios()}
+ let f=porId(id),um=selecao.size<2,ids=[...selecao]
+ menu(x,y,[['Abrir','',()=>abrirF(id),{nao:!um}],null,['Cortar','',()=>{area={ids,cortar:true};pintarSitios()},{nao:f.fixo,tecla:'Ctrl + X'}],['Copiar','',()=>{area={ids};pintarSitios()},{nao:f.fixo,tecla:'Ctrl + C'}],['Colar aqui dentro','',()=>colarF(id),{nao:f.tipo!=='pasta'||!area?.ids}],null,['Mudar o nome','',()=>mudarNome(id),{nao:f.fixo||!um,tecla:'F2'}],['Apagar','lixo',()=>apagarF(ids),{nao:f.fixo}]])
+}
+function menuTexto(x,y,alvo){
+ let t=String(getSelection()),editavel=alvo.closest('#folha,textarea,input'),campo=alvo.closest('textarea,input')
+ if(campo)t=campo.value.slice(campo.selectionStart,campo.selectionEnd)
+ menu(x,y,[['Copiar','',()=>{campo?.focus();document.execCommand('copy');area={texto:t}},{nao:!t,tecla:'Ctrl + C'}],...(editavel?[['Cortar','',()=>{(campo||$('#folha')).focus();area={texto:t};document.execCommand('copy');document.execCommand('delete')},{nao:!t,tecla:'Ctrl + X'}],['Colar','',()=>{if(campo)campo.focus();else reporCursor();inserirTexto(area.texto)},{nao:!area?.texto,tecla:'Ctrl + V'}]]:[]),['Selecionar tudo','',()=>{if(campo){campo.focus();campo.select()}else getSelection().selectAllChildren(alvo.closest('#folha,.pagina,.leitura'))},{tecla:'Ctrl + A'}]])
+}
+
+/* ===== Rato, dedo e teclado no ambiente de trabalho e nas pastas ===== */
+function ligarRato(){
+ let ecra=$('#ecra'),ultimo={id:'',t:0},premiu=false
+ ecra.addEventListener('contextmenu',e=>{
+  if(e.target.closest('.item input'))return
+  if(DEDO()&&e.target.closest('#folha,.pagina,.leitura,textarea,input'))return // com o dedo, o menu de copiar e colar é o do aparelho
+  e.preventDefault();let it=e.target.closest('.item'),s=e.target.closest('[data-sitio]')
+  if(it)return menuItem(e.clientX,e.clientY,it.dataset.id)
+  if(s){selecao.clear();pintarSitios();return menuSitio(e.clientX,e.clientY,s.dataset.sitio)}
+  if(e.target.closest('#folha,.pagina,.leitura,textarea,input'))menuTexto(e.clientX,e.clientY,e.target)
+ })
+ ecra.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('#menu'))fecharMenu()
+  let it=e.target.closest('.item'),s=e.target.closest('[data-sitio]')
+  ultimoRato=e.pointerType
+  // sem isto, carregar em cima de texto já selecionado arrastava-o, em vez de começar outra seleção
+  if(e.pointerType==='mouse'&&!e.button&&!e.shiftKey&&e.target.closest('#folha,.pagina,.leitura'))getSelection().removeAllRanges()
+  if(e.button||!s)return
+  if(e.pointerType==='touch'){
+   let x=e.clientX,y=e.clientY,t=setTimeout(()=>{larga();if(!menuAberto()){premiu=true;it?menuItem(x,y,it.dataset.id):menuSitio(x,y,s.dataset.sitio)}},620)
+   const mexeu=f=>{if(Math.hypot(f.clientX-x,f.clientY-y)>9)larga()},larga=()=>{clearTimeout(t);removeEventListener('pointermove',mexeu);removeEventListener('pointerup',larga);removeEventListener('pointercancel',larga)}
+   premiu=false;addEventListener('pointermove',mexeu);addEventListener('pointerup',larga);addEventListener('pointercancel',larga)
+  }
+  if(!it){if(selecao.size){selecao.clear();pintarSitios()}return}
+  if(e.target.matches('input'))return
+  let id=it.dataset.id,x0=e.clientX,y0=e.clientY,im=null,ids=null
+  const alvo=f=>{let el=document.elementsFromPoint(f.clientX,f.clientY).find(q=>q.closest?.('#ecra')&&!q.closest('.arrasto'))?.closest('[data-solta],.janela,#barra');return el?.dataset.solta&&!(ids.includes(el.dataset.solta))?el:null}
+  const mover=f=>{
+   if(f.pointerId!==e.pointerId)return
+   if(!im){
+    if(Math.hypot(f.clientX-x0,f.clientY-y0)<6||porId(id)?.fixo)return
+    if(!selecao.has(id)){selecao=new Set([id])}ids=[...selecao];im=h('div',{class:'arrasto'},itemEl(porId(id)));document.body.append(im);document.body.style.cursor='grabbing'
+   }
+   im.style.transform='translate('+(f.clientX-52)+'px,'+(f.clientY-40)+'px)';$$('.solta').forEach(q=>q.classList.remove('solta'));alvo(f)?.classList.add('solta')
+  }
+  const fim=f=>{
+   if(f.pointerId!==e.pointerId)return
+   removeEventListener('pointermove',mover);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);document.body.style.cursor=''
+   let a=im&&f.type==='pointerup'?alvo(f):null;$$('.solta').forEach(q=>q.classList.remove('solta'))
+   if(im){im.remove();ultimo.t=0;if(a)moverF(ids,a.dataset.solta);else pintarSitios();return}
+   if(f.type!=='pointerup'||premiu)return
+   let ja=selecao.has(id)&&selecao.size===1
+   if(e.ctrlKey||e.metaKey){selecao.has(id)?selecao.delete(id):selecao.add(id);pintarSitios();return}
+   selecao=new Set([id]);if(!ja)pintarSitios();$('.item[data-id="'+id+'"]')?.focus({preventScroll:true})
+   // dois cliques seguidos abrem; no toque, também abre tocar outra vez no que já está escolhido
+   let agora=performance.now();if(ultimo.id===id&&agora-ultimo.t<520||e.pointerType==='touch'&&ja&&agora-ultimo.t>520){ultimo.t=0;abrirF(id)}else{ultimo.id=id;ultimo.t=agora}
+  }
+  addEventListener('pointermove',mover);addEventListener('pointerup',fim);addEventListener('pointercancel',fim)
+ })
+ ecra.addEventListener('keydown',e=>{
+  if(e.key==='Escape')fecharMenu()
+  let it=e.target.closest('.item');if(!it||e.target.matches('input'))return
+  let id=it.dataset.id,ctrl=e.ctrlKey||e.metaKey,ids=selecao.size?[...selecao]:[id],t=e.key.toLowerCase()
+  if(e.key==='Enter')abrirF(id)
+  else if(e.key==='F2')mudarNome(id)
+  else if(e.key==='Delete')apagarF(ids)
+  else if(e.key===' '){selecao=new Set([id]);pintarSitios()}
+  else if(ctrl&&'cx'.includes(t)&&!porId(id).fixo){area={ids,cortar:t==='x'};pintarSitios()}
+  else if(ctrl&&t==='v')colarF(it.closest('[data-sitio]').dataset.sitio)
+  else return
+  e.preventDefault()
+ })
+ }
+ // guardar com Ctrl + S em vez de abrir a janela do navegador
+ addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if(janelaDe('textos')&&!$('.veu'))guardarDocumento()}})
+ document.addEventListener('copy',()=>{let t=String(getSelection()),c=document.activeElement;if(c?.matches?.('textarea,input'))t=c.value.slice(c.selectionStart,c.selectionEnd);if(t)area={texto:t}})
+ document.addEventListener('cut',()=>{let t=String(getSelection());if(t)area={texto:t}})
+
+/* ===== Textos ===== */
+let doc=null,cursor=null // doc: {id, nome, gravado}
+const LETRAS=['Calibri','Arial','Times New Roman','Comic Sans MS','Verdana'],TAMANHOS=[8,10,11,12,14,16,18,20,24,28,36]
+const docHtml=()=>$('#folha')?.innerHTML||'',docId=()=>doc?.id
+const docPorGuardar=()=>!!doc&&!!janelaDe('textos')&&docHtml()!==doc.gravado
+function textoDe(html){let d=h('div',{html:String(html||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|li)>/gi,'\n</$1>')});return d.textContent}
+function abrirDocumento(f){
+ if(janelaDe('textos')){if(docId()===f.id)return mostrarJanela(janelaDe('textos'));if(docPorGuardar())return perguntarGuardar(()=>abrirDocumento(f));fecharJanela(janelaDe('textos'),true)}
+ janelaTextos(f)
+}
+function novoDocumento(){if(janelaDe('textos')&&docPorGuardar())return perguntarGuardar(novoDocumento);fecharJanela(janelaDe('textos'),true);janelaTextos(null)}
+function janelaTextos(f){
+ let botao=(c,nome,dentro,fazer)=>h('button',{'data-c':c,title:nome,'aria-label':nome,onpointerdown:e=>{if(e.target.closest('button'))e.preventDefault()},onclick:fazer||(()=>comando(c))},dentro)
+ let letra=h('select',{id:'letraT','aria-label':'Tipo de letra',onchange:e=>comando('fontName',e.target.value)},LETRAS.map(l=>h('option',{style:'font-family:'+l},l)))
+ let tamanho=h('select',{id:'tamanhoT','aria-label':'Tamanho da letra',onchange:e=>comando('fontSize',+e.target.value)},TAMANHOS.map(n=>h('option',{},String(n))))
+ let folha=h('div',{id:'folha',contenteditable:'true',spellcheck:'false',role:'textbox','aria-multiline':'true','aria-label':'Folha do documento',html:f?.html||'<p><br></p>'})
+ let corpo=h('div',{class:'corpoJ'},h('div',{class:'ferramentas'},botao('novo','Novo documento',icone('novo'),novoDocumento),h('button',{'data-c':'guardar',title:'Guardar (Ctrl + S)',onclick:()=>guardarDocumento()},icone('guardar'),'Guardar'),h('button',{'data-c':'guardarComo',title:'Guardar com outro nome ou noutra pasta',onclick:()=>guardarComo()},'Guardar como…'),h('span',{class:'sep'}),letra,tamanho,
+  botao('bold','Negrito',h('b',{},'N')),botao('italic','Itálico',h('i',{style:'font-family:serif'},'I')),botao('underline','Sublinhado',h('u',{},'S')),h('span',{class:'sep'}),botao('justifyLeft','Alinhar à esquerda',icone('esquerda')),botao('justifyCenter','Alinhar ao centro',icone('centro')),botao('justifyRight','Alinhar à direita',icone('direita'))),h('div',{class:'papel',onpointerdown:e=>{if(e.target.matches('.papel')){e.preventDefault();folha.focus()}}},folha))
+ doc={id:f?.id||null,nome:f?.nome||'',gravado:null}
+ abrirJanela({chave:'textos',titulo:f?.nome||'Documento sem nome',icone:'textos',corpo,l:.8,a:.92,aoFechar(){if(docPorGuardar()){perguntarGuardar(()=>fecharJanela(janelaDe('textos'),true));return false}doc=null}})
+ doc.gravado=docHtml();try{document.execCommand('defaultParagraphSeparator',false,'p');document.execCommand('styleWithCSS',false,true)}catch{}
+ folha.addEventListener('paste',e=>{e.preventDefault();inserirTexto(e.clipboardData?.getData('text/plain')||area?.texto||'')})
+ folha.addEventListener('drop',e=>e.preventDefault());folha.addEventListener('input',ev=>{if(!ev.isComposing)for(let q of $$('span[data-p]',folha))for(let n of q.childNodes)if(n.nodeType===3&&n.length>1&&n.data.includes(ZERO))n.deleteData(n.data.indexOf(ZERO),1);if(!folha.firstChild){folha.innerHTML='<p><br></p>';getSelection().collapse(folha.firstChild,0)}apagarPista()})
+ folha.focus();if(!f)getSelection().collapse(folha.firstChild,0);pintarFerramentas()
+}
+function inserirTexto(t){
+ if(!t)return
+ let campo=document.activeElement?.matches?.('textarea,input')
+ let l=String(t).replace(/\r/g,'').split('\n').map(x=>x.trimEnd());while(l.length>1&&!l.at(-1))l.pop()
+ if(campo)return document.execCommand('insertText',false,l.join('\n'))
+ l.filter((x,i)=>x||i).forEach((x,i)=>{if(i)document.execCommand('insertParagraph');if(x)document.execCommand('insertText',false,x)});apagarPista()
+}
+document.addEventListener('selectionchange',()=>{let s=getSelection(),f=$('#folha');if(f&&s.rangeCount&&f.contains(s.anchorNode)){cursor=s.getRangeAt(0).cloneRange();pintarFerramentas()}})
+function reporCursor(){let f=$('#folha'),s=getSelection(),dentro=s.rangeCount&&f.contains(s.anchorNode);f.focus({preventScroll:true});if(!dentro&&cursor&&f.contains(cursor.startContainer)){s.removeAllRanges();s.addRange(cursor)}}
+/* Três cliques selecionam a linha e mais um bocadinho da seguinte: tira esse bocadinho. */
+function aparar(){
+ let s=getSelection();if(!s.rangeCount||s.isCollapsed)return
+ let r=s.getRangeAt(0),b=(r.endContainer.nodeType===3?r.endContainer.parentElement:r.endContainer).closest?.('p,div,li');if(!b||b.id==='folha'||!b.previousElementSibling)return
+ let antes=document.createRange();antes.selectNodeContents(b);antes.setEnd(r.endContainer,r.endOffset);if(antes.toString())return
+ let n=r.cloneRange();n.selectNodeContents(b.previousElementSibling);n.setStart(r.startContainer,r.startOffset);if(!n.collapsed){s.removeAllRanges();s.addRange(n)}
+}
+/* Sem nada selecionado, o estilo vale para o que se escrever a seguir: abre-se ali um bocadinho com esse estilo. */
+const ZERO='\u200b'
+function comandoNoCursor(c,valor){
+ let s=getSelection(),no=s.anchorNode,sp=(no.nodeType===3?no.parentElement:no).closest('span[data-p]'),e=estiloEm(no)
+ if(!sp||sp.textContent.replaceAll(ZERO,'')){
+  sp=h('span',{'data-p':''},ZERO);let r=s.getRangeAt(0);r.insertNode(sp);let b=sp.nextSibling;if(b?.nodeName==='BR')b.remove()
+ }
+ let de=getComputedStyle(sp);if(c==='fontName')sp.style.fontFamily=valor;if(c==='fontSize')sp.style.fontSize=valor+'pt'
+ if(c==='bold')sp.style.fontWeight=e.negrito?'normal':'bold';if(c==='italic')sp.style.fontStyle=de.fontStyle==='italic'?'normal':'italic'
+ if(c==='underline')sp.style.textDecoration=/underline/.test(de.textDecorationLine)?'none':'underline'
+ s.collapse(sp.firstChild,sp.firstChild.length)
+}
+function comando(c,valor){
+ reporCursor();aparar();let f=$('#folha');document.execCommand('styleWithCSS',false,true)
+ if(getSelection().isCollapsed&&!c.startsWith('justify'))comandoNoCursor(c,valor)
+ else if(c==='fontSize'){
+  document.execCommand('fontSize',false,'7')
+  $$('[style*=xxx-large],font[size="7"]',f).forEach(e=>{if(e.tagName==='FONT'){e.removeAttribute('size')}e.style.fontSize=valor+'pt'})
+ }else document.execCommand(c,false,valor)
+ pintarFerramentas();apagarPista()
+}
+function estiloEm(no){let e=no?.nodeType===3?no.parentElement:no;if(!e?.closest?.('#folha,#provaT'))return null;let s=getComputedStyle(e),b=e.closest('p,div,li,h1,h2,h3,#folha');return {letra:s.fontFamily.split(',')[0].replace(/["']/g,'').trim(),tamanho:Math.round(parseFloat(s.fontSize)*.75),negrito:+s.fontWeight>=600,alinha:getComputedStyle(b).textAlign.replace('start','left')}}
+function pintarFerramentas(){
+ let s=getSelection(),no=s.rangeCount?s.getRangeAt(0).startContainer:null;if(!$('#letraT'))return
+ if(no?.nodeType===3&&s.getRangeAt(0).startOffset===no.length&&!s.isCollapsed&&no.nextSibling)no=no.nextSibling
+ let e=estiloEm(no);if(!e)return
+ $('#letraT').value=LETRAS.find(l=>mesmoNome(l,e.letra))||'';$('#tamanhoT').value=TAMANHOS.includes(e.tamanho)?e.tamanho:''
+ let cs=getComputedStyle(no.nodeType===3?no.parentElement:no),sim={bold:e.negrito,italic:cs.fontStyle==='italic',underline:/underline/.test(cs.textDecorationLine),justifyLeft:e.alinha==='left',justifyCenter:e.alinha==='center',justifyRight:e.alinha==='right'}
+ for(let c in sim)$('[data-c='+c+']').setAttribute('aria-pressed',sim[c])
+}
+function perguntarGuardar(depois){
+ caixa('Guardar as alterações?',h('p',{style:'margin:0;font-size:17px'},'O documento «'+(doc.nome||'sem nome')+'» tem alterações por guardar.'),[['Guardar',v=>{v.remove();guardarDocumento(depois)},true],['Não guardar',v=>{v.remove();doc.gravado=docHtml();depois()}],['Cancelar',v=>v.remove()]])
+}
+function guardarDocumento(depois){
+ let f=doc&&porId(doc.id);if(!f||noLixo(f))return guardarComo(depois)
+ f.html=docHtml();doc.gravado=f.html;aviso('Guardado em: '+nomeSitio(f.pai)+' › '+f.nome);pintarSitios();depois?.()
+}
+/* Escolher um sítio: a mesma caixa serve para guardar e para anexar. */
+function escolherSitio(titulo,{nome,fazer,texto}){
+ let sitio='mesa',escolhido=null,lista=h('div',{class:'listaX'}),caminho=h('div',{class:'caminho'}),erro=h('div',{class:'erroX',role:'status'}),campo=nome!=null?h('input',{'aria-label':'Nome do documento',value:nome,maxlength:60}):null
+ function pintar(){
+  let volta=[],f=sitio;while(f!=='mesa'){volta.unshift(f);f=porId(f).pai}
+  caminho.replaceChildren(...['mesa',...volta].flatMap((id,i)=>[i?'›':null,h('button',{onclick:()=>{sitio=id;escolhido=null;pintar()}},nomeSitio(id))]).filter(Boolean))
+  let todos=filhos(sitio).filter(f=>f.tipo!=='lixo');todos.sort((a,b)=>(b.tipo==='pasta')-(a.tipo==='pasta'))
+  lista.replaceChildren(...(todos.length?todos.map(f=>h('button',{'data-x':f.id,'aria-pressed':String(escolhido===f.id),onclick:()=>{if(f.tipo==='pasta'){if(escolhido===f.id){sitio=f.id;escolhido=null}else escolhido=f.id}else{escolhido=f.id;if(campo&&f.tipo==='texto')campo.value=f.nome}erro.textContent='';pintar()},ondblclick:()=>{if(f.tipo==='pasta'){sitio=f.id;escolhido=null;pintar()}else if(!campo)acabar()}},h('span',{html:ICONES[f.tipo],style:'display:contents'}),f.nome)):[h('p',{class:'vazio',style:'text-align:center;padding:12px'},'Vazio')]))
+ }
+ function acabar(){let r=fazer({sitio:porId(escolhido)?.tipo==='pasta'?escolhido:sitio,nome:campo?simples(campo.value):null,ficheiro:porId(escolhido)?.tipo!=='pasta'?porId(escolhido):null,erro:t=>{erro.textContent=t;return false}});if(r!==false)v.remove()}
+ let v=caixa(titulo,[caminho,lista,campo?h('label',{class:'nomeX'},'Nome:',campo):null,erro].filter(Boolean),[[texto,acabar,true],...(campo?[['Nova pasta',()=>{let f=novoF('pasta','Nova pasta',sitio);let i=h('input',{value:f.nome,'aria-label':'Nome da pasta',style:'flex:1;height:30px;font-size:15px'}),b;pintar();b=$('[data-x='+f.id+']',lista);b.lastChild.replaceWith(i);b.onclick=null;i.focus();i.select();i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();i.blur()}};i.onblur=()=>{let n=simples(i.value);if(n&&!/[\\/:*?"<>|]/.test(n))f.nome=nomeLivre(n,'pasta',sitio,f.id);escolhido=f.id;pintar();pintarSitios()}}]]:[]),['Cancelar',()=>v.remove()]])
+ pintar();if(campo){campo.focus();campo.select()}
+}
+function guardarComo(depois){
+ if(!doc)return
+ escolherSitio('Guardar como',{nome:doc.nome||'Documento 1',texto:'Guardar',fazer({sitio,nome,erro}){
+  if(!nome)return erro('Falta o nome.')
+  if(/[\\/:*?"<>|]/.test(nome))return erro('Um nome não pode ter \\ / : * ? " < > |')
+  let ja=filhos(sitio).find(f=>f.tipo==='texto'&&mesmoNome(f.nome,nome))
+  const gravar=()=>{let f=ja||novoF('texto',nome,sitio);f.html=docHtml();Object.assign(doc,{id:f.id,nome:f.nome,gravado:f.html});let j=janelaDe('textos');$('header b',j.el).textContent=f.nome;aviso('Guardado em: '+nomeSitio(sitio)+' › '+f.nome);pintarSitios();depois?.()}
+  if(ja&&ja.id!==doc.id)caixa('Substituir?',h('p',{style:'margin:0;font-size:17px'},'Já existe «'+ja.nome+'» neste sítio. Queres substituí-lo?'),[['Substituir',v=>{v.remove();gravar()},true],['Cancelar',v=>v.remove()]])
+  else gravar()
+ }})
+}
+
+/* ===== Internet ===== */
+let rede={hist:[]} // cada passo: {url} ou {busca}
+function abrirInternet(){
+ rede={hist:[{}]};let corpo=h('div',{class:'corpoJ'},h('div',{class:'ferramentas'},h('button',{'data-c':'atras',title:'Página anterior',onclick:()=>{if(rede.hist.length>1){rede.hist.pop();pintarPagina()}}},icone('atras')),h('button',{title:'Página inicial',onclick:()=>ir({})},icone('casa')),h('input',{class:'enderecos','aria-label':'Endereço da página',spellcheck:'false',autocomplete:'off',onfocus:e=>setTimeout(()=>e.target.select()),onkeydown:e=>{if(e.key==='Enter'){let p=PAGINAS.find(p=>semAcentos(p.url)===semAcentos(e.target.value).replace(/^https?:\/\//,''));ir(p?{url:p.url}:{busca:e.target.value})}}})),h('div',{class:'pagina',tabindex:-1}))
+ abrirJanela({chave:'internet',titulo:'Internet',icone:'internet',corpo,l:.72,a:.92,aoFechar(){rede={hist:[]}}});pintarPagina()
+}
+function ir(p){rede.hist.push(p);pintarPagina()}
+/* Procura pelas palavras; as palavras pequenas não contam. */
+function procurar(frase){
+ let t=semAcentos(frase).replace(/arco-?\s?iris/g,'arco iris').split(/[^a-z0-9]+/).filter(p=>p.length>2&&!/^(que|uma|com|dos|das|por|para|nos|nas|pelo|pela|como|the)$/.test(p))
+ return PAGINAS.map(p=>{let c=semAcentos(p.chaves).split(' '),ti=semAcentos(p.titulo);return [t.reduce((n,x)=>n+(c.some(k=>k===x||x.length>4&&k.startsWith(x.slice(0,-1)))?2:0)+(ti.includes(x)?1:0),0),p]}).filter(([n])=>n).sort((a,b)=>b[0]-a[0]).slice(0,5).map(([,p])=>p)
+}
+function pintarPagina(){
+ let j=janelaDe('internet');if(!j)return
+ let p=rede.hist.at(-1),el=$('.pagina',j.el),barra=$('.enderecos',j.el),caixaP=valor=>{let i=h('input',{'aria-label':'O que queres procurar?',placeholder:'O que queres procurar?',value:valor||'',autocomplete:'off',spellcheck:'false'}),f=h('form',{class:'caixaProcura',onsubmit:e=>{e.preventDefault();if(i.value.trim())ir({busca:i.value.trim()})}},i,h('button',{},'Procurar'));return f}
+ barra.value=p.url||(p.busca?'www.procura.exemplo/?q='+semAcentos(p.busca).replace(/\s+/g,'+'):'www.procura.exemplo');$('[data-c=atras]',j.el).disabled=rede.hist.length<2
+ if(p.url){let g=PAGINAS.find(q=>q.url===p.url);el.replaceChildren(h('div',{class:'topoP',style:'background:'+g.cor}),h('h2',{},g.titulo),...g.partes.flatMap(([t,x])=>[h('h3',{},t),h('p',{},x)]))}
+ else if(p.busca){let r=procurar(p.busca);el.replaceChildren(caixaP(p.busca),h('div',{style:'height:10px'}),...(r.length?r.map(g=>h('button',{class:'resultado',onclick:()=>ir({url:g.url})},h('small',{},g.url),h('strong',{},g.titulo),h('span',{},g.resumo))):[h('p',{style:'font-size:18px;margin-top:14px'},'Não há resultados. Experimenta outras palavras.')]))}
+ else{let c=caixaP('');el.replaceChildren(h('div',{class:'procura'},h('b',{},'Procura da Ilha'),c));$('input',c).focus({preventScroll:true})}
+ el.scrollTop=0;apagarPista()
+}
+
+/* ===== Correio ===== */
+let pastaC='recebidas',lidaC=null
+function abrirCorreio(){pastaC='recebidas';lidaC=null;abrirJanela({chave:'correio',titulo:'Correio',icone:'correio',corpo:h('div',{class:'correioJ'}),l:.78,a:.92,aoFechar(){if(rascunhoCheio()){caixa('Sair sem enviar?',h('p',{style:'margin:0;font-size:17px'},'A mensagem ainda não foi enviada. Se saíres, perde-se.'),[['Continuar a escrever',v=>v.remove(),true],['Sair',v=>{v.remove();rascunho=null;fecharJanela(janelaDe('correio'),true)}]]);return false}rascunho=null}});pintarCorreio()}
+const rascunhoCheio=()=>!!rascunho&&!!(rascunho.corpo.trim()||rascunho.para||rascunho.anexos.length)
+function pintarCorreio(){
+ let j=janelaDe('correio');if(!j)return
+ let c=$('.correioJ',j.el),lista=correio[pastaC],porLer=correio.recebidas.filter(m=>!m.lida).length,direita
+ const muda=k=>{if(rascunho&&rascunhoCheio()){aviso('Tens uma mensagem por enviar.');return}rascunho=null;pastaC=k;lidaC=null;pintarCorreio()}
+ if(rascunho)direita=escreverC()
+ else if(lidaC)direita=h('div',{class:'leitura'},h('h3',{},lidaC.assunto||'(sem assunto)'),h('p',{class:'quem'},pastaC==='recebidas'?'De: '+lidaC.de+' ‹'+lidaC.mail+'›':'Para: '+lidaC.para+(lidaC.cc?' · Cc: '+lidaC.cc:'')),h('div',{class:'corpoC'},lidaC.corpo),lidaC.anexos?.length?h('p',{},'Anexos: '+lidaC.anexos.map(a=>a.nome).join(', ')):null,pastaC==='recebidas'?h('div',{class:'acoesC'},h('button',{class:'botaoC forte','data-c':'responder',onclick:()=>{rascunho={para:lidaC.mail,cc:'',assunto:'Re: '+lidaC.assunto,corpo:'',anexos:[],cita:lidaC};pintarCorreio();$('.escreverC textarea').focus()}},'Responder')):null)
+ else direita=h('div',{class:'leitura'},h('p',{class:'vazio',style:'margin-top:30px;text-align:center'},lista.length?'Escolhe uma mensagem.':'Não há mensagens.'))
+ c.replaceChildren(h('div',{class:'pastasC'},h('button',{class:'nova',onclick:()=>{if(rascunhoCheio())return aviso('Já estás a escrever uma mensagem.');rascunho={para:'',cc:'',assunto:'',corpo:'',anexos:[]};pintarCorreio();$('.escreverC [name=para]').focus()}},'Nova mensagem'),h('button',{'aria-current':String(pastaC==='recebidas'&&!rascunho),onclick:()=>muda('recebidas')},'Recebidas'+(porLer?' ('+porLer+')':'')),h('button',{'aria-current':String(pastaC==='enviadas'&&!rascunho),onclick:()=>muda('enviadas')},'Enviadas'+(correio.enviadas.length?' ('+correio.enviadas.length+')':''))),
+  h('div',{class:'listaC'},lista.map(m=>h('button',{class:pastaC==='recebidas'&&!m.lida?'nova':'','aria-current':String(m===lidaC&&!rascunho),onclick:()=>{if(rascunhoCheio())return aviso('Tens uma mensagem por enviar.');rascunho=null;m.lida=true;lidaC=m;pintarCorreio()}},h('b',{},pastaC==='recebidas'?m.de:m.para),h('span',{},m.assunto||'(sem assunto)')))),direita)
+ apagarPista()
+}
+function escreverC(){
+ let campo=(n,t)=>h('label',{},t,h('input',{name:n,value:rascunho[n],autocomplete:'off',spellcheck:'false',oninput:e=>{rascunho[n]=e.target.value;apagarPista()}}))
+ let corpo=h('textarea',{'aria-label':'Mensagem',spellcheck:'false',placeholder:'Escreve aqui a mensagem',oninput:e=>{rascunho.corpo=e.target.value;apagarPista()}});corpo.value=rascunho.corpo
+ return h('div',{class:'escreverC'},campo('para','Para'),campo('cc','Cc'),campo('assunto','Assunto'),corpo,rascunho.cita?h('details',{},h('summary',{},'Mensagem de '+rascunho.cita.de),h('div',{style:'white-space:pre-wrap;color:#4c636f;padding:4px 10px;border-left:3px solid #cfdde4'},rascunho.cita.corpo)):null,
+  h('div',{class:'anexosC'},rascunho.anexos.map((a,i)=>h('span',{},h('span',{html:ICONES[a.tipo],style:'display:contents'}),a.nome,h('button',{'aria-label':'Tirar o anexo '+a.nome,onclick:()=>{rascunho.anexos.splice(i,1);pintarCorreio()}},'✕')))),
+  h('div',{class:'acoesC',style:'display:flex;gap:8px;flex-wrap:wrap'},h('button',{class:'botaoC forte','data-c':'enviar',onclick:enviarC},icone('enviar'),'Enviar'),h('button',{class:'botaoC','data-c':'anexar',onclick:()=>escolherSitio('Anexar um ficheiro',{texto:'Anexar',fazer({ficheiro,erro}){if(!ficheiro)return erro('Escolhe um ficheiro.');if(!rascunho.anexos.some(a=>a.id===ficheiro.id))rascunho.anexos.push({id:ficheiro.id,nome:ficheiro.nome,tipo:ficheiro.tipo,html:ficheiro.html});pintarCorreio()}})},icone('clipe'),'Anexar'),h('button',{class:'botaoC',onclick:()=>{if(!rascunhoCheio()){rascunho=null;return pintarCorreio()}caixa('Deitar fora?',h('p',{style:'margin:0;font-size:17px'},'Queres deitar fora esta mensagem?'),[['Continuar a escrever',v=>v.remove(),true],['Deitar fora',v=>{v.remove();rascunho=null;pintarCorreio()}]])}},'Deitar fora')))
+}
+function enviarC(){
+ let m=rascunho,mails=t=>String(t).split(/[;,\s]+/).filter(Boolean),mau=[...mails(m.para),...mails(m.cc)].find(e=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))
+ if(!mails(m.para).length)return aviso('Falta o endereço de quem recebe, em «Para».')
+ if(mau)return aviso('O endereço «'+mau+'» não está completo.')
+ if(!m.corpo.trim())return aviso('A mensagem está vazia.')
+ const vai=()=>{correio.enviadas.push({para:mails(m.para).join('; '),cc:mails(m.cc).join('; '),assunto:simples(m.assunto),corpo:m.corpo.trim(),anexos:m.anexos});rascunho=null;lidaC=null;pintarCorreio();aviso('Mensagem enviada.')}
+ if(!m.assunto.trim())return caixa('Enviar sem assunto?',h('p',{style:'margin:0;font-size:17px'},'A mensagem não tem assunto.'),[['Voltar',v=>v.remove(),true],['Enviar assim',v=>{v.remove();vai()}]])
+ vai()
+}
+
+/* ===== Provas que servem a várias cartas ===== */
+/* Com «comNome», a primeira linha é o nome do aluno; o título vem a seguir. */
+function provaFormato(html,textos,comNome=false){
+ let caixaT=h('div',{id:'provaT',html,style:'position:absolute;left:-9999px;top:0;width:600px;font:11pt/1.5 Calibri,Carlito,sans-serif;text-align:left'});document.body.append(caixaT)
+ let nos=[],w=document.createTreeWalker(caixaT,4);while(w.nextNode())if(w.currentNode.data.replaceAll(ZERO,'').trim())nos.push({t:w.currentNode.data,e:estiloEm(w.currentNode),b:w.currentNode.parentElement.closest('p,div,li')})
+ caixaT.remove()
+ let junto=l=>simples(l.map(n=>n.t).join('')),linhasT=[...new Set(nos.map(n=>n.b))],r=[]
+ if(comNome){
+  let i=linhasT.findIndex(b=>mesmoNome(junto(nos.filter(n=>n.b===b)),textos[0])),nome=i>0?junto(nos.filter(n=>linhasT.indexOf(n.b)<i)):''
+  r.push(palavras(nome).length>1?[true,'O teu nome está por cima do texto.']:[false,'Falta o teu nome completo por cima do texto.']);if(i>0){nos=nos.filter(n=>linhasT.indexOf(n.b)>=i);linhasT=linhasT.slice(i)}
+ }
+ let titulo=nos.filter(n=>n.b===linhasT[0]),resto=nos.filter(n=>n.b!==linhasT[0])
+ if(!mesmoNome(junto(titulo),textos[0]))return [...r,[false,'O título não está sozinho na primeira linha, ou não está igual: «'+textos[0]+'».']]
+ let blocos=[...new Set(resto.map(n=>n.b))].map(b=>simples(resto.filter(n=>n.b===b).map(n=>n.t).join(''))),dif=primeiraDiferenca(textos.slice(1).join(' '),blocos.join(' '))
+ r.push([!dif,dif?'O texto do poema não está igual: '+dif+'.':'O texto está completo.'])
+ for(let [nome,l,n,neg] of [['Título',titulo,14,true],['Poema',resto,12,false]]){
+  let todos=f=>l.length>0&&l.every(f),a=todos(q=>mesmoNome(q.e.letra,'Arial')),b=todos(q=>q.e.tamanho===n),c=todos(q=>q.e.negrito===neg),d=todos(q=>q.e.alinha==='center')
+  r.push([a,nome+(a?': letra Arial.':': a letra não é toda Arial.')],[b,nome+(b?': tamanho '+n+'.':': o tamanho não é '+n+'.')],[c,nome+(c?neg?': a negrito.':': sem negrito.':neg?': não está a negrito.':': está a negrito.')],[d,nome+(d?': ao centro.':': não está ao centro.')])
+ }
+ return r
+}
+const frases=t=>simples(t).split(/(?<=[.!?])\s+/).filter(Boolean)
+/* «partes»: as que respondem; com «chega», basta uma frase de uma delas. */
+function provaPesquisa(nome,pasta,pagina,partes,chega=false){
+ let casa=pasta==null?undefined:pasta||'',[f,r]=pasta==null?[procuraF('texto',nome)||null,[false,procuraF('texto',nome)?'O documento «'+nome+'» não está dentro da tua pasta.':'Não encontro nenhum documento chamado «'+nome+'».']]:provaFicheiro(nome,casa),d=f||procuraF('texto',nome),res=[r]
+ if(docPorGuardar())res.push([false,'O documento aberto tem alterações por gravar.'])
+ if(!d)return res
+ let t=simples(textoDe(d.html).replace(/\n/g,' ')),tem=x=>frases(x).filter(q=>t.includes(q)).length,certas=partes.map(i=>pagina.partes[i]),bom=certas.reduce((n,[,x])=>n+tem(x),0),total=chega?1:frases(certas[0][1]).length-1
+ let outras=pagina.partes.filter((_,i)=>!partes.includes(i)).reduce((n,[,x])=>n+tem(x),0),fora=PAGINAS.some(p=>p!==pagina&&p.partes.some(([,x])=>tem(x)))
+ if(bom>=total)res.push(outras||fora?[false,'Copiaste também partes que não respondem à pergunta.']:[true,'O texto responde à pergunta.'])
+ else res.push([false,bom?'Falta uma parte da resposta.':fora?'O texto é de uma página que não responde à pergunta.':outras?'Essa parte da página não responde à pergunta.':'O documento ainda não tem a resposta.'])
+ let url=t.includes(pagina.url),outroUrl=PAGINAS.some(p=>p!==pagina&&t.includes(p.url))||/procura\.exemplo/.test(t);res.push([url,url?'O endereço da página está lá.':outroUrl?'O endereço não é o da página de onde veio o texto.':'Falta o endereço da página.'])
+ return res
+}
+function pistaPesquisa(nome,pasta,pagina,parte){
+ let d=procuraF('texto',nome),aberto=simples(textoDe(docHtml()).replace(/\n/g,' ')),chave=frases(pagina.partes[parte][1])[0],texto=d&&!docPorGuardar()?simples(textoDe(d.html).replace(/\n/g,' ')):aberto,p=rede.hist.at(-1)
+ if(!texto.includes(chave)){
+  if(area?.texto&&simples(area.texto).includes(chave))return janelaDe('textos')?['Carrega na folha branca e cola: Ctrl + V ou botão direito.','#folha']:['Já copiaste. Agora abre o programa «Textos» e cola: Ctrl + V ou botão direito.','[data-app=textos]']
+  if(!janelaDe('internet'))return ['Abre a «Internet», em baixo.','[data-app=internet]']
+  if(p.url===pagina.url)return ['Lê os títulos pequenos. Seleciona só a parte que responde e copia-a: Ctrl + C ou botão direito.','.pagina']
+  if(p.url)return ['Esta página não responde à pergunta. Volta atrás.','[data-c=atras]']
+  return p.busca&&procurar(p.busca).includes(pagina)?['Lê os títulos. Qual destas páginas responde à pergunta?','.pagina']:['Escreve duas palavras: o animal e o que lhe aconteceu.','.caixaProcura input']
+ }
+ if(!texto.includes(pagina.url))return ['Falta o endereço. Na Internet, carrega no endereço, em cima: fica todo selecionado. Copia-o e cola-o no fim do documento.',janelaDe('internet')?'.enderecos':'[data-app=internet]']
+ return !d||docPorGuardar()?['Falta guardar o documento.','[data-c=guardar]']:['Está tudo pronto. Entrega a carta.','#entregar']
+}
+/* Assinada: depois da última frase há um nome (até 4 palavras). */
+function assinada(t){let s=String(t).trim().replace(/[.!\s]+$/,'').split(/[.!?\n]/).map(x=>x.trim()).filter(Boolean);return s.length>1&&s.at(-1).split(/\s+/).length<=4}
+/* Se o aluno enviou várias mensagens, conta a que ficou melhor. */
+const melhor=(lista,avalia)=>lista.map(avalia).sort((a,b)=>b.filter(([s])=>s).length-a.filter(([s])=>s).length||a.length-b.length)[0]
+function provaMensagem(q){
+ if(!correio.enviadas.length)return [[false,'Ainda não enviaste nenhuma mensagem.']]
+ return melhor(correio.enviadas,m=>provaUma(m,q))
+}
+function provaUma(m,q){
+ let r=[],lado=(a,b)=>mesmoNome(a,b),t=m.corpo,anexo=m.anexos.find(a=>mesmoNome(a.nome,q.anexo)&&a.tipo==='texto')
+ r.push([lado(m.para,q.para),lado(m.para,q.para)?'Para: certo.':'O endereço em «Para» não está igual.'],[lado(m.cc,q.cc),lado(m.cc,q.cc)?'Cc: certo.':m.cc?'O endereço em «Cc» não está igual.':'Falta o endereço em «Cc».'],[lado(m.assunto,q.assunto),lado(m.assunto,q.assunto)?'Assunto: certo.':'O assunto não está igual ao pedido.'])
+ if(!q.livre)r.push([CUMPRIMENTO.test(t),CUMPRIMENTO.test(t)?'Começa com um cumprimento.':'Falta o cumprimento no início.'])
+ for(let [re,sim,nao] of q.diz)r.push([re.test(t),re.test(t)?sim:nao])
+ r.push(anexo&&m.anexos.length===1?[true,'O anexo certo foi junto.']:[false,!m.anexos.length?'Falta o anexo.':anexo?'Juntaste anexos a mais.':'O anexo não é o que foi pedido.'])
+ return r
+}
+
+/* ===== Ecrãs: as cartas e a mesa de trabalho ===== */
+let carta=null
+function topo(titulo,esquerda,direita){return h('header',{id:'topo'},esquerda||h('i'),h('h1',{},titulo),direita||h('i'))}
+const ENVELOPE='<svg viewBox="0 0 250 160" aria-hidden="true"><g stroke="#102e48" stroke-width="4" stroke-linejoin="round"><rect x="4" y="4" width="242" height="152" rx="12" fill="#fff8e3"/><path d="M6 148L96 78M244 148L154 78" fill="none"/><path d="M6 12L125 98L244 12Z" fill="#fff3cf"/></g></svg>'
+function ecraCartas(){
+ carta=null;janelas=[];doc=null;rascunho=null
+ $('#tudo').replaceChildren(topo('Correio do Farol',NO_MUNDO?h('button',{class:'azul',onclick:()=>avisarMundo('voltar')},'← Mundo'):null),
+  h('main',{id:'cartas'},h('p',{},feitas.size?'Que carta abres agora?':'Chegaram 6 cartas ao farol. Qual abres primeiro?'),h('div',{class:'correioG'},CARTAS.map(c=>h('button',{class:'envelope'+(feitas.has(c.id)?' feita':''),'data-carta':c.id,'aria-label':c.titulo+(feitas.has(c.id)?' (entregue)':''),onclick:()=>abrirCarta(c)},h('span',{html:ENVELOPE,style:'display:block;width:100%'}),h('span',{class:'selo',html:ICONES[c.icone]}),h('span',{class:'carimbo','aria-hidden':'true'},'✓'),c.titulo)),
+   h('button',{class:'treino','data-carta':'treino',onclick:()=>abrirCarta(novoTreino())},h('span',{class:'selo',html:ICONES.guardar}),h('span',{},'Treino completo',h('small',{},'As três partes, sem pistas')),feitas.has('treino')?h('b',{},'✓'):null))))
+}
+function abrirCarta(c){
+ carta=c;ficheiros=[];seq=0;correio={recebidas:[],enviadas:[]};rascunho=null;selecao=new Set();aMudar=null;area=null;janelas=[];doc=null;cursor=null;rede={hist:[]}
+ let treino=c.id==='treino'
+ $('#tudo').replaceChildren(topo(c.titulo,h('button',{class:'azul',onclick:()=>sairCarta()},'← Cartas'),h('button',{class:'azul',onclick:()=>caixa('Recomeçar?',h('p',{style:'margin:0;font-size:17px'},'Perdes o que fizeste nesta carta.'),[['Continuar',v=>v.remove(),true],['Recomeçar',()=>abrirCarta(c)]])},'Recomeçar')),
+  h('main',{id:'trabalho'},h('aside',{id:'carta','aria-label':'Carta'},h('div',{id:'textoCarta',html:(c.de?'<p class="de">De: '+c.de+'</p>':'')+c.texto}),h('div',{id:'resposta',role:'status'}),h('div',{id:'botoesCarta'},h('button',{class:'ouro',id:'entregar',onclick:entregar},'Entregar'),treino?null:h('button',{class:'azul',id:'pedirPista',onclick:darPista},'Pista'))),
+   h('section',{id:'ecra','aria-label':'Computador do farol'},h('div',{id:'area'},h('div',{id:'mesa','data-solta':'mesa','data-sitio':'mesa'}),h('div',{id:'toast',role:'status',hidden:true})),h('nav',{id:'barra','aria-label':'Programas'}))))
+ ficheiros.push({id:'lixo',tipo:'lixo',nome:'Reciclagem',pai:'mesa',fixo:true});c.preparar();pintarSitios();ligarRato();falar(textoDe(c.texto))
+}
+function sairCarta(){
+ let mexeu=janelas.length||ficheiros.some(f=>f.pai!=='mesa')||correio.enviadas.length;if(!mexeu)return ecraCartas()
+ caixa('Sair desta carta?',h('p',{style:'margin:0;font-size:17px'},'Perdes o que fizeste nesta carta.'),[['Continuar',v=>v.remove(),true],['Sair',()=>ecraCartas()]])
+}
+function apagarPista(){$$('.chama').forEach(e=>e.classList.remove('chama'));let r=$('#resposta');if(r?.classList.contains('pista')){r.className='';r.textContent=''}}
+function darPista(){
+ apagarPista();let [t,alvo]=carta.pista(),r=$('#resposta'),e=alvo&&$(alvo);r.className='pista';r.textContent=t;falar(t)
+ if(e){let j=janelas.find(j=>j.el.contains(e));if(j?.min){j.min=false;j.el.hidden=false}e.classList.add('chama')}
+}
+const linhaProva=([sim,t])=>h('div',{class:sim?'sim':''},h('i',{'aria-hidden':'true'},sim?'✓':'✕'),h('span',{},t))
+function entregar(){
+ apagarPista();fecharMenu();let r=carta.provas()
+ if(carta.id==='treino')return relatorio(r)
+ let res=$('#resposta');res.className='';res.replaceChildren(...r.map(linhaProva))
+ if(r.some(([sim])=>!sim)){falar('Ainda falta. '+r.filter(([sim])=>!sim).map(([,t])=>t).join(' '));return}
+ feitas.add(carta.id);guardarProgresso();avisarMundo('fim',{estrelas:estrelasCorreio()});festa()
+}
+function festa(){
+ let prox=CARTAS.find(c=>!feitas.has(c.id)),frase=prox?'A carta chegou ao barco.':'Entregaste as seis cartas!'
+ let v=h('div',{id:'entregue',role:'dialog','aria-modal':'true','aria-label':'Carta entregue'},h('div',{},h('h2',{},'Carta entregue!'),h('span',{html:'<svg class="viagem" viewBox="0 0 320 150"><rect width="320" height="150" rx="16" fill="#8fd6f2"/><path d="M0 104q13 -8 26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0V150H0Z" fill="#1a86a8"/><g stroke="#102e48" stroke-width="3" stroke-linejoin="round"><path fill="#fff" d="M34 34H58L64 108H28Z"/><path fill="#d9483b" d="M33 50H59L60.500 66H31.500ZM30 84H62L64 108H28Z"/><path fill="#ffd75a" d="M36 20H56V34H36Z"/><path fill="#24476b" d="M31 20L46 8L61 20Z"/><path fill="#a65a30" d="M218 98H300L288 118H230Z"/><path fill="#fff" d="M258 40V94H226Z"/><path fill="#ff8a5c" d="M264 52V94H288Z"/></g><g class="voaC"><g stroke="#102e48" stroke-width="3" stroke-linejoin="round"><rect x="50" y="42" width="44" height="29" rx="4" fill="#fff8e3"/><path d="M51 45L72 60L93 45" fill="none"/></g></g></svg>'}),h('p',{},frase),h('div',{class:'linhaB'},prox?h('button',{class:'ouro',onclick:()=>{v.remove();abrirCarta(prox)}},'Próxima carta'):null,h('button',{class:prox?'azul':'ouro',onclick:()=>{v.remove();ecraCartas()}},'Ver as cartas'),NO_MUNDO?h('button',{class:'azul',onclick:()=>avisarMundo('voltar')},'← Mundo'):null)))
+ document.body.append(v);$('button',v).focus({preventScroll:true});falar('Carta entregue! '+frase)
+}
+function relatorio(partes){
+ let tudo=Object.values(partes).flat(),bem=tudo.filter(([s])=>s).length,certo=bem===tudo.length
+ if(certo){feitas.add('treino');guardarProgresso()}
+ let v=h('div',{id:'entregue',class:'larga',role:'dialog','aria-modal':'true','aria-label':'Resultado do treino'},h('div',{},h('h2',{},certo?'Treino completo!':bem+' de '+tudo.length+' pontos certos'),h('div',{class:'relatorio'},Object.entries(partes).flatMap(([t,l])=>[h('h3',{},t),...l.map(linhaProva)])),h('div',{class:'linhaB'},certo?null:h('button',{class:'ouro',onclick:()=>v.remove()},'Voltar e corrigir'),h('button',{class:certo?'ouro':'azul',onclick:()=>{v.remove();ecraCartas()}},'Ver as cartas'))))
+ document.body.append(v);$('button',v).focus({preventScroll:true})
+}
+lerProgresso();ecraCartas();avisarMundo('pronto')
+</script>
+</body>
+</html>
