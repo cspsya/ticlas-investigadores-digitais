@@ -1774,5 +1774,33 @@
     "publicacao": "agendada",
     "publicarEm": "2027-01-12",
     "publicarHora": "08:00"
+  },
+  {
+    "id": "2027-01-19-2ano-fundo-do-mar",
+    "turma": "2.º ano",
+    "ano": 2,
+    "titulo": "No fundo do mar com o Ticl@s",
+    "descricao": "12 missões e 5 bónus. Português: revisão de sinónimos, antónimos, acentos e til; escrita e cópia de palavras, frases e texto no teclado; parágrafos. Matemática: ler e construir gráficos de barras, tabela de contagem e diagrama de Carroll. Pensamento computacional e Ciências da Computação: classificar com duas condições, ordenar comparando duas barras de cada vez, programa com sequência e repetição, encontrar e corrigir erros. Modo apoio com 9 missões simples. Guião de 60 minutos no painel do professor.",
+    "disciplina": "Português, Matemática e TIC",
+    "data": "2027-01-19",
+    "semana": "18–22 jan. 2027",
+    "url": "jogos/2027-01-18/2027-01-19_2ano_FundoDoMar_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Mergulha com o Ticl@s: palavras, gráficos e teclado!",
+    "focoTic": [
+      "Teclado: palavras, frases e parágrafos",
+      "Rato: arrastar",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "natureza"
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-19",
+    "publicarHora": "08:00"
   }
 ]
