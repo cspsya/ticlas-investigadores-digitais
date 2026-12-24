@@ -702,6 +702,39 @@
     "permanente": true
   },
   {
+    "id": "2027-01-19-1ano-letras-numeros-e-codigo-v1",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "Letras, números e código",
+    "descricao": "Vogais e letras p, t, l, d, m e v, números até 5 e primeiros passos de pensamento computacional: som inicial no teclado, quantidades, padrões, sequências de setas, repetição, correção de erros, luzes 0 e 1 e código secreto. Inclui um percurso de apoio com vogais, p, t e números até 5.",
+    "disciplina": "Português e Matemática",
+    "data": "2027-01-19",
+    "semana": "18–22 jan. 2027",
+    "url": "jogos/2027-01-18/2027-01-19_1ano_Portugues_Matematica_Letras_Numeros_Codigo_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Programa o Ticl@s, acende as luzes e descobre o código secreto!",
+    "focoTic": [
+      "Pensamento computacional",
+      "Teclado: escrever",
+      "Rato: tocar"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "p",
+        "t",
+        "l",
+        "d",
+        "m",
+        "v"
+      ]
+    },
+    "modalidade": [
+      "curricular"
+    ]
+  },
+  {
     "id": "2026-11-17-3ano-pesquisa-funchal",
     "turma": "3.º ano",
     "ano": 3,
