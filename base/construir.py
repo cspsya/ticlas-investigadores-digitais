@@ -17,7 +17,9 @@ e de acesso à Internet (descarregadas uma vez e guardadas em base/.cache-emojis
 """
 import argparse
 import base64
+import http.client
 import shutil
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -43,10 +45,12 @@ SEGUNDOS = {"escolher": 30, "verdadeiro_falso": 25, "completar": 35, "escrever":
 CACHE = BASE / ".cache-emojis"
 NOTO = "https://raw.githubusercontent.com/googlefonts/noto-emoji/main/2D/svg/emoji_u{}.svg"
 NOTO_BANDEIRA = "https://raw.githubusercontent.com/googlefonts/noto-emoji/main/third_party/region-flags/svg/{}.svg"
+ESPERAS = (5, 15, 40, 90)  # segundos entre tentativas, quando o servidor das imagens recusa o pedido
 MAPA = SRC / "mapa-europa.json"
 BLOCO_MAPA = re.compile(r"\n?<!-- MAPA:INICIO -->.*?<!-- MAPA:FIM -->\n?", re.S)
 COPIAVEIS = re.compile(r"^[A-Za-zÇçÁÉÍÓÚáéíóúÀàÂÊÔâêôÃÕãõ .,!?-]+$")  # o mesmo que COPIAVEIS em src/motor.js
 BLOCO_EMOJIS = re.compile(r"\n?<!-- EMOJIS:INICIO -->.*?<!-- EMOJIS:FIM -->\n?", re.S)
+MAPA_EMOJIS = re.compile(r'<script type="application/json" id="emojis-svg">(.*?)</script>', re.S)
 BLOCO = re.compile(r'(<!-- AULA:INICIO -->\s*<script type="application/json" id="aula">)(.*?)(</script>\s*<!-- AULA:FIM -->)', re.S)
 
 
@@ -719,24 +723,62 @@ def emojis_no_texto(texto):
     return encontrados
 
 
-def svg_noto(e):
+_conhecidas = None
+_servidor_recusa = False
+
+
+def imagens_conhecidas():
+    """Imagens que já estão embutidas nos jogos do repositório: {emoji: data URI}. Evita descarregá-las outra vez."""
+    global _conhecidas
+    if _conhecidas is None:
+        _conhecidas = {}
+        for f in sorted((RAIZ / "jogos").rglob("*.html")):
+            m = MAPA_EMOJIS.search(f.read_text(encoding="utf-8"))
+            if m:
+                for e, uri in json.loads(m.group(1)).items():
+                    _conhecidas.setdefault(e, uri)
+    return _conhecidas
+
+
+def descarregar(url):
+    """Texto do endereço; "" se não existir; None se o servidor continuar a recusar depois de várias tentativas."""
+    global _servidor_recusa
+    esperas = () if _servidor_recusa else ESPERAS
+    for i in range(len(esperas) + 1):
+        pedido = ""
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                return r.read().decode("utf-8")
+        except urllib.error.HTTPError as err:
+            if err.code == 404:
+                return ""
+            motivo, pedido = f"erro {err.code}", err.headers.get("Retry-After") or ""
+        except (OSError, http.client.HTTPException) as err:
+            motivo = str(err) or type(err).__name__
+        if i < len(esperas):
+            espera = min(120, max(esperas[i], int(pedido) if pedido.isdigit() else 0))
+            print(f"  … O servidor das imagens não respondeu ({motivo}). Nova tentativa daqui a {espera} s.", flush=True)
+            time.sleep(espera)
+    _servidor_recusa = True
+    return None
+
+
+def uri_noto(e):
+    """Imagem do emoji (data URI), ou None se não houver."""
+    if e in imagens_conhecidas():
+        return imagens_conhecidas()[e]
     nome = "_".join(f"{ord(c):04x}" for c in e)
     CACHE.mkdir(exist_ok=True)
     f = CACHE / f"{nome}.svg"
     if f.exists():
-        return f.read_text(encoding="utf-8") or None
-    bandeira = len(e) == 2 and all(0x1F1E6 <= ord(c) <= 0x1F1FF for c in e)
-    url = NOTO_BANDEIRA.format("".join(chr(ord(c) - 0x1F1E6 + 65) for c in e)) if bandeira else NOTO.format(nome)
-    try:
-        with urllib.request.urlopen(url, timeout=30) as r:
-            svg = r.read().decode("utf-8")
-    except urllib.error.HTTPError as err:
-        if err.code == 404:
-            f.write_text("", encoding="utf-8")
+        svg = f.read_text(encoding="utf-8")
+    else:
+        bandeira = len(e) == 2 and all(0x1F1E6 <= ord(c) <= 0x1F1FF for c in e)
+        svg = descarregar(NOTO_BANDEIRA.format("".join(chr(ord(c) - 0x1F1E6 + 65) for c in e)) if bandeira else NOTO.format(nome))
+        if svg is None:  # publica-se na mesma: a imagem entra na publicação seguinte
             return None
-        raise
-    f.write_text(svg, encoding="utf-8")
-    return svg
+        f.write_text(svg, encoding="utf-8")
+    return data_uri(svg) if svg else None
 
 
 SVG_NS, XLINK_NS = "http://www.w3.org/2000/svg", "http://www.w3.org/1999/xlink"
@@ -784,9 +826,9 @@ def embutir_emojis(html):
     html = BLOCO_EMOJIS.sub("\n", html)
     mapa, falta = {}, []
     for e in sorted(emojis_no_texto(html)):
-        svg = svg_noto(e)
-        if svg:
-            mapa[e] = data_uri(svg)
+        uri = uri_noto(e)
+        if uri:
+            mapa[e] = uri
         else:
             falta.append(e)
     if not mapa:
