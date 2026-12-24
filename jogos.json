@@ -1714,5 +1714,33 @@
     ],
     "publicacao": "agendada",
     "publicarEm": "2027-02-15"
+  },
+  {
+    "id": "2027-01-05-2ano-subida-a-montanha",
+    "turma": "2.º ano",
+    "ano": 2,
+    "titulo": "Subida à montanha com o Ticl@s",
+    "descricao": "12 missões e 3 bónus. Português: acento agudo, acento circunflexo e til; sílaba tónica; acentos no teclado; escrita de frases. Matemática: dobro, dobro do dobro e tabuada do 4. Pensamento computacional e Ciências da Computação: máquina com entrada e saída, passos por ordem, padrões, programa com repetição, encontrar e corrigir erros e código com luzes acesas e apagadas. Modo apoio com 9 missões simples. Guião de 60 minutos no painel do professor.",
+    "disciplina": "Português, Matemática e TIC",
+    "data": "2027-01-05",
+    "semana": "4–8 jan. 2027",
+    "url": "jogos/2027-01-04/2027-01-05_2ano_SubidaAMontanha_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Sobe a montanha: acentos, sílabas fortes e a máquina do dobro!",
+    "focoTic": [
+      "Teclado: acentos",
+      "Rato: arrastar",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "natureza"
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-05",
+    "publicarHora": "08:00"
   }
 ]
