@@ -874,6 +874,9 @@ def preparar_site(destino):
     shutil.copytree(RAIZ, destino, ignore=shutil.ignore_patterns(".git", ".github", ".cache-emojis", "__pycache__", destino.name))
     total = 0
     for f in sorted(destino.rglob("*.html")):
+        # O Ticl@s Universe traz os seus próprios desenhos: publica-se tal como está.
+        if f.is_relative_to(destino / "universe"):
+            continue
         texto = f.read_text(encoding="utf-8")
         if f.is_relative_to(destino / "jogos"):
             texto = com_botao_portal(texto)
