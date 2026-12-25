@@ -97,6 +97,22 @@ def com_estatisticas(html):
     return html[:i] + ESTATISTICAS + html[i:] if i >= 0 else html + ESTATISTICAS
 
 
+# ---------- música de fundo ----------
+MUSICA_DESDE = "2027-01-01"  # jogos com data a partir deste dia
+BLOCO_MUSICA = re.compile(r"<!-- MUSICA:INICIO -->.*?<!-- MUSICA:FIM -->\n?", re.S)
+
+
+def com_musica(html, caminho):
+    """Acrescenta a música de fundo aos jogos a partir de MUSICA_DESDE, só no site publicado."""
+    html = BLOCO_MUSICA.sub("", html)
+    data = re.search(r"\d{4}-\d{2}-\d{2}", Path(caminho).name) or re.search(r"\d{4}-\d{2}-\d{2}", str(caminho))
+    if not data or data.group(0) < MUSICA_DESDE:
+        return html
+    bloco = "<!-- MUSICA:INICIO -->\n<script>\n" + (SRC / "musica.js").read_text(encoding="utf-8") + "</script>\n<!-- MUSICA:FIM -->\n"
+    i = html.lower().rfind("</body>")
+    return html[:i] + bloco + html[i:] if i >= 0 else html + bloco
+
+
 def norm(s):
     return unicodedata.normalize("NFC", re.sub(r"\s+", " ", str(s)).strip().lower())
 
@@ -961,7 +977,7 @@ def preparar_site(destino):
     for f in sorted(destino.rglob("*.html")):
         texto = f.read_text(encoding="utf-8")
         if f.is_relative_to(destino / "jogos"):
-            texto = com_botao_portal(texto)
+            texto = com_musica(com_botao_portal(texto), f.relative_to(destino / "jogos"))
         # O Ticl@s Universe traz os seus próprios desenhos.
         html, n, falta = (texto, 0, []) if f.is_relative_to(destino / "universe") else embutir_emojis(texto)
         if f.relative_to(destino).parts[0] not in ('admin', 'base', 'rascunhos'):

@@ -80,6 +80,15 @@ A integração utiliza o script oficial do GoatCounter e o endereço público de
 
 A contagem começa após a primeira publicação com o contador: não recupera visitas anteriores nem mede automaticamente partidas iniciadas ou concluídas. Os bloqueadores de estatísticas podem impedir a contagem; vários alunos no mesmo navegador não correspondem necessariamente a visitantes distintos.
 
+## Música de fundo
+
+Os jogos com data a partir de janeiro de 2027 têm música de fundo suave. É acrescentada automaticamente ao publicar (`base/construir.py --preparar-site`), incluindo aos jogos futuros; os HTML em `jogos/` não mudam.
+
+- Começa no primeiro toque ou clique, porque os navegadores não deixam tocar antes. O botão da nota musical, no cimo, liga e desliga, e a escolha fica guardada nesse computador.
+- No modo quadro interativo e no modo calmo começa desligada. Baixa quando há narração e para quando se muda de separador.
+- As seis melodias são originais e tocadas pelo navegador (`base/src/musica.js`): não há ficheiros de som nem direitos de terceiros.
+- Para mudar a data de início, altere `MUSICA_DESDE` em `base/construir.py`.
+
 ## Consulta local
 
 O `index.html` carrega `jogos.json` via `fetch`; por segurança, alguns navegadores bloqueiam esse pedido ao abrir `file://`. Testa com um servidor local (`python -m http.server 8000`) ou publica no GitHub Pages. Os jogos individuais HTML podem abrir diretamente em modo offline.
