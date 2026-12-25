@@ -2331,5 +2331,38 @@
     "publicacao": "agendada",
     "publicarEm": "2027-01-05",
     "publicarHora": "08:00"
+  },
+  {
+    "id": "2027-01-22-1ano-mercado-do-ticlas",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "O mercado do Ticl@s",
+    "descricao": "12 missões e 4 bónus, sem ser preciso ler as instruções. Português: palavras com r e rr (ligar, completar, montar com sílabas), completar e arrumar palavras com ar, er, ir, or, ur, escrita no teclado. Matemática: igualdades aritméticas até 10 com uma balança (2 + 3 = 4 + 1) e adição sem algoritmo, com estratégias: começar pelo maior, dobros, quase dobros, saltos na reta e completar o 10. Pensamento computacional e Ciências da Computação: caminhos com setas, encontrar e corrigir o erro, código em que cada fruto vale uma letra, arrumar com uma regra e padrões. Modo apoio com 12 missões: vogais, letras p, t, l, d, m, v, n, números até 15 e ordinais até ao 10.º. Guião de 60 minutos no painel do professor.",
+    "disciplina": "Português, Matemática e TIC",
+    "data": "2027-01-22",
+    "semana": "18–22 jan. 2027",
+    "url": "jogos/2027-01-18/2027-01-22_1ano_MercadoDoTiclas_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Abre as bancas do mercado e põe a balança direita!",
+    "focoTic": [
+      "Rato: tocar e arrastar",
+      "Teclado: escrever",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "r",
+        "rr",
+        "ar"
+      ]
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-22",
+    "publicarHora": "08:00"
   }
 ]
