@@ -135,6 +135,9 @@ footer .contentor{display:flex;justify-content:space-between;gap:12px;flex-wrap:
   .vazio{grid-template-columns:1fr;text-align:center}.vazio img{margin:auto;width:110px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.natal{display:inline-flex;align-items:center;gap:12px;margin-top:16px;min-height:60px;padding:8px 24px 8px 16px;border-radius:18px;background:#c8283f;color:#fff;text-decoration:none;font-family:var(--titulo);font-weight:900;font-size:clamp(20px,2vw,25px);box-shadow:0 6px 0 #861a2b}
+.natal[hidden]{display:none}.natal svg{width:38px;height:38px}
+.natal:hover{background:#d5334b}.natal:active{transform:translateY(4px);box-shadow:0 2px 0 #861a2b}.natal:focus-visible{outline:4px solid #1c5f74;outline-offset:3px}
 </style>
 <style id="visual-2026">
 
@@ -418,6 +421,9 @@ footer .contentor{align-items:center}
       <button class="ouvir" id="ouvir" type="button" aria-label="Ouvir o Ticl@s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ouvir-texto">Ouvir</span></button>
       <p id="fala-1">Olá! Eu sou o Ticl@s.</p>
       <h1 id="pergunta">Em que ano andas?</h1>
+      <!-- Jogo de Natal: aparece sozinho de 1 de dezembro a 6 de janeiro -->
+      <a class="natal" id="natal" href="universe/natal/" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="23" width="48" height="36" rx="4" fill="#fff4dd"/><rect x="4" y="17" width="56" height="13" rx="3" fill="#fff"/><path stroke="#ffcf3a" stroke-width="7" fill="none" d="M32 59V18Q4 14 16 6Q24 1 32 18Q41 1 49 7Q58 16 32 18"/></svg><span>Jogo de Natal</span></a>
+      <script>{const d=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Madeira',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),v=k=>+d.find(x=>x.type===k).value;document.getElementById('natal').hidden=!(v('month')===12||(v('month')===1&&v('day')<=6))}</script>
     </div>
   </div>
   <div class="corredora entra" id="ticlas"><img src="assets/ticlas-corre.webp" width="640" height="800" alt="O Ticl@s, um esquilo com auscultadores e óculos, a correr pelo caminho"></div>

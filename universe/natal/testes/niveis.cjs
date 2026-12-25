@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict')
 const html=require('node:fs').readFileSync(__dirname+'/../index.html','utf8')
 const rules=html.split('<script id="rules">')[1].split('</script>')[0]
-const {levels,outputs,trace,hint}=new Function(rules+';return {levels,outputs,trace,hint}')()
+const {levels,outputs,trace,hint,plan,surprise}=new Function(rules+';return {levels,outputs,trace,hint,plan,surprise}')()
 assert.equal(levels.length,9)
 assert.deepEqual(outputs(7,'b'),[1,13])
 assert.deepEqual(outputs(5,'c'),[])
@@ -34,14 +34,24 @@ for(const [index,level] of levels.entries()){
   enumerate(board,rest)
   for(const p of level.tools)enumerate({...board,[i]:p},rest)
  }
- if(index<8)enumerate(level.fixed||{},level.slots.filter(i=>!level.fixed?.[i]))
- else{
-  // No modo livre basta sempre substituir as quatro peças centrais por bolachas.
-  for(const p of level.tools){
-   const board=Object.fromEntries(level.slots.map(i=>[i,p]))
-   for(const i of [7,8,9,10])delete board[i]
-   enumerate(board,[7,8,9,10])
-  }
+ if(index===8)break
+ enumerate(level.fixed||{},level.slots.filter(i=>!level.fixed?.[i]))
+ // A partir do 2.º nível, a primeira ideia pode falhar: pelo menos metade das montagens não chega à árvore.
+ if(index){
+  let won=0,all=0
+  const go=(board,[i,...rest])=>{if(i===undefined){all++;won+=trace(level,board).won;return}for(const p of level.tools)go({...board,[i]:p},rest)}
+  go({},level.slots)
+  assert.ok(won>0&&won<=all/2,`nível ${index+1}: ${won}/${all}`)
  }
- console.log(index===8?'Livre':index+1,count,'estados verificados')
+ console.log(index+1,count,'estados verificados')
 }
+// Puzzles surpresa: todos têm solução, a ajuda chega ao fim e só com bolachas não dá.
+for(let n=0;n<4000;n++){
+ const level=surprise()
+ assert.ok(plan(level,{}).length>=3&&!plan({...level,tools:'c'},{}))
+ verify(level,{})
+ const board={}
+ for(const i of level.slots)if(Math.random()<.7)board[i]=level.tools[Math.floor(Math.random()*4)]
+ verify(level,board)
+}
+console.log('Surpresa 4000 puzzles verificados')
