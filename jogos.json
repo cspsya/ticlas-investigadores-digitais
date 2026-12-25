@@ -1918,5 +1918,38 @@
     "publicacao": "agendada",
     "publicarEm": "2027-01-06",
     "publicarHora": "07:00"
+  },
+  {
+    "id": "2027-01-06-3ano-castelo-dos-reis",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "O castelo dos Reis com o Ticl@s",
+    "descricao": "12 missões e 5 bónus. Português: sílaba tónica; classificar palavras em agudas, graves e esdrúxulas (tocar, arrastar para três torres); cópia de palavras, frases e de um convite no teclado; escrita de uma frase. Matemática: tabuada do 8 (dobro do dobro do dobro, toque rápido e fator em falta) e problemas, sem divisão. Pensamento computacional e Ciências da Computação: algoritmo com decisões, programar com quartos de volta, repetição, encontrar e corrigir erros e números com 1 e 0. Modo apoio com 9 missões simples. Guião de 60 minutos no painel do professor.",
+    "disciplina": "Português, Matemática e TIC",
+    "data": "2027-01-06",
+    "semana": "4–8 jan. 2027",
+    "url": "jogos/2027-01-04/2027-01-06_3ano_CasteloDosReis_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Acende as janelas do castelo: palavras, tabuada do 8 e programas!",
+    "focoTic": [
+      "Teclado: palavras, frases e texto",
+      "Rato: clicar e arrastar",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "prín",
+        "ci",
+        "pe"
+      ]
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-06",
+    "publicarHora": "08:00"
   }
 ]
