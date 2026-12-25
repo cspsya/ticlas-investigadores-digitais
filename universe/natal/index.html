@@ -10,7 +10,7 @@
 body{margin:0;background:#241924;color:#fff4cd;font:bold 20px system-ui;overflow-x:hidden}
 main{overflow:hidden;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#9f4734,#492435 72%,#231e35);isolation:isolate}
 [hidden]{display:none!important}
-#scene{overflow:visible;width:100%;height:clamp(118px,min(36dvh,100dvh - 4 * clamp(56px,min(15.6vw,10vh),94px) - 208px),380px);display:block}
+#scene{overflow:visible;width:100%;height:clamp(104px,min(32dvh,100dvh - 4 * clamp(56px,min(15.6vw,10vh),94px) - 274px),380px);display:block}
 .cover #scene{height:min(58vh,65vw);min-height:260px}
 .cover #room{width:100%;position:relative}
 #room{width:100%;background:radial-gradient(#914432,transparent 70%)}
@@ -96,10 +96,48 @@ a{position:absolute;bottom:0;left:5px}
 .piece{position:relative}
 .piece svg{width:80%;height:80%;margin-bottom:15%}
 .piece:after{content:attr(data-step);position:absolute;bottom:-3px;background:#143a4a;color:#fff4bb;font:bold clamp(14px,2vh,18px)/1.1 system-ui;padding:1px 6px;border-radius:12px}
-#progress{bottom:-5px}
+#progress{bottom:66px}
 #grid .hole{background:radial-gradient(ellipse at 50% 140%,#744032,#351c27);box-shadow:inset 0 5px 5px #27142688}
 #room{background:radial-gradient(ellipse at 50% 65%,#df8042,transparent 58%)}
 #grid .marker svg,#grid .cell svg{filter:drop-shadow(0 3px 1px #35162355)}
+#coach{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 6px 0}
+#message{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff2cf;color:#43243b;border:3px solid #ffc669;border-radius:20px;min-height:60px;width:min(78vw,420px);box-shadow:0 4px #723134;font-size:clamp(15px,2.2vh,20px);line-height:1.26}
+#message strong{display:block;color:#07695e}
+#picture{display:flex;align-items:center;color:#08685d;font-size:22px}
+#picture svg{width:38px;height:38px}
+#tip{font-size:14px;line-height:1;color:#17364a;background:#ffe279;padding:4px 8px;gap:1px}
+#tip svg{height:31px;width:31px}
+#tip:disabled{opacity:.65}
+[data-order]:before{content:attr(data-order);position:absolute;top:-7px;left:-5px;color:white;background:#09625f;border:2px solid #fff9d6;border-radius:50%;width:24px;height:24px;font:bold 17px/24px system-ui;text-align:center;z-index:4}
+#grid .target{outline:4px dashed #85fff1;outline-offset:-3px;z-index:3}
+#grid .destination{box-shadow:inset 0 0 0 4px #ffbd51}
+#demo{position:absolute;top:50%;transform:translate(-50%,-50%) scale(var(--zoom,1))}
+#room.has-demo #scene{opacity:.55}
+#demo[data-piece=b]{--zoom:.68}
+#controls{gap:16px}
+#run,#clear{font-size:13px;line-height:1;padding:2px 6px 5px}
+#run svg,#clear svg{width:31px;height:31px}
+#run{background:linear-gradient(#119d73,#006356)}
+#run.glow{background:#007259}
+@media(max-height:650px){#game{gap:11px;padding:9px 0 7px}main:not(.cover) a{min-height:56px}#demo{--zoom:.76}#demo[data-piece=b]{--zoom:.48}}
+@media(max-height:570px) and (orientation:landscape) and (min-width:521px){
+ #scene{height:calc(100dvh - 155px);min-height:112px}
+ #coach{margin-top:8px;gap:5px}
+ #message{flex:1;min-width:0;font-size:14px;gap:3px;text-align:center;padding:3px}
+ #picture svg{width:28px;height:28px}
+ #picture{font-size:17px}
+ #progress{bottom:71px}
+ #game{gap:9px;padding:6px 0}
+ #demo{--zoom:.7}
+}
+@media(max-height:570px) and (orientation:landscape) and (max-width:680px){
+ #picture{display:none}
+ #coach{padding:4px}
+ #progress i{display:none}
+ #progress{bottom:71px}
+ #demo{--zoom:.53}
+}
+@media(max-width:370px){#message{gap:4px;font-size:14px}#picture svg{width:30px;height:30px}}
 </style>
 <main class="cover">
 <h1><small>✦ A Máquina ✦</small>dos Presentes</h1>
@@ -150,7 +188,12 @@ a{position:absolute;bottom:0;left:5px}
 <g transform="translate(530 107)"><g id="nexo"></g></g>
 <g id="presents"></g>
 </svg>
-<div id="hud" hidden><div id="bar"><button id="home" aria-label="Início"></button><button id="sound" aria-label="Som"></button></div><div id="progress"></div></div>
+<div id="hud" hidden><div id="bar"><button id="home" aria-label="Início"></button><button id="sound" aria-label="Som"></button></div><div id="progress"></div>
+<div id="demo" hidden aria-hidden="true"></div>
+<div id="coach">
+ <div id="message" role="status" aria-live="polite" aria-atomic="true"><div id="picture" aria-hidden="true"></div><div><span id="reason"></span><strong id="action"></strong></div></div>
+ <button id="tip" aria-label="Mostrar dica"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#fff9d2" stroke="#573447" stroke-width="2.5" d="M13 25C13 20 7 20 7 12A11 11 0 0 1 29 12C29 20 23 20 23 25Z"/><path stroke="#573447" stroke-width="3" stroke-linecap="round" d="M13 29H23M16 33H20M18 25V17L14 13M18 17L22 13"/></svg>Dica</button>
+</div></div>
 </div>
 <button id="start" class="play" aria-label="Jogar"></button>
 <section id="game" hidden>
@@ -159,7 +202,7 @@ a{position:absolute;bottom:0;left:5px}
 </section>
 <a href="https://cspsya.github.io/ticlas-investigadores-digitais/">Voltar ao Ticl@s</a>
 </main>
-<div id="demo" hidden aria-hidden="true"></div><div id="ghost" hidden></div><div id="parcel" hidden></div><div id="confetti" aria-hidden="true"></div>
+<div id="ghost" hidden></div><div id="parcel" hidden></div><div id="confetti" aria-hidden="true"></div>
 <svg id="hand" viewBox="0 0 56 56" style="display:none" aria-hidden="true"><path fill="#fff8e4" stroke="#562939" stroke-width="3" d="M12 32V7Q16 -1 21 7V22Q26 16 31 22Q37 19 40 25Q50 21 50 34L44 51H21L3 33Q1 24 12 32Z"/></svg>
 <script id="rules">
 const levels=[
@@ -434,6 +477,8 @@ const names={c:'Bolacha',s:'Boneco de neve',w:'Sopro de vento',b:'Sino',gift:'Pr
 $('home').innerHTML=icon('home')
 $('clear').innerHTML=icon('clear')
 $('start').innerHTML=$('run').innerHTML=icon('play')
+$('clear').append('Limpar')
+$('run').append('Testar')
 const svgAdd=(id,html)=>$(id).insertAdjacentHTML('beforeend',html)
 for(let i=0;i<42;i++)svgAdd('snow',`<circle cx="${i*73%203}" cy="${i*i*13%177}" r="${i%3+1}"/>`)
 for(let i=0;i<24;i++){
@@ -501,13 +546,16 @@ function syncMusic(){
 document.addEventListener('visibilitychange',syncMusic)
 $('sound').onclick=()=>{muted=!muted;speaker();syncMusic();tone(550)}
 function hideDemo(){
- clearTimeout(demoTimer);clearTimeout(demoEnd);$('demo').hidden=true
+ clearTimeout(demoTimer);clearTimeout(demoEnd);$('demo').hidden=true;$('room').classList.remove('has-demo')
 }
 function showDemo(p){
  hideDemo()
  const demo=$('demo'),bell=p==='b',n=bell?3:outputs(0,p)[0]+1
  demo.style.gridTemplateColumns='repeat('+(bell?1:n)+',64px)'
  demo.innerHTML=Array.from({length:n},(_,i)=>i===(bell?1:0)?'<span>'+icon(p)+'</span>':'<span class="dot"></span>').join('')
+ demo.dataset.piece=p
+ demo.style.top=$('scene').clientHeight/2+'px'
+ $('room').classList.add('has-demo')
  demo.hidden=false
  if(!bell&&!reduced.matches){
   const spark=document.createElement('i')
@@ -527,13 +575,47 @@ function showDemo(p){
 }
 const cell=i=>$('grid').children[i]
 const tool=p=>$('tray').querySelector('[data-p="'+p+'"]')
+const effect={c:'Avança uma casa.',s:'Salta duas casas.',w:'Avança três casas.',b:'Ativa acima e abaixo.'}
+const choose={c:'Escolhe a bolacha.',s:'Escolhe o boneco.',w:'Escolhe o vento.',b:'Escolhe o sino.'}
+const mission=['Chega à árvore!','Salta o buraco.','Segue as setas.','Há um buraco!','Atravessa dois buracos.','Sobe com o sino.','Repara o caminho.','Descobre o caminho.','Experimenta outro caminho.']
+let guiding=false
+function explain(p,reason,action){
+ $('picture').innerHTML=p==='goal'?icon('gift')+'→'+icon('tree'):icon(p)
+ $('reason').textContent=reason
+ $('action').textContent=action
+}
+function promptMove(move,show=false){
+ if(!move){explain('goal','Caminho completo!','Carrega em ▶.');return}
+ const [i,p]=move
+ const swap=!!board[i]
+ if(chosen&&(!show||chosen===p)){
+  explain(chosen,effect[chosen],show?(swap?'Troca a peça marcada.':'Toca na casa marcada.'):'Toca numa casa clara.')
+ }else if(show){
+  explain(p,swap&&p==='s'?'Salta o buraco.':effect[p],choose[p])
+ }else{
+  explain('goal',mission[index],swap?'Troca uma peça.':'Escolhe uma peça.')
+ }
+}
 function stopHelp(){
+ document.querySelectorAll('[data-order]').forEach(el=>delete el.dataset.order)
+ document.querySelectorAll('.target,.destination').forEach(el=>el.classList.remove('target','destination'))
  clearTimeout(idle);$('hand').style.display='none'
  document.querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'))
 }
 function guide(){
  if(busy||$('game').hidden||drag)return
  const move=hint(level,board)
+ promptMove(move,true)
+ if(move){
+  const [i,p]=move
+  if(chosen!==p)tool(p).dataset.order='1'
+  else route(null,move)
+  cell(i).dataset.order='2'
+  cell(i).classList.add('target')
+  for(const n of outputs(i,p)){
+   if(n===level.to||level.slots.includes(n))cell(n).classList.add('destination')
+  }
+ }
  const a=move&&chosen!==move[1]?tool(move[1]):move?cell(move[0]):$('run')
  const b=move?cell(move[0]):a
  const rect=a.getBoundingClientRect(),end=b.getBoundingClientRect()
@@ -545,26 +627,39 @@ function guide(){
  hand.style.display='block'
  if(reduced.matches)b.classList.add('glow')
 }
+$('tip').onclick=()=>{
+ if(busy)return
+ guiding=true
+ stopHelp()
+ const move=hint(level,board)
+ if(move)showDemo(move[1])
+ else $('run').classList.add('glow')
+ guide()
+}
 function help(){
  stopHelp()
+ $('tip').disabled=busy
  if(busy)return
  const move=hint(level,board)
+ promptMove(move)
  if(!move)$('run').classList.add('glow')
  else if(!index||failures>=2)cell(move[0]).classList.add('glow')
+ if(guiding||failures>=2){guide();return}
  idle=setTimeout(guide,10000)
 }
 // Setas nas fronteiras das casas. Os arcos passam por cima dos buracos.
-function route(active){
+function route(active,preview){
  let html=''
  for(const i of [level.from,...level.slots]){
-  const p=i===level.from?'c':board[i]
+  const suggested=preview?.[0]===i
+  const p=suggested?preview[1]:i===level.from?'c':board[i]
   if(!p)continue
   const x=i%6*100+50,y=Math.floor(i/6)*100+50
   for(const n of outputs(i,p)){
    const vertical=p==='b',d=Math.sign(n-i),jump=!vertical&&n-i>1
    const dest=x+(n-i)*100
    const valid=level.slots.includes(n)||n===level.to
-   const color=i===active?'#fff':valid?'#76ffcf':'#ffb05c'
+   const color=suggested?'#fff68b':i===active?'#fff':valid?'#76ffcf':'#ffb05c'
    const path=jump?'M'+(x+20)+' '+(y-28)+' Q'+((x+dest)/2)+' '+(y-106)+' '+(dest-24)+' '+(y-30):'M-11 0H10'
    const transform=jump?'':'translate('+(vertical?x:x+50)+' '+(vertical?y+50*d:y)+') rotate('+(vertical?90*d:0)+')'
    const tip=jump?'translate('+(dest-24)+' '+(y-30)+') rotate(35)':'translate(10 0)'
@@ -594,7 +689,7 @@ function place(i,p=chosen){
 }
 function select(p){
  if(busy)return
- chosen=p;render();showDemo(p);if(!index||level.initial&&hint(level,board)?.[1]===p)guide()
+ chosen=p;render();showDemo(p);if(hint(level,board)?.[1]===p)guide()
 }
 function reset(){
  ++epoch;busy=false;drag=null;$('ghost').hidden=$('parcel').hidden=true
@@ -604,7 +699,7 @@ function reset(){
 function begin(){
  reset()
  $('again').hidden=index!==8
- level=levels[index];failures=0;chosen=null
+ level=levels[index];failures=0;chosen=null;guiding=false
  board={...level.initial,...level.fixed}
  document.querySelector('main').className=''
  $('start').hidden=document.querySelector('h1').hidden=true
@@ -636,7 +731,10 @@ function begin(){
   $('tray').append(el)
  }
  render()
- if(level.intro)showDemo(level.intro)
+ if(level.intro){
+  showDemo(level.intro)
+  if(index)explain(level.intro,effect[level.intro],mission[index])
+ }
  if(!index||level.initial){clearTimeout(idle);idle=setTimeout(guide,3000)}
  $('tray').firstChild.focus({preventScroll:true})
 }
@@ -676,15 +774,15 @@ document.addEventListener('pointerup',e=>{
 document.addEventListener('pointercancel',()=>{if(drag){drag=null;$('ghost').hidden=true;help()}})
 document.addEventListener('keydown',e=>{
  if($('game').hidden)return
- const buttons=['tray','grid','controls','bar'].flatMap(id=>[...$(id).querySelectorAll('button')]).filter(el=>!el.hidden)
+ const buttons=['tray','grid','controls','coach','bar'].flatMap(id=>[...$(id).querySelectorAll('button')]).filter(el=>!el.hidden)
  const i=buttons.indexOf(e.target)
  if(e.key.startsWith('Arrow')){
   e.preventDefault()
   const d=['ArrowRight','ArrowDown'].includes(e.key)?1:-1
   buttons[(i+d+buttons.length)%buttons.length].focus()
- }else if(e.key==='Escape'){chosen=null;hideDemo();render()}
+ }else if(e.key==='Escape'&&!busy){guiding=false;chosen=null;hideDemo();render()}
 })
-window.addEventListener('resize',()=>{if($('hand').style.display==='block')guide()})
+window.addEventListener('resize',()=>{if(!$('demo').hidden)$('demo').style.top=$('scene').clientHeight/2+'px';if($('hand').style.display==='block')guide()})
 function party(big){
  const box=$('confetti'),r=$('presents').getBoundingClientRect(),x=r.left+r.width/2,y=r.top
  for(const id of ['ticlas','nexo'])$(id).classList.add('jump')
@@ -734,6 +832,9 @@ $('run').onclick=async()=>{
  reset();busy=true;chosen=null;render()
  const id=epoch,result=trace(level,board)
  for(const i of result.steps){
+  if(i===level.from)explain('gift','Lá vai o presente!','Segue as setas.')
+  else if(i===level.to)explain('tree','Chegaste à árvore!','Muito bem!')
+  else explain(board[i],names[board[i]],effect[board[i]])
   route(i);cell(i).classList.add('active')
   tone(300+i*18)
   await wait(480)
@@ -755,18 +856,31 @@ $('run').onclick=async()=>{
   begin();return
  }else{
   failures++
-  const last=cell(result.steps.at(-1))
+  const end=result.steps.at(-1),last=cell(end)
+  const piece=end===level.from?'c':board[end]
+  const next=outputs(end,piece)
+  const empty=next.find(n=>level.slots.includes(n)&&!board[n])
+  const reason=empty!==undefined?'Falta uma peça.':!next.length?'Acabou a fila.':
+   next.some(n=>!level.slots.includes(n))?'Há um buraco!':'O caminho dá voltas.'
+  explain(end===level.from?'gift':piece,reason,empty!==undefined?'Preenche a casa.':'Experimenta outra peça.')
+  if(empty!==undefined)cell(empty).classList.add('target')
   oops(last)
-  await wait(1250)
+  await wait(2200)
   if(epoch!==id)return
   last.classList.remove('stop')
   if(failures%4===0){
    const [i,p]=hint(level,board)
    board[i]=p;tone(490)
+   render()
+   cell(i).classList.add('active')
+   explain(p,'Coloquei uma peça.','Agora é contigo!')
+   await wait(1400)
+   if(epoch!==id)return
+   cell(i).classList.remove('active')
   }
  }
  busy=false;render()
- if(!index||failures>=4)guide()
+ guide()
 }
 light(index)
 </script>
