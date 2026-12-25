@@ -1979,5 +1979,38 @@
     "publicacao": "agendada",
     "publicarEm": "2027-01-13",
     "publicarHora": "08:00"
+  },
+  {
+    "id": "2027-01-20-3ano-comboio-das-palavras",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "O comboio das palavras com o Ticl@s",
+    "descricao": "12 missões e 5 bónus. Português: sílaba tónica com um comboio de sílabas; classificar palavras em agudas, graves e esdrúxulas; caça às esdrúxulas num texto; cópia de palavras, frases e texto no teclado; escrita de uma frase. Matemática: toque rápido com as tabuadas (a professora escolhe quais), fator em falta, sequências e regras, sem divisão. Pensamento computacional e Ciências da Computação: padrões, agulhas com códigos de 0 e 1, máquina com entrada, programa e saída, programar com quartos de volta, repetição e correção de erros. Modo apoio com 9 missões simples. Guião de 60 minutos no painel do professor.",
+    "disciplina": "Português, Matemática e TIC",
+    "data": "2027-01-20",
+    "semana": "18–22 jan. 2027",
+    "url": "jogos/2027-01-18/2027-01-20_3ano_ComboioDasPalavras_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Leva o comboio até à última estação: palavras, tabuadas e programas!",
+    "focoTic": [
+      "Teclado: palavras, frases e texto",
+      "Rato: clicar e arrastar",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "com",
+        "boi",
+        "o"
+      ]
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-20",
+    "publicarHora": "08:00"
   }
 ]
