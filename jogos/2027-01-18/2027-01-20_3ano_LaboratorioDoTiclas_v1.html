@@ -1318,7 +1318,7 @@ JOGOS.tabf = (it, c, g) => {
 };
 
 /* ===== 6. a experiência: o mesmo material em três frascos ===== */
-const EXP = { s: ['cubo', 'Manteve a sua forma.', 'Os sólidos têm forma própria: o cubo é sempre um cubo.'], l: ['líquido azul', 'Tomou a forma do fundo do frasco.', 'Os líquidos não têm forma própria: tomam a forma do frasco.'], g: ['gás roxo', 'Espalhou-se e encheu o frasco todo.', 'Os gases espalham-se e ocupam todo o espaço que têm.'] };
+const EXP = { s: ['cubo', 'Manteve a sua forma.', 'Os sólidos têm forma própria: o cubo mantém a sua forma em todos os frascos.'], l: ['líquido azul', 'Tomou a forma do fundo do frasco.', 'Os líquidos não têm forma própria: tomam a forma do frasco.'], g: ['gás roxo', 'Espalhou-se e encheu o frasco todo.', 'Os gases espalham-se e ocupam todo o espaço que têm.'] };
 JOGOS.exper = (it, c, g) => {
   const vis = new Set(['a']), bs = {}, mostrar = f => { fig.src = IMG['x' + it.e + f]; fig.classList.remove('pop'); void fig.offsetWidth; fig.classList.add('pop'); Object.entries(bs).forEach(([k, b]) => { b.classList.toggle('on', k === f); b.classList.toggle('ja', vis.has(k)); }); }, fig = im('x' + it.e + 'a', 'xfig', 'frasco com ' + EXP[it.e][0]), dir = h('div', { class: 'ld_' }); g.fase2 = false;
   const perg = () => {

@@ -1693,7 +1693,7 @@
     "turma": "1.º ano",
     "ano": 1,
     "titulo": "À volta do mundo com o Ticl@s",
-    "descricao": "Continentes e mar no globo virtual e no mapa-mundo, sem ser preciso ler: 14 missões resolvidas pela imagem, pela cor ou pela letra isolada. Inclui vogais, letras p, t, l, d, m, v e n, números até 15, adição com fichas, reta numérica e moldura do 10, números ordinais, caminhos com setas, padrões, luzes acesas e apagadas e escrita no teclado. Três bónus. Modo apoio com 11 missões: vogais, letras p, t, l, d, m, v, n e números até 15. Guião de 60 minutos no painel do professor.",
+    "descricao": "Continentes e mar no globo virtual e no mapa-mundo, sem ser preciso ler: 14 missões resolvidas pela imagem, pela cor ou pela letra isolada. Inclui vogais, letras p, t, l, d, m, v e n, números até 100 com filas de 10, adição com fichas, dezenas, reta numérica e moldura do 10, números ordinais, caminhos com setas, padrões, luzes acesas e apagadas e escrita no teclado. Três bónus. Modo apoio com 11 missões: vogais, letras p, t, l, d, m, v, n e números até 15. Guião de 60 minutos no painel do professor.",
     "disciplina": "Estudo do Meio",
     "data": "2027-02-16",
     "semana": "15–19 fev. 2027",
@@ -1836,7 +1836,7 @@
     "turma": "2.º ano",
     "ano": 2,
     "titulo": "O tesouro da Raposa com o Ticl@s",
-    "descricao": "12 missões e 5 bónus. Português: o s com som de z entre vogais; construir palavras com blocos; adjetivos para descrever animais; cópia de palavras, frases e texto no teclado; escrita de uma frase com um adjetivo. Matemática: números até 200 (centenas, dezenas e unidades; leitura por classes, por ordens e por extenso) e estratégias de adição (chegar à dezena, juntar dezenas e unidades, saltar na reta, trocar por uma conta mais fácil). Pensamento computacional e Ciências da Computação: regra com duas condições, código com símbolos, programa com setas e repetição, encontrar e corrigir erros. Modo apoio com 9 missões simples. Guião de 60 minutos no painel do professor.",
+    "descricao": "12 missões e 5 bónus. Português: o s com som de z entre vogais; construir palavras com blocos; adjetivos para descrever animais; cópia de palavras, frases e texto no teclado; escrita de uma frase com um adjetivo. Matemática: números até 600 (centenas, dezenas e unidades; leitura por classes, por ordens e por extenso) e estratégias de adição (chegar à dezena, juntar dezenas e unidades, saltar na reta, trocar por uma conta mais fácil). Pensamento computacional e Ciências da Computação: regra com duas condições, código com símbolos, programa com setas e repetição, encontrar e corrigir erros. Modo apoio com 9 missões simples. Guião de 60 minutos no painel do professor.",
     "disciplina": "Português, Matemática e TIC",
     "data": "2027-02-02",
     "semana": "1–5 fev. 2027",
@@ -2100,6 +2100,171 @@
     ],
     "publicacao": "agendada",
     "publicarEm": "2027-01-27",
+    "publicarHora": "08:00"
+  },
+  {
+    "id": "2027-01-12-1ano-letras-p-t-l-d-m-feminino-masculino-v1",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "As letras p, t, l, d, m e os pares «o» e «a»",
+    "descricao": "Revisão das letras p, t, l, d e m e pares feminino/masculino: ligar os pontos (m e M), som inicial, procurar na paisagem, sílabas, leitura de palavras, pares de personagens e animais, artigos «o» e «a», escrita no teclado e construção de frases.",
+    "disciplina": "Português",
+    "data": "2027-01-12",
+    "semana": "11–15 jan. 2027",
+    "url": "jogos/2027-01-11/2027-01-12_1ano_Portugues_Letras_P_T_L_D_M_Pares_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Procura letras na paisagem e encontra os pares com o Ticl@s!",
+    "focoTic": [
+      "Rato: tocar, arrastar e mover",
+      "Teclado: escrever"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "p",
+        "t",
+        "l",
+        "d",
+        "m"
+      ]
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-12",
+    "publicarHora": "08:00"
+  },
+  {
+    "id": "2027-01-19-1ano-letras-numeros-e-codigo-v1",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "Letras, números e código",
+    "descricao": "Vogais e letras p, t, l, d, m e v, números até 100 (quantidades até 10, dezenas, sequências e tabela do 100) e primeiros passos de pensamento computacional: som inicial no teclado, quantidades, padrões, sequências de setas, repetição, correção de erros, luzes 0 e 1 e código secreto. Inclui um percurso de apoio com vogais, p, t e números até 5.",
+    "disciplina": "Português e Matemática",
+    "data": "2027-01-19",
+    "semana": "18–22 jan. 2027",
+    "url": "jogos/2027-01-18/2027-01-19_1ano_Portugues_Matematica_Letras_Numeros_Codigo_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Programa o Ticl@s, acende as luzes e descobre o código secreto!",
+    "focoTic": [
+      "Pensamento computacional",
+      "Teclado: escrever",
+      "Rato: tocar"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "p",
+        "t",
+        "l",
+        "d",
+        "m",
+        "v"
+      ]
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-19",
+    "publicarHora": "08:00"
+  },
+  {
+    "id": "2027-01-26-1ano-como-me-sinto-hoje-v1",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "Como me sinto hoje?",
+    "descricao": "DAC «Emoções»: votação da turma e construção da tabela de contagem. Vogais e letras p, t, l, d, m, v, r e rr, números até 100 (contagem de votos, traços de 5 em 5, dezenas e unidades) e primeiros passos de pensamento computacional: decompor, regras SE… ENTÃO…, sequências, procurar nos dados e luzes 0 e 1. Inclui um percurso de apoio com vogais, p, t e l e números até 5.",
+    "disciplina": "Matemática e Português",
+    "data": "2027-01-26",
+    "semana": "25–29 jan. 2027",
+    "url": "jogos/2027-01-25/2027-01-26_1ano_Matematica_Portugues_Como_Me_Sinto_Hoje_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Vota, conta os votos na tabela e descobre as emoções dos amigos!",
+    "focoTic": [
+      "Pensamento computacional",
+      "Organizar dados",
+      "Teclado: escrever"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "r",
+        "rr",
+        "v",
+        "m"
+      ]
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-26",
+    "publicarHora": "08:00"
+  },
+  {
+    "id": "2027-02-02-1ano-posso-partilhar-isto-v1",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "Posso partilhar isto?",
+    "descricao": "Dia da Internet Segura: quiz «Posso partilhar isto?» com o semáforo da partilha e escrita de uma pergunta com ponto de interrogação. Vogais e letras p, t, l, d, m, v, r e rr, números até 100 (contagem e sequências de 2 em 2 e de 10 em 10) e primeiros passos de pensamento computacional e ciências da computação: fechar janelas pop-up, código do cofre, mensagens em pacotes, regras SE… ENTÃO… e sequências de setas. Inclui um percurso de apoio mais simples e som com narração no quadro.",
+    "disciplina": "Cidadania e Português",
+    "data": "2027-02-02",
+    "semana": "1–5 fev. 2027",
+    "url": "jogos/2027-02-01/2027-02-02_1ano_Cidadania_Portugues_Posso_Partilhar_Isto_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Descobre o que podes partilhar na Internet e escreve a tua pergunta!",
+    "focoTic": [
+      "Segurança na Internet",
+      "Pensamento computacional",
+      "Teclado: escrever"
+    ],
+    "ilustracao": {
+      "tipo": "digital"
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-02-02",
+    "publicarHora": "08:00"
+  },
+  {
+    "id": "2027-01-05-1ano-dia-de-reis-v1",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "O Dia de Reis com o Ticl@s",
+    "descricao": "Revisão das letras p, t, l e d (som inicial, sílabas e palavras) e dos números até 100 (contagem, dezenas e unidades, ordenação e adição), com o tema do Dia de Reis. Termina com o DAC «Emoções»: reconhecer emoções e criar um desenho do Dia de Reis.",
+    "disciplina": "Português e Matemática",
+    "data": "2027-01-05",
+    "semana": "4–8 jan. 2027",
+    "url": "jogos/2027-01-04/2027-01-05_1ano_Portugues_Matematica_Dia_de_Reis_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Segue a estrela com os três Reis e faz o teu desenho do Dia de Reis!",
+    "focoTic": [
+      "Rato: tocar, arrastar e desenhar",
+      "Teclado: escrever"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "p",
+        "t",
+        "l",
+        "d"
+      ]
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-05",
     "publicarHora": "08:00"
   }
 ]

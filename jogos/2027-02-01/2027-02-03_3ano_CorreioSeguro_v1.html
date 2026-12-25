@@ -1195,7 +1195,8 @@ const VB = {
   r: { cantar: 1, beber: 1, partir: 1, guardar: 1, partilhar: 1, saltar: 1, correr: 1, estudar: 1, vender: 1, enviar: 1, falar: 1, decidir: 1, ajudar: 1, comer: 1, nadar: 1, nascer: 1, andar: 1 },
   i: { fazer: ['faço', 'fiz'], dizer: ['digo', 'disse'], trazer: ['trago', 'trouxe'], pedir: ['peço', 'pedi'], ouvir: ['ouço', 'ouvi'], ir: ['vou', 'fui'], ter: ['tenho', 'tive'], ser: ['sou', 'fui'], poder: ['posso', 'pude'], ver: ['vejo', 'vi'], estar: ['estou', 'estive'], vir: ['venho', 'vim'] }
 };
-const regra = v => { const a = v.slice(0, -2), t = v.slice(-2); return [a + 'o', a + (t === 'ar' ? 'ei' : 'i')]; };
+/* a escrita ajusta-se ao som: nascer, nasço; ficar, fiquei. O verbo continua regular */
+const regra = v => { const a = v.slice(0, -2), t = v.slice(-2), ar = t === 'ar'; return [(ar ? a : a.replace(/c$/, 'ç').replace(/gu$/, 'g').replace(/g$/, x => /g[ei]r$/.test(v) ? 'j' : x)) + 'o', ar ? a.replace(/c$/, 'qu').replace(/ç$/, 'c').replace(/g$/, 'gu') + 'ei' : a + 'i']; };
 const tipoV = v => VB.r[v] ? 'r' : 'i', formas = v => VB.r[v] ? regra(v) : VB.i[v];
 const porqueV = v => { const f = formas(v), q = regra(v); return tipoV(v) === 'r' ? `«${maius(f[0])}», «${f[1]}»: segue a regra. É regular.` : v.length < 4 || v === 'pedir' ? `Dizemos «eu ${f[0]}» e «eu ${f[1]}»: ${v === 'pedir' ? 'o início muda' : 'muda muito'}. É irregular.` : `Dizemos «eu ${f[0]}», não «eu ${q[0]}». É irregular.`; };
 const SC = { r: ['saco_r', 'Regular', 'Seguem sempre a regra'], i: ['saco_i', 'Irregular', 'Têm formas diferentes'] };

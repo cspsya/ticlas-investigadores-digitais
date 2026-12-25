@@ -1092,9 +1092,9 @@ const rel = t => h('span', { class: 'rel r_' + t, 'aria-hidden': 'true' }, t ===
 
 /* ===== o texto trabalhado (para o trocar, muda-se só aqui) ===== */
 const TXT = [
-  { k: 't1', a: 'Um rio de água doce a chegar ao mar', f: ['O mar tem água salgada.', 'Os rios, os lagos e as ribeiras têm água doce.', 'Chama-se água doce porque não é salgada, mas não tem açúcar!'] },
-  { k: 't2', a: 'Uma nascente, uma ribeira e uma levada na serra', f: ['A água doce nasce na serra.', 'Desce pela ribeira e corre pelas levadas.', 'Depois de ser limpa, chega à torneira da nossa casa.'] },
-  { k: 't3', a: 'Ovelhas e patos junto a um lago', f: ['As pessoas, os animais e as plantas precisam de água doce para viver.', 'No nosso planeta há muita água, mas quase toda é salgada.'] },
+  { k: 't1', a: 'Um rio de água doce a chegar ao mar', f: ['O mar tem água salgada.', 'Quase todos os rios, lagos e ribeiras têm água doce.', 'Chama-se água doce porque não é salgada, mas não tem açúcar!'] },
+  { k: 't2', a: 'Uma nascente, uma ribeira e uma levada na serra', f: ['Na Madeira, muitas ribeiras nascem na serra.', 'A água desce pelas ribeiras e corre pelas levadas.', 'Depois de ser tratada, a água chega à torneira da nossa casa.'] },
+  { k: 't3', a: 'Ovelhas e patos junto a um lago', f: ['As pessoas e muitos animais e plantas precisam de água doce para viver.', 'No nosso planeta há muita água, mas quase toda é salgada.'] },
   { k: 'pia', a: 'Um lavatório com a torneira fechada', f: ['Por isso, devemos poupar água.', 'A Rita fecha a torneira enquanto lava os dentes.'] },
   { k: 'horta', a: 'Um regador a regar a horta', f: ['O Tomás guarda a água da chuva num barril.', 'Com ela, rega a horta.', 'E tu, como poupas água?'] }
 ];
@@ -1250,8 +1250,8 @@ JOGOS.eventos = (it, c, g) => {
 /* ===== conteúdo das missões ===== */
 const Q_LER = [
   { p: 0, f: 2, q: 'Porque se chama «água doce»?', o: ['Porque não é salgada.', 'Porque tem açúcar.', 'Porque é muito fria.'], d: 'Isso mesmo: não é salgada. Mas não tem açúcar!' },
-  { p: 1, f: 0, q: 'Onde nasce a água doce?', o: ['Na serra.', 'Na torneira.', 'No mar.'] },
-  { p: 2, f: 0, q: 'Quem precisa de água doce para viver?', o: ['As pessoas, os animais e as plantas.', 'Só as pessoas.', 'Só os peixes do mar.'] },
+  { p: 1, f: 0, q: 'Segundo o texto, onde nascem muitas ribeiras da Madeira?', o: ['Na serra.', 'Na torneira.', 'No mar.'] },
+  { p: 2, f: 0, q: 'Quem precisa de água doce para viver?', o: ['As pessoas e muitos animais e plantas.', 'Só as pessoas.', 'Só os peixes do mar.'] },
   { p: 3, f: 1, q: 'O que faz a Rita enquanto lava os dentes?', o: ['Fecha a torneira.', 'Deixa a água correr.', 'Rega as plantas.'] },
   { p: 4, f: 0, q: 'Onde guarda o Tomás a água da chuva?', o: ['Num barril.', 'Numa banheira.', 'Num copo.'] }
 ];
@@ -1260,11 +1260,11 @@ const MISSOES = {
   turma: [
     { id: 'ler', j: 'ler', tit: 'Lê o texto', ic: 'livro', ins: 'ler', aj: 'palavras', como: ['livro', '>', '?', '>', 'toca'], itens: () => Q_LER },
     { id: 'procura', j: 'procura', tit: 'Procura no texto', ic: 'lupa', ins: 'procura', aj: 'texto', como: ['lupa', '>', 'livro', '>', 'toca'], itens: () => [
-      { q: 'Que água têm os rios e os lagos?', f: '0.1' }, { q: 'Por onde corre a água depois de nascer?', f: '1.1' },
+      { q: 'Que água têm quase todos os rios e lagos?', f: '0.1' }, { q: 'Por onde corre a água que desce da serra?', f: '1.1' },
       { t: 'vf', q: 'A água doce tem açúcar.', v: false, f: '0.2', d: 'É falso. Só se chama doce porque não é salgada.' },
       { q: 'O que faz o Tomás com a água da chuva guardada?', f: '4.1', m: 'O Tomás guarda a água e depois usa-a. Para quê?' },
       { t: 'vf', q: 'Quase toda a água do planeta é salgada.', v: true, f: '2.1', d: 'É verdade. Por isso, a água doce é tão preciosa.' },
-      { t: 'vf', q: 'A água sai da serra e vai logo para a torneira, sem ser limpa.', v: false, f: '1.2', d: 'É falso. Primeiro, a água é limpa.' }] },
+      { t: 'vf', q: 'A água sai da serra e vai logo para a torneira, sem ser tratada.', v: false, f: '1.2', d: 'É falso. Primeiro, a água é tratada, para a podermos beber.' }] },
     { id: 'letras', j: 'letras', tit: 'Letras nos nenúfares', ic: 'nenufar', ins: 'letras', como: ['nenufar', '>', 'arrasta', '>', 'A'], itens: () => [
       { w: 'rio', d: 'Leva a água doce até ao mar.' }, { w: 'água', k: 'agua_g', d: 'Bebemos quando temos sede.' }, { w: 'chuva', d: 'Cai das nuvens.' }, { w: 'poupar', k: 'lavatorio', d: 'Gastar só o que é preciso.' },
       { w: 'levada', d: 'Canal que leva a água da serra.' }, { w: 'torneira', d: 'Abre e fecha a água em casa.' }, { w: 'planeta', k: 'globo', d: 'A Terra é o nosso…' }] },
@@ -1291,7 +1291,7 @@ const MISSOES = {
       { C: 4, L: 3, s: [[0, 2], [1, 2], [1, 1], [1, 0], [2, 0], [3, 0]], x: [[2, 2, 'c'], [0, 0, 'r']], txt: 'Pensa no caminho todo antes de abrir a água.', fim: 'tulipa' },
       { C: 5, L: 3, bom: [3, 6], s: [[0, 0], [1, 0], [1, 1], [2, 1], [3, 1], [3, 2], [4, 2]], x: [[2, 0, 'r'], [3, 0, 'c'], [1, 2, 'c']], txt: 'Há dois canos mal postos. Descobre quais são, antes de abrir a água.', fim: 'girassol', ok: 'Encontraste os dois erros!' },
       { C: 5, L: 3, s: [[0, 1], [0, 0], [1, 0], [2, 0], [2, 1], [2, 2], [3, 2], [4, 2], [4, 1]], x: [[1, 1, 'c'], [3, 0, 'r'], [3, 1, 'c'], [0, 2, 'c'], [1, 2, 'r']], txt: 'Este é maior! Alguns canos não são precisos.', fim: 'jardim' }] },
-    { id: 'texto', j: 'copia', tit: 'Copia o texto', ic: 'carta', ins: 'texto', aj: 'paragrafos', como: ['livro', '>', 'teclado', '>', 'caderno'], itens: () => [{ tit: 1, l: ['Água doce', 'A água nasce na serra.', 'Corre pela ribeira e pela levada.', 'Todos devemos poupar água.'] }, { j: 'frase', w: [['torneira', 'torneira'], ['duche', 'duche'], ['regador', 'regador'], ['chuva', 'chuva']], q: 'Como poupas água? Escolhe uma imagem e escreve uma frase.', m: 5 }] },
+    { id: 'texto', j: 'copia', tit: 'Copia o texto', ic: 'carta', ins: 'texto', aj: 'paragrafos', como: ['livro', '>', 'teclado', '>', 'caderno'], itens: () => [{ tit: 1, l: ['Água doce', 'Muitas ribeiras nascem na serra.', 'A água corre pelas levadas.', 'Todos devemos poupar água.'] }, { j: 'frase', w: [['torneira', 'torneira'], ['duche', 'duche'], ['regador', 'regador'], ['chuva', 'chuva']], q: 'Como poupas água? Escolhe uma imagem e escreve uma frase.', m: 5 }] },
     { id: 'programa', j: 'programa', tit: 'Programa a Gota', ic: 'gota', ins: 'programa', aj: 'programa', como: ['gota', '>', 'rebento'], itens: () => [
       { q: ['R', 'I', 'O'], pal: 'rio', k: 'rio', txt: 'Passa pelas letras da palavra «rio», por ordem. Depois, vai até à planta.', i: [0, 3], n: [['R', 1, 3], ['I', 1, 2], ['O', 2, 2], ['A', 0, 2]], f: [3, 1], sol: 'dcddc', o: [['rocha', 2, 3], ['arvore', 4, 2]] },
       { q: [2, 4, 6, 8], txt: '', i: [0, 2], n: [[2, 1, 2], [4, 2, 2], [6, 3, 2], [8, 4, 2]], f: [5, 2], sol: 'd', rep: 5, o: [['rocha', 2, 1], ['arvore', 4, 3]] },
@@ -1310,7 +1310,7 @@ const MISSOES = {
       { t: 'num', l: [['3 × 4', 12], ['5 × 4', 20], ['7 × 4', 24]], x: 2, o: [28, 11, 32] }, { l: [['torneira', 'torneira'], ['agua_g', 'agua'], ['regador', 'regador']], x: 1, o: ['água', 'àgua', 'aguá'] }] },
     { id: 'chuva', bonus: 1, j: 'chuva', tit: 'Chuva de números', ic: 'chuva', ins: 'chuva', aj: 'tabuadas', itens: () => [
       { c: [4, 8, 12, 16, 20, 24, 28, 32, 36, 40], x: [6, 10, 14, 18, 22, 26, 30, 9, 15], meta: 8, leg: 'Apanha os resultados da tabuada do 4', bom: n => `${n / 4} × 4 = ${n}`, mau: n => `${n} não está na tabuada do 4.`, txt: 'Move o balde com o rato ou com as setas. Apanha só os resultados da tabuada do 4.' },
-      { c: ['rio', 'lago', 'ribeira', 'levada', 'nascente'], x: ['mar', 'praia', 'oceano', 'sal', 'onda'], meta: 7, leg: 'Apanha as palavras de água doce', bom: w => `${maius(w)}: água doce.`, mau: w => `${maius(w)}: aqui a água é salgada.`, txt: 'Agora, apanha só as palavras de água doce.' }] },
+      { c: ['rio', 'torneira', 'ribeira', 'levada', 'nascente'], x: ['mar', 'oceano', 'sal', 'onda'], meta: 7, leg: 'Apanha as palavras de água doce', bom: w => `${maius(w)}: água doce.`, mau: w => `${maius(w)}: aqui a água é salgada.`, txt: 'Agora, apanha só as palavras de água doce.' }] },
     { id: 'texto2', bonus: 1, j: 'copia', tit: 'Mais um texto', ic: 'barril', ins: 'texto', aj: 'paragrafos', itens: () => [{ tit: 1, l: ['A horta do Tomás', 'A chuva cai no barril.', 'O Tomás enche o regador.', 'As alfaces ficam verdes.'] }] }
   ],
   apoio: [
@@ -1333,7 +1333,7 @@ const MISSOES = {
 const fj = (k, t) => `<span class="ex"><img src="${IMG[k]}" alt=""><span>${t}</span></span>`, kb = k => tampa(k).outerHTML;
 const tabu = n => `<td>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => `${k} × ${n} = <b>${k * n}</b>`).join('<br>')}</td>`;
 const AJUDA = {
-  palavras: ['Palavras do texto', () => `<p>${fj('nascente', '<b>nascente</b>: onde a água sai da terra.')}</p><p>${fj('ribeira', '<b>ribeira</b>: rio pequeno.')}</p><p>${fj('levada', '<b>levada</b>: canal que leva a água da serra.')}</p><p>${fj('barril', '<b>barril</b>: serve para guardar líquidos.')}</p>`],
+  palavras: ['Palavras do texto', () => `<p>${fj('nascente', '<b>nascente</b>: onde a água sai da terra.')}</p><p>${fj('ribeira', '<b>ribeira</b>: rio pequeno.')}</p><p>${fj('levada', '<b>levada</b>: canal que leva a água da serra.')}</p><p>${fj('barril', '<b>barril</b>: serve para guardar líquidos.')}</p><p>${fj('torneira', '<b>água tratada</b>: água limpa, que se pode beber.')}</p>`],
   texto: ['Água doce', () => TXT.map(p => `<p>${p.f.join(' ')}</p>`).join('')],
   teclas: ['Escrever no teclado', () => `<p><b>Letra maiúscula:</b> ${kb('⇧')} + a letra, ao mesmo tempo.</p><p><b>Espaço entre palavras:</b> ${kb('␣')} uma só vez.</p><p><b>Apagar:</b> ${kb('⌫')} &nbsp; <b>Parágrafo novo:</b> ${kb('↵')}</p><p><b>á:</b> ${kb('´')} depois ${kb('a')} &nbsp; <b>é:</b> ${kb('´')} depois ${kb('e')} &nbsp; <b>!:</b> ${kb('⇧')} + ${kb('1')}</p>`],
   tabuadas: ['Tabuadas do 2 e do 4', () => `<p>4 × 2 quer dizer <b>4 grupos de 2</b>: 2 + 2 + 2 + 2 = 8.</p><table style="max-width:460px;line-height:1.5"><tr><th>Tabuada do 2</th><th>Tabuada do 4</th></tr><tr>${tabu(2)}${tabu(4)}</tr></table>`],
