@@ -54,7 +54,7 @@ A secção `#inclusao` do portal liga a recursos de apoio que não são missões
 
 O jogo 3D «A Ponte de Maré» está em `universe/index.html`, o «Correio do Farol» (também incluído no jogo) em `universe/correio/` e a página para professores em `universe/professores/`. Durante os testes não há ligações para ele no portal: abre-se pelo endereço `https://cspsya.github.io/ticlas-investigadores-digitais/universe/`.
 
-As missões Ordem alfabética, Primeiros socorros e Guardiões do computador são lidas da pasta `jogos/`: se um destes ficheiros mudar de nome ou de pasta, a missão deixa de abrir no mundo.
+As missões Ordem alfabética, Primeiros socorros, Guardiões do computador e O Dia de Reis são lidas da pasta `jogos/`: se um destes ficheiros mudar de nome ou de pasta, a missão deixa de abrir no mundo.
 
 Para o atualizar, substituir `universe/index.html` mantendo o nome e a pasta: as aventuras dos alunos ficam guardadas no navegador, associadas a este endereço. A publicação copia a pasta `universe/` tal como está, sem embutir imagens de emojis, porque o jogo traz os seus próprios desenhos.
 

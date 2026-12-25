@@ -13222,7 +13222,7 @@ function primeirosPassos(agora){
  /* Quando o objetivo muda, a câmara roda devagar para ele: «em frente» é sempre o caminho certo. */
  let chave=passo?passo.nome+stage+!!stock[0]:''
  if(chave!==alvoAnterior){alvoAnterior=chave;virar=stage&&passo&&!missaoAtual?agora+4000:0;ultimoGiro=agora;melhorDistancia=1e9;ultimoAvanco=agora;colhidas=0;if(stage===1||stage===2)prepararMontes()}
- orientar(agora,passo);animarPorta(agora);animarPortoes();animarInvencoes(agora)
+ orientar(agora,passo);animarPorta(agora);animarEstrela(agora);animarPortoes();animarInvencoes(agora)
  if(agora<virar&&!route.length&&!aVoar){
   if(drag||k.KeyQ||k.KeyE||k.ArrowLeft||k.ArrowRight){virar=0;return}
   let [X,Z]=vista(passo),falta=Math.atan2(X-x,z-Z)-a
@@ -13629,6 +13629,7 @@ function mostrarArrasto(){
      pronta    a aula já sabe falar com o mundo
      marcadorBaixo  no modo de turma, o marcador fica em baixo, para não tapar os botões da aula
      premio    o prémio do mapa que também a abre
+     efeito    o que muda na ilha quando a missão acaba («estrela»: acende-se uma estrela no céu)
    ===================================================================== */
 const MISSOES=[
  {id:'2026-12-09-2A-tabuada-4-dobro-do-dobro',nome:'Tabuada do 4',imagem:'✖',senha:'238',embutida:'aula-tabuada-4'},
@@ -13636,6 +13637,7 @@ const MISSOES=[
  {id:'primeiros-socorros',nome:'Primeiros socorros',imagem:'🩹',senha:'308',ficheiro:'jogos/2026-11-09/2026-11-12_3ano_EstudoDoMeio_PrimeirosSocorros_v1.html'},
  {id:'guardioes-computador',nome:'Guardiões do computador',imagem:'💻',senha:'856',marcadorBaixo:true,ficheiro:'jogos/2026-11-16/2026-11-17_1ano_TIC_Computador_Guardioes_v1.html'},
  {id:'correio',nome:'Correio do Farol',imagem:'✉',senha:'716',embutida:'aula-correio',pronta:true,premio:'correio'},
+ {id:'dia-de-reis',nome:'O Dia de Reis',imagem:'👑',senha:'214',ficheiro:'jogos/2027-01-04/2027-01-05_1ano_Portugues_Matematica_Dia_de_Reis_v1.html',efeito:'estrela'},
  {id:'letras',nome:'Letras',imagem:'🔤',senha:'170',escrever:true}
 ]
 /* O mundo está na pasta «universe» do site; aberto de outro sítio, vai buscar as aulas pela Internet. */
@@ -13696,6 +13698,8 @@ async function lerAula(q){
   let corta=new AbortController(),relogio=setTimeout(()=>corta.abort(),ESPERA_AULA)
   try{let r=await fetch(SITIO+q.ficheiro,{signal:corta.signal});if(!r.ok)throw Error(r.status);texto=await r.text()}finally{clearTimeout(relogio)}
  }
+ // no mundo quem manda é o som do mundo: a música que o site junta aos jogos fica de fora
+ texto=texto.replace(new RegExp('<'+'!-- MUSICA:INICIO --'+'>[^]*?<'+'!-- MUSICA:FIM --'+'>'),'')
  let fim=texto.lastIndexOf('</body>');if(fim<0)throw Error('aula')
  if(!q.pronta)texto=texto.slice(0,fim)+'<scr'+'ipt>('+ligarAula+')()</scr'+'ipt>'+texto.slice(fim)
  aulasLidas.set(q.id,texto);return texto
@@ -13752,7 +13756,60 @@ function fecharMissao(){
  document.getElementById('missao').remove();resetKeys50();noFarol?chegarCorreio():chegarPorta()
  if(!estrelas)return reporVista()
  guardarEstrelas(q,estrelas)
- voar('⭐',estrelas,i=>[mw/2+(i-1)*70,mh*.7],i=>noFarol?noEcra(MARCO[0]+(i-1)*.5,2.1,MARCO[1]):noEcra(-6,3.5,12.4+(1-i)*.8),()=>{},i=>{if(!noFarol)acesas=Math.max(acesas,i+1)},()=>setTimeout(()=>festaMissao(q,estrelas),700))
+ voar('⭐',estrelas,i=>[mw/2+(i-1)*70,mh*.7],i=>noFarol?noEcra(MARCO[0]+(i-1)*.5,2.1,MARCO[1]):noEcra(-6,3.5,12.4+(1-i)*.8),()=>{},i=>{if(!noFarol)acesas=Math.max(acesas,i+1)},()=>setTimeout(()=>q.efeito?revelarEstrela(q,estrelas):festaMissao(q,estrelas),700))
+}
+/* =====================================================================
+   A ESTRELA — efeito das missões com efeito:'estrela'.
+   No fim da missão, anoitece por instantes, as estrelas ganhas voam para o
+   céu e acende-se uma estrela por cima da ilha. Fica lá nas visitas
+   seguintes, porque depende só das estrelas já guardadas da missão.
+   ===================================================================== */
+const LUGAR_ESTRELA=[-5.4,11.3,-15]
+let noiteEstrela=0,estrelaCeu=null,mostra=null,estrelaAntes=0
+function construirEstrela(){
+ let g=new T.Group();g.position.set(...LUGAR_ESTRELA);S.add(g)
+ const plano=(forma,cor,opacidade=1)=>{let o=new T.Mesh(forma,new T.MeshBasicMaterial({color:cor,fog:false,toneMapped:false,side:T.DoubleSide,transparent:opacidade<1,opacity:opacidade,depthWrite:false}));g.add(o);return o}
+ const pontas=(n,fora,dentro)=>{let f=new T.Shape();for(let i=0;i<n*2;i++){let r=i%2?dentro:fora*(n===8&&i%4===2?.62:1),t=pi/2+i*pi/n;f[i?'lineTo':'moveTo'](r*cos(t),r*sin(t))}return new T.ShapeGeometry(f)}
+ // o clarão à volta: um degradê desenhado aqui
+ let c=document.createElement('canvas');c.width=c.height=128;let d=c.getContext('2d'),luz=d.createRadialGradient(64,64,4,64,64,64)
+ luz.addColorStop(0,'rgba(255,238,170,.95)');luz.addColorStop(.35,'rgba(255,214,110,.4)');luz.addColorStop(1,'rgba(255,205,85,0)');d.fillStyle=luz;d.fillRect(0,0,128,128)
+ g.clarao=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),fog:false,transparent:true,depthWrite:false}));g.clarao.scale.setScalar(9);g.add(g.clarao)
+ // a cauda, como a da estrela que guiou os Reis
+ let cauda=new T.Shape();cauda.moveTo(.5,.55);cauda.quadraticCurveTo(4,1.1,6.6,3.6);cauda.quadraticCurveTo(4.4,.2,.45,-.5);g.cauda=plano(new T.ShapeGeometry(cauda),0xffdf8a,.75);g.cauda.position.z=.02
+ g.corpo=[plano(pontas(8,2.15,.72),0xffc42e),plano(pontas(8,1.35,.46),0xfff3c4)];g.corpo.forEach((o,i)=>o.position.z=.05+i*.03)
+ // uma estrela pequena por cada estrela ganha
+ g.pequenas=[0,1,2].map(i=>{let o=plano(pontas(5,.42,.18),0xfff0b0);o.position.set(-2.1+i*1.05-(i===1?0:0),-2.7-(i===1?.35:0),.05);return o})
+ return g
+}
+const estrelasEfeito=()=>Math.max(0,...MISSOES.filter(q=>q.efeito==='estrela').map(q=>estrelasMissoes[q.id]||0))
+/* Corre em cada imagem. */
+function animarEstrela(agora){
+ let n=mostra?mostra.chegaram:estrelasEfeito()
+ if(!n&&!mostra){if(estrelaCeu)estrelaCeu.visible=false;noiteEstrela=0;return}
+ estrelaCeu??=construirEstrela()
+ let g=estrelaCeu,quieto=semAnimacoes()||light,t=1
+ if(mostra){
+  // o aluno fica parado na Praça a olhar para o céu
+  x=0;z=13;a=0;p=-.13;clearInput();route=[]
+  let s=(agora-mostra.desde)/1000
+  noiteEstrela=quieto?.9:Math.min(.92,s/1.1);t=mostra.acesa?quieto?1:Math.min(1,(agora-mostra.acesa)/900):0
+ }else if(noiteEstrela)noiteEstrela=quieto?0:Math.max(0,noiteEstrela-Math.min(.1,(agora-estrelaAntes)/1600))
+ estrelaAntes=agora
+ g.visible=t>0;if(!t)return
+ let salto=t<1?t*(1+1.1*Math.sin(t*pi)*(1-t)):1,pulsa=quieto?1:1+.05*Math.sin(agora/600)
+ g.scale.setScalar(Math.max(.01,salto));g.quaternion.copy((mode===3?O:C).quaternion)
+ // de dia o clarão é mais fraco, para a estrela se ver bem contra o céu claro
+ g.clarao.scale.setScalar(9*pulsa);g.clarao.material.opacity=.3+.7*Math.max(noiteEstrela,noiteNoMundo());g.corpo[0].rotation.z=quieto?0:.05*Math.sin(agora/1100)
+ g.pequenas.forEach((o,i)=>{o.visible=i<n;o.scale.setScalar(quieto?1:1+.12*Math.sin(agora/380+i*2))})
+}
+function revelarEstrela(q,n){
+ let quieto=semAnimacoes(),sitio=()=>noEcra(LUGAR_ESTRELA[0],LUGAR_ESTRELA[1],LUGAR_ESTRELA[2])
+ flying=false;arrive(0,13,0);mode=0;change();virar=0
+ mostra={desde:performance.now(),chegaram:0,acesa:0}
+ let capa=document.createElement('div');capa.id='capaEstrela';capa.setAttribute('role','status');capa.setAttribute('aria-label','Acendeu-se a estrela dos Reis por cima da ilha.');document.body.append(capa);document.body.classList.add('aver')
+ setTimeout(()=>voar('⭐',n,i=>[mw/2+(i-(n-1)/2)*90,mh*.82],sitio,()=>{},i=>{if(!mostra.acesa){mostra.acesa=performance.now();window.som?.('festa')}mostra.chegaram=i+1},()=>setTimeout(()=>{
+  mostra=null;capa.remove();document.body.classList.remove('aver');festaMissao(q,n)
+ },quieto?1600:3200)),quieto?300:1300)
 }
 function guardarEstrelas(q,n){estrelasMissoes[q.id]=Math.max(estrelasMissoes[q.id]||0,n);missaoAtual=null;guardarMissoes()}
 function terminarMissao(q,n){p=-.05;guardarEstrelas(q,n);festaMissao(q,n)}
@@ -15837,7 +15894,7 @@ for(let i=0;i<7;i++)roomPart([gold,blue,mint,red][i%4],X-.78+i*.26,.58,-8.4,.22,
 let gem=m(2,gold,0,1.95,-10,.68,.98,.68,0,S);room.push(gem)
 function phase(dt){
 if(cycle)clock=(clock+dt)%240
-let f=(1-cos(clock*pi/120))/2
+let f=Math.max(noiteEstrela,(1-cos(clock*pi/120))/2)
 S.background.copy(skyDay).lerp(skyDark,f);S.fog.color.copy(S.background)
 ambient.intensity=1.95-.85*f;sun.intensity=2-1.72*f
 gem.rotation.y=clock*.85;if(portStep===4&&!lights9)gem.material.emissive.setHex(0x24bba1);else if(lights9)gem.material.emissive.set(['','#ff0000','#00ff00','#ffff00','#0000ff','#ff00ff','#00ffff','#ffffff'][lights9]);else gem.material.emissive.setRGB(.45*f,.19*f,.01)
@@ -20559,7 +20616,7 @@ text53(passportBtn,training?'Sair':'💾 Guardar')
 text53(logout,training?'Sair do treino':'Guardar e sair')
 
 let passo=passoAtual(),perto=acaoPerto(),d=passo?distancia(passo):0
-marker.visible=!!passo&&!(stage===5&&d<=4)&&!(mode&&d<=alcance(passo))
+marker.visible=!mostra&&!!passo&&!(stage===5&&d<=4)&&!(mode&&d<=alcance(passo))
 if(passo){let [X,Z]=valor(passo.lugar);marker.position.set(X,2.65+(light?0:.15*sin(now*.004)),Z)}
 ripples.position.z=light?0:1.55*sin(now*.001)
 for(let g of actors){g.rotation.y=Math.atan2(x-g.position.x,z-g.position.z);g.userData.animate(light?1:now*.001,hypot(x-g.position.x,z-g.position.z))}
@@ -21238,6 +21295,7 @@ Object.assign(art,{
  '⏳':p('M10 4H38V10L28 24L38 38V44H10V38L20 24L10 10Z',white)+p('M15 12H33L24 23Z',sun)+p('M14 40Q24 27 34 40Z',sun),
  '🎵':c(13,37,8,purple)+c(35,32,8,purple)+p('M21 37V10L43 5V32M21 18L43 13'),
  '📅':b(5,8,38,35,5,white)+b(5,8,38,11,5,red)+p('M15 4V13M33 4V13M13 27H19M24 27H30M13 35H19M24 35H30'),
+ '👑':p('M5 36L7 13L17 23L24 8L31 23L41 13L43 36Z',sun)+p('M24 24L29 29L24 34L19 29Z',red)+p('M6 42H42'),
  '📁':p('M4 12Q4 8 8 8H18L23 13H40Q44 13 44 17V37Q44 41 40 41H8Q4 41 4 37Z',sun)+p('M4 20H44')
 })
 const urls=new Map()
@@ -21951,6 +22009,8 @@ body #save50.turma #actions50 button:not(:first-child){width:auto;background:#1c
  #dialog.lab #choices button{font-size:23px!important;min-height:62px;padding:10px 22px}
  #dialog.ponte{--cx:52px}#dialog.ponte .prancha{height:32px;width:min(150px,15vw)}#dialog.ponte #buracos .prancha{width:94%}#dialog.ponte #pecas small{font-size:20px}#dialog.ponte #pecas button{padding:14px 14px 10px}
 }
+#capaEstrela{position:fixed;inset:0;z-index:60}
+body.aver>:not(canvas,#capaEstrela,.voa,script,style){visibility:hidden}
 </style>
 <script>
 let marcoCorreio
