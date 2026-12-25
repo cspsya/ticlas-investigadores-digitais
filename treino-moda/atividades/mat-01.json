@@ -1,0 +1,240 @@
+{
+  "id": "mat-01",
+  "titulo": "O viveiro da ribeira",
+  "disciplina": "Matemática",
+  "data": "12 de janeiro de 2027",
+  "objetivos": "Ler dados, explicar estratégias e resolver problemas com medidas e operações.",
+  "ano": 4,
+  "minutos": 40,
+  "modo": "prova",
+  "sugestoes": {
+    "Raciocinar e comunicar": "Confere a escala do gráfico e explica o significado de cada número.",
+    "Resolver problemas": "Escreve o que calculas em cada passo e confirma a unidade."
+  },
+  "suportes": {
+    "t": "<h2>Viveiro da Ribeira</h2><p>Plantas prontas para vender</p><table><tr><th>Planta</th><th>Tabuleiros</th><th>Plantas por tabuleiro</th></tr><tr><td>Hortelã</td><td>6</td><td>8</td></tr><tr><td>Tomilho</td><td>4</td><td>9</td></tr><tr><td>Salva</td><td>5</td><td>6</td></tr></table>",
+    "g": "<h2>Vasos pintados por dia</h2><svg viewBox=\"0 0 400 255\" role=\"img\" aria-label=\"Segunda 12, terça 20, quarta 16, quinta 8\"><path d=\"M40 210H390\" stroke=\"currentColor\" opacity=\".35\"/><text x=\"10\" y=\"216\">0</text><path d=\"M40 174H390\" stroke=\"currentColor\" opacity=\".35\"/><text x=\"10\" y=\"180\">4</text><path d=\"M40 138H390\" stroke=\"currentColor\" opacity=\".35\"/><text x=\"10\" y=\"144\">8</text><path d=\"M40 102H390\" stroke=\"currentColor\" opacity=\".35\"/><text x=\"10\" y=\"108\">12</text><path d=\"M40 66H390\" stroke=\"currentColor\" opacity=\".35\"/><text x=\"10\" y=\"72\">16</text><path d=\"M40 30H390\" stroke=\"currentColor\" opacity=\".35\"/><text x=\"10\" y=\"36\">20</text><rect x=\"65\" y=\"102\" width=\"43\" height=\"108\" fill=\"var(--action)\"/><text x=\"64\" y=\"239\">2.ª</text><rect x=\"150\" y=\"30\" width=\"43\" height=\"180\" fill=\"var(--action)\"/><text x=\"149\" y=\"239\">3.ª</text><rect x=\"235\" y=\"66\" width=\"43\" height=\"144\" fill=\"var(--action)\"/><text x=\"234\" y=\"239\">4.ª</text><rect x=\"320\" y=\"138\" width=\"43\" height=\"72\" fill=\"var(--action)\"/><text x=\"319\" y=\"239\">5.ª</text></svg><p>De segunda a quinta-feira</p>",
+    "s": "<h2>Canteiro retangular</h2><svg viewBox=\"0 0 400 240\" role=\"img\" aria-label=\"Retângulo com A no lado de 8 metros, B no canto superior direito e C no interior\"><path d=\"M40 45H360V205H40Z\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"3\"/><text x=\"172\" y=\"29\">8 m</text><text x=\"2\" y=\"132\">4 m</text><circle cx=\"360\" cy=\"45\" r=\"6\"/><text x=\"370\" y=\"45\">B</text><text x=\"190\" y=\"75\">A ↑</text><text x=\"190\" y=\"132\">C</text></svg><p>O lado comprido mede 8 m. A largura é de 4 m.</p>"
+  },
+  "itens": [
+    {
+      "id": "1",
+      "tipo": "curta",
+      "dimensao": "Raciocinar e comunicar",
+      "nivel": 1,
+      "suporte": "g",
+      "enunciado": "Quantos vasos foram pintados na quarta-feira?",
+      "resposta": [
+        "16"
+      ],
+      "pontos": 2,
+      "explicacao": "Segue o topo da terceira barra até à escala.",
+      "numero": true,
+      "unidade": "vasos"
+    },
+    {
+      "id": "2",
+      "tipo": "legenda",
+      "dimensao": "Raciocinar e comunicar",
+      "nivel": 1,
+      "suporte": "s",
+      "enunciado": "Liga cada letra à parte indicada. A seta aponta para todo o segmento superior.",
+      "resposta": [
+        "Lado",
+        "Vértice",
+        "Interior"
+      ],
+      "pontos": 2,
+      "explicacao": "Dois lados encontram-se num vértice. C está dentro do retângulo.",
+      "opcoes": [
+        "Interior",
+        "Lado",
+        "Vértice"
+      ],
+      "campos": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "3",
+      "tipo": "vf",
+      "dimensao": "Raciocinar e comunicar",
+      "nivel": 1,
+      "suporte": "t",
+      "enunciado": "Compara as quantidades.",
+      "resposta": [
+        "Verdadeiro",
+        "Falso"
+      ],
+      "pontos": 2,
+      "explicacao": "Seis tabuleiros superam cinco. Nove plantas por tabuleiro superam oito.",
+      "campos": [
+        "Há mais tabuleiros de hortelã do que de salva.",
+        "Cada tabuleiro de hortelã tem mais plantas do que um de tomilho."
+      ]
+    },
+    {
+      "id": "4",
+      "tipo": "ordenar",
+      "dimensao": "Raciocinar e comunicar",
+      "nivel": 1,
+      "suporte": "g",
+      "enunciado": "Ordena os dias, do menor para o maior número de vasos pintados.",
+      "resposta": [
+        "5.ª",
+        "2.ª",
+        "4.ª",
+        "3.ª"
+      ],
+      "pontos": 2,
+      "explicacao": "Compara a altura das barras a partir da base comum.",
+      "opcoes": [
+        "3.ª",
+        "5.ª",
+        "4.ª",
+        "2.ª"
+      ]
+    },
+    {
+      "id": "5",
+      "tipo": "unica",
+      "dimensao": "Raciocinar e comunicar",
+      "nivel": 2,
+      "suporte": "t",
+      "enunciado": "O Gil calculou 5 + 6 para contar as plantas de salva. Que erro cometeu?",
+      "resposta": [
+        "Somou em vez de formar cinco grupos de seis."
+      ],
+      "pontos": 2,
+      "explicacao": "O número de plantas repete-se em cada tabuleiro.",
+      "opcoes": [
+        "Trocou a ordem dos números na adição.",
+        "Somou em vez de formar cinco grupos de seis.",
+        "Devia ter dividido seis por cinco."
+      ]
+    },
+    {
+      "id": "6",
+      "tipo": "justificar",
+      "dimensao": "Raciocinar e comunicar",
+      "nivel": 2,
+      "suporte": "g",
+      "enunciado": "A Bia diz que na terça-feira se pintou o dobro de segunda-feira. Tem razão? Explica como pensaste.",
+      "resposta": [
+        "Não. O dobro de 12 é 24 e na terça-feira pintaram 20."
+      ],
+      "pontos": 2,
+      "explicacao": "Compara o dobro da primeira barra com a segunda.",
+      "lista": [
+        "Dei uma conclusão?",
+        "Usei os dados dos dois dias?"
+      ],
+      "criterios": "Um ponto pela comparação numérica e outro pela conclusão justificada."
+    },
+    {
+      "id": "7",
+      "tipo": "tabela",
+      "dimensao": "Resolver problemas",
+      "nivel": 2,
+      "suporte": "t",
+      "enunciado": "Completa com o total de plantas de cada espécie.",
+      "resposta": [
+        "48",
+        "36"
+      ],
+      "pontos": 2,
+      "explicacao": "Multiplica os tabuleiros pelas plantas de cada um. 6 × 8 e 4 × 9.",
+      "cabecalho": [
+        "Espécie",
+        "Plantas"
+      ],
+      "numero": true,
+      "campos": [
+        "Hortelã",
+        "Tomilho"
+      ]
+    },
+    {
+      "id": "8",
+      "tipo": "espacos",
+      "dimensao": "Resolver problemas",
+      "nivel": 2,
+      "suporte": "g",
+      "enunciado": "Na quinta-feira, metade dos vasos ficou na escola. Os restantes foram repartidos igualmente por duas lojas. Completa.",
+      "resposta": [
+        "4",
+        "2"
+      ],
+      "pontos": 2,
+      "explicacao": "Metade de oito é quatro. Reparte os outros quatro em dois grupos.",
+      "numero": true,
+      "campos": [
+        "Na escola",
+        "Em cada loja"
+      ]
+    },
+    {
+      "id": "9",
+      "tipo": "curta",
+      "dimensao": "Resolver problemas",
+      "nivel": 3,
+      "suporte": "s",
+      "enunciado": "Cada metro quadrado recebe 3 sementes. Quantas sementes são necessárias para todo o canteiro?",
+      "resposta": [
+        "96"
+      ],
+      "pontos": 2,
+      "explicacao": "A área é 8 × 4 = 32 metros quadrados. Calcula 32 × 3.",
+      "numero": true,
+      "unidade": "sementes"
+    },
+    {
+      "id": "10",
+      "tipo": "curta",
+      "dimensao": "Resolver problemas",
+      "nivel": 3,
+      "suporte": "t",
+      "enunciado": "Venderam-se 12 plantas de salva. Embalaram-se as restantes em grupos de 3. Quantos grupos se formaram?",
+      "resposta": [
+        "6"
+      ],
+      "pontos": 2,
+      "explicacao": "Das 30 plantas, restam 18. Divide 18 por 3.",
+      "numero": true,
+      "unidade": "grupos"
+    },
+    {
+      "id": "11",
+      "tipo": "curta",
+      "dimensao": "Resolver problemas",
+      "nivel": 3,
+      "suporte": "s",
+      "enunciado": "Uma fita dá uma volta completa ao canteiro. Há uma abertura de 1,5 m onde não se coloca fita. Quantos metros de fita se usam?",
+      "resposta": [
+        "22,5"
+      ],
+      "pontos": 2,
+      "explicacao": "O contorno mede 2 × (8 + 4) = 24 m. Retira 1,5 m.",
+      "numero": true,
+      "unidade": "m"
+    },
+    {
+      "id": "12",
+      "tipo": "curta",
+      "dimensao": "Resolver problemas",
+      "nivel": 3,
+      "suporte": "g",
+      "enunciado": "Todos os vasos pintados nos quatro dias foram vendidos a 2 € cada. Gastaram-se 35 € em tintas. Quanto sobrou, em euros?",
+      "resposta": [
+        "77"
+      ],
+      "pontos": 2,
+      "explicacao": "Somam-se 56 vasos. A venda rende 112 €. Subtrai o custo das tintas.",
+      "numero": true,
+      "unidade": "€"
+    }
+  ],
+  "aviso": "<p>Não uses calculadora. Podes usar uma folha de rascunho.</p>"
+}
