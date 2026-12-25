@@ -52,6 +52,67 @@ COPIAVEIS = re.compile(r"^[A-Za-zÇçÁÉÍÓÚáéíóúÀàÂÊÔâêôÃÕã�
 BLOCO_EMOJIS = re.compile(r"\n?<!-- EMOJIS:INICIO -->.*?<!-- EMOJIS:FIM -->\n?", re.S)
 MAPA_EMOJIS = re.compile(r'<script type="application/json" id="emojis-svg">(.*?)</script>', re.S)
 BLOCO = re.compile(r'(<!-- AULA:INICIO -->\s*<script type="application/json" id="aula">)(.*?)(</script>\s*<!-- AULA:FIM -->)', re.S)
+BLOCO_ESTATISTICAS = re.compile(r"<!-- ESTATISTICAS:INICIO -->.*?<!-- ESTATISTICAS:FIM -->\n?", re.S)
+ESTATISTICAS = """<!-- ESTATISTICAS:INICIO -->
+<script>
+window.goatcounter = {
+  no_onload: location.origin !== 'https://cspsya.github.io' || !location.pathname.startsWith('/ticlas-investigadores-digitais/'),
+  no_events: true,
+  allow_frame: true,
+  path: function () { return location.pathname.replace(/\\/index\\.html$/, '/'); },
+  referrer: ''
+};
+</script>
+<script data-goatcounter="https://ticlas.goatcounter.com/count" async src="https://gc.zgo.at/count.js" referrerpolicy="no-referrer"></script>
+<!-- ESTATISTICAS:FIM -->
+"""
+
+
+def com_estatisticas(html):
+    """Conta aberturas no site publicado; não altera os jogos guardados no repositório."""
+    html = BLOCO_ESTATISTICAS.sub("", html)
+    # Alguns jogos têm uma política restritiva: autorizar apenas o contador,
+    # mantendo as restantes restrições. O envio usa Beacon ou uma imagem.
+    def autorizar_contador(m):
+        meta = m.group(0)
+        if not re.search(r'http-equiv\s*=\s*[\"\']Content-Security-Policy[\"\']', meta, re.I):
+            return meta
+        def politica(c):
+            diretivas = [d.strip().split() for d in c.group(2).split(';') if d.strip()]
+            for nome, origem in [('script-src', 'https://gc.zgo.at'),
+                                 ('connect-src', 'https://ticlas.goatcounter.com'),
+                                 ('img-src', 'https://ticlas.goatcounter.com')]:
+                diretiva = next((d for d in diretivas if d[0].lower() == nome), None)
+                if diretiva is None:
+                    padrao = next((d[1:] for d in diretivas if d[0].lower() == 'default-src'), [])
+                    diretiva = [nome, *padrao]
+                    diretivas.append(diretiva)
+                if origem not in diretiva:
+                    diretiva[:] = [v for v in diretiva if v != "'none'"]
+                    diretiva.append(origem)
+            return c.group(1) + '; '.join(' '.join(d) for d in diretivas) + c.group(3)
+        return re.sub(r'(content\s*=\s*")([^"]*)(")', politica, meta, flags=re.I)
+    html = re.sub(r'<meta\b[^>]*>', autorizar_contador, html, flags=re.I)
+    i = html.lower().rfind('</body>')
+    return html[:i] + ESTATISTICAS + html[i:] if i >= 0 else html + ESTATISTICAS
+
+
+# ---------- música de fundo ----------
+MUSICA_DESDE = "2027-01-01"  # jogos com data a partir deste dia
+MUSICA_TAMBEM = ("MundoDeBlocos",)  # jogos anteriores que também têm música (parte do nome do ficheiro)
+BLOCO_MUSICA = re.compile(r"<!-- MUSICA:INICIO -->.*?<!-- MUSICA:FIM -->\n?", re.S)
+
+
+def com_musica(html, caminho):
+    """Acrescenta a música de fundo aos jogos a partir de MUSICA_DESDE (e aos de MUSICA_TAMBEM), só no site publicado."""
+    html = BLOCO_MUSICA.sub("", html)
+    data = re.search(r"\d{4}-\d{2}-\d{2}", Path(caminho).name) or re.search(r"\d{4}-\d{2}-\d{2}", str(caminho))
+    recente = data is not None and data.group(0) >= MUSICA_DESDE
+    if not recente and not any(n in Path(caminho).name for n in MUSICA_TAMBEM):
+        return html
+    bloco = "<!-- MUSICA:INICIO -->\n<script>\n" + (SRC / "musica.js").read_text(encoding="utf-8") + "</script>\n<!-- MUSICA:FIM -->\n"
+    i = html.lower().rfind("</body>")
+    return html[:i] + bloco + html[i:] if i >= 0 else html + bloco
 
 
 def norm(s):
@@ -916,14 +977,14 @@ def preparar_site(destino):
     shutil.copytree(RAIZ, destino, ignore=shutil.ignore_patterns(".git", ".github", ".cache-emojis", "__pycache__", destino.name))
     total = 0
     for f in sorted(destino.rglob("*.html")):
-        # O Ticl@s Universe traz os seus próprios desenhos: publica-se tal como está.
-        if f.is_relative_to(destino / "universe"):
-            continue
         texto = f.read_text(encoding="utf-8")
         if f.is_relative_to(destino / "jogos"):
-            texto = com_botao_portal(texto)
-        html, n, falta = embutir_emojis(texto)
-        if n or f.is_relative_to(destino / "jogos"):
+            texto = com_musica(com_botao_portal(texto), f.relative_to(destino / "jogos"))
+        # O Ticl@s Universe traz os seus próprios desenhos.
+        html, n, falta = (texto, 0, []) if f.is_relative_to(destino / "universe") else embutir_emojis(texto)
+        if f.relative_to(destino).parts[0] not in ('admin', 'base', 'rascunhos'):
+            html = com_estatisticas(html)
+        if html != texto or f.is_relative_to(destino / "jogos"):
             f.write_text(html, encoding="utf-8")
         if n:
             total += 1

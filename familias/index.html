@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para encarregados de educação · Investigadores Digitais com o Ticl@s</title>
+<meta name="description" content="Informação para encarregados de educação sobre as atividades de TIC do portal Investigadores Digitais com o Ticl@s.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/ticlas-ola.webp" type="image/webp">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fontes/andika-latin-400-normal.woff2" crossorigin>
+<style>
+/* Fontes alojadas no próprio site (sem pedidos à Google: RGPD e funciona sem Internet externa). Licença SIL OFL em assets/fontes/. */
+@font-face{font-family:"Andika";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fontes/andika-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Andika";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fontes/andika-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Grandstander";font-style:normal;font-weight:800;font-display:swap;src:url("../assets/fontes/grandstander-latin-800-normal.woff2") format("woff2")}
+/* Páginas para adultos: papel branco, linhas finas e uma só cor de ação. A cor de cada ano é só uma marca. */
+:root{
+  --tinta:#233553;--tinta-2:#506079;--linha:#d8dee6;--suave:#f3f6f8;--acao:#17655f;
+  --ano0:#8f6d1f;--ano1:#208b83;--ano2:#a8589e;--ano3:#526fba;--ano4:#d16e3e;
+  --texto:"Andika","Trebuchet MS","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.55}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--acao);text-underline-offset:3px}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px;border-radius:4px}
+[hidden]{display:none!important}
+.contentor{width:min(1040px,calc(100% - 40px));margin-inline:auto}
+.pular{position:absolute;left:12px;top:-90px;z-index:9;padding:10px 16px;background:var(--tinta);color:#fff}
+.pular:focus{top:12px}
+.topo{border-bottom:1px solid var(--linha)}
+.topo .contentor{display:flex;align-items:center;justify-content:space-between;gap:6px 28px;flex-wrap:wrap;padding:14px 0}
+.marca{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--tinta)}
+.marca img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#e8f5f3}
+.marca b{font-family:"Grandstander","Trebuchet MS",sans-serif;font-weight:800;font-size:19px;line-height:1.1;display:block}
+.marca span span{font-size:14px;color:var(--tinta-2)}
+.topo nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+.topo nav a{color:var(--tinta);text-decoration:none;padding:7px 0 5px;border-bottom:3px solid transparent}
+.topo nav a:hover{border-color:var(--linha)}
+.topo nav a[aria-current]{font-weight:700;border-color:var(--acao)}
+main{padding:40px 0 64px}
+h1{font-size:clamp(28px,3.4vw,38px);line-height:1.15;letter-spacing:-.4px;margin:0 0 8px}
+h2{font-size:23px;line-height:1.25;margin:0 0 8px}
+.intro{max-width:62ch;margin:0;color:var(--tinta-2);font-size:18px}
+.aviso{padding:14px 18px;background:#fff6dd;border-left:4px solid #d9a520;color:#5a430f}
+footer{border-top:1px solid var(--linha);padding:20px 0 30px;font-size:15px;color:var(--tinta-2)}
+footer .contentor{display:flex;justify-content:space-between;gap:8px 28px;flex-wrap:wrap}
+[data-ano="0"]{--c:var(--ano0)}[data-ano="1"]{--c:var(--ano1)}[data-ano="2"]{--c:var(--ano2)}[data-ano="3"]{--c:var(--ano3)}[data-ano="4"]{--c:var(--ano4)}
+
+.abertura{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:40px;align-items:end;border-bottom:1px solid var(--linha)}
+.abertura>div{padding-bottom:34px}
+.abertura img{display:block;width:190px;height:auto}
+section{margin-top:40px}
+.escolha{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.escolha a{display:block;padding:9px 18px;border:1px solid #8b98aa;border-bottom:4px solid var(--c);border-radius:6px;color:var(--tinta);text-decoration:none;font-weight:700}
+.escolha a:hover{background:var(--suave)}
+dl{margin:14px 0 0}
+dl>div{display:grid;grid-template-columns:210px minmax(0,1fr);gap:2px 24px;padding:13px 0;border-top:1px solid var(--linha)}
+dl>div:last-child{border-bottom:1px solid var(--linha)}
+dt{font-weight:700}
+dd{margin:0;max-width:64ch}
+@media (max-width:760px){
+  .abertura{grid-template-columns:minmax(0,1fr) 104px;gap:14px}
+  .abertura img{width:104px}
+  .abertura>div{padding-bottom:22px}
+  dl>div{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Saltar para o conteúdo</a>
+<header class="topo"><div class="contentor">
+  <a class="marca" href="../"><img src="../assets/ticlas-ola.webp" alt=""><span><b>Investigadores Digitais</b><span>com o Ticl@s</span></span></a>
+  <nav aria-label="Áreas do portal"><a href="../">Alunos</a><a href="../professores/">Professores</a><a href="../familias/" aria-current="page">Famílias</a></nav>
+</div></header>
+
+<main id="conteudo"><div class="contentor">
+  <div class="abertura">
+    <div>
+      <h1>Para encarregados de educação</h1>
+      <p class="intro">Este portal reúne as atividades digitais que os alunos fazem nas aulas de TIC. Também podem ser abertas em casa.</p>
+    </div>
+    <img src="../assets/ticlas-portatil.webp" alt="O Ticl@s, o esquilo do portal, com um computador portátil">
+  </div>
+
+  <section aria-labelledby="t-anos">
+    <h2 id="t-anos">Atividades por ano</h2>
+    <div class="escolha"><a data-ano="0" href="../#ano-0">Pré-escolar</a><a data-ano="1" href="../#ano-1">1.º ano</a><a data-ano="2" href="../#ano-2">2.º ano</a><a data-ano="3" href="../#ano-3">3.º ano</a><a data-ano="4" href="../#ano-4">4.º ano</a></div>
+  </section>
+
+  <section aria-labelledby="t-saber">
+    <h2 id="t-saber">Informações</h2>
+    <dl>
+      <div><dt>Equipamento</dt><dd>Muitas atividades usam o rato e o teclado do computador. Não é preciso instalar nada.</dd></div>
+      <div><dt>Conta e dados</dt><dd>Não é preciso criar conta. Alguns jogos têm um espaço para o nome, que é opcional: basta uma alcunha inventada, por exemplo. O portal conta quantas vezes cada página é aberta, sem identificar quem a abre.</dd></div>
+      <div><dt>Continuar mais tarde</dt><dd>Quando um jogo guarda o progresso, fica apenas no navegador desse equipamento. Noutro computador, começa do início.</dd></div>
+      <div id="linha-inclusao"><dt>Outra língua em casa</dt><dd>O recurso <a href="../inclusao/ola-plnm.html">Olá! Português Língua Não Materna</a> ajuda a aprender as primeiras palavras, com apoio em 7 línguas.</dd></div>
+    </dl>
+  </section>
+</div></main>
+
+<footer><div class="contentor"><span id="portal-footer">Investigadores Digitais, TIC no 1.º ciclo</span><span id="portal-signature">Coordenadora TIC C. Sofia O.</span></div></footer>
+
+<script>
+/* Respeita as opções do painel de administração. Sem o ficheiro, a página funciona na mesma. */
+fetch('../portal-config.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{
+ if(c.rodape)document.getElementById('portal-footer').textContent=c.rodape;
+ if(c.assinatura)document.getElementById('portal-signature').textContent=c.assinatura;
+ document.getElementById('linha-inclusao').hidden=c.mostrarInclusao===false;
+ document.querySelector('nav a[href="../professores/"]').hidden=c.mostrarProfessores===false;
+}).catch(()=>{});
+</script>
+</body>
+</html>

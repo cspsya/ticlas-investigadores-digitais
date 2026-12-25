@@ -1,6 +1,6 @@
 # Investigadores Digitais — com o Ticl@s
 
-Portal HTML estático para GitHub Pages. Os alunos escolhem o ano nas placas do Ticl@s e veem as missões da semana; os professores têm um catálogo com filtros por disciplina, ano e pesquisa.
+Portal HTML estático para GitHub Pages. Os alunos escolhem o ano nas placas do Ticl@s e veem as missões da semana; os professores têm um catálogo por semana, com filtros por ano, disciplina, tipo e pesquisa (`professores/`), e os encarregados de educação têm uma página breve de orientação (`familias/`).
 
 ## Publicar no GitHub Free
 
@@ -65,6 +65,29 @@ Não publicar nomes de alunos, credenciais ou dados pessoais. Rever o jogo quant
 ## Limitação da automatização
 
 O portal está pronto para alojamento estático, mas a ligação de **escrita** do ChatGPT ao GitHub e a publicação automática de jogos a partir de uma tarefa agendada ainda precisam de ser validadas. A geração do ficheiro não constitui publicação automática.
+
+## Visitas e jogos mais abertos
+
+As estatísticas estão em **[ticlas.goatcounter.com](https://ticlas.goatcounter.com/)**, com acesso pela conta do GoatCounter. A ligação **Estatísticas (acesso reservado)** aparece apenas no rodapé da página **[Para professores](https://cspsya.github.io/ticlas-investigadores-digitais/professores/)**. A recolha de visitas é invisível no portal e nos jogos; não aparece nenhum contador aos alunos.
+
+1. Escolher o período no painel do GoatCounter.
+2. Consultar a página `/ticlas-investigadores-digitais/` para contar as visitas à entrada do portal. O total de todas as páginas também inclui jogos, apresentações e outros recursos.
+3. Filtrar a lista de páginas por `/jogos/` para comparar os jogos mais abertos. As páginas do Universe aparecem em `/universe/`.
+
+O contador é acrescentado automaticamente por `python3 base/construir.py --preparar-site _site`, incluindo aos jogos futuros e aos jogos abertos dentro do Universe. Não é necessário editar os HTML dos jogos. A administração, os modelos de desenvolvimento e os rascunhos não recebem contador; as consultas locais e de pré-visualização não enviam visitas. A publicação tem de continuar a usar o fluxo GitHub Actions indicado acima.
+
+A integração utiliza o script oficial do GoatCounter e o endereço público de recolha `https://ticlas.goatcounter.com/count`; não requer palavras-passe nem chaves de API no repositório. As páginas `/index.html` são agrupadas com o respetivo diretório e a origem da visita não é enviada pelo contador.
+
+A contagem começa após a primeira publicação com o contador: não recupera visitas anteriores nem mede automaticamente partidas iniciadas ou concluídas. Os bloqueadores de estatísticas podem impedir a contagem; vários alunos no mesmo navegador não correspondem necessariamente a visitantes distintos.
+
+## Música de fundo
+
+Os jogos com data a partir de janeiro de 2027 têm música de fundo suave. É acrescentada automaticamente ao publicar (`base/construir.py --preparar-site`), incluindo aos jogos futuros; os HTML em `jogos/` não mudam.
+
+- Começa no primeiro toque ou clique, porque os navegadores não deixam tocar antes. O botão da nota musical, no cimo, liga e desliga, e a escolha fica guardada nesse computador.
+- No modo quadro interativo e no modo calmo começa desligada. Baixa quando há narração e para quando se muda de separador.
+- As seis melodias são originais e tocadas pelo navegador (`base/src/musica.js`): não há ficheiros de som nem direitos de terceiros.
+- O «Mundo de Blocos», anterior a janeiro, também tem música. Para juntar outros jogos antigos, acrescente parte do nome do ficheiro a `MUSICA_TAMBEM`; para mudar a data de início, altere `MUSICA_DESDE`. Ambos estão em `base/construir.py`.
 
 ## Consulta local
 
