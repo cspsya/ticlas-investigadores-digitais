@@ -302,7 +302,7 @@ a{position:absolute;bottom:0;left:5px}
  <button id="tip" aria-label="Mostrar dica"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#fff9d2" stroke="#573447" stroke-width="2.5" d="M13 25C13 20 7 20 7 12A11 11 0 0 1 29 12C29 20 23 20 23 25Z"/><path stroke="#573447" stroke-width="3" stroke-linecap="round" d="M13 29H23M16 33H20M18 25V17L14 13M18 17L22 13"/></svg>Dica</button>
 </div></div>
 </div>
-<button id="start" class="play" aria-label="Jogar"></button>
+<button id="start" class="play" aria-label="Abrir mapa de jogos"></button>
 <section id="game" hidden>
 <div id="board"><div id="grid"></div><svg id="route" viewBox="0 0 600 300" aria-hidden="true"></svg></div><div id="tray"></div>
 <div id="mini" hidden><div id="miniZone"></div><div id="miniButtons"></div></div>
@@ -1381,10 +1381,6 @@ function begin(){
  $('again').hidden=index!==total
  level=levels[index];failures=0;chosen=null;guiding=false
  board={...level.initial,...level.fixed}
- document.querySelector('main').className=''
- $('start').hidden=document.querySelector('h1').hidden=true
- $('game').hidden=$('hud').hidden=false
- syncMusic()
  light(done.size)
  if(level.kind)return startMini(level)
  $('grid').replaceChildren()
@@ -1420,7 +1416,15 @@ function begin(){
  if(!index||level.initial){clearTimeout(idle);idle=setTimeout(guide,3000)}
  $('tray').firstChild.focus({preventScroll:true})
 }
-$('start').onclick=begin
+// A seta abre a Aldeia. Só «Continuar» retoma o percurso guardado.
+$('start').onclick=()=>{
+ document.querySelector('main').className=''
+ $('start').hidden=document.querySelector('h1').hidden=true
+ $('game').hidden=$('hud').hidden=false
+ syncMusic()
+ level=levels[index]
+ menu()
+}
 $('again').onclick=()=>{done.clear();index=0;begin()}
 $('home').onclick=()=>{
  reset();$('game').hidden=$('hud').hidden=true
