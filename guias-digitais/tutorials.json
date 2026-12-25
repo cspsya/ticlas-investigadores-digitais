@@ -210,7 +210,7 @@
         }
       },
       {
-        "texto": "Abra «Multimédia» → «Adicionar novo artigo» ou insira um bloco de imagem/ficheiro diretamente no editor.",
+        "texto": "Abra «Multimédia» e escolha a opção de adicionar um ficheiro, ou insira um bloco de imagem/ficheiro diretamente no editor.",
         "visual": {
           "tipo": "wordpress",
           "ecra": "WordPress",
