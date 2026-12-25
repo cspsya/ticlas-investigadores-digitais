@@ -87,7 +87,7 @@ Os jogos com data a partir de janeiro de 2027 têm música de fundo suave. É ac
 - Começa no primeiro toque ou clique, porque os navegadores não deixam tocar antes. O botão da nota musical, no cimo, liga e desliga, e a escolha fica guardada nesse computador.
 - No modo quadro interativo e no modo calmo começa desligada. Baixa quando há narração e para quando se muda de separador.
 - As seis melodias são originais e tocadas pelo navegador (`base/src/musica.js`): não há ficheiros de som nem direitos de terceiros.
-- Para mudar a data de início, altere `MUSICA_DESDE` em `base/construir.py`.
+- O «Mundo de Blocos», anterior a janeiro, também tem música. Para juntar outros jogos antigos, acrescente parte do nome do ficheiro a `MUSICA_TAMBEM`; para mudar a data de início, altere `MUSICA_DESDE`. Ambos estão em `base/construir.py`.
 
 ## Consulta local
 

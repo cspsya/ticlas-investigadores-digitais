@@ -79,12 +79,12 @@
   }
   function botao() {
     var st = document.createElement('style');
-    st.textContent = '#ticlas-musica-bt{box-sizing:border-box;flex:0 0 auto;width:46px;height:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#12395b;border:2px solid #cfe0ea;border-radius:12px;cursor:pointer;touch-action:manipulation}#ticlas-musica-bt:hover{border-color:#1f6fb8}#ticlas-musica-bt:focus-visible{outline:4px solid #ffc94d;outline-offset:2px}#ticlas-musica-bt svg{width:24px;height:24px;display:block}#ticlas-musica-bt[aria-pressed=true] .n,#ticlas-musica-bt[aria-pressed=false] .s{display:none}#ticlas-musica-bt[aria-pressed=false]{color:#5d7485}#ticlas-musica-bt.solto{position:fixed;right:10px;bottom:10px;z-index:60}@media print{#ticlas-musica-bt{display:none}}';
+    st.textContent = '#ticlas-musica-bt{box-sizing:border-box;flex:0 0 auto;width:46px;height:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#12395b;border:2px solid #cfe0ea;border-radius:12px;cursor:pointer;touch-action:manipulation}#ticlas-musica-bt:hover{border-color:#1f6fb8}#ticlas-musica-bt:focus-visible{outline:4px solid #ffc94d;outline-offset:2px}#ticlas-musica-bt svg{width:24px;height:24px;display:block}#ticlas-musica-bt[aria-pressed=true] .n,#ticlas-musica-bt[aria-pressed=false] .s{display:none}#ticlas-musica-bt[aria-pressed=false]{color:#5d7485}#ticlas-musica-bt.hbtn{width:40px;height:auto;min-height:34px;align-self:center}@media(max-width:760px){#ticlas-musica-bt.hbtn{order:9;width:34px;min-height:32px;padding:0}}#ticlas-musica-bt.hbtn svg{width:20px;height:20px}#ticlas-musica-bt.solto{position:fixed;right:10px;bottom:10px;z-index:60}@media print{#ticlas-musica-bt{display:none}}';
     document.head.appendChild(st);
     bt = document.createElement('button'); bt.type = 'button'; bt.id = 'ticlas-musica-bt';
     bt.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="18" r="2.8"/><circle cx="17" cy="16" r="2.8"/><path d="M9.8 18V6.5l10-2.300V16"/><path class="n" d="M4 4l16 17"/></svg>';
     bt.addEventListener('click', function () { var n = ligada() ? '0' : '1', m = modo(); tocou = true; escolha[m] = n; try { localStorage.setItem('ticlas-musica-' + m, n); } catch (e) { /* conta sem gravação */ } acertar(); });
-    var s = document.getElementById('btSom'); if (s && s.parentNode) s.parentNode.insertBefore(bt, s); else { bt.className = 'solto'; document.body.appendChild(bt); }
+    var s = document.getElementById('btSom') || document.getElementById('btnFull'); if (s && s.classList.contains('hbtn')) bt.className = 'hbtn'; if (s && s.parentNode) s.parentNode.insertBefore(bt, s); else { bt.className = 'solto'; document.body.appendChild(bt); }
   }
   function primeiro() { tocou = true; acertar(); }
   function iniciar() {

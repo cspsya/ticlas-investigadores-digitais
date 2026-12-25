@@ -99,14 +99,16 @@ def com_estatisticas(html):
 
 # ---------- música de fundo ----------
 MUSICA_DESDE = "2027-01-01"  # jogos com data a partir deste dia
+MUSICA_TAMBEM = ("MundoDeBlocos",)  # jogos anteriores que também têm música (parte do nome do ficheiro)
 BLOCO_MUSICA = re.compile(r"<!-- MUSICA:INICIO -->.*?<!-- MUSICA:FIM -->\n?", re.S)
 
 
 def com_musica(html, caminho):
-    """Acrescenta a música de fundo aos jogos a partir de MUSICA_DESDE, só no site publicado."""
+    """Acrescenta a música de fundo aos jogos a partir de MUSICA_DESDE (e aos de MUSICA_TAMBEM), só no site publicado."""
     html = BLOCO_MUSICA.sub("", html)
     data = re.search(r"\d{4}-\d{2}-\d{2}", Path(caminho).name) or re.search(r"\d{4}-\d{2}-\d{2}", str(caminho))
-    if not data or data.group(0) < MUSICA_DESDE:
+    recente = data is not None and data.group(0) >= MUSICA_DESDE
+    if not recente and not any(n in Path(caminho).name for n in MUSICA_TAMBEM):
         return html
     bloco = "<!-- MUSICA:INICIO -->\n<script>\n" + (SRC / "musica.js").read_text(encoding="utf-8") + "</script>\n<!-- MUSICA:FIM -->\n"
     i = html.lower().rfind("</body>")
