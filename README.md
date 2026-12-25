@@ -66,6 +66,20 @@ Não publicar nomes de alunos, credenciais ou dados pessoais. Rever o jogo quant
 
 O portal está pronto para alojamento estático, mas a ligação de **escrita** do ChatGPT ao GitHub e a publicação automática de jogos a partir de uma tarefa agendada ainda precisam de ser validadas. A geração do ficheiro não constitui publicação automática.
 
+## Visitas e jogos mais abertos
+
+As estatísticas estão em **[ticlas.goatcounter.com](https://ticlas.goatcounter.com/)**, com acesso pela conta do GoatCounter. No Ticl@s Studio, o menu **Estatísticas** abre esse painel e explica a consulta.
+
+1. Escolher o período no painel do GoatCounter.
+2. Consultar a página `/ticlas-investigadores-digitais/` para contar as visitas à entrada do portal. O total de todas as páginas também inclui jogos, apresentações e outros recursos.
+3. Filtrar a lista de páginas por `/jogos/` para comparar os jogos mais abertos. As páginas do Universe aparecem em `/universe/`.
+
+O contador é acrescentado automaticamente por `python3 base/construir.py --preparar-site _site`, incluindo aos jogos futuros e aos jogos abertos dentro do Universe. Não é necessário editar os HTML dos jogos. A administração, os modelos de desenvolvimento e os rascunhos não recebem contador; as consultas locais e de pré-visualização não enviam visitas. A publicação tem de continuar a usar o fluxo GitHub Actions indicado acima.
+
+A integração utiliza o script oficial do GoatCounter e o endereço público de recolha `https://ticlas.goatcounter.com/count`; não requer palavras-passe nem chaves de API no repositório. As páginas `/index.html` são agrupadas com o respetivo diretório e a origem da visita não é enviada pelo contador.
+
+A contagem começa após a primeira publicação com o contador: não recupera visitas anteriores nem mede automaticamente partidas iniciadas ou concluídas. Os bloqueadores de estatísticas podem impedir a contagem; vários alunos no mesmo navegador não correspondem necessariamente a visitantes distintos.
+
 ## Consulta local
 
 O `index.html` carrega `jogos.json` via `fetch`; por segurança, alguns navegadores bloqueiam esse pedido ao abrir `file://`. Testa com um servidor local (`python -m http.server 8000`) ou publica no GitHub Pages. Os jogos individuais HTML podem abrir diretamente em modo offline.
