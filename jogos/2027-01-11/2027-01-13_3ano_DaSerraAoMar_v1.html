@@ -1206,7 +1206,7 @@ const NOME = {
   montanha: ['montanha', 'a', 'É uma grande elevação do terreno.', 'A montanha é a parte mais alta da paisagem.'],
   vale: ['vale', 'o', 'É um terreno baixo e comprido, entre montanhas.', 'O vale fica em baixo, entre duas encostas.'],
   planalto: ['planalto', 'o', 'É um terreno plano e alto.', 'O planalto é plano em cima, mas fica no alto.'],
-  planicie: ['planície', 'a', 'É um terreno plano e baixo.', 'A planície é plana e fica em baixo, perto do mar.'],
+  planicie: ['planície', 'a', 'É um terreno plano e baixo.', 'A planície é plana e fica em baixo.'],
   arriba: ['arriba', 'a', 'É uma costa alta e a pique sobre o mar.', 'A arriba é uma parede de rocha junto ao mar.'],
   ilheu: ['ilhéu', 'o', 'É uma ilha muito pequena.', 'O ilhéu está rodeado de mar por todos os lados.'],
   nascente: ['nascente', 'a', 'É o sítio onde a água sai da terra.', 'A nascente fica lá em cima, onde começa a linha de água.'],
@@ -1461,7 +1461,7 @@ const RELEVO = ['montanha', 'vale', 'planalto', 'planicie', 'arriba', 'ilheu'], 
 const W_ = (w, k, a) => ({ w, k, a });
 const PISTAS = {
   montanha: 'Sou uma grande elevação do terreno. O meu cimo chama-se pico.', vale: 'Sou um terreno baixo e comprido. Tenho uma encosta de cada lado.', planalto: 'Sou um terreno plano, mas estou no alto da serra.', planicie: 'Sou um terreno plano e baixo. As pessoas construíram aqui muitas casas.',
-  arriba: 'Sou uma costa muito alta e a pique. Lá em baixo batem as ondas.', ilheu: 'Sou tão pequeno que ninguém mora em mim. Tenho mar por todos os lados.', nascente: 'É aqui que a água sai da terra.', cascata: 'Aqui a água cai de muito alto.',
+  arriba: 'Sou uma costa muito alta e a pique. Lá em baixo batem as ondas.', ilheu: 'Sou uma ilha muito pequena. Tenho mar por todos os lados.', nascente: 'É aqui que a água sai da terra.', cascata: 'Aqui a água cai de muito alto.',
   ribeira: 'Corro pelo fundo do vale até ao mar.', lagoa: 'A minha água está parada e tem terra à volta.', levada: 'Fui feita pelas pessoas para levar a água pela encosta.', foz: 'É aqui que a ribeira encontra o mar.', oceano: 'A minha água é salgada e rodeia a ilha toda.'
 };
 const pistas = (l, o) => l.map(k => ({ k, q: PISTAS[k], o }));
