@@ -1830,5 +1830,33 @@
     "publicacao": "agendada",
     "publicarEm": "2027-01-26",
     "publicarHora": "08:00"
+  },
+  {
+    "id": "2027-02-02-2ano-tesouro-da-raposa",
+    "turma": "2.º ano",
+    "ano": 2,
+    "titulo": "O tesouro da Raposa com o Ticl@s",
+    "descricao": "12 missões e 5 bónus. Português: o s com som de z entre vogais; construir palavras com blocos; adjetivos para descrever animais; cópia de palavras, frases e texto no teclado; escrita de uma frase com um adjetivo. Matemática: números até 200 (centenas, dezenas e unidades; leitura por classes, por ordens e por extenso) e estratégias de adição (chegar à dezena, juntar dezenas e unidades, saltar na reta, trocar por uma conta mais fácil). Pensamento computacional e Ciências da Computação: regra com duas condições, código com símbolos, programa com setas e repetição, encontrar e corrigir erros. Modo apoio com 9 missões simples. Guião de 60 minutos no painel do professor.",
+    "disciplina": "Português, Matemática e TIC",
+    "data": "2027-02-02",
+    "semana": "1–5 fev. 2027",
+    "url": "jogos/2027-02-01/2027-02-02_2ano_TesouroDaRaposa_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Ajuda a Raposa a chegar ao tesouro: palavras, animais e números!",
+    "focoTic": [
+      "Teclado: palavras, frases e texto",
+      "Rato: arrastar",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "natureza"
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-02-02",
+    "publicarHora": "08:00"
   }
 ]
