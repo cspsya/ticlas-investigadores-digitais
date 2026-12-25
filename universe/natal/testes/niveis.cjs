@@ -4,7 +4,7 @@ const html=require('node:fs').readFileSync(__dirname+'/../index.html','utf8')
 const rules=html.split('<script id="rules">')[1].split('</script>')[0]
 const {levels,outputs,trace,hint,plan,surprise,restore,nextLevel}=new Function(rules+';return {levels,outputs,trace,hint,plan,surprise,restore,nextLevel}')()
 const total=levels.length-1
-assert.equal(total,20)
+assert.equal(total,33)
 for(let old=0;old<=8;old++){
  const completed=restore(null,old)
  assert.equal(completed.size,old)
@@ -44,6 +44,7 @@ function verify(level,start){
  assert.fail('A ajuda não terminou')
 }
 for(const [index,level] of levels.entries()){
+ if(level.kind)continue
  const moves=verify(level,{...level.initial,...level.fixed})
  if(index===total)break
  assert.ok(moves>0)
@@ -80,3 +81,43 @@ for(let n=0;n<4000;n++){
  verify(level,board)
 }
 console.log('Surpresa 4000 puzzles verificados')
+const {miniFrame,activities,tour,solveSudoku,puzzle}=new Function(rules+';return {miniFrame,activities,tour,solveSudoku,puzzle}')()
+assert.equal(activities.length,13)
+assert.deepEqual([...tour].sort((a,b)=>a-b),Array.from({length:total},(_,i)=>i))
+assert.ok(solveSudoku(puzzle))
+function follow(kind,state={}){
+ for(let turn=0;turn<40;turn++){
+  if(state.won)return
+  const f=miniFrame(kind,state)
+  assert.ok(f.hint?.next,kind+' sem dica em '+JSON.stringify(state))
+  assert.ok([...f.tiles,...f.buttons].includes(f.hint))
+  assert.ok(f.reason.split(' ').length<=4&&f.action.split(' ').length<=4)
+  state=f.hint.next
+ }
+ assert.fail(kind+' sem saída')
+}
+for(const [kind] of activities){
+ follow(kind)
+ // Explorar também alternativas legais, desvios e posições repetidas.
+ const seen=new Set(),pending=[{}]
+ for(const state of pending){
+  const key=JSON.stringify(state)
+  if(seen.has(key)||state.won)continue
+  seen.add(key)
+  follow(kind,state)
+  if(kind==='naval')continue
+  const {tiles,buttons}=miniFrame(kind,state)
+  for(const item of [...tiles,...buttons])if(item.next)pending.push(item.next)
+ }
+ console.log(kind,seen.size,'posições verificadas')
+}
+for(let seat=0;seat<8;seat++)follow('scarf',{seat})
+for(let stone=2;stone<=4;stone++)follow('hop',{stone})
+for(let start=0;start<16;start++){
+ let state={}
+ for(let n=0;n<16&&!state.won;n++){
+  follow('naval',state)
+  state=miniFrame('naval',state).tiles[(start+n)%16].next
+ }
+ assert.ok(state.won)
+}
