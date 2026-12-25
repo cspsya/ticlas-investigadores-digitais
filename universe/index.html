@@ -13698,7 +13698,7 @@ async function lerAula(q){
   let corta=new AbortController(),relogio=setTimeout(()=>corta.abort(),ESPERA_AULA)
   try{let r=await fetch(SITIO+q.ficheiro,{signal:corta.signal});if(!r.ok)throw Error(r.status);texto=await r.text()}finally{clearTimeout(relogio)}
  }
- // no mundo quem manda é o som do mundo: a música que o site junta aos jogos fica de fora
+ // o mundo tem a sua música (opcional): a que o site junta aos jogos fica de fora, para não tocarem duas
  texto=texto.replace(new RegExp('<'+'!-- MUSICA:INICIO --'+'>[^]*?<'+'!-- MUSICA:FIM --'+'>'),'')
  let fim=texto.lastIndexOf('</body>');if(fim<0)throw Error('aula')
  if(!q.pronta)texto=texto.slice(0,fim)+'<scr'+'ipt>('+ligarAula+')()</scr'+'ipt>'+texto.slice(fim)
@@ -22043,7 +22043,7 @@ if(/professora?/.test(location.hash+location.search))senhasProfessora()
    · Efeitos e ambiente são gerados aqui, sem ficheiros nem Internet.
    · A narração usa a voz portuguesa do equipamento (de preferência pt-PT).
    ===================================================================== */
-const SOM=Object.assign({ligado:false,efeitos:true,ambiente:true,voz:true,escolha:''},(()=>{try{return JSON.parse(localStorage.getItem('ticlas.som'))||{}}catch{return {}}})())
+const SOM=Object.assign({ligado:false,efeitos:true,ambiente:true,voz:true,musica:false,escolha:''},(()=>{try{return JSON.parse(localStorage.getItem('ticlas.som'))||{}}catch{return {}}})())
 let somVisto=SOM.ligado // nesta sessão já se ligou o som? Só então aparecem os botões dentro do jogo
 function guardarSom(){try{localStorage.setItem('ticlas.som',JSON.stringify(SOM))}catch{}}
 
@@ -22113,6 +22113,78 @@ function cuidarAmbiente(){
   proximoPassaro=agora+5000+Math.random()*9000
  }
 }
+
+/* ----- Música de fundo: opcional e desligada à partida (Som e narração → Música) -----
+   As melodias são as dos jogos do portal (base/src/musica.js). A mesma música segue do mundo para
+   as missões; a que o site junta aos jogos fica de fora (ver lerAula), para não tocarem duas. */
+const MUSICA=(()=>{
+  var ESCALA = [0, 2, 4, 5, 7, 9, 11], VOLUME = 0.65;
+  /* tom: nota dó/ré/… em MIDI; t: batidas por minuto; c: colcheias por compasso;
+     a/b: acordes (graus) e melodia (graus da escala, «.» prolonga), um grupo por compasso */
+  var TEMAS = [
+    { tom: 67, t: 96, c: 8, som: 'madeira', a: ['1 6 4 5 1 6 5 1', '5 . 3 . 5 . 8 .|6 . . 5 3 . . .|4 . 6 . 8 . 6 .|5 . . . . . . .|5 . 3 . 5 . 8 .|6 . 8 . 10 . 8 .|9 . 7 . 5 . 7 .|8 . . . . . . .'], b: ['4 1 5 6 4 1 5 1', '8 . 6 . 4 . 6 .|5 . 3 . . . 3 .|2 . 5 . 7 . 5 .|6 . . . . . . .|8 . 9 . 11 . 8 .|5 . . 6 5 . 3 .|2 . 4 . 5 . 2 .|1 . . . . . . .'] },
+    { tom: 62, t: 104, c: 6, som: 'caixa', a: ['1 5 6 3 4 1 4 5', '3 . 5 . 8 .|7 . 5 . . .|6 . 8 . 10 .|7 . 5 . . .|6 . 4 . 6 .|5 . 3 . 1 .|4 . 6 . 4 .|5 . . . . .'], b: ['6 4 1 5 6 4 5 1', '8 . 6 . 3 .|4 . . 6 8 .|5 . 8 . 10 .|9 . . . 7 .|8 . 6 . . .|6 . 8 . 6 .|5 . 7 . 9 .|8 . . . . .'] },
+    { tom: 65, t: 84, c: 8, som: 'flauta', a: ['1 4 1 5 1 4 5 1', '1 . 2 3 5 . . .|6 . 5 . 4 . . .|5 . 3 . 1 . 3 .|2 . . . . . . .|1 . 2 3 5 . 8 .|6 . . 8 6 . 4 .|5 . 4 . 2 . 0 .|1 . . . . . . .'], b: ['6 3 4 1 2 5 1 1', '3 . 6 . 8 . 6 .|7 . 5 . 3 . . .|4 . 6 . 8 . . .|5 . . 3 5 . . .|6 . 4 . 2 . 4 .|5 . 2 . 0 . 2 .|3 . 1 . 3 . 5 .|8 . . . . . . .'] },
+    { tom: 60, t: 108, c: 8, som: 'corda', a: ['1 1 4 4 5 5 1 1', '1 3 5 . 3 . 5 .|8 . . 5 3 . . .|4 6 8 . 6 . 8 .|6 . . 4 . . . .|5 7 9 . 7 . 9 .|7 . . 5 2 . . .|3 . 5 . 8 . 5 .|1 . . . . . . .'], b: ['6 3 4 1 2 4 5 1', '8 . 6 . . . 3 .|5 . 3 . . . 7 .|6 . 4 . . . 1 .|3 . 5 . . . . .|2 4 6 . 4 . 2 .|4 6 8 . 6 . 4 .|5 . 7 . 9 . 7 .|8 . . . . . . .'] },
+    { tom: 63, t: 88, c: 6, som: 'caixa', a: ['1 4 1 5 1 4 5 1', '5 . . 3 5 .|6 . 8 . . .|5 . . 3 1 .|2 . . . . .|3 . . 5 8 .|6 . . 8 6 .|5 . 7 . 2 .|1 . . . . .'], b: ['4 1 2 6 4 1 5 1', '6 . 8 . 11 .|10 . . 8 . .|9 . 6 . 4 .|8 . . . . .|6 . 4 . 6 .|5 . 8 . 5 .|7 . 5 . 2 .|1 . . . . .'] },
+    { tom: 69, t: 92, c: 8, som: 'madeira', a: ['1 3 4 1 4 1 2 5', '8 . . 5 3 . 5 .|7 . 5 . 3 . . .|6 . . 4 1 . 4 .|3 . . . . . . .|4 . 6 . 8 . 6 .|5 . . 3 1 . 3 .|2 . 4 . 6 . 4 .|5 . . . . . . .'], b: ['1 3 4 1 4 5 6 1', '8 . . 5 3 . 5 .|7 . 5 . 3 . . .|6 . . 4 6 . 8 .|5 . . . . . . .|4 . 6 . 4 . . .|5 . 7 . 5 . . .|6 . 8 . 6 . . .|1 . . . . . . .'] }
+  ];
+  TEMAS.forEach(function (m) { ['a', 'b'].forEach(function (k) { m[k] = { ac: m[k][0].split(' ').map(Number), me: m[k][1].split('|').map(function (x) { return x.trim().split(/\s+/); }) }; }); });
+
+  var freq = function (tom, g) { var i = g - 1, o = Math.floor(i / 7); return 440 * Math.pow(2, (tom + ESCALA[i - 7 * o] + 12 * o - 69) / 12); };
+
+  function som(ctx, para, f, t, dur, tipo, vol, ataque, corte) {
+    var o = ctx.createOscillator(), g = ctx.createGain(), fim = t + dur; o.type = tipo; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + ataque); g.gain.exponentialRampToValueAtTime(0.0001, fim);
+    if (corte) { var q = ctx.createBiquadFilter(); q.type = 'lowpass'; q.frequency.value = corte; o.connect(q); q.connect(g); } else o.connect(g);
+    g.connect(para); o.start(t); o.stop(fim + 0.03);
+  }
+  function nota(ctx, s, e, inst, f, t, dur) {
+    var d = Math.max(dur, 0.3);
+    if (inst === 'madeira') { som(ctx, s, f, t, d + 0.5, 'sine', 0.17, 0.006); som(ctx, s, f * 4, t, 0.12, 'sine', 0.035, 0.003); som(ctx, e, f, t, d + 0.3, 'sine', 0.05, 0.006); }
+    else if (inst === 'caixa') { som(ctx, s, f * 2, t, d + 1, 'sine', 0.09, 0.004); som(ctx, s, f * 6, t, 0.25, 'sine', 0.012, 0.003); som(ctx, e, f * 2, t, d + 0.8, 'sine', 0.045, 0.004); }
+    else if (inst === 'corda') { som(ctx, s, f, t, d * 0.6 + 0.25, 'triangle', 0.17, 0.006, 1800); som(ctx, e, f, t, 0.35, 'triangle', 0.05, 0.006, 1400); }
+    else { som(ctx, s, f, t, d + 0.35, 'sine', 0.14, 0.07); som(ctx, s, f * 2, t, d + 0.1, 'sine', 0.018, 0.09); som(ctx, e, f, t, d, 'sine', 0.045, 0.07); }
+  }
+  /* escreve um compasso a partir do instante t e devolve quanto dura */
+  function compasso(ctx, s, e, m, v, n, t) {
+    var P = [m.a, m.a, m.b, m.a][v % 4], u = 30 / m.t, ac_ = P.ac[n], me = P.me[n], dur = m.c * u, i, k;
+    [ac_, ac_ + 2, ac_ + 4].forEach(function (g) { som(ctx, s, freq(m.tom - 12, g), t, dur * 1.15, 'triangle', 0.022, dur * 0.3, 700); });
+    som(ctx, s, freq(m.tom - 24, ac_), t, dur * 0.55, 'sine', 0.13, 0.015);
+    if (m.c === 8) som(ctx, s, freq(m.tom - 24, ac_ + 4), t + 4 * u, dur * 0.4, 'sine', 0.085, 0.015);
+    for (i = 0; i < me.length; i++) { if (me[i] === '.') continue; for (k = i + 1; k < me.length && me[k] === '.';) k++; nota(ctx, s, e, m.som, freq(m.tom, +me[i]), t + i * u, (k - i) * u); }
+    if (v % 2) for (i = 1; i < m.c; i += 2) som(ctx, e, freq(m.tom, ac_ + [0, 2, 4, 2][(i >> 1) % 4]), t + i * u, 0.5, 'sine', 0.022, 0.006);
+    return dur;
+  }
+  function mesa(ctx) {
+    var c = ctx.createDynamicsCompressor(), g = ctx.createGain(), a = ctx.createDelay(1), r = ctx.createGain(); g.gain.value = VOLUME; a.delayTime.value = 0.31; r.gain.value = 0.28;
+    var en = ctx.createGain(); en.connect(a); a.connect(r); r.connect(a); a.connect(g); g.connect(c); c.connect(ctx.destination); return { g: g, eco: en };
+  }
+
+  return {temas:TEMAS,compasso:compasso}
+})()
+const VOLUME_MUSICA=.5
+let musicaG=null,musicaEco=null,musicaTema=Math.floor(Math.random()*MUSICA.temas.length),musicaVolta=0,musicaComp=0,musicaQuando=0,musicaToca=false
+/* também baixa quando é a missão a falar */
+const alguemFala=()=>{if(aFalar())return true;try{return !!missaoAberta?.quadro?.contentWindow.speechSynthesis.speaking}catch{return false}}
+function cuidarMusica(){
+ let tocar=SOM.ligado&&SOM.musica&&!document.hidden&&!!ac&&ac.state==='running'
+ if(tocar&&!musicaG){
+  let atraso=ac.createDelay(1),volta=ac.createGain();musicaG=ac.createGain();musicaEco=ac.createGain()
+  musicaG.gain.value=.0001;atraso.delayTime.value=.31;volta.gain.value=.28;musicaG.connect(mesa)
+  musicaEco.connect(atraso);atraso.connect(volta);volta.connect(atraso);atraso.connect(musicaG)
+ }
+ if(!musicaG)return
+ musicaToca=tocar
+ musicaG.gain.setTargetAtTime(tocar?VOLUME_MUSICA*(alguemFala()?.18:1):.0001,ac.currentTime,tocar?.25:.08)
+ if(!tocar)return
+ if(musicaQuando<ac.currentTime)musicaQuando=ac.currentTime+.1
+ while(musicaQuando<ac.currentTime+1.2){
+  musicaQuando+=MUSICA.compasso(ac,musicaG,musicaEco,MUSICA.temas[musicaTema],musicaVolta,musicaComp,musicaQuando)
+  if(++musicaComp===8){musicaComp=0;if(++musicaVolta===8){musicaVolta=0;musicaTema=(musicaTema+1)%MUSICA.temas.length;musicaQuando+=3}}
+ }
+}
+setInterval(cuidarMusica,200)
 
 /* ----- Voz ----- */
 const temFala='speechSynthesis' in window
@@ -22281,7 +22353,7 @@ setInterval(()=>{ // passos
  if(!SOM.ligado||!SOM.efeitos||passada<.3||y||flying||!mundoLivre())return
  let f=Math.floor(step/Math.PI);if(f!==fasePasso){fasePasso=f;som('passo')}
 },60)
-document.addEventListener('visibilitychange',()=>{if(document.hidden)calar();cuidarAmbiente()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)calar();cuidarAmbiente();cuidarMusica()})
 window.addEventListener('pagehide',calar)
 
 /* ----- Botões e opções ----- */
@@ -22306,13 +22378,13 @@ document.getElementById('somInicio').onclick=()=>{ligarSom(!SOM.ligado);if(SOM.l
 function opcoesSom(){
  let l=vozes(),v=vozAtual(),linha=(k,n)=>'<button class="aventura" role="switch" aria-checked="'+SOM[k]+'" data-som="'+k+'"><span>'+n+'</span><b>'+(SOM[k]?'Ligado':'Desligado')+'</b></button>'
  let nota=!SOM.voz?'':semVoz()?'Este equipamento não tem voz portuguesa. Os sons funcionam na mesma.':v&&!dePortugal(v)?'Este equipamento só tem voz do Brasil.':''
- folha('Som e narração',linha('ligado','Som')+(SOM.ligado?linha('efeitos','Efeitos')+linha('ambiente','Mar e pássaros')+linha('voz','Narração')+
+ folha('Som e narração',linha('ligado','Som')+(SOM.ligado?linha('efeitos','Efeitos')+linha('ambiente','Mar e pássaros')+linha('musica','Música')+linha('voz','Narração')+
   (SOM.voz&&l.length>1?'<label class="vozes">Voz <select id="escolhaVoz">'+l.map(q=>'<option value="'+q.voiceURI.replace(/"/g,'&quot;')+'"'+(q===v?' selected':'')+'>'+nomeVoz(q)+(dePortugal(q)?'':' (Brasil)')+'</option>').join('')+'</select></label>':'')+(nota?'<p>'+nota+'</p>':''):''),
   [['Fechar',fecharFolha]],'som')
  sheet50.querySelectorAll('[data-som]').forEach(b=>b.onclick=()=>{
   let k=b.dataset.som
   if(k==='ligado')return ligarSom(!SOM.ligado)
-  SOM[k]=!SOM[k];guardarSom();if(k==='voz')SOM.voz?dizer('Olá! Sou o Ticl@s.',{guardar:false}):calar();if(k==='efeitos')som('estrela');pintarSom()
+  SOM[k]=!SOM[k];guardarSom();if(k==='voz')SOM.voz?dizer('Olá! Sou o Ticl@s.',{guardar:false}):calar();if(k==='efeitos')som('estrela');if(k==='musica'){audioPronto();cuidarMusica()}pintarSom()
  })
  let s=sheet50.querySelector('#escolhaVoz');if(s)s.onchange=()=>{SOM.escolha=s.value;guardarSom();dizer('Olá! Sou o Ticl@s.',{guardar:false})}
 }
