@@ -93,8 +93,10 @@ def com_estatisticas(html):
             return c.group(1) + '; '.join(' '.join(d) for d in diretivas) + c.group(3)
         return re.sub(r'(content\s*=\s*")([^"]*)(")', politica, meta, flags=re.I)
     html = re.sub(r'<meta\b[^>]*>', autorizar_contador, html, flags=re.I)
-    i = html.lower().rfind('</body>')
-    return html[:i] + ESTATISTICAS + html[i:] if i >= 0 else html + ESTATISTICAS
+    # Só aceitar etiquetas finais. O Universe usa '</body>' dentro de lerAula().
+    fim = re.search(r'(?:</body\s*>\s*(?:</html\s*>\s*)?|</html\s*>\s*)\Z', html, re.I)
+    i = fim.start() if fim else len(html)
+    return html[:i] + ESTATISTICAS + html[i:]
 
 
 # ---------- música de fundo ----------
@@ -984,6 +986,13 @@ def preparar_site(destino):
         html, n, falta = (texto, 0, []) if f.is_relative_to(destino / "universe") else embutir_emojis(texto)
         if f.relative_to(destino).parts[0] not in ('admin', 'base', 'rascunhos'):
             html = com_estatisticas(html)
+            # No Universe, a preparação só pode acrescentar o contador.
+            if f.is_relative_to(destino / "universe") and (
+                html.count(ESTATISTICAS) != 1
+                or not re.fullmatch(r'\s*(?:</body>\s*)?(?:</html>\s*)?',
+                                    html.split(ESTATISTICAS, 1)[1], re.I)
+            ):
+                raise ValueError(f"Contador fora do fim da página: {f}")
         if html != texto or f.is_relative_to(destino / "jogos"):
             f.write_text(html, encoding="utf-8")
         if n:
