@@ -160,6 +160,15 @@ O desenho do mapa (`src/mapa-europa.json`, Natural Earth 1:50m, domínio públic
 
 Com `"calmo": true` na aula, o jogo abre sem confetes, sem decoração a flutuar e sem animações (útil para alunos com perturbação do espetro do autismo ou sensíveis a estímulos). O painel do professor (⚙️) tem a opção «Modo calmo» para o ligar ou desligar em qualquer jogo; a escolha fica guardada nesse computador. Exemplo: `aulas/2026-12-09_3ano_EstudoDoMeio_NatalPelaEuropa_Adaptado_v1.json`.
 
+### Desenhar, ilustrações próprias e capa (V3.15, opcional)
+
+- **`desenhar`** — tela de desenho livre, sem resposta certa: `{"pergunta":"Como te sentes?","emocoes":[["😀","feliz"],["😢","triste"]],"fundos":[{"nome":"deserto","imagem":"data:…"}],"carimbos":["👑","🎁"],"rodape":"DAC «Emoções»"}`. Todos os campos são opcionais. O aluno pode guardar o desenho como imagem ou imprimi-lo; o desenho fica só nesse computador até se tocar em «Começar». Usar com `"fase": "criacao"`.
+- **`desenhos`** (na aula) — ilustrações próprias em vez dos emojis: `{"👑":"data:image/webp;base64,…"}`.
+- **`capa`** e **`capaAlt`** (na aula) — cena ilustrada no ecrã inicial. **`mascote`** (na aula) — imagens do Ticl@s com acessórios, por pose.
+- **`"reto": true`** num item de `pontos` — mantém os bicos da forma (estrela, coroa).
+- **Tema `reis`** — aparece sozinho de 2 a 6 de janeiro.
+- Exemplo: `aulas/2027-01-05_1ano_Portugues_Matematica_Dia_de_Reis_v1.json`.
+
 ### Tipos de Matemática (V3.4)
 
 | Tipo | Itens | Exemplo |

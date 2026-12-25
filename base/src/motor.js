@@ -4,11 +4,11 @@
    muda-se apenas o bloco AULA (JSON) no ficheiro HTML.
    ========================================================== */
 
-const VERSAO = 'V3.12';
+const VERSAO = 'V3.15';
 const PASS_HASH = '0ab6d63e627eaf2f63a43514d1722ec6de93c49fc7452a9de39fe1882e2f0d98'; // a mesma palavra-passe dos outros jogos do Ticl@s
-const TIPOS = ['escolher', 'verdadeiro_falso', 'completar', 'escrever', 'ditado', 'copiar', 'pares', 'classificar', 'ordenar', 'mab', 'cadeia', 'reta', 'tabela100', 'puzzle', 'pontos', 'apanhar', 'percurso'];
-const FASES = ['aquecimento', 'desafios', 'escrita', 'bonus'];
-const SEGUNDOS = { escolher: 30, verdadeiro_falso: 25, completar: 35, escrever: 60, frase: 180, ditado: 45, copiar: 60, pares: 20, classificar: 20, ordenar: 45, mab: 60, cadeia: 70, reta: 35, tabela100: 110, puzzle: 70, pontos: 50, apanhar: 120, percurso: 150 };
+const TIPOS = ['escolher', 'verdadeiro_falso', 'completar', 'escrever', 'ditado', 'copiar', 'pares', 'classificar', 'ordenar', 'mab', 'cadeia', 'reta', 'tabela100', 'puzzle', 'pontos', 'apanhar', 'percurso', 'desenhar'];
+const FASES = ['aquecimento', 'desafios', 'escrita', 'criacao', 'bonus'];
+const SEGUNDOS = { escolher: 30, verdadeiro_falso: 25, completar: 35, escrever: 60, frase: 180, ditado: 45, copiar: 60, pares: 20, classificar: 20, ordenar: 45, mab: 60, cadeia: 70, reta: 35, tabela100: 110, puzzle: 70, pontos: 50, apanhar: 120, percurso: 150, desenhar: 400 };
 
 /* ---------- temas: só mudam cores, decoração e acessório da mascote ---------- */
 const TEMAS = {
@@ -18,6 +18,7 @@ const TEMAS = {
   paopordeus:  { nome: 'Pão-por-Deus', c: ['#a8612e', '#663814', '#f6e5d6', '#c9862b', '#8f5b14', '#fff8ef', '#f5e4d0'], d: ['🥖', '🍎', '🌰', '🍂'], a: '🧺' },
   saomartinho: { nome: 'São Martinho', c: ['#8b4a2b', '#4f2814', '#f3e1d4', '#d27424', '#9a5212', '#fff7ef', '#f3dfcc'], d: ['🌰', '🔥', '🍂', '☂️'], a: '🌰' },
   natal:       { nome: 'Natal', c: ['#2e7d4f', '#1b4d30', '#e2f3e8', '#c8323c', '#8f1f27', '#fffaf3', '#e7f2ea'], d: ['🎄', '⭐', '❄️', '🎁'], a: '🎁' },
+  reis:        { nome: 'Dia de Reis', c: ['#5a4bb0', '#2f2470', '#e9e5fa', '#d98a14', '#96590a', '#fffaf0', '#ece6fa'], d: ['👑', '🌟', '🎁', '🐫'], a: '' },
   inverno:     { nome: 'Inverno', c: ['#3d7fb8', '#1f4d75', '#e3eef8', '#6f63c9', '#4a3f9a', '#f7fbff', '#e1edf8'], d: ['❄️', '☃️', '🧤', '🌨️'], a: '🧣' },
   internet:    { nome: 'Dia da Internet Segura', c: ['#3b6fd8', '#1d3f8a', '#e4ecfb', '#12a37a', '#0b7556', '#f6f9ff', '#e2ebfb'], d: ['🛡️', '💻', '🔒', '🌐'], a: '🛡️' },
   carnaval:    { nome: 'Carnaval', c: ['#9b4fd0', '#5e2a85', '#f1e4fa', '#e0861a', '#a35f0c', '#fffaf2', '#f3e6fb'], d: ['🎭', '🎉', '🎊', '🤡'], a: '🎭' },
@@ -50,7 +51,8 @@ function temaDoDia(data = new Date()) {
   if (entre(mais(P, -7), mais(P, 1))) return 'pascoa';
   if (md >= 1031 && md <= 1102) return 'paopordeus';
   if (md >= 1103 && md <= 1113) return 'saomartinho';
-  if (md >= 1201 || md <= 106) return 'natal';
+  if (md >= 102 && md <= 106) return 'reis';
+  if (md >= 1201 || md <= 101) return 'natal';
   const [ffIni, ffFim] = FESTA_DA_FLOR[ano] || FESTA_DA_FLOR_APROX;
   if (md >= ffIni && md <= ffFim) return 'festadaflor';
   if (md >= 529 && md <= 602) return 'crianca';
@@ -217,6 +219,7 @@ function validarAula(a) {
   e.push(...validarAlgoritmo(a));
   e.push(...validarMapa(a));
   e.push(...validarJogos(a));
+  e.push(...validarDesenhar(a));
   e.push(...validarConsulta(a));
   e.push(...validarFilmes(a));
   e.push(...validarEscape(a));
@@ -360,9 +363,9 @@ function ecraInicio() {
   limparTimers(); calar(); aplicarAparencia(); atualizarEstrelas();
   const guardado = ler(chaveProgresso());
   const temGuardado = guardado && !guardado.concluido && (Object.keys(guardado.feitas || {}).length || guardado.p > 0);
-  $('#app').replaceChildren(h('div', { class: 'inicio simples' },
-    h('div', { class: 'balao', id: 'balao' }, t('ola')),
-    mascote('ola'),
+  const capa = temTexto(AULA.capa); // V3.15: cena ilustrada no ecrã inicial, com o Ticl@s à frente
+  $('#app').replaceChildren(h('div', { class: 'inicio simples' + (capa ? ' com-capa' : '') },
+    capa ? h('div', { class: 'capa' }, h('img', { class: 'cena', src: AULA.capa, alt: AULA.capaAlt || '' }), h('img', { class: 'capa-ticlas', src: MASCOTE.ola, alt: 'Ticl@s, o esquilo investigador' })) : [h('div', { class: 'balao', id: 'balao' }, t('ola')), mascote('ola')],
     h('h1', null, AULA.titulo),
     h('div', { class: 'linha inicio-botoes' },
       h('button', { class: 'btn grande', id: 'btComecar', onclick: () => comecar(false) }, t('comecar')),
@@ -373,7 +376,7 @@ function comecar(continuar) {
   const g = continuar ? ler(chaveProgresso()) : null;
   Object.assign(est, { seq: 'principal', p: 0, pontos: {}, maximos: {}, feitas: {}, frases: [], vistas: {}, escapou: false, concluido: false }, g || {});
   if (!est.vistas) est.vistas = {};
-  if (!g) apagar(chaveProgresso());
+  if (!g) { apagar(chaveProgresso()); apagar(chaveDesenho()); }
   if (audio && audio.state === 'suspended') audio.resume();
   if (temCenas(AULA.abertura) && !est.vistas.abertura) ecraAbertura(); else ecraMapa();
 }
@@ -587,7 +590,7 @@ function iniciarRonda() {
     h('div', { class: 'nav' }, btAnterior,
       h('button', { class: 'btn leve', id: 'btMissoes', onclick: ecraMapa }, t('missoes')),
       btProximo));
-  const motor = { escolher: rondaItens, verdadeiro_falso: rondaItens, completar: rondaItens, escrever: rondaItens, ditado: rondaItens, copiar: rondaItens, ordenar: rondaItens, pares: rondaPares, classificar: rondaClassificar, mab: rondaItens, algoritmo: rondaItens, mapa: rondaItens, cadeia: rondaItens, reta: rondaItens, tabela100: rondaItens, puzzle: rondaItens, pontos: rondaItens, apanhar: rondaItens, percurso: rondaItens }[ronda.tipo];
+  const motor = { escolher: rondaItens, verdadeiro_falso: rondaItens, completar: rondaItens, escrever: rondaItens, ditado: rondaItens, copiar: rondaItens, ordenar: rondaItens, pares: rondaPares, classificar: rondaClassificar, mab: rondaItens, algoritmo: rondaItens, mapa: rondaItens, cadeia: rondaItens, reta: rondaItens, tabela100: rondaItens, puzzle: rondaItens, pontos: rondaItens, apanhar: rondaItens, percurso: rondaItens, desenhar: rondaItens }[ronda.tipo];
   if (temCenas(ronda.animacao) && !est.vistas['r' + ri]) {
     const palco = $('#app .palco'); palco.classList.add('filme-ativo');
     btProximo.disabled = true;
@@ -1782,7 +1785,8 @@ function validarJogos(a) {
 let MAPA_EMOJIS = null;
 function imagemDe(it) {
   if (it.imagem) return it.imagem;
-  const e = String(it.emoji || '');
+  const e = String(it.emoji || ''), proprio = Object.entries((AULA && AULA.desenhos) || {}).find(([k]) => k.replace(/\uFE0F/g, '') === e.replace(/\uFE0F/g, ''));
+  if (proprio) return proprio[1];
   if (!MAPA_EMOJIS) { try { MAPA_EMOJIS = JSON.parse(($('#emojis-svg') || {}).textContent || '{}'); } catch (x) { MAPA_EMOJIS = {}; } }
   const src = MAPA_EMOJIS[e.replace(/️/g, '')];
   if (src) return src;
@@ -1936,6 +1940,7 @@ function itemPontos(ri, ronda, it, area, contador, proximo) {
     // um caminho curvo por cada traço (passa pelos pontos médios), como uma letra escrita
     tracos.forEach(tr => {
       const q = tr.map(([x, y]) => ({ x, y }));
+      if (it.reto) { linhas.append(s('path', { class: 'suave', d: 'M' + q.map(p => `${p.x} ${p.y}`).join('L') })); return; } // formas com bicos (estrela, coroa)
       if (q.length < 3) { linhas.append(s('path', { class: 'suave', d: `M${q[0].x} ${q[0].y}L${q[1].x} ${q[1].y}` })); return; }
       let d = `M${q[0].x} ${q[0].y}`;
       for (let i = 1; i < q.length - 1; i++) d += ` Q${q[i].x} ${q[i].y} ${(q[i].x + q[i + 1].x) / 2} ${(q[i].y + q[i + 1].y) / 2}`;
@@ -3000,6 +3005,162 @@ function itemMapa(ri, ronda, it, area, contador, proximo) {
       h('div', { class: 'mapa-caixa' }, svg)));
 }
 
+/* ==========================================================
+   Desenhar (V3.15): tela de desenho livre, para a parte de criação (DAC).
+   Item: pergunta, emocoes [["😀","feliz"],…], fundos [{nome, imagem}], carimbos ["👑",…].
+   Não há resposta certa nem errada: ao terminar, vale sempre 3 estrelas.
+   O desenho fica guardado só neste computador, até se começar um jogo novo.
+   ========================================================== */
+Object.assign(EXTRA_ICONES, { desenhar: '🎨' });
+function validarDesenhar(a) {
+  const e = [], txt = v => typeof v === 'string' && v.trim() !== '';
+  a.rondas.forEach((r, ri) => {
+    if (!r || r.tipo !== 'desenhar' || !Array.isArray(r.itens)) return;
+    r.itens.forEach((it, ii) => {
+      const w = `Ronda ${ri + 1}${r.titulo ? ' («' + r.titulo + '»)' : ''}, item ${ii + 1}`;
+      if (!it || typeof it !== 'object' || Array.isArray(it)) { e.push(`${w}: tem de ser um objeto { ... }.`); return; }
+      if (it.emocoes != null && !(Array.isArray(it.emocoes) && it.emocoes.length >= 2 && it.emocoes.every(x => Array.isArray(x) && x.length === 2 && x.every(txt)))) e.push(`${w}: «emocoes» tem de ser uma lista de pares ["emoji", "nome"].`);
+      if (it.fundos != null && !(Array.isArray(it.fundos) && it.fundos.every(x => x && txt(x.nome) && txt(x.imagem)))) e.push(`${w}: cada fundo precisa de «nome» e «imagem».`);
+      if (it.carimbos != null && !(Array.isArray(it.carimbos) && it.carimbos.every(txt))) e.push(`${w}: «carimbos» tem de ser uma lista de emojis.`);
+    });
+  });
+  return e;
+}
+const chaveDesenho = () => 'ticlas3-desenho:' + (AULA.id || AULA.titulo) + ':' + (est.numero || 'sem-numero');
+const ICONES_TELA = {
+  pincel: '<path d="M30 4c3 0 5 2 5 5 0 4-9 13-15 18l-6-6C19 14 26 4 30 4z" fill="#f2b25c" stroke="#5b3a1c" stroke-width="2"/><path d="M13 22l6 6c-1 6-7 8-15 7 3-3 1-11 9-13z" fill="currentColor" stroke="#333" stroke-width="2"/>',
+  balde: '<path d="M17 5l17 15-14 14L5 21z" fill="#cfd8e3" stroke="#3b4a5a" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 19h25L20 32 7 21z" fill="currentColor"/><path d="M35 24c3 5 4 6 4 9a3.6 3.6 0 01-7 0c0-3 1-4 3-9z" fill="currentColor" stroke="#333" stroke-width="1.4"/><path d="M12 14C10 4 20 1 22 9" fill="none" stroke="#3b4a5a" stroke-width="2.4"/>',
+  borracha: '<path d="M22 6l12 11-15 17H12L5 27z" fill="#f49ab6" stroke="#7b2f4a" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.500 16.500l12 11" stroke="#7b2f4a" stroke-width="2.200"/><path d="M12 34h24" stroke="#7b2f4a" stroke-width="2.6" stroke-linecap="round"/>',
+  desfazer: '<path d="M14 7L5 15l9 8" fill="none" stroke="currentColor" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 15h17a10 10 0 010 20H13" fill="none" stroke="currentColor" stroke-width="4.500" stroke-linecap="round"/>',
+  limpar: '<path d="M8 12h24l-2 23H10z" fill="#dfe6ee" stroke="#4a5968" stroke-width="2.400" stroke-linejoin="round"/><path d="M5 11h30M15 10V5h10v5M16 17v13M24 17v13" fill="none" stroke="#4a5968" stroke-width="2.800" stroke-linecap="round"/>',
+  guardar: '<path d="M20 4v20M11 16l9 9 9-9" fill="none" stroke="currentColor" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 28v7h30v-7" fill="none" stroke="currentColor" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>',
+  imprimir: '<path d="M11 14V4h18v10" fill="#fff" stroke="#3b4a5a" stroke-width="2.400"/><rect x="4" y="13" width="32" height="15" rx="4" fill="#b9c6d4" stroke="#3b4a5a" stroke-width="2.400"/><path d="M11 22h18v14H11z" fill="#fff" stroke="#3b4a5a" stroke-width="2.400"/><path d="M15 27h10M15 31h10" stroke="#3b4a5a" stroke-width="2"/>'
+};
+function iconeTela(nome) { const x = h('span', { class: 'ic', 'aria-hidden': 'true' }); x.innerHTML = `<svg viewBox="0 0 40 40">${ICONES_TELA[nome]}</svg>`; return x; }
+function carregarImagem(src) { return new Promise((ok, falha) => { const i = new Image(); i.onload = () => ok(i); i.onerror = falha; i.src = src; }); }
+
+function itemDesenhar(ri, ronda, it, area, contador, proximo) {
+  const W = 1200, H = 750, CORES = [['#1f1f29', 'preto'], ['#ffffff', 'branco'], ['#8a4f2a', 'castanho'], ['#f3c9a2', 'bege'], ['#e02f3c', 'vermelho'], ['#f58a1f', 'laranja'], ['#ffd02e', 'amarelo'], ['#3fae49', 'verde'], ['#39b5e6', 'azul-claro'], ['#2b4fc0', 'azul'], ['#8a48c2', 'roxo'], ['#f27fb2', 'cor-de-rosa']];
+  const emocoes = it.emocoes || [], fundos = [{ nome: 'branco', imagem: '' }, ...(it.fundos || [])], carimbos = it.carimbos || [];
+  const c = criarItem(ri, it, 0, null);
+  const g = ler(chaveDesenho()) || {};
+  let emocao = emocoes[g.emocao] ? g.emocao : null, fundo = fundos[g.fundo] ? g.fundo : 0;
+  let ferramenta = 'pincel', cor = '#1f1f29', tamanho = 1, carimbo = null, riscou = !!g.tela, imgFundo = null;
+  c.aoContinuar(proximo);
+
+  /* 1.º passo: a emoção (todas as respostas são válidas) */
+  function ecraEmocao() {
+    encher(area, cabecalhoRonda(ronda, 'i_desenhar', contador), blocoPergunta({ imagem: null }, it.pergunta || t('des_emocao'), it.pergunta || t('des_emocao')),
+      h('div', { class: 'emocoes' }, emocoes.map(([e, nome], k) => h('button', { class: 'opcao emocao', type: 'button', onclick: ev => {
+        emocao = k; som('certo'); guardarTela(); ecraTela();
+      } }, rico(e), h('b', null, nome)))));
+  }
+
+  /* 2.º passo: a tela */
+  const cv = h('canvas', { width: W, height: H, 'aria-label': t('des_tela') }), x = cv.getContext('2d', { willReadFrequently: true });
+  const historia = [];
+  const marcar = () => { const k = document.createElement('canvas'); k.width = W; k.height = H; k.getContext('2d').drawImage(cv, 0, 0); historia.push(k); if (historia.length > 10) historia.shift(); };
+  function guardarTela() { guardar(chaveDesenho(), { emocao, fundo, tela: riscou ? cv.toDataURL('image/webp', .9) : null }); }
+  const restaurada = g.tela ? carregarImagem(g.tela).then(i => x.drawImage(i, 0, 0)).catch(() => { }) : Promise.resolve();
+
+  function balde(px, py) {
+    const im = x.getImageData(0, 0, W, H), d = new Uint32Array(im.data.buffer), b = im.data;
+    const i0 = (py * W + px), o = i0 * 4, r0 = b[o], g0 = b[o + 1], b0 = b[o + 2], a0 = b[o + 3];
+    const n = parseInt(cor.slice(1), 16), novo = (255 << 24 | (n & 255) << 16 | (n >> 8 & 255) << 8 | n >> 16) >>> 0;
+    if (d[i0] === novo) return;
+    const visto = new Uint8Array(W * H);
+    const igual = i => { const q = i * 4; if (a0 < 40) return b[q + 3] < 130; return b[q + 3] > 120 && Math.abs(b[q] - r0) + Math.abs(b[q + 1] - g0) + Math.abs(b[q + 2] - b0) < 90; };
+    const pilha = [i0]; visto[i0] = 1; const pintar = [];
+    while (pilha.length) {
+      const i = pilha.pop(); pintar.push(i); const X = i % W;
+      if (X > 0 && !visto[i - 1]) { visto[i - 1] = 1; if (igual(i - 1)) pilha.push(i - 1); else pintar.push(i - 1); }
+      if (X < W - 1 && !visto[i + 1]) { visto[i + 1] = 1; if (igual(i + 1)) pilha.push(i + 1); else pintar.push(i + 1); }
+      if (i >= W && !visto[i - W]) { visto[i - W] = 1; if (igual(i - W)) pilha.push(i - W); else pintar.push(i - W); }
+      if (i < W * (H - 1) && !visto[i + W]) { visto[i + W] = 1; if (igual(i + W)) pilha.push(i + W); else pintar.push(i + W); }
+    }
+    // o contorno só recebe a cor por baixo do traço suavizado, para não ficar uma linha clara
+    const dentro = new Uint8Array(W * H); pintar.forEach(i => { if (igual(i)) dentro[i] = 1; });
+    pintar.forEach(i => { if (dentro[i]) d[i] = novo; else { const q = i * 4, al = b[q + 3] / 255; if (al < 1) { b[q] = b[q] * al + (n >> 16) * (1 - al); b[q + 1] = b[q + 1] * al + (n >> 8 & 255) * (1 - al); b[q + 2] = b[q + 2] * al + (n & 255) * (1 - al); b[q + 3] = 255; } } });
+    x.putImageData(im, 0, 0);
+  }
+  const LARG = [8, 20, 44], CAR = [130, 210, 330];
+  let ativo = null, ant = null, meio = null;
+  const ponto = ev => { const r = cv.getBoundingClientRect(); return { x: (ev.clientX - r.left) / r.width * W, y: (ev.clientY - r.top) / r.height * H }; };
+  cv.addEventListener('pointerdown', ev => {
+    if (ativo !== null || (ev.pointerType === 'mouse' && ev.button)) return;
+    ev.preventDefault(); const p = ponto(ev); marcar();
+    if (ferramenta === 'balde') { balde(Math.max(0, Math.min(W - 1, Math.round(p.x))), Math.max(0, Math.min(H - 1, Math.round(p.y)))); mudou(); return; }
+    if (ferramenta === 'carimbo') { const k = CAR[tamanho]; carregarImagem(imagemDe({ emoji: carimbo })).then(i => { x.globalCompositeOperation = 'source-over'; x.drawImage(i, p.x - k / 2, p.y - k / 2, k, k); mudou(); }); return; }
+    ativo = ev.pointerId; try { cv.setPointerCapture(ativo); } catch (e) { }
+    x.globalCompositeOperation = ferramenta === 'borracha' ? 'destination-out' : 'source-over';
+    x.strokeStyle = x.fillStyle = cor; x.lineCap = x.lineJoin = 'round'; x.lineWidth = LARG[tamanho] * (ferramenta === 'borracha' ? 1.8 : 1);
+    x.beginPath(); x.arc(p.x, p.y, x.lineWidth / 2, 0, 7); x.fill(); ant = meio = p;
+  });
+  cv.addEventListener('pointermove', ev => {
+    if (ev.pointerId !== ativo) return;
+    ((ev.getCoalescedEvents && ev.getCoalescedEvents().length) ? ev.getCoalescedEvents() : [ev]).forEach(e => {
+      const p = ponto(e), m = { x: (ant.x + p.x) / 2, y: (ant.y + p.y) / 2 };
+      x.beginPath(); x.moveTo(meio.x, meio.y); x.quadraticCurveTo(ant.x, ant.y, m.x, m.y); x.stroke(); ant = p; meio = m;
+    });
+  });
+  const largar = ev => { if (ev.pointerId !== ativo) return; x.beginPath(); x.moveTo(meio.x, meio.y); x.lineTo(ant.x, ant.y); x.stroke(); ativo = null; x.globalCompositeOperation = 'source-over'; mudou(); };
+  cv.addEventListener('pointerup', largar); cv.addEventListener('pointercancel', largar);
+
+  let botoes = {}, btFeito = null, folha = null;
+  function mudou() { riscou = true; if (btFeito) btFeito.disabled = false; atualizar(); guardarTela(); }
+  function atualizar() {
+    Object.entries(botoes).forEach(([k, b]) => b.setAttribute('aria-pressed', String(b.dataset.on ? b.dataset.on === ({ f: ferramenta, c: ferramenta === 'carimbo' ? '' : cor, t: String(tamanho), s: ferramenta === 'carimbo' ? carimbo : '', b: String(fundo) })[k[0]] : false)));
+    if (folha) { folha.style.setProperty('--cor', cor); folha.style.backgroundImage = fundos[fundo].imagem ? `url("${fundos[fundo].imagem}")` : 'none'; }
+    if (botoes.desfazer) botoes.desfazer.disabled = !historia.length;
+  }
+  const bt = (chave, on, rotulo, fn, ...filhos) => (botoes[chave] = h('button', { type: 'button', class: 'tl', title: rotulo, 'aria-label': rotulo, 'data-on': on || null, onclick: () => { fn(); atualizar(); } }, ...filhos));
+  async function juntar() { // junta o fundo, o desenho e a carinha escolhida numa só imagem
+    const k = document.createElement('canvas'); k.width = W; k.height = H; const y = k.getContext('2d');
+    y.fillStyle = '#fff'; y.fillRect(0, 0, W, H);
+    if (fundos[fundo].imagem) y.drawImage(await carregarImagem(fundos[fundo].imagem), 0, 0, W, H);
+    y.drawImage(cv, 0, 0);
+    if (emocao !== null) { const i = await carregarImagem(imagemDe({ emoji: emocoes[emocao][0] })); y.fillStyle = 'rgba(255,255,255,.9)'; y.beginPath(); y.arc(W - 74, H - 74, 62, 0, 7); y.fill(); y.drawImage(i, W - 126, H - 126, 104, 104); }
+    return k;
+  }
+  async function descarregar() {
+    const k = await juntar();
+    k.toBlob(b => { const u = URL.createObjectURL(b), a = h('a', { href: u, download: 'Desenho_Dia_de_Reis' + (est.numero ? '_aluno_' + est.numero : '') + '.png' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); });
+  }
+  async function imprimir() {
+    const k = await juntar(), i = await carregarImagem(k.toDataURL('image/png'));
+    i.className = 'desenho-impresso'; i.alt = '';
+    $('#certificado').replaceChildren(h('h1', null, ronda.titulo ? tituloMissao(ronda) : AULA.titulo), i, h('p', null, [est.numero ? 'Aluno n.º ' + est.numero : '', AULA.turma || '', emocao !== null ? emocoes[emocao][1] : '', it.rodape || ''].filter(Boolean).join(' · ')));
+    window.print();
+  }
+  let confirmaLimpar = 0;
+  function ecraTela() {
+    botoes = {};
+    const cores = h('div', { class: 'tl-cores' }, CORES.map(([k, nome], n) => { const b = bt('c' + n, k, nome, () => { cor = k; if (ferramenta === 'borracha' || ferramenta === 'carimbo') ferramenta = 'pincel'; }); b.classList.add('cor'); b.style.background = k; return b; }));
+    const esq = h('div', { class: 'tl-grupo' },
+      bt('f1', 'pincel', 'Pincel', () => { ferramenta = 'pincel'; }, iconeTela('pincel')),
+      bt('f2', 'balde', 'Balde de tinta', () => { ferramenta = 'balde'; }, iconeTela('balde')),
+      bt('f3', 'borracha', 'Borracha', () => { ferramenta = 'borracha'; }, iconeTela('borracha')),
+      ...[0, 1, 2].map(n => bt('t' + n, String(n), ['Fino', 'Médio', 'Grosso'][n], () => { tamanho = n; }, h('i', { class: 'bolinha b' + n }))),
+      bt('desfazer', '', 'Desfazer', () => { const k = historia.pop(); if (k) { x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H); x.drawImage(k, 0, 0); guardarTela(); } }, iconeTela('desfazer')),
+      bt('limpar', '', 'Apagar tudo (toca duas vezes)', () => { if (Date.now() - confirmaLimpar > 3000) { confirmaLimpar = Date.now(); avisoBreve(t('des_limpar')); return; } confirmaLimpar = 0; marcar(); x.clearRect(0, 0, W, H); guardarTela(); }, iconeTela('limpar')));
+    const baixo = h('div', { class: 'tl-carimbos' }, carimbos.map((e, n) => bt('s' + n, e, 'Carimbo', () => { ferramenta = 'carimbo'; carimbo = e; }, h('img', { src: imagemDe({ emoji: e }), alt: '', draggable: 'false' }))));
+    const linhaFundos = fundos.length > 1 ? h('div', { class: 'tl-fundos' }, fundos.map((f, n) => { const b = bt('b' + n, String(n), 'Fundo: ' + f.nome, () => { fundo = n; guardarTela(); }); b.classList.add('fundo'); if (f.imagem) b.style.backgroundImage = `url("${f.imagem}")`; return b; })) : null;
+    folha = h('div', { class: 'tela' }, cv);
+    const cara = emocao !== null ? h('button', { class: 'tl cara', type: 'button', title: t('des_mudar'), 'aria-label': t('des_mudar'), onclick: ecraEmocao }, rico(emocoes[emocao][0])) : null;
+    btFeito = h('button', { class: 'btn tl-feito', id: 'btFeito', type: 'button', disabled: !riscou, onclick: () => { if (!c.resolvido) { btFeito.hidden = true; guardarTela(); c.acertou(folha); c.fb.textContent = t('des_pronto'); depois(300, () => c.fb.nextElementSibling && area.lastElementChild.scrollIntoView({ block: 'end', behavior: 'smooth' })); } } }, '✔ ' + t('des_feito'));
+    if (c.resolvido) btFeito.hidden = true;
+    encher(area, cabecalhoRonda(ronda, 'i_desenhar', contador),
+      h('div', { class: 'estudio' }, esq, h('div', { class: 'tl-meio' }, cores, folha, baixo), h('div', { class: 'tl-lado' }, cara, linhaFundos,
+        h('button', { class: 'tl', type: 'button', title: 'Guardar a imagem', 'aria-label': 'Guardar a imagem', onclick: descarregar }, iconeTela('guardar')),
+        h('button', { class: 'tl', type: 'button', title: 'Imprimir', 'aria-label': 'Imprimir', onclick: imprimir }, iconeTela('imprimir')))),
+      c.nos);
+    esq.append(btFeito); atualizar();
+  }
+  // evita guardar uma tela vazia por cima de um desenho anterior antes de ele ser reposto
+  restaurada.then(() => { if (!area.isConnected) return; if (emocoes.length && emocao === null) ecraEmocao(); else ecraTela(); });
+}
+Object.assign(EXTRA_ITENS, { desenhar: itemDesenhar });
+
 (function arrancar() {
   // V3.12: «Aa» e «Ecrã inteiro» passaram para as opções do professor; jogos antigos podem ainda ter os botões
   if ($('#btAcess')) $('#btAcess').onclick = abrirAcessibilidade;
@@ -3015,6 +3176,7 @@ function itemMapa(ri, ronda, it, area, contador, proximo) {
   let erros;
   try { AULA = JSON.parse($('#aula').textContent); erros = validarAula(AULA); }
   catch (e) { erros = ['O bloco AULA não é JSON válido: ' + e.message + '. Verifica vírgulas, aspas e chavetas.']; }
+  if (AULA && AULA.mascote && typeof AULA.mascote === 'object') MASCOTE = Object.assign({}, MASCOTE, AULA.mascote); // V3.15: Ticl@s com acessórios da aula
   aplicarAparencia();
   if (erros.length) { ecraErros(erros); return; }
   // botão MAB no cabeçalho: nas aulas com rondas de MAB ou com "ferramentaMAB": true
