@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Para encarregados de educação · Investigadores Digitais com o Ticl@s</title>
 <meta name="description" content="Informação para encarregados de educação sobre as atividades de TIC do portal Investigadores Digitais com o Ticl@s.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#7b3d73">
 <link rel="icon" href="../assets/ticlas-ola.webp" type="image/webp">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fontes/andika-latin-400-normal.woff2" crossorigin>
 <style>
@@ -15,7 +15,7 @@
 @font-face{font-family:"Grandstander";font-style:normal;font-weight:800;font-display:swap;src:url("../assets/fontes/grandstander-latin-800-normal.woff2") format("woff2")}
 /* Páginas para adultos: papel branco, linhas finas e uma só cor de ação. A cor de cada ano é só uma marca. */
 :root{
-  --tinta:#233553;--tinta-2:#506079;--linha:#d8dee6;--suave:#f3f6f8;--acao:#17655f;
+  --tinta:#233553;--tinta-2:#506079;--linha:#d8dee6;--suave:#f3f6f8;--acao:#7b3d73;--tom:#f4eaf2;--tom-2:#ecdce9;
   --ano0:#8f6d1f;--ano1:#208b83;--ano2:#a8589e;--ano3:#526fba;--ano4:#d16e3e;
   --texto:"Andika","Trebuchet MS","Segoe UI",sans-serif;
 }
@@ -46,10 +46,6 @@ h2{font-size:23px;line-height:1.25;margin:0 0 8px}
 footer{border-top:1px solid var(--linha);padding:20px 0 30px;font-size:15px;color:var(--tinta-2)}
 footer .contentor{display:flex;justify-content:space-between;gap:8px 28px;flex-wrap:wrap}
 [data-ano="0"]{--c:var(--ano0)}[data-ano="1"]{--c:var(--ano1)}[data-ano="2"]{--c:var(--ano2)}[data-ano="3"]{--c:var(--ano3)}[data-ano="4"]{--c:var(--ano4)}
-
-.abertura{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:40px;align-items:end;border-bottom:1px solid var(--linha)}
-.abertura>div{padding-bottom:34px}
-.abertura img{display:block;width:190px;height:auto}
 section{margin-top:40px}
 .escolha{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .escolha a{display:block;padding:9px 18px;border:1px solid #8b98aa;border-bottom:4px solid var(--c);border-radius:6px;color:var(--tinta);text-decoration:none;font-weight:700}
@@ -60,11 +56,34 @@ dl>div:last-child{border-bottom:1px solid var(--linha)}
 dt{font-weight:700}
 dd{margin:0;max-width:64ch}
 @media (max-width:760px){
-  .abertura{grid-template-columns:minmax(0,1fr) 104px;gap:14px}
-  .abertura img{width:104px}
-  .abertura>div{padding-bottom:22px}
   dl>div{grid-template-columns:1fr}
 }
+/* Faixa de cor no topo: cada área tem a sua (professores verde, famílias ameixa, guias azul). */
+.topo,.faixa{background:var(--acao);color:#fff}
+.topo{border:0}
+.topo .marca,.topo nav a{color:#fff}
+.topo .marca span span{color:#fff;opacity:.88}
+.topo nav a:hover{border-color:rgba(255,255,255,.5)}
+.topo nav a[aria-current]{border-color:#fff}
+.faixa{position:relative;overflow:hidden}
+.faixa::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:26px;background:#fff;clip-path:polygon(0 47%,6% 35%,14% 44%,24% 25%,34% 45%,44% 32%,53% 43%,64% 27%,75% 40%,85% 31%,93% 43%,100% 30%,100% 100%,0 100%)}
+.faixa .contentor{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;min-height:184px}
+.faixa .contentor>div{align-self:center;padding:24px 0 46px}
+.faixa img{display:block;height:172px;width:auto;margin-bottom:6px}
+.faixa h1{margin-bottom:6px}
+.faixa .intro,.faixa .autoria{color:#fff}
+.faixa a{color:#fff}
+main{padding-top:0}
+main>.contentor{padding-top:10px}
+@media (max-width:760px){.faixa .contentor{gap:12px;min-height:0}.faixa .contentor>div{padding:18px 0 40px}.faixa img{height:104px}}
+@media print{.faixa{background:none;color:#000}.faixa::after,.faixa img{display:none}.faixa h1,.faixa .intro{color:#000}}
+section:first-child{margin-top:18px}
+/* Títulos sombreados: separam visualmente as partes da página. */
+main h2.barra{margin:0;padding:11px 16px;border:0;border-left:6px solid var(--acao);border-radius:6px;background:var(--tom);font-size:20px}
+.escolha{margin-top:14px;padding:0 16px}
+section dl{margin:0;padding:0 16px}
+section dl>div:first-child{border-top:0}
+section dl>div:last-child{border-bottom:0}
 </style>
 </head>
 <body>
@@ -74,22 +93,19 @@ dd{margin:0;max-width:64ch}
   <nav aria-label="Áreas do portal"><a href="../">Alunos</a><a href="../professores/">Professores</a><a href="../familias/" aria-current="page">Famílias</a></nav>
 </div></header>
 
-<main id="conteudo"><div class="contentor">
-  <div class="abertura">
-    <div>
+<main id="conteudo">
+<div class="faixa"><div class="contentor"><div>
       <h1>Para encarregados de educação</h1>
       <p class="intro">Este portal reúne as atividades digitais que os alunos fazem nas aulas de TIC. Também podem ser abertas em casa.</p>
-    </div>
-    <img src="../assets/ticlas-portatil.webp" alt="O Ticl@s, o esquilo do portal, com um computador portátil">
-  </div>
-
+    </div><img src="../assets/ticlas-portatil.webp" alt="O Ticl@s, o esquilo do portal, com um computador portátil"></div></div>
+<div class="contentor">
   <section aria-labelledby="t-anos">
-    <h2 id="t-anos">Atividades por ano</h2>
+    <h2 class="barra" id="t-anos">Atividades por ano</h2>
     <div class="escolha"><a data-ano="0" href="../#ano-0">Pré-escolar</a><a data-ano="1" href="../#ano-1">1.º ano</a><a data-ano="2" href="../#ano-2">2.º ano</a><a data-ano="3" href="../#ano-3">3.º ano</a><a data-ano="4" href="../#ano-4">4.º ano</a></div>
   </section>
 
   <section aria-labelledby="t-saber">
-    <h2 id="t-saber">Informações</h2>
+    <h2 class="barra" id="t-saber">Informações</h2>
     <dl>
       <div><dt>Equipamento</dt><dd>Muitas atividades usam o rato e o teclado do computador. Não é preciso instalar nada.</dd></div>
       <div><dt>Conta e dados</dt><dd>Não é preciso criar conta. Alguns jogos têm um espaço para o nome, que é opcional: basta uma alcunha inventada, por exemplo. O portal conta quantas vezes cada página é aberta, sem identificar quem a abre.</dd></div>

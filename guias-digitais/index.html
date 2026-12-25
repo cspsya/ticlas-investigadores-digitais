@@ -7,19 +7,13 @@
 <meta name="description" content="Guias digitais práticos para professores e coordenadores TIC">
 <meta property="og:title" content="Guias Digitais · Professores e Coordenação TIC">
 <meta property="og:description" content="Guias acessíveis, passo a passo, por C. Sofia.">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="../assets/ticlas-ola.webp" type="image/webp">
-<link rel="preload" as="font" type="font/woff2" href="../assets/fontes/andika-latin-400-normal.woff2" crossorigin>
+<meta name="theme-color" content="#17656a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4070'/%3E%3Cpath d='M7 9h7a2 2 0 0 1 2 2 2 2 0 0 1 2-2h7v14h-7a2 2 0 0 0-2 2 2 2 0 0 0-2-2H7z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
-/* Fontes alojadas no próprio site (sem pedidos à Google: RGPD e funciona sem Internet externa). Licença SIL OFL em assets/fontes/. */
-@font-face{font-family:"Andika";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fontes/andika-latin-400-normal.woff2") format("woff2")}
-@font-face{font-family:"Andika";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fontes/andika-latin-700-normal.woff2") format("woff2")}
-@font-face{font-family:"Grandstander";font-style:normal;font-weight:800;font-display:swap;src:url("../assets/fontes/grandstander-latin-800-normal.woff2") format("woff2")}
-/* Páginas para adultos: papel branco, linhas finas e uma só cor de ação. A cor de cada ano é só uma marca. */
+/* Guias Digitais · Espaço do Professor da EB1/PE de São Martinho. Faixa azul-petróleo, secções alternadas e rodapé escuro do desenho original; temas em caixas. */
 :root{
-  --tinta:#233553;--tinta-2:#506079;--linha:#d8dee6;--suave:#f3f6f8;--acao:#17655f;
-  --ano0:#8f6d1f;--ano1:#208b83;--ano2:#a8589e;--ano3:#526fba;--ano4:#d16e3e;
-  --texto:"Andika","Trebuchet MS","Segoe UI",sans-serif;
+  --tinta:#203f53;--tinta-2:#506079;--linha:#d8dee6;--suave:#f3f6f8;--acao:#17656a;--tom:#e6f0f1;--tom-2:#d3e5e6;
+  --texto:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--ouro:#d59d58;--line-2:#cad9de;--petroleo:#203f53;--claro:#f1f6f6;
 }
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.55}
@@ -33,8 +27,8 @@ a{color:var(--acao);text-underline-offset:3px}
 .topo{border-bottom:1px solid var(--linha)}
 .topo .contentor{display:flex;align-items:center;justify-content:space-between;gap:6px 28px;flex-wrap:wrap;padding:14px 0}
 .marca{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--tinta)}
-.marca img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#e8f5f3}
-.marca b{font-family:"Grandstander","Trebuchet MS",sans-serif;font-weight:800;font-size:19px;line-height:1.1;display:block}
+.sigla{color:var(--petroleo);display:grid;place-items:center;width:44px;height:44px;flex:none;border:2px solid var(--ouro);border-radius:8px;font-weight:700;letter-spacing:.5px}
+.marca b{font-weight:700;font-size:19px;line-height:1.2;display:block}
 .marca span span{font-size:14px;color:var(--tinta-2)}
 .topo nav{display:flex;flex-wrap:wrap;gap:4px 24px}
 .topo nav a{color:var(--tinta);text-decoration:none;padding:7px 0 5px;border-bottom:3px solid transparent}
@@ -45,30 +39,31 @@ h1{font-size:clamp(28px,3.4vw,38px);line-height:1.15;letter-spacing:-.4px;margin
 h2{font-size:23px;line-height:1.25;margin:0 0 8px}
 .intro{max-width:62ch;margin:0;color:var(--tinta-2);font-size:18px}
 .aviso{padding:14px 18px;background:#fff6dd;border-left:4px solid #d9a520;color:#5a430f}
-footer{border-top:1px solid var(--linha);padding:20px 0 30px;font-size:15px;color:var(--tinta-2)}
+footer{padding:26px 0 32px;font-size:15px;background:#133344;color:#fff}
+footer a{color:#fff}
 footer .contentor{display:flex;justify-content:space-between;gap:8px 28px;flex-wrap:wrap}
 .caminho{margin:0 0 14px;font-size:16px}
 .autoria{margin:8px 0 0;font-size:16px;color:var(--tinta-2)}
-.procura{display:block;max-width:560px;margin-top:28px;font-size:15px;color:var(--tinta-2)}
-.procura input{display:block;width:100%;min-height:48px;margin-top:3px;padding:8px 12px;border:1px solid #8b98aa;border-radius:6px;font-size:17px;color:var(--tinta)}
-.temas{display:flex;flex-wrap:wrap;gap:0 26px;margin:18px 0 0;border-bottom:1px solid var(--linha)}
-.temas button{border:0;background:none;min-height:44px;padding:9px 0;margin-bottom:-1px;border-bottom:3px solid transparent;cursor:pointer;color:var(--tinta-2)}
-.temas button:hover{color:var(--tinta);border-color:var(--linha)}
-.temas button[aria-pressed="true"]{color:var(--tinta);font-weight:700;border-color:var(--acao)}
-.contagem{margin:16px 0 0;font-size:16px;color:var(--tinta-2)}
-.tema{margin-top:30px}
-.tema h2{padding-bottom:9px;margin:0;border-bottom:1px solid var(--tinta)}
-.tema ul{list-style:none;margin:0;padding:0}
+.pesquisa{position:relative;margin-top:-68px;padding:16px 20px 14px;background:#fff;border:1px solid var(--line-2);border-radius:12px;box-shadow:0 6px 18px rgba(32,63,83,.12)}
+.procura{display:block;font-weight:700}
+.procura input{display:block;width:100%;min-height:50px;margin-top:4px;padding:8px 14px;border:2px solid #9fb6bd;border-radius:8px;font-size:17px;font-weight:400;color:var(--tinta)}
+.procura input:focus{border-color:var(--acao)}
+.contagem{margin:10px 0 0;font-size:16px;color:var(--tinta-2)}
 .tema li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 22px;align-items:center;padding:11px 0;border-bottom:1px solid var(--linha)}
-.tema b{display:block;line-height:1.35}
+.tema li:last-child{border-bottom:0}
+.tema li b{display:block;line-height:1.35}
 .tema li span span,.tema .passos{font-size:15px;color:var(--tinta-2)}
 .tema .passos{white-space:nowrap}
 .abrir{display:inline-block;padding:7px 18px;border-radius:6px;border:1.5px solid var(--acao);color:var(--acao);text-decoration:none;font-weight:700}
 .abrir:hover{background:var(--acao);color:#fff}
-.extra{margin-top:54px}
+#guides{margin-top:24px}
+.fundo{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:48px;padding:38px 0 46px;background:var(--claro);box-shadow:0 0 0 100vmax var(--claro);clip-path:inset(0 -100vmax)}
+.fundo h2{margin:0 0 10px;font-size:21px}
+.fundo p{font-size:16px}
 .extra p{max-width:68ch;margin:0 0 10px}
-.extra dl{margin:14px 0 0}
-.extra dl>div{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:2px 24px;padding:12px 0;border-top:1px solid var(--linha)}
+.extra dl{margin:0}
+.extra dl>div:first-child{border-top:0!important}
+.extra dl>div{padding:10px 0;border-top:1px solid var(--line-2)}
 .extra dt{font-weight:700}
 .extra dd{margin:0}
 footer .contentor>div{max-width:70ch}
@@ -82,7 +77,7 @@ footer small{display:block;margin-top:8px;font-size:13px}
 .acao:hover{background:var(--suave)}
 .acao[aria-pressed="true"]{border-color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta);font-weight:700}
 .acao.principal{background:var(--acao);border-color:var(--acao);color:#fff;font-weight:700}
-.acao.principal:hover{background:#0f4b47}
+.acao.principal:hover{background:#0f4a4e}
 .acao:disabled{color:#6c7787;background:var(--suave);cursor:default}
 .copia{width:100%;margin:0;font-size:16px}
 .copia input{width:100%;padding:8px 10px;border:1px solid #8b98aa;border-radius:6px;font-size:15px}
@@ -96,7 +91,7 @@ footer small{display:block;margin-top:8px;font-size:13px}
 .notas dt{font-weight:700}
 .notas dd{margin:0}
 /* Esquemas ilustrativos dos passos */
-#guia{--navy:#203f53;--teal:#17655f;--line:#cad9de;--accent:#d59d58}
+#guia{--navy:#203f53;--teal:#17656a;--line:#cad9de;--accent:#d59d58}
 .visual{border:1px solid var(--line);background:#f3f7f7;padding:12px;border-radius:9px;margin:15px 0}
 .visual figcaption{font-size:13px;color:#405965;margin-top:9px}
 .mock{background:white;border:1px solid #a0b6bd}
@@ -160,11 +155,10 @@ footer small{display:block;margin-top:8px;font-size:13px}
 .visual>p:first-child{margin-top:0}
 .mfa-field+.mfa-control{margin-top:14px}
 @media (max-width:760px){
-  .temas{gap:0 20px}
   .tema li{grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}
   .tema .passos{display:none}
   .abrir{padding:7px 14px}
-  .extra dl>div,.notas>div{grid-template-columns:1fr}
+  .fundo,.notas>div{grid-template-columns:1fr}
   .stepcard{padding:14px}
 }
 @media print{
@@ -174,29 +168,62 @@ footer small{display:block;margin-top:8px;font-size:13px}
   .mockside{background:#eee!important;color:#000!important}
   .mockitem.target{outline:3px solid #000!important}
 }
+/* Topo branco com traço dourado e faixa em degradé */
+.topo{border-top:5px solid var(--ouro)}
+.topo nav a{color:var(--acao);font-weight:700;font-size:16px}
+.faixa{background:linear-gradient(110deg,#203f53,#27727a);color:#fff}
+.faixa .contentor>div{padding:34px 0 36px}
+.faixa #faixa-lista>div{padding-bottom:78px}
+.faixa h1{margin-bottom:8px}
+.faixa .intro,.faixa .autoria,.faixa a{color:#fff}
+main{padding-top:0}
+main{padding-bottom:0}
+main>.contentor{padding-top:22px}
+#guia{padding-bottom:56px}
+@media (max-width:760px){.faixa .contentor>div{padding:24px 0 26px}}
+@media print{.faixa{background:none;color:#000}.faixa h1,.faixa .intro{color:#000}}
+#faixa-guia>div{max-width:800px}
+#faixa-guia h1{font-size:clamp(26px,3vw,34px)}
+#faixa-guia h1:focus{outline:none}
+.caixa{margin-top:12px;border:1px solid var(--linha);border-radius:8px;overflow:hidden;background:#fff}
+.caixa>summary{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 18px;border:0;border-left:6px solid var(--acao);background:var(--tom);cursor:pointer;list-style:none}
+.caixa>summary::-webkit-details-marker{display:none}
+.caixa>summary::after{content:"";flex:none;width:10px;height:10px;margin:0 4px 4px auto;border-right:2.5px solid var(--acao);border-bottom:2.5px solid var(--acao);transform:rotate(45deg);transition:transform .15s}
+.caixa[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.caixa>summary:hover{background:var(--tom-2)}
+.caixa>summary:focus-visible{outline-offset:-4px}
+.caixa>summary b{display:block;font-size:19px;line-height:1.3}
+.caixa>summary span span{display:block;font-size:15px;color:var(--tinta-2)}
+.caixa>summary .n{flex:none;margin-left:auto;font-size:15px;color:var(--tinta-2);white-space:nowrap}
+.caixa>summary .n+*{margin-left:0}
+.caixa>summary:has(.n)::after{margin-left:0}
+.caixa ul{list-style:none;margin:0;padding:0 18px}
+@media (max-width:760px){.caixa>summary{padding:10px 14px}.caixa ul{padding:0 14px}}
+@media (prefers-reduced-motion:reduce){.caixa>summary::after{transition:none}}
 </style>
 </head>
 <body>
 <a class="pular" href="#conteudo">Saltar para o conteúdo</a>
 <header class="topo"><div class="contentor">
-  <a class="marca" href="../"><img src="../assets/ticlas-ola.webp" alt=""><span><b>Investigadores Digitais</b><span>com o Ticl@s</span></span></a>
-  <nav aria-label="Áreas do portal"><a href="../">Alunos</a><a href="../professores/">Professores</a><a href="../familias/">Famílias</a></nav>
+  <a class="marca" href="#tutoriais"><span class="sigla" aria-hidden="true">SM</span><span><b>GUIAS DIGITAIS</b><span>EB1/PE de São Martinho · Espaço do Professor</span></span></a>
+  <nav aria-label="Site da escola"><a href="https://escoladigital.madeira.gov.pt/eb1peismartinho/paddlet-ferramentas-educativas-para-professores/">← Voltar ao Espaço do Professor</a></nav>
 </div></header>
 
-<main id="conteudo"><div class="contentor">
-  <div id="inicio">
-    <p class="caminho"><a href="../professores/">← Para professores</a></p>
-    <h1>Guias Digitais</h1>
+<main id="conteudo">
+<div class="faixa"><div class="contentor" id="faixa-lista"><div>
+    <h1>A tecnologia, explicada de forma simples.</h1>
     <p class="intro">Tutoriais curtos, passo a passo, para resolver tarefas digitais do dia a dia.</p>
     <p class="autoria">Uma iniciativa de C. Sofia · Coordenadora TIC · Recursos para a comunidade docente</p>
-
+</div></div><div class="contentor" id="faixa-guia" hidden></div></div>
+<div class="contentor">
+  <div id="inicio">
     <section id="tutoriais" aria-label="Tutoriais">
-      <label class="procura">Procurar<input id="search" type="search" placeholder="Ex.: publicar, partilhar, apresentação" autocomplete="off"></label>
-      <div class="temas" id="filters" role="group" aria-label="Escolher o tema"></div>
-      <p class="contagem" id="count" role="status">A carregar os guias…</p>
+      <div class="pesquisa"><label class="procura">Pesquisar tutoriais<input id="search" type="search" placeholder="Ex.: publicar, partilhar, apresentação" autocomplete="off"></label>
+      <p class="contagem" id="count" role="status">A carregar os guias…</p></div>
       <div id="guides"></div>
     </section>
 
+    <div class="fundo">
     <section class="extra" id="padlets" aria-labelledby="t-padlets">
       <h2 id="t-padlets">Padlets</h2>
       <dl>
@@ -210,6 +237,7 @@ footer small{display:block;margin-top:8px;font-size:13px}
       <p>Este espaço reúne orientações de apoio à utilização de ferramentas digitais em contexto educativo. Destina-se a professores e coordenadores TIC e privilegia explicações claras, exemplos práticos e autonomia.</p>
       <p>Os procedimentos apresentados são orientações gerais. As definições e permissões das plataformas podem variar consoante a organização. Antes de publicar fotografias, dados pessoais ou documentos, verifique as regras aplicáveis na sua escola.</p>
     </section>
+    </div>
   </div>
 
   <article id="guia" hidden></article>
@@ -223,22 +251,25 @@ footer small{display:block;margin-top:8px;font-size:13px}
    Cada guia tem endereço próprio, feito a partir do título: guias-digitais/#partilhar-um-ficheiro-no-onedrive */
 let tutorials=[];
 const areas=["Microsoft 365","Canva Educação","Ferramentas digitais","WordPress","Coordenação TIC"];
+const RESUMOS={"Microsoft 365":"OneDrive, Teams, Forms, Word e início de sessão","Canva Educação":"Apresentações, fichas, cartazes e partilha","Ferramentas digitais":"Painel interativo, IA, phishing, códigos QR","WordPress":"Notícias, páginas e menus do site da escola","Coordenação TIC":"Inventário, avarias, site e autorizações"};
 const $=s=>document.getElementById(s);
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==null)n.textContent=text;if(cls)n.className=cls;return n};
 const clean=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const slug=t=>clean(t.title).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const TITULO=document.title;
-let area="",guide=null,step=0,view="one",doneSteps=new Set(),origem="",altura=0;
+let guide=null,step=0,view="one",doneSteps=new Set(),origem="",altura=0;const abertos=new Set();
 function btn(label,fn,cls=""){const n=make("button",label,cls);n.type="button";n.addEventListener("click",fn);return n}
 function temas(){return [...areas,...new Set(tutorials.map(t=>t.cat).filter(c=>!areas.includes(c)))].filter(a=>tutorials.some(t=>t.cat===a))}
-function filters(){const root=$("filters");root.replaceChildren();["",...temas()].forEach(a=>{const b=btn(a||"Todos",()=>{area=a;root.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));results()});b.setAttribute("aria-pressed",String(a===area));root.append(b)})}
 function results(){
- const q=clean($("search").value.trim()),list=tutorials.filter(t=>(!area||t.cat===area)&&clean([t.title,t.desc,t.goal,...t.steps.map(s=>s.texto)].join(" ")).includes(q));
- $("count").textContent=list.length?list.length+(list.length===1?" guia":" guias"):"Nenhum guia encontrado. Experimente outra palavra ou escolha «Todos».";
+ const q=clean($("search").value.trim()),list=tutorials.filter(t=>clean([t.title,t.desc,t.goal,...t.steps.map(s=>s.texto)].join(" ")).includes(q));
+ $("count").textContent=list.length?list.length+(list.length===1?" guia":" guias")+(q?"":". Escolha um tema para ver os seus guias."):"Nenhum guia encontrado. Experimente outra palavra.";
  const root=$("guides");root.replaceChildren();
  temas().forEach(a=>{
   const itens=list.filter(t=>t.cat===a);if(!itens.length)return;
-  const sec=make("section",null,"tema"),ul=make("ul",null);sec.append(make("h2",a),ul);
+  const sec=make("details",null,"tema caixa"),sum=make("summary",null),nome=make("span",null),ul=make("ul",null);
+  sec.open=!!q||abertos.has(a);sec.addEventListener("toggle",()=>{if($("search").value.trim())return;if(sec.open)abertos.add(a);else abertos.delete(a)});
+  nome.append(make("b",a));if(RESUMOS[a])nome.append(make("span",RESUMOS[a]));
+  sum.append(nome,make("span",itens.length+(itens.length===1?" guia":" guias"),"n"));sec.append(sum,ul);
   itens.forEach(t=>{const li=make("li",null),txt=make("span",null);txt.append(make("b",t.title),make("span",t.desc));
    const ir=make("a","Abrir","abrir");ir.href="#"+slug(t);ir.setAttribute("aria-label","Abrir guia "+t.title);
    li.append(txt,make("span",t.steps.length+(t.steps.length===1?" passo":" passos"),"passos"),ir);ul.append(li)});
@@ -326,7 +357,7 @@ function copiar(){
 function draw(){
  const root=$("guia");root.replaceChildren();
  const volta=make("p",null,"caminho"),a=make("a","← Todos os guias");a.href="#tutoriais";volta.append(a);
- const h=make("h1",guide.title);h.tabIndex=-1;root.append(volta,h,make("p",guide.goal,"intro"));
+ const h=make("h1",guide.title);h.tabIndex=-1;const topo=make("div",null);topo.append(volta,h,make("p",guide.goal,"intro"));$("faixa-guia").replaceChildren(topo);
  const modo=(v,nome)=>{const b=btn(nome,()=>{view=v;if(v==="one")step=0;draw();focar()},"acao");b.setAttribute("aria-pressed",String(view===v));return b};
  const ac=make("div",null,"acoes");
  ac.append(modo("one","Um passo de cada vez"),modo("all","Todos os passos"),btn("Copiar ligação",copiar,"acao"),btn("Imprimir",()=>{const antes=view;view="all";draw();window.print();view=antes;draw()},"acao"));
@@ -349,17 +380,17 @@ function rota(){
  const t=tutorials.find(x=>slug(x)===h);
  if(t){
   if(!guide)altura=scrollY;
-  guide=t;origem=h;step=0;view="one";doneSteps=new Set();draw();$("inicio").hidden=true;$("guia").hidden=false;document.title=t.title+" · Guias Digitais";
-  scrollTo(0,0);$("guia").querySelector("h1").focus({preventScroll:true});return}
- const vinha=guide;guide=null;$("guia").hidden=true;$("inicio").hidden=false;document.title=TITULO;
- if(vinha&&(!h||h==="tutoriais")){scrollTo(0,altura);const l=[...document.querySelectorAll(".abrir")].find(x=>x.hash==="#"+origem);if(l)l.focus({preventScroll:true})}
+  guide=t;origem=h;step=0;view="one";doneSteps=new Set();draw();$("inicio").hidden=$("faixa-lista").hidden=true;$("guia").hidden=$("faixa-guia").hidden=false;document.title=t.title+" · Guias Digitais";
+  scrollTo(0,0);$("faixa-guia").querySelector("h1").focus({preventScroll:true});return}
+ const vinha=guide;guide=null;$("guia").hidden=$("faixa-guia").hidden=true;$("inicio").hidden=$("faixa-lista").hidden=false;document.title=TITULO;
+ if(vinha&&(!h||h==="tutoriais")){scrollTo(0,altura);const l=[...document.querySelectorAll(".abrir")].find(x=>x.hash==="#"+origem);if(l){const c=l.closest("details"),fechado=!c.open;c.open=true;l.focus({preventScroll:!fechado})}}
  else if(h&&$(h))$(h).scrollIntoView();
  else if(h)$("count").textContent="O guia dessa ligação já não existe ou mudou de nome. Procure-o na lista."}
 addEventListener("hashchange",rota);
 $("search").addEventListener("input",results);
 fetch('tutorials.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(a=>{
  if(Array.isArray(a)&&a.every(g=>typeof g.title==='string'&&typeof g.cat==='string'&&Array.isArray(g.steps)&&g.steps.length&&g.steps.every(s=>typeof s.texto==='string'&&s.visual)))tutorials=a.filter(g=>g.oculto!==true);
- filters();results();rota();
+ results();rota();
 }).catch(()=>{$('count').textContent='Não foi possível carregar os guias. Verifique a ligação à Internet e atualize a página.'});
 </script>
 </body>

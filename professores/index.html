@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Para professores · Investigadores Digitais com o Ticl@s</title>
 <meta name="description" content="Atividades e apresentações de TIC do 1.º ciclo, por ano, disciplina e semana.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#17655f">
 <link rel="icon" href="../assets/ticlas-ola.webp" type="image/webp">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fontes/andika-latin-400-normal.woff2" crossorigin>
 <style>
@@ -15,7 +15,7 @@
 @font-face{font-family:"Grandstander";font-style:normal;font-weight:800;font-display:swap;src:url("../assets/fontes/grandstander-latin-800-normal.woff2") format("woff2")}
 /* Páginas para adultos: papel branco, linhas finas e uma só cor de ação. A cor de cada ano é só uma marca. */
 :root{
-  --tinta:#233553;--tinta-2:#506079;--linha:#d8dee6;--suave:#f3f6f8;--acao:#17655f;
+  --tinta:#233553;--tinta-2:#506079;--linha:#d8dee6;--suave:#f3f6f8;--acao:#17655f;--tom:#e5f0ee;--tom-2:#d5e7e4;
   --ano0:#8f6d1f;--ano1:#208b83;--ano2:#a8589e;--ano3:#526fba;--ano4:#d16e3e;
   --texto:"Andika","Trebuchet MS","Segoe UI",sans-serif;
 }
@@ -47,7 +47,7 @@ footer{border-top:1px solid var(--linha);padding:20px 0 30px;font-size:15px;colo
 footer .contentor{display:flex;justify-content:space-between;gap:8px 28px;flex-wrap:wrap}
 [data-ano="0"]{--c:var(--ano0)}[data-ano="1"]{--c:var(--ano1)}[data-ano="2"]{--c:var(--ano2)}[data-ano="3"]{--c:var(--ano3)}[data-ano="4"]{--c:var(--ano4)}
 
-.anos{display:flex;flex-wrap:wrap;gap:0 26px;margin:30px 0 0;border-bottom:1px solid var(--linha)}
+.anos{display:flex;flex-wrap:wrap;gap:0 26px;margin:14px 0 0;border-bottom:1px solid var(--linha)}
 .anos button{border:0;background:none;padding:10px 0 9px;margin-bottom:-1px;border-bottom:3px solid transparent;cursor:pointer;color:var(--tinta-2)}
 .anos button:hover{color:var(--tinta);border-color:var(--linha)}
 .anos button[aria-pressed="true"]{color:var(--tinta);font-weight:700;border-color:var(--c,var(--tinta))}
@@ -60,17 +60,8 @@ footer .contentor{display:flex;justify-content:space-between;gap:8px 28px;flex-w
 .contagem{display:flex;flex-wrap:wrap;gap:4px 18px;margin:22px 0 8px;color:var(--tinta-2);font-size:16px}
 .contagem p{margin:0}
 .texto-botao{border:0;background:none;padding:0;color:var(--acao);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.semana{border-top:1px solid var(--tinta)}
-.semana:last-child{border-bottom:1px solid var(--tinta)}
-.semana>summary{display:flex;align-items:center;gap:12px;padding:13px 2px;cursor:pointer;list-style:none}
-.semana>summary::-webkit-details-marker{display:none}
-.semana>summary::before{content:"";flex:none;width:9px;height:9px;margin:0 3px;border-right:2.5px solid var(--tinta);border-bottom:2.5px solid var(--tinta);transform:rotate(-45deg);transition:transform .15s}
-.semana[open]>summary::before{transform:rotate(45deg)}
-.semana>summary:hover{background:var(--suave)}
-.semana>summary b{font-size:18px}
-.semana>summary span{color:var(--tinta-2);font-size:16px}
-.recursos{list-style:none;margin:0;padding:0 0 14px}
-.recurso{display:grid;grid-template-columns:118px minmax(0,1fr) auto auto;gap:2px 20px;align-items:center;padding:11px 2px;border-top:1px solid var(--linha)}
+.recurso{display:grid;grid-template-columns:118px minmax(0,1fr) auto auto;gap:2px 20px;align-items:center;padding:11px 0;border-top:1px solid var(--linha)}
+.recurso:first-child{border-top:0}
 .ano{display:flex;align-items:center;gap:9px;font-size:16px;white-space:nowrap}
 .ano::before{content:"";flex:none;width:5px;height:26px;border-radius:2px;background:var(--c,var(--tinta-2))}
 .titulo b{display:block;line-height:1.35}
@@ -85,7 +76,8 @@ footer .contentor{display:flex;justify-content:space-between;gap:8px 28px;flex-w
 .detalhe dd{margin:0}
 .nada{padding:26px 0;border-block:1px solid var(--linha);margin:0}
 .aula{margin-top:56px}
-.aula dl{margin:14px 0 0}
+.aula dl{margin:0;padding:0 16px}
+.aula dl>div:first-child{border-top:0!important}
 .aula dl>div{display:grid;grid-template-columns:210px minmax(0,1fr);gap:2px 24px;padding:13px 0;border-top:1px solid var(--linha)}
 .aula dt{font-weight:700}
 .aula dd{margin:0}
@@ -104,7 +96,42 @@ footer .contentor{display:flex;justify-content:space-between;gap:8px 28px;flex-w
   .detalhe{grid-column:1/-1}
   .aula dl>div{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){.semana>summary::before{transition:none}}
+/* Faixa de cor no topo: cada área tem a sua (professores verde, famílias ameixa, guias azul). */
+.topo,.faixa{background:var(--acao);color:#fff}
+.topo{border:0}
+.topo .marca,.topo nav a{color:#fff}
+.topo .marca span span{color:#fff;opacity:.88}
+.topo nav a:hover{border-color:rgba(255,255,255,.5)}
+.topo nav a[aria-current]{border-color:#fff}
+.faixa{position:relative;overflow:hidden}
+.faixa::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:26px;background:#fff;clip-path:polygon(0 47%,6% 35%,14% 44%,24% 25%,34% 45%,44% 32%,53% 43%,64% 27%,75% 40%,85% 31%,93% 43%,100% 30%,100% 100%,0 100%)}
+.faixa .contentor{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;min-height:184px}
+.faixa .contentor>div{align-self:center;padding:24px 0 46px}
+.faixa img{display:block;height:172px;width:auto;margin-bottom:6px}
+.faixa h1{margin-bottom:6px}
+.faixa .intro,.faixa .autoria{color:#fff}
+.faixa a{color:#fff}
+main{padding-top:0}
+main>.contentor{padding-top:10px}
+@media (max-width:760px){.faixa .contentor{gap:12px;min-height:0}.faixa .contentor>div{padding:18px 0 40px}.faixa img{height:104px}}
+@media print{.faixa{background:none;color:#000}.faixa::after,.faixa img{display:none}.faixa h1,.faixa .intro{color:#000}}
+/* Títulos sombreados: separam visualmente as partes da página. */
+main h2.barra{margin:0;padding:11px 16px;border:0;border-left:6px solid var(--acao);border-radius:6px;background:var(--tom);font-size:20px}
+.caixa{margin-top:12px;border:1px solid var(--linha);border-radius:8px;overflow:hidden;background:#fff}
+.caixa>summary{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 18px;border:0;border-left:6px solid var(--acao);background:var(--tom);cursor:pointer;list-style:none}
+.caixa>summary::-webkit-details-marker{display:none}
+.caixa>summary::after{content:"";flex:none;width:10px;height:10px;margin:0 4px 4px auto;border-right:2.5px solid var(--acao);border-bottom:2.5px solid var(--acao);transform:rotate(45deg);transition:transform .15s}
+.caixa[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.caixa>summary:hover{background:var(--tom-2)}
+.caixa>summary:focus-visible{outline-offset:-4px}
+.caixa>summary b{display:block;font-size:19px;line-height:1.3}
+.caixa>summary span span{display:block;font-size:15px;color:var(--tinta-2)}
+.caixa>summary .n{flex:none;margin-left:auto;font-size:15px;color:var(--tinta-2);white-space:nowrap}
+.caixa>summary .n+*{margin-left:0}
+.caixa>summary:has(.n)::after{margin-left:0}
+.caixa ul{list-style:none;margin:0;padding:0 18px}
+@media (max-width:760px){.caixa>summary{padding:10px 14px}.caixa ul{padding:0 14px}}
+@media (prefers-reduced-motion:reduce){.caixa>summary::after{transition:none}}
 </style>
 </head>
 <body>
@@ -114,9 +141,12 @@ footer .contentor{display:flex;justify-content:space-between;gap:8px 28px;flex-w
   <nav aria-label="Áreas do portal"><a href="../">Alunos</a><a href="../professores/" aria-current="page">Professores</a><a href="../familias/">Famílias</a></nav>
 </div></header>
 
-<main id="conteudo"><div class="contentor">
+<main id="conteudo">
+<div class="faixa"><div class="contentor"><div>
   <h1>Para professores</h1>
   <p class="intro">Atividades e apresentações das aulas de TIC, para abrir no painel interativo ou nos computadores. Não é preciso instalar nada.</p>
+</div><img src="../assets/ticlas-aponta.webp" alt=""></div></div>
+<div class="contentor">
   <p class="aviso" id="indisponivel" hidden>O catálogo não está disponível de momento.</p>
   <div id="catalogo">
     <div class="anos" id="anos" role="group" aria-label="Escolher o ano"></div>
@@ -136,7 +166,7 @@ footer .contentor{display:flex;justify-content:space-between;gap:8px 28px;flex-w
   </div>
 
   <section class="aula" aria-labelledby="t-aula">
-    <h2 id="t-aula">Para a aula</h2>
+    <h2 class="barra" id="t-aula">Para a aula</h2>
     <dl>
       <div><dt>Portal já no ano certo</dt><dd><a href="../#ano-0">Pré-escolar</a> <a href="../#ano-1">1.º ano</a> <a href="../#ano-2">2.º ano</a> <a href="../#ano-3">3.º ano</a> <a href="../#ano-4">4.º ano</a></dd></div>
       <div id="linha-guias"><dt><a href="../guias-digitais/">Guias Digitais</a></dt><dd>Tutoriais curtos, passo a passo, para tarefas digitais do dia a dia.</dd></div>
@@ -237,8 +267,8 @@ function mostrar(){
  r.forEach(d=>{const k=ePermanente(d)?'':segunda(d.data);if(!grupos.has(k))grupos.set(k,[]);grupos.get(k).push(d)});
  [...grupos.keys()].sort().reverse().forEach((k,i)=>{
   const itens=grupos.get(k).sort((a,b)=>a.anos[0]-b.anos[0]||a.titulo.localeCompare(b.titulo,'pt'));
-  const g=el('details','semana');g.open=i===0||r.length<=15;
-  const s=el('summary');s.append(el('b','',k?itens[0].semana||'Semana de '+k:'Todo o ano letivo'),el('span','',quantos(itens.length)));
+  const g=el('details','semana caixa');g.open=i===0||r.length<=15;
+  const s=el('summary');s.append(el('b','',k?itens[0].semana||'Semana de '+k:'Todo o ano letivo'),el('span','n',quantos(itens.length)));
   const ul=el('ul','recursos');itens.forEach(d=>ul.append(linha(d)));
   g.append(s,ul);lista.append(g);
  });
