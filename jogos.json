@@ -1858,5 +1858,37 @@
     "publicacao": "agendada",
     "publicarEm": "2027-02-02",
     "publicarHora": "08:00"
+  },
+  {
+    "id": "2027-01-20-2ano-caixa-do-lobo",
+    "turma": "2.º ano",
+    "ano": 2,
+    "titulo": "A caixa do Lobo com o Ticl@s",
+    "descricao": "12 missões e 5 bónus, a partir de «Entra na Caixa, Lobo Mau!». Português: s com som z (s entre vogais, s inicial, ss e z); cópia de palavras, frases e de um pequeno texto no teclado; escrita de uma frase. Matemática: recolha de dados com tabela de contagem, construir e ler gráficos de barras, diagrama de Carroll. Pensamento computacional e Ciências da Computação: algoritmo com decisões (se, então, senão), classificar com duas condições, programa com sequência e repetição, encontrar e corrigir erros. Modo apoio com 9 missões simples. Guião de 60 minutos no painel do professor.",
+    "disciplina": "Português, Matemática e TIC",
+    "data": "2027-01-20",
+    "semana": "18–22 jan. 2027",
+    "url": "jogos/2027-01-18/2027-01-20_2ano_CaixaDoLobo_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Entra na caixa do Lobo: palavras, votações e gráficos!",
+    "focoTic": [
+      "Teclado: palavras, frases e texto",
+      "Rato: arrastar",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "s",
+        "z"
+      ]
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-20",
+    "publicarHora": "07:00"
   }
 ]
