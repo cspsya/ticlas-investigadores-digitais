@@ -1890,5 +1890,33 @@
     "publicacao": "agendada",
     "publicarEm": "2027-01-20",
     "publicarHora": "07:00"
+  },
+  {
+    "id": "2027-01-06-2ano-agua-doce",
+    "turma": "2.º ano",
+    "ano": 2,
+    "titulo": "Água doce com o Ticl@s",
+    "descricao": "12 missões e 5 bónus. Português: leitura e quiz de compreensão de um texto original sobre a água doce; procurar a informação no texto; ordenar as letras de palavras (água, rio, torneira, poupar…); cópia de palavras, frases e de um pequeno texto no teclado; escrita de uma frase. Cidadania: poupar água. Matemática: grupos iguais e problemas de multiplicação com as tabuadas do 2 e do 4. Pensamento computacional e Ciências da Computação: caminho da água com canos (algoritmo), programa com setas e repetição, eventos («quando… faz…»), encontrar e corrigir erros. Modo apoio com 9 missões simples. Guião de 60 minutos no painel do professor.",
+    "disciplina": "Português, Matemática e TIC",
+    "data": "2027-01-06",
+    "semana": "4–8 jan. 2027",
+    "url": "jogos/2027-01-04/2027-01-06_2ano_AguaDoce_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Sobe o rio até à nascente: palavras, tabuadas e canos!",
+    "focoTic": [
+      "Teclado: palavras, frases e texto",
+      "Rato: arrastar",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "natureza"
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-06",
+    "publicarHora": "07:00"
   }
 ]
