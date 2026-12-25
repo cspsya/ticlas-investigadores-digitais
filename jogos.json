@@ -2068,5 +2068,38 @@
     "publicacao": "agendada",
     "publicarEm": "2027-02-03",
     "publicarHora": "08:00"
+  },
+  {
+    "id": "2027-01-27-3ano-corrida-dos-5000",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "A corrida dos 5000 metros com o Ticl@s",
+    "descricao": "12 missões e 5 bónus. Matemática: ler e representar números até 5000 num contador, localizar na reta, comparar e ordenar dorsais por ordem crescente e decrescente; números ordinais até ao 100.º, ligar à escrita por extenso, montar e escrever no teclado. Pensamento computacional e Ciências da Computação: rede de ordenar (comparar dois a dois), inserir por ordem, procurar cortando metade, programar com quartos de volta, repetição, encontrar e corrigir erros e ordenar uma folha de cálculo. Português: escrita de uma frase. Modo apoio com 9 missões simples. Guião de 60 minutos no painel do professor.",
+    "disciplina": "Matemática e TIC",
+    "data": "2027-01-27",
+    "semana": "25–29 jan. 2027",
+    "url": "jogos/2027-01-25/2027-01-27_3ano_CorridaDos5000_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Corre com o Ticl@s até à meta: ordena os dorsais e descobre quem chegou em 1.º!",
+    "focoTic": [
+      "Rato: clicar e arrastar",
+      "Teclado: números e palavras",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "numeros",
+      "conta": [
+        "1802",
+        "<",
+        "2450"
+      ]
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-27",
+    "publicarHora": "08:00"
   }
 ]
