@@ -214,6 +214,44 @@ body:not(.em-jogo) #comandos .jogar{opacity:.35}
   .cert .nome{font-size:28pt;font-weight:bold;border-bottom:1px solid #1b2440;display:inline-block;min-width:120mm;padding:0 10mm 2mm;margin:0 auto}
   .cert .rodape{font-size:11pt;color:#555}
 }
+@media screen and (max-width:1000px),screen and (max-height:590px){
+#palco:has(> :is(#ecra-intro,#ecra-ajuda,#ecra-pausa,#ecra-fimjogo).ativo){container-type:normal;overflow:visible}
+#app:has(:is(#ecra-intro,#ecra-ajuda,#ecra-pausa,#ecra-fimjogo).ativo) #comandos{visibility:hidden}
+#palco :is(#ecra-intro,#ecra-ajuda,#ecra-pausa,#ecra-fimjogo).ativo{position:fixed;inset:0;z-index:2000;justify-content:safe center;padding:14px;gap:12px;background:radial-gradient(ellipse at 50% 0,#19516b,#102948 52%,#091831);overscroll-behavior:contain}
+#palco .ecra:is(#ecra-intro,#ecra-ajuda,#ecra-pausa,#ecra-fimjogo)>*{flex:none}
+#palco :is(#ecra-intro,#ecra-ajuda,#ecra-pausa,#ecra-fimjogo) h2{font-size:clamp(23px,5vw,32px);color:#ffdc81}
+#palco :is(#ecra-intro,#ecra-ajuda,#ecra-pausa,#ecra-fimjogo) p{font-size:16px!important;max-width:36em}
+#intro-recorde:empty{display:none}
+.intro-corpo{max-width:820px;gap:16px}
+#intro-demo,#aj-demo{width:min(37vw,340px);height:auto;border-radius:16px}
+#ecra-intro .regras{font-size:16px;line-height:1.32;max-width:440px}
+#ecra-intro .regras li{gap:10px;margin:6px 0}
+#ecra-intro .regras .ico{min-width:37px;height:29px;border-radius:9px;color:#ffdd85;font-size:15px}
+#palco :is(#ecra-intro,#ecra-ajuda,#ecra-pausa,#ecra-fimjogo) .linha{gap:9px}
+#palco :is(#ecra-intro,#ecra-ajuda,#ecra-pausa,#ecra-fimjogo) button{font-size:16px;min-height:46px;padding:9px 16px;border-radius:15px}
+#intro-jogar{min-width:110px}
+#comandos,#comandos .grupo{flex-wrap:wrap;justify-content:center;gap:6px}
+#comandos button,#comandos #ticlas-voltar-portal{height:46px;min-width:46px;font-size:20px}
+#comandos #btn-acao{font-size:16px!important;padding:0 12px}
+#comandos .grupo:not(:has(> :not([hidden]))){display:none}
+#ajuda{font-size:15px;opacity:.94;flex:1 1 200px}
+}
+@media screen and (max-width:620px){
+.intro-corpo{flex-direction:column;gap:6px}
+#intro-demo,#aj-demo{width:min(80vw,38dvh,310px)}
+#ecra-intro .linha[role=group]{display:grid;width:min(100%,440px);grid-template-columns:1fr 1fr}
+#palco #ecra-intro .nivel{padding:8px;font-size:15px;text-wrap:balance}
+#palco #ecra-intro.ativo{gap:9px}
+#ajuda{flex-basis:100%;order:-1}
+}
+@media screen and (max-height:460px) and (min-width:621px){
+#palco #ecra-intro.ativo{padding:8px;gap:6px}
+#ecra-intro .regras li{margin:2px 0}
+#ecra-intro .regras .ico{height:22px}
+#intro-demo{width:min(32vw,56dvh)}
+#ecra-intro .regras{font-size:15px;line-height:1.2}
+#comandos{min-height:46px}
+}
 </style>
 </head>
 <body>
@@ -1633,8 +1671,8 @@ const BURACOS = [ {x:240,y:300,s:.78}, {x:480,y:292,s:.78}, {x:720,y:300,s:.78},
                   {x:150,y:440,s:1},   {x:480,y:450,s:1},   {x:810,y:440,s:1} ];
 CENAS.neve = {
   titulo:"Bolas de Neve",
-  regras:[["👆","Toca ou clica nos duendes travessos para lhes acertar com uma bola de neve."],
-          ["1–6","Também podes usar as teclas 1 a 6 (o número está em cada monte de neve)."],
+  regras:[["👆","Toca nos duendes para lançar bolas de neve."],
+          ["1–6","No teclado, usa o número de cada monte de neve."],
           ["✗","Não acertes no Pai Natal: tira pontos!"],
           ["★","O duende dourado vale 30 pontos."],
           ["60","Tens 60 segundos."]],
@@ -1642,7 +1680,7 @@ CENAS.neve = {
   entrar(){
     tema = ETAPAS[2]; scroll = 0; prepararCenario(); this.ativo = false;
     this.alvos = BURACOS.map(() => ({ estado:"baixo", f:0 })); this.bolas = [];
-    definirComandos({ ajuda:"Toca nos duendes · teclas 1 a 6 · P para pausa" });
+    definirComandos({ ajuda:"Toca nos duendes ou usa as teclas 1 a 6." });
     abrirIntro("neve");
   },
   comecar(){
