@@ -90,6 +90,16 @@ a{position:absolute;bottom:0;left:5px}
 }
 @media(max-width:520px) and (orientation:landscape){main:not(.cover){flex-direction:column}main:not(.cover) #room{width:100%}#scene{height:130px}a{position:static}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#board{position:relative}
+#route{position:absolute;inset:8px;width:calc(100% - 16px);pointer-events:none;z-index:3;overflow:visible}
+#route path{stroke-linecap:round;stroke-linejoin:round;fill:none}
+.piece{position:relative}
+.piece svg{width:80%;height:80%;margin-bottom:15%}
+.piece:after{content:attr(data-step);position:absolute;bottom:-3px;background:#143a4a;color:#fff4bb;font:bold clamp(14px,2vh,18px)/1.1 system-ui;padding:1px 6px;border-radius:12px}
+#progress{bottom:-5px}
+#grid .hole{background:radial-gradient(ellipse at 50% 140%,#744032,#351c27);box-shadow:inset 0 5px 5px #27142688}
+#room{background:radial-gradient(ellipse at 50% 65%,#df8042,transparent 58%)}
+#grid .marker svg,#grid .cell svg{filter:drop-shadow(0 3px 1px #35162355)}
 </style>
 <main class="cover">
 <h1><small>✦ A Máquina ✦</small>dos Presentes</h1>
@@ -100,9 +110,6 @@ a{position:absolute;bottom:0;left:5px}
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1b244d"/><stop offset="1" stop-color="#5284b9"/></linearGradient>
 <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#713229"/><stop offset="1" stop-color="#b75b35"/></linearGradient>
 <path id="star" d="M0 -32 9 -10 33 -9 15 6 21 30 0 17 -21 30 -15 6 -33 -9 -9 -10Z"/>
-<g id="ear"><path fill="#ac421f" d="M-50 0 -52 -55 -43 -71 -23 -25"/><path fill="#ff9875" d="M-45 -16 -44 -55 -31 -24"/></g>
-<g id="lens"><circle r="23" fill="#ffdb9b" stroke="#223452" stroke-width="6"/><ellipse rx="8" ry="12" fill="#23233a"/><circle cx="3" cy="-5" r="3" fill="white"/></g>
-<g id="bud"><rect x="-15" y="-22" width="30" height="48" rx="14" fill="#e74476" stroke="#21294c" stroke-width="5"/><rect x="-9" y="-16" width="18" height="35" rx="9" fill="#32daca" stroke="#ffc753" stroke-width="4"/></g>
 </defs>
 <path fill="url(#floor)" d="M-4000 325H4900V440H-4000Z"/>
 <path stroke="#522730" stroke-width="5" d="M-4000 325H4900M-4000 372H4900M-4000 420H4900M150 325 40 440M750 325 860 440"/>
@@ -130,52 +137,24 @@ a{position:absolute;bottom:0;left:5px}
 <path stroke="#ffba72" stroke-width="10" d="M-16 -12H236M-10 202H230"/>
 <path fill="#d63241" d="M175 4H208V65L182 80Q148 76 175 51Z"/><path stroke="#fff1d2" stroke-width="16" d="M170 12H214"/>
 </g>
-<g id="string"></g>
+<g id="frames"></g><g id="string"></g>
 <g transform="translate(450 0)">
 <ellipse cy="357" rx="165" ry="26" fill="#4a202b" opacity=".6"/>
 <path fill="#74342b" d="M-30 280H30V362H-30Z"/>
-<g id="pine"></g><g id="lights"></g>
+<g id="pine" transform="translate(-175 0)"></g><g id="lights"></g>
 <use id="top" href="#star" y="41" fill="#ffcb44" stroke="#fff5b4" stroke-width="4"/>
 </g>
-<!-- Ticl@s -->
-<g transform="translate(271 252)"><g id="ticlas">
-<path fill="#c9531e" d="M-22 118Q-107 135 -142 66Q-187 -24 -123 -36Q-74 -44 -84 19L-98 45Z"/>
-<path fill="#ff9536" d="M-120 94 -158 31 -151 -15 -122 -36 -94 -24 -136 8Z"/>
-<ellipse cy="87" rx="53" ry="59" fill="#ce561f"/><ellipse cy="94" rx="36" ry="46" fill="#ffbb75"/>
-<path stroke="#90351d" stroke-width="26" stroke-linecap="round" d="M-40 139H-21M21 139H40M-42 61 -58 101M40 64 79 42"/>
-<path fill="#ee7524" d="M-64 -25 -33 -54 30 -54 64 -21 66 28 30 56 -29 56 -66 26Z"/>
-<use href="#ear"/><use href="#ear" transform="scale(-1 1)"/>
-<path fill="#ffbd75" d="M-59 24 -30 4 0 19 30 4 59 24 30 52 -28 52Z"/>
-<path stroke="#223452" stroke-width="6" d="M-22 4H22"/>
-<use href="#lens" x="-28" y="3"/><use href="#lens" x="28" y="3"/>
-<path fill="#452335" d="M-10 20Q0 15 10 20L0 29Z"/><path stroke="#642c32" stroke-width="4" fill="none" d="M-10 32Q0 44 10 32"/>
-<use href="#bud" x="-65"/><use href="#bud" x="65"/>
-<path fill="#da3241" d="M-47 -40 -23 -95 22 -111 72 -72 22 -73 45 -39Z"/>
-<path fill="#ff5d53" d="M-47 -40 -23 -95 22 -111 -9 -79 -15 -42Z"/>
-<path stroke="#fff4dd" stroke-width="23" stroke-linecap="round" d="M-45 -37Q0 -48 45 -37"/><circle cx="72" cy="-72" r="17" fill="#fff4dd"/>
-</g></g>
-<!-- Nexo -->
-<g transform="translate(639 263)"><g id="nexo">
-<ellipse cy="129" rx="70" ry="12" fill="#592132" opacity=".6"/>
-<ellipse cy="109" rx="32" ry="14" fill="#ffbb37"/>
-<ellipse cy="70" rx="49" ry="50" fill="#bddee6"/><ellipse cy="63" rx="43" ry="42" fill="#eefbfa"/>
-<path stroke="#4199dd" stroke-linecap="round" stroke-width="26" d="M-46 67 -76 43M45 67 63 86"/>
-<path stroke="#163656" stroke-width="7" d="M0 -45V-82"/><circle cy="-82" r="12" fill="#61ffdb" stroke="#153753" stroke-width="5"/>
-<rect x="-81" y="-21" width="162" height="51" rx="21" fill="#ffbf39"/>
-<rect x="-68" y="-49" width="136" height="104" rx="50" fill="#24466b"/>
-<rect x="-59" y="-38" width="118" height="84" rx="40" fill="#0b2637"/>
-<path stroke="#73ffe1" stroke-width="15" stroke-linecap="round" d="M-25 -8V9M25 -8V9"/>
-<path stroke="#73ffe1" stroke-width="4" fill="none" d="M-9 19Q0 30 9 19"/>
-<path stroke="#ee3849" stroke-width="21" stroke-linecap="round" d="M-42 48Q0 63 42 48M27 58 38 102"/>
-<path stroke="#ffe59c" stroke-width="7" d="M21 79 42 73M25 94 46 88"/>
-</g></g>
+<ellipse cx="252" cy="391" rx="113" ry="17" fill="#4a172a" opacity=".6"/>
+<ellipse cx="655" cy="382" rx="86" ry="14" fill="#4a172a" opacity=".6"/>
+<g transform="translate(82 106)"><g id="ticlas"></g></g>
+<g transform="translate(530 107)"><g id="nexo"></g></g>
 <g id="presents"></g>
 </svg>
 <div id="hud" hidden><div id="bar"><button id="home" aria-label="Início"></button><button id="sound" aria-label="Som"></button></div><div id="progress"></div></div>
 </div>
 <button id="start" class="play" aria-label="Jogar"></button>
 <section id="game" hidden>
-<div id="grid"></div><div id="tray"></div>
+<div id="board"><div id="grid"></div><svg id="route" viewBox="0 0 600 300" aria-hidden="true"></svg></div><div id="tray"></div>
 <div id="controls"><button id="again" aria-label="Jogar de novo" hidden>1 ★</button><button id="clear" aria-label="Limpar"></button><button id="run" class="play" aria-label="Testar"></button></div>
 </section>
 <a href="https://cspsya.github.io/ticlas-investigadores-digitais/">Voltar ao Ticl@s</a>
@@ -250,13 +229,206 @@ const shapes={
  play:'<path fill="currentColor" d="M17 10Q17 4 23 8L55 28Q60 32 55 36L23 56Q17 60 17 54Z"/>',
  home:'<path fill="currentColor" d="M4 30 32 6 60 30H53V56H38V37H26V56H11V30Z"/>',
  clear:'<path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" d="M12 26A21 21 0 1 1 15 45M11 10V28H29"/>',
- c:'<g stroke="#904223" stroke-width="2.5" fill="#d47a31"><path d="M22 26A14 14 0 1 1 42 26L54 23Q63 27 57 35L44 39 50 51Q49 63 38 59L32 49 25 59Q14 63 13 51L19 39 7 35Q0 27 10 23Z"/></g><path stroke="#fff4dd" stroke-width="4" fill="none" d="M25 19Q32 26 39 19M13 25 10 35M51 25 54 35M15 48 26 53M38 53 49 48"/><circle cx="27" cy="13" r="2"/><circle cx="37" cy="13" r="2"/><circle cx="32" cy="32" r="3" fill="#ed3649"/><circle cx="32" cy="41" r="3" fill="#087d67"/>',
- s:'<path d="M18 45 45 49 19 54 46 59H15" stroke="#34547b" stroke-width="4" fill="none"/><g fill="white" stroke="#669dbc" stroke-width="2"><ellipse cx="32" cy="36" rx="17" ry="12"/><circle cx="32" cy="20" r="14"/></g><path fill="#213855" d="M16 12H22V1H42V12H48V15H16Z"/><path stroke="#eb4651" stroke-width="6" d="M18 31H47"/><circle cx="27" cy="20" r="2"/><circle cx="37" cy="20" r="2"/><path fill="#fb8521" d="M30 22 44 25 30 27Z"/>',
- w:'<g fill="none" stroke="#1882af" stroke-width="5" stroke-linecap="round"><path d="M7 25H45A9 9 0 1 0 36 16M5 34H53M13 43H36A8 8 0 1 1 28 51"/><path stroke-width="3" d="M15 5V19M8 9 22 16M8 16 22 9M53 41V57M46 45 60 53M46 53 60 45"/></g>',
- b:'<g stroke="#aa5625" stroke-width="3" fill="#ffc638"><circle cx="32" cy="51" r="9"/><path d="M7 48Q15 41 15 27A17 17 0 0 1 49 27Q49 41 57 48V51H7Z"/></g><path fill="#dc3541" d="M32 7 17 1 15 15 32 11 49 15 47 1Z"/><path stroke="#fff6ad" stroke-width="5" d="M24 23 21 39"/>',
- gift:'<rect x="8" y="23" width="48" height="36" rx="4" fill="#cc2544"/><rect x="4" y="17" width="56" height="13" rx="3" fill="#ff5450"/><path stroke="#ffda59" stroke-width="7" fill="none" d="M32 59V18Q4 14 16 6Q24 1 32 18Q41 1 49 7Q58 16 32 18"/>',
- tree:'<path stroke="#98412a" stroke-width="9" d="M32 49V62"/><path fill="#32c08a" d="M32 3 11 28H19L6 42H16L3 54H61L47 42H58L45 28H53Z"/><path fill="#ffe063" d="M32 0 36 8 46 9 38 15 40 24 32 19 24 24 26 15 18 9 28 8Z"/>'
 }
+// Modelos 3D. Projetar os triângulos uma vez, com luz lateral e teste de profundidade.
+function model(width,height,yaw,draw,pitch=.12){
+ const canvas=document.createElement('canvas'),scale=width<100?3:2
+ const w=canvas.width=width*scale,h=canvas.height=height*scale
+ const ctx=canvas.getContext('2d'),img=ctx.createImageData(w,h)
+ const depth=new Float32Array(w*h).fill(-Infinity)
+ const {sin,cos,PI}=Math
+ function project([x,y,z]){
+  const d=z*cos(yaw)-x*sin(yaw)
+  return [(width/2+x*cos(yaw)+z*sin(yaw))*scale,(y*cos(pitch)+d*sin(pitch))*scale,d*cos(pitch)-y*sin(pitch)]
+ }
+ function tri(color,A,B,C){
+  const [x,y,z]=project(A),[u,v,t]=project(B),[r,s,q]=project(C)
+  const det=(u-x)*(s-y)-(v-y)*(r-x)
+  if(Math.abs(det)<.001)return
+  const dx=((t-z)*(s-y)-(q-z)*(v-y))/det,dy=((q-z)*(u-x)-(t-z)*(r-x))/det
+  const light=.69+.52*(.55*dx+.68*dy+.48*scale)/Math.hypot(dx,dy,scale)
+  const rgb=parseInt(color,16),red=(rgb>>16)*light,green=(rgb>>8&255)*light,blue=(rgb&255)*light
+  const right=Math.min(w-1,Math.max(x,u,r)),bottom=Math.min(h-1,Math.max(y,v,s))
+  for(let j=Math.max(0,Math.ceil(Math.min(y,v,s)));j<=bottom;j++){
+   for(let i=Math.max(0,Math.ceil(Math.min(x,u,r)));i<=right;i++){
+    const a=((i-x)*(s-y)-(j-y)*(r-x))/det,b=((j-y)*(u-x)-(i-x)*(v-y))/det
+    if(a<-.00001||b<-.00001||a+b>1.00001)continue
+    const k=j*w+i,d=z+a*(t-z)+b*(q-z)
+    if(d<depth[k])continue
+    depth[k]=d
+    const pixel=k*4
+    img.data[pixel]=red;img.data[pixel+1]=green;img.data[pixel+2]=blue;img.data[pixel+3]=255
+   }
+  }
+ }
+ function mesh(c,n,m,point){
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+   const a=point(i,j),b=point(i+1,j),d=point(i,j+1),e=point(i+1,j+1)
+   tri(c,a,b,e);tri(c,a,e,d)
+  }
+ }
+ function ball(c,x,y,z,a,b=a,d=a,angle=0,n=12){
+  mesh(c,n,8,(i,j)=>{
+   const p=i*2*PI/n,f=j*PI/8,X=a*sin(f)*cos(p),Y=-b*cos(f)
+   return [x+X*cos(angle)-Y*sin(angle),y+Y*cos(angle)+X*sin(angle),z+d*sin(f)*sin(p)]
+  })
+ }
+ function cone(c,x,y,z,a,b,length,n=12){
+  mesh(c,n,3,(i,j)=>{
+   const angle=i*2*PI/n,R=[0,a,b,0][j]
+   return [x+R*sin(angle),y+(j>1?length:0),z+R*cos(angle)]
+  })
+ }
+ function ring(c,x,y,z,a,b,r){
+  mesh(c,16,6,(i,j)=>{
+   const p=i*PI/8,f=j*PI/3
+   return [x+(a+r*cos(f))*cos(p),y+(b+r*cos(f))*sin(p),z+r*sin(f)]
+  })
+ }
+ function line(c,x,y,X,Y,z,r){
+  ball(c,(x+X)/2,(y+Y)/2,z,Math.hypot(X-x,Y-y)/2+r,r,r,Math.atan2(Y-y,X-x))
+ }
+  function cube(c,x,y,z,w,h,d){
+   const pts=[[-w,-d],[w,-d],[w,d],[-w,d]].map(([a,b])=>[x+a,y-h,z+b])
+   const low=pts.map(([a,b,k])=>[a,b+h*2,k])
+   for(let i=0;i<4;i++){
+    const j=(i+1)%4
+    tri(c,pts[i],pts[j],low[j]);tri(c,low[j],low[i],pts[i])
+    tri(c,pts[i],pts[j],[x,y-h,z])
+   }
+  }
+ draw(ball,cone,ring,line,tri,cube)
+ ctx.putImageData(img,0,0)
+ return '<image width="'+width+'" height="'+height+'" href="'+canvas.toDataURL()+'"/>'
+}
+const cream='fff6de',ink='172640',red='eb3040',gold='ffbd28',mint='53ffdb',fur='ed762c'
+const both=[-1,1]
+$('frames').innerHTML=model(900,370,0,(ball,cone,ring,line,tri,cube)=>{
+ for(const x of [48,153,258])cube('bd7244',x-450,150,0,7,104,10)
+ for(const y of [46,141,252])cube('ca8048',-297,y,0,112,7,11)
+ cube('f6ae66',-297,262,0,124,10,28)
+ for(const y of [123,344]){
+  cube('874127',305,y,0,129,15,28)
+  cube('ffb664',305,y-11,0,131,5,32)
+ }
+ for(const x of [657,849])for(let i=0;i<5;i++)
+  cube(i%2?'bf5f43':'a64a35',x-450,159+i*38,0,20,18,18)
+},.11)
+$('ticlas').innerHTML=model(350,310,.19,(ball,cone,ring,line)=>{
+ ball('b7481e',-89,198,-40,48,90,42,-.75)
+ ball(fur,-125,153,-40,43,61,44,.32)
+ ball('ffbc6e',-115,117,-34,33,34,32)
+ ball(fur,0,230,0,55,62,47)
+ ball('ffcd8b',0,235,26,41,49,32)
+ for(const s of both){
+  ball('ad421d',s*36,283,15,32,16,35)
+  ball(fur,s*56,216,16,18,40,22,s===1?.96:.44)
+  ball(fur,s*43,77,0,21,45,19,s*.36)
+  ball('ff9b86',s*43,77,10,12,35,13,s*.36)
+ }
+ ball(fur,0,132,0,78,68,66)
+ ring('225881',0,126,0,78,69,6)
+ for(const s of both){
+  ball('263055',s*76,132,0,18,34,32)
+  ball('f03a70',s*82,132,10,17,29,25)
+  ball(gold,s*85,132,24,13,22,17)
+  ball('2bd8e2',s*85,132,31,10,17,14)
+  ball('ffbc76',s*32,149,35,41,31,27)
+  ball(cream,s*30,122,53,24,26,12)
+  ball(ink,s*28,122,64,10,14,6)
+  ball('ffffff',s*28-3,118,70,3)
+  ring(ink,s*30,122,66,26,27,4)
+ }
+ line(ink,-6,121,6,121,71,4)
+ ball(cream,0,158,54,33,21,14)
+ ball('492030',0,145,69,11,7,7)
+ for(const s of both)line('602337',s*12,157,0,164,69,2.4)
+ cone(red,0,15,0,20,65,58)
+ ball(red,31,35,-6,46,22,20,.43)
+ ball(cream,73,53,2,20)
+ ball(cream,0,73,5,72,17,76)
+})
+$('nexo').innerHTML=model(250,280,-.24,(ball,cone,ring,line)=>{
+ ball(gold,0,255,0,36,13,30)
+ ball('e1faff',0,199,0,62,60,55)
+ ball('2c86cf',-64,187,0,23,43,23,-.88)
+ ball('2c86cf',65,203,0,23,40,23,-.45)
+ cone(ink,0,15,0,5,5,51)
+ ball(mint,0,20,0,15)
+ for(const s of both)ball(gold,s*87,101,0,20,36,33)
+ ball('27466c',0,102,0,95,71,74)
+ ball('0c233a',0,104,28,84,59,58)
+ for(const s of both)ball(mint,s*32,95,82,10,19,6)
+ line(mint,-12,122,0,128,84,3);line(mint,0,128,12,122,84,3)
+ ball(red,0,161,0,70,17,66)
+ ball(red,36,189,50,16,43,13,-.29)
+ line(cream,29,210,56,203,59,4)
+ line(cream,32,222,56,215,59,4)
+})
+$('pine').innerHTML=model(350,370,0,(ball,cone)=>{
+ cone('7f3822',0,260,0,32,32,103)
+ for(let i=0;i<3;i++){
+  const y=170-66*i,r=164-i*31
+  cone('075242',0,y+14,0,0,r,134)
+  cone(['10765c','128b64','1aa373'][i],0,y,0,0,r,134)
+ }
+},.17)
+const pieces={
+ c(ball,cone,ring,line){
+  for(const s of both){
+   line('c9732c',s*5,31,s*23,26,0,6)
+   line('c9732c',s*5,42,s*14,54,0,7)
+   line(cream,s*17,23,s*19,33,5,1.8)
+   line(cream,s*7,53,s*16,46,6,1.8)
+  }
+  ball('d88237',0,35,0,13,16,8)
+  ball('da8739',0,16,0,15,14,9)
+  for(const s of both){
+   ball(ink,s*5,13,9,2.1)
+   line(cream,s*6,19,0,22,9,1.5)
+  }
+  ball(red,0,32,8,3);ball('0a886e',0,41,8,3)
+ },
+ s(ball,cone,ring,line){
+  for(let i=0;i<3;i++)line('33648c',-12,50+i*4,12,53+i*4,0,2)
+  ball('d7efff',0,37,0,18,14,16)
+  ball('ffffff',0,20,0,14)
+  cone(ink,0,1,0,10,10,9);cone(ink,0,9,0,17,17,3)
+  ball(red,0,30,0,17,4,16)
+  for(const s of both)ball(ink,s*5,17,13,2)
+  ball('ff7d17',5,21,16,9,3,4)
+  ball(ink,0,38,16,2)
+ },
+ b(ball,cone,ring){
+  ball('b96718',0,52,0,8)
+  cone(gold,0,36,0,16,26,13)
+  cone(gold,0,22,0,14,17,18)
+  ball(gold,0,23,0,14)
+  for(const s of both)ball(red,s*9,8,4,10,6,6,-s*.35)
+  ball(red,0,10,9,5)
+ },
+ w(ball,cone,ring,line){
+  for(let i=0;i<3;i++)line('199cd4',-25+i*4,21+i*10,13+i*5,21+i*10,0,3)
+  ring('199cd4',14,14,0,7,7,3)
+  for(const [x,y] of [[-13,10],[3,52]])for(let i=0;i<3;i++){
+   const dx=Math.cos(i*Math.PI/3)*8,dy=Math.sin(i*Math.PI/3)*8
+   line('237eb7',x-dx,y-dy,x+dx,y+dy,0,1.6)
+  }
+ },
+ gift(ball,cone,ring,line,tri,cube){
+  cube('ea2349',0,39,0,20,17,19);cube('ff5050',0,21,0,22,5,21)
+  cube(gold,0,36,0,4,20,22);cube(gold,0,16,0,22,1,4)
+  for(const s of both)ring(gold,s*8,10,0,7,5,3)
+ },
+ tree(ball,cone){
+  cone('9a4421',0,41,0,6,6,19)
+  for(let i=0;i<3;i++)cone(['10986a','1db777','40d993'][i],0,23-i*10,0,0,29-i*6,28-i*3)
+  ball(gold,0,7,0,6)
+  for(const s of both)ball(red,s*10,42,19,3)
+ }
+}
+for(const [p,draw] of Object.entries(pieces))shapes[p]=model(64,64,p==='gift'?-.34:.14,draw,p==='gift'?.24:.08)
+
 const icon=p=>'<svg viewBox="0 0 64 64" aria-hidden="true">'+shapes[p]+'</svg>'
 const names={c:'Bolacha',s:'Boneco de neve',w:'Sopro de vento',b:'Sino',gift:'Presente',tree:'Árvore'}
 $('home').innerHTML=icon('home')
@@ -264,12 +436,8 @@ $('clear').innerHTML=icon('clear')
 $('start').innerHTML=$('run').innerHTML=icon('play')
 const svgAdd=(id,html)=>$(id).insertAdjacentHTML('beforeend',html)
 for(let i=0;i<42;i++)svgAdd('snow',`<circle cx="${i*73%203}" cy="${i*i*13%177}" r="${i%3+1}"/>`)
-for(let k=0;k<3;k++){
- const w=168-k*34,y=326-k*77
- svgAdd('pine',`<g transform="translate(0 ${y}) scale(${w/168} 1)"><path fill="#104439" d="M-168 -8 0 -138 168 -8 94 14 0 23 -94 14Z"/><path fill="#13765b" d="M-168 -8 0 -145 168 -8 80 -2 0 11 -91 0Z"/><path fill="#21a478" d="M-168 -8 0 -145 -91 0Z"/><path fill="#198966" d="M0 -145 0 11 -91 0Z"/><path fill="#0c604e" d="M0 -145 168 -8 80 -2Z"/><path stroke="#ffba58" stroke-width="4" fill="none" d="M-128 -42Q0 25 128 -42"/></g>`)
-}
 for(let i=0;i<24;i++){
- const k=i%3,t=Math.floor(i/3)/7*2-1,x=t*(128-26*k),y=317-77*k-33*t*t
+ const k=i%3,t=Math.floor(i/3)/7*2-1,x=t*(128-26*k),y=317-67*k-30*t*t
  svgAdd('lights',`<circle cx="${x}" cy="${y}" r="8" stroke="#67332e" stroke-width="2"/><circle cx="${x*.83}" cy="${y-32}" r="6" fill="${i%2?'#ff6460':'#ffb341'}"/>`)
 }
 for(let j=0;j<3;j++){
@@ -385,7 +553,30 @@ function help(){
  else if(!index||failures>=2)cell(move[0]).classList.add('glow')
  idle=setTimeout(guide,10000)
 }
+// Setas nas fronteiras das casas. Os arcos passam por cima dos buracos.
+function route(active){
+ let html=''
+ for(const i of [level.from,...level.slots]){
+  const p=i===level.from?'c':board[i]
+  if(!p)continue
+  const x=i%6*100+50,y=Math.floor(i/6)*100+50
+  for(const n of outputs(i,p)){
+   const vertical=p==='b',d=Math.sign(n-i),jump=!vertical&&n-i>1
+   const dest=x+(n-i)*100
+   const valid=level.slots.includes(n)||n===level.to
+   const color=i===active?'#fff':valid?'#76ffcf':'#ffb05c'
+   const path=jump?'M'+(x+20)+' '+(y-28)+' Q'+((x+dest)/2)+' '+(y-106)+' '+(dest-24)+' '+(y-30):'M-11 0H10'
+   const transform=jump?'':'translate('+(vertical?x:x+50)+' '+(vertical?y+50*d:y)+') rotate('+(vertical?90*d:0)+')'
+   const tip=jump?'translate('+(dest-24)+' '+(y-30)+') rotate(35)':'translate(10 0)'
+   for(const [stroke,width] of [['#282339',13],[color,6]]){
+    html+='<g transform="'+transform+'" stroke="'+stroke+'" stroke-width="'+width+'"><path d="'+path+'"/><path transform="'+tip+'" d="M-9 -9L0 0 -9 9"/></g>'
+   }
+  }
+ }
+ $('route').innerHTML=html
+}
 function render(){
+ route()
  for(const i of level.slots){
   const el=cell(i)
   el.innerHTML=board[i]?icon(board[i]):''
@@ -403,7 +594,7 @@ function place(i,p=chosen){
 }
 function select(p){
  if(busy)return
- chosen=p;render();showDemo(p);if(!index)guide()
+ chosen=p;render();showDemo(p);if(!index||level.initial&&hint(level,board)?.[1]===p)guide()
 }
 function reset(){
  ++epoch;busy=false;drag=null;$('ghost').hidden=$('parcel').hidden=true
@@ -433,7 +624,7 @@ function begin(){
  $('tray').replaceChildren()
  for(const p of level.tools){
   const el=document.createElement('button')
-  el.className='piece';el.dataset.p=p;el.innerHTML=icon(p)
+  el.className='piece';el.dataset.p=p;el.dataset.step={c:'1 →',s:'2 →',w:'3 →',b:'↑ ↓'}[p];el.innerHTML=icon(p)
   el.setAttribute('aria-label',names[p])
   el.onclick=()=>select(p)
   el.onpointerdown=e=>{
@@ -446,7 +637,7 @@ function begin(){
  }
  render()
  if(level.intro)showDemo(level.intro)
- if(!index){clearTimeout(idle);idle=setTimeout(guide,3000)}
+ if(!index||level.initial){clearTimeout(idle);idle=setTimeout(guide,3000)}
  $('tray').firstChild.focus({preventScroll:true})
 }
 $('start').onclick=begin
@@ -520,8 +711,17 @@ async function deliver(path,id){
  const parcel=$('parcel')
  parcel.innerHTML=icon('gift')
  parcel.hidden=false
+ let previous
  for(const el of [...path.map(cell),$('presents')]){
   const r=el.getBoundingClientRect()
+  if(previous&&!reduced.matches&&board[previous.dataset.i]==='s'){
+   const prev=previous.getBoundingClientRect()
+   parcel.style.transition='transform .18s ease-out'
+   parcel.style.transform='translate('+((prev.left+r.left+r.width)/2-28)+'px,'+(r.top-r.height*.55-28)+'px)'
+   await wait(190)
+   if(epoch!==id)return
+  }
+  previous=el
   parcel.style.transition=reduced.matches||el===cell(level.from)?'none':'transform .25s ease'
   parcel.style.transform='translate('+(r.left+r.width/2-28)+'px,'+(r.top+r.height/2-28)+'px)'
   await wait(280)
@@ -534,7 +734,7 @@ $('run').onclick=async()=>{
  reset();busy=true;chosen=null;render()
  const id=epoch,result=trace(level,board)
  for(const i of result.steps){
-  cell(i).classList.add('active')
+  route(i);cell(i).classList.add('active')
   tone(300+i*18)
   await wait(480)
   if(epoch!==id)return
