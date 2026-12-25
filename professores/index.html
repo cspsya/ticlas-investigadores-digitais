@@ -48,6 +48,10 @@ h1{font-family:var(--titulo);font-weight:800;font-size:clamp(30px,3.4vw,42px);li
 .filtros input{flex:1;min-width:220px}
 .filtros select:focus-visible,.filtros input:focus-visible{outline:none;border-color:var(--tinta)}
 #limpar{min-height:46px}
+.estatisticas{padding:18px 20px;margin-bottom:22px;border:1px solid var(--linha);border-radius:16px;background:var(--fundo)}
+.estatisticas h2{font-family:var(--titulo);font-size:23px;margin:0 0 8px}
+.estatisticas p{margin:8px 0;color:var(--tinta-2)}
+.estatisticas a{color:var(--acao);font-weight:700}
 .nota{font-size:15px;color:var(--tinta-2);margin:8px 0 12px}
 .tabela-scroll{overflow-x:auto;border:1px solid var(--linha);border-radius:16px;background:#fff}
 .tabela{width:100%;border-collapse:collapse;font-size:16px;min-width:510px}
@@ -87,6 +91,11 @@ footer .contentor{display:flex;justify-content:space-between;gap:12px;flex-wrap:
     <p class="intro">Catálogo de todos os recursos publicados. Filtre pelos quatro domínios do DoTIC, por competências instrumentais ou por pensamento computacional (categorias complementares). A classificação baseia-se nas competências registadas no catálogo. Cada missão é um ficheiro HTML que funciona no browser, no painel ou no computador. Para abrir um ano diretamente no portal dos alunos, use o endereço com o ano no fim, por exemplo <a href="../#ano-2">#ano-2</a>.</p>
     <p class="aviso" id="indisponivel" hidden>O catálogo não está disponível de momento.</p>
     <div id="catalogo">
+      <section class="estatisticas" id="estatisticas" aria-labelledby="estatisticas-titulo">
+        <h2 id="estatisticas-titulo">Visitas e jogos mais abertos</h2>
+        <p><a href="https://ticlas.goatcounter.com/" target="_blank" rel="noopener noreferrer">Consultar estatísticas de utilização</a> — abre o painel do GoatCounter, com acesso pela tua conta.</p>
+        <p>Escolhe o período que queres consultar. Para comparar os jogos mais abertos, filtra a lista de páginas por <code>/jogos/</code>. As contagens registam aberturas, não partidas concluídas.</p>
+      </section>
       <div class="filtros">
         <div class="chips" id="chips" role="group" aria-label="Filtrar por disciplina"></div>
         <label class="so-leitor" for="f-tipo">Tipo</label>
