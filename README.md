@@ -1,6 +1,6 @@
 # Investigadores Digitais — com o Ticl@s
 
-Portal HTML estático para GitHub Pages. Os alunos escolhem o ano nas placas do Ticl@s e veem as missões da semana; os professores têm um catálogo com filtros por disciplina, ano e pesquisa.
+Portal HTML estático para GitHub Pages. Os alunos escolhem o ano nas placas do Ticl@s e veem as missões da semana; os professores têm um catálogo por semana, com filtros por ano, disciplina, tipo e pesquisa (`professores/`), e os encarregados de educação têm uma página breve de orientação (`familias/`).
 
 ## Publicar no GitHub Free
 
@@ -68,7 +68,7 @@ O portal está pronto para alojamento estático, mas a ligação de **escrita** 
 
 ## Visitas e jogos mais abertos
 
-As estatísticas estão em **[ticlas.goatcounter.com](https://ticlas.goatcounter.com/)**, com acesso pela conta do GoatCounter. A ligação **Consultar estatísticas de utilização** aparece apenas na página **[Para professores](https://cspsya.github.io/ticlas-investigadores-digitais/professores/)**. A recolha de visitas é invisível no portal e nos jogos; não aparece nenhum contador aos alunos.
+As estatísticas estão em **[ticlas.goatcounter.com](https://ticlas.goatcounter.com/)**, com acesso pela conta do GoatCounter. A ligação **Estatísticas (acesso reservado)** aparece apenas no rodapé da página **[Para professores](https://cspsya.github.io/ticlas-investigadores-digitais/professores/)**. A recolha de visitas é invisível no portal e nos jogos; não aparece nenhum contador aos alunos.
 
 1. Escolher o período no painel do GoatCounter.
 2. Consultar a página `/ticlas-investigadores-digitais/` para contar as visitas à entrada do portal. O total de todas as páginas também inclui jogos, apresentações e outros recursos.
