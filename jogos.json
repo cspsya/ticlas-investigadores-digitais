@@ -2235,6 +2235,39 @@
     "publicarHora": "08:00"
   },
   {
+    "id": "2027-01-08-1ano-navio-do-ticlas",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "O navio do Ticl@s",
+    "descricao": "13 missões e 4 bónus, sem ser preciso ler as instruções. Português: ligar palavras com n (navio, ninho, nuvem) e com p, t, l, d, m e v às imagens; desenhar o n; arrumar imagens pela primeira letra; na, ne, ni, no, nu; escrita no teclado. Matemática: «tirar» com objetos, saltos para trás na reta e riscar, sem algoritmo; juntar a partir do maior número, grupos iguais, reta e completar o 10; números ordinais até ao 10.º. Pensamento computacional e Ciências da Computação: rota com setas, passos por ordem, encontrar o erro, padrões, janelas acesas e apagadas. Modo apoio com 13 missões: vogais, letras p, t, l, d, m, v, n e números até 30. Guião de 60 minutos no painel do professor.",
+    "disciplina": "Português, Matemática e TIC",
+    "data": "2027-01-08",
+    "semana": "4–8 jan. 2027",
+    "url": "jogos/2027-01-04/2027-01-08_1ano_NavioDoTiclas_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Embarca no navio do Ticl@s: palavras com n, juntar e tirar!",
+    "focoTic": [
+      "Rato: tocar e arrastar",
+      "Teclado: escrever",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "letras",
+      "letras": [
+        "n",
+        "na",
+        "ni"
+      ]
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-08",
+    "publicarHora": "08:00"
+  },
+  {
     "id": "2027-01-05-1ano-dia-de-reis-v1",
     "turma": "1.º ano",
     "ano": 1,
