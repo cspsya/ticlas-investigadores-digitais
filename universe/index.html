@@ -1,5 +1,5 @@
 <!doctype html><html lang=pt-PT><meta charset=utf-8><meta name=robots content=noindex><link rel=icon type=image/webp href=../assets/ticlas-ola.webp><meta name=viewport content="width=device-width,initial-scale=1"><title>Ticl@s Universe · A Ponte de Maré</title><style>#worldV.woods button{font-size:14px;padding:7px;touch-action:manipulation}#worldV.woods .topV{gap:1px;padding:3px}#foot15{position:absolute;bottom:10px;width:100%;display:flex;justify-content:space-between;align-items:end;padding:0 10px;pointer-events:none}#foot15 button{pointer-events:auto;font-size:17px!important}#worldV #build15{background:#ffcf56;color:#153753}#tray15{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#102e48fa;padding:14px;border:1px solid #68dbcf;border-radius:22px;width:min(94vw,450px);max-height:88dvh;overflow:auto;z-index:10;touch-action:pan-y}#tray15 small{display:block;color:#89edda;margin-top:5px;font-size:13px}#tray15 p{color:#ffdc81;font-size:15px}#tray15 button{border-radius:11px}#dialog #woodGate{background:#62e1bb;color:#0c324a;width:98%;min-height:44px}</style><style>#seed14{text-align:center;font-size:15px}#seed14 [role=status]{color:#ffe49e;margin-bottom:8px}.grid14{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;max-width:275px;margin:6px auto}.grid14 div{border-radius:8px;font-size:23px;line-height:clamp(30px,6vh,48px)}#dialog #seed14 button{min-width:43px;padding:7px;touch-action:manipulation}.gear14,.trace14,.cmd14{font-size:23px;background:#08233c;border-radius:12px;padding:7px;margin:8px 0}.gear14 button{font-size:21px!important}.trace14{color:#69e8db}#seed14 p{margin:8px}#dialog #seedGate{background:#ffcf56;color:#153753;width:98%;min-height:44px}</style><style>
-body.inV> :not(canvas):not(#worldV):not(#save50):not(#warning):not(#somHud):not(#vistaBtn){display:none!important}
+body.inV> :not(canvas):not(#worldV):not(#save50):not(#warning):not(#somHud):not(#vistaBtn):not(#objetivo){display:none!important}
 #worldV{position:fixed;inset:0;z-index:9999;text-align:center;touch-action:none}
 #worldV button{font:700 15px system-ui;min-width:45px;min-height:44px;padding:8px;margin:2px;background:#123151;color:white;border:1px solid #ffffff66;border-radius:16px}
 #worldV button.gold,#worldV button:active,#worldV #actV:enabled{color:#143453;background:#ffcd55}
@@ -67,7 +67,7 @@ aside{padding:18px;width:92vw}#face{width:68px;height:62px}#dialog h2{margin:5px
 </style><style>#worldV.woods #tray15 .arrows28 button:nth-last-child(n+3){font-size:30px!important;font-weight:900;line-height:1} #worldV .steps28{text-align:center;background:#ffdc76;color:#163047;padding:9px;border-radius:14px;font-weight:bold}#worldV #arc28{background:#19577e;border:2px solid #ffc653}</style><button hidden type="button" id="warning" aria-live="assertive">Gravação indisponível neste navegador.</button><style>
 .fine{font-size:.87em;color:#d4eeee}.fields label{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.fields select{font-size:15px;max-width:65%}.cards{display:flex;gap:12px}.cards div{flex:1;background:#245371;padding:14px;border-radius:16px;text-align:center}progress{width:100%;accent-color:#6bf5ce}
 #buildHint,#buildTools{display:none;position:fixed;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap}#buildHint{top:12px;background:#102e48ed;padding:10px;border-radius:18px;font-size:clamp(12px,3vw,16px)}#buildTools{bottom:15px;gap:4px}body.editing :is(#buildTools,#buildHint){display:flex}body.editing :is(header,nav,#tools,#task,#pad,#jump,#tip){display:none}
-</style><div id=buildHint></div><div id=buildTools><button id=wood></button><button id=stone></button><button hidden id=brick></button><button hidden id=crys></button><button id=minus>− Retirar</button><button id=doneBuild>✓ Sair</button></div><style>
+</style><button id=buildHint aria-label="Rodar a vista da construção"></button><div id=buildTools><button id=wood></button><button id=stone></button><button hidden id=brick></button><button hidden id=crys></button><button id=minus>− Retirar</button><button id=doneBuild>✓ Sair</button></div><style>
 #powers{position:fixed;right:9px;top:23%;display:grid;gap:4px}#powers button{font-size:13px;padding:8px}body:has(aside:not([hidden])) #powers,body.editing #powers{display:none}
 .isles{display:grid;grid-template-columns:1.3fr 1fr;gap:6px;background:#1281a1;padding:8px;border-radius:20px;text-align:center}.isles div{background:#80c989;border-radius:16px;color:#113555;padding:6px}.isles button{font-size:13px;padding:6px;margin:2px;min-height:40px}
 .trail{display:grid;grid-template-columns:repeat(3,52px);gap:3px;justify-content:center;margin:10px}.trail span{border-radius:8px;background:#528579;height:46px;font-size:26px;text-align:center}
@@ -13056,6 +13056,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    · Cada passo tem uma senha de 3 imagens (SENHAS, pela mesma ordem).
    · Para mudar nomes, frases ou a ordem dos prémios, basta mexer aqui.
    ===================================================================== */
+const FRENTE_PORTAL_=[3.6,12.4],PORTAL_=[5,12.4]
 const PERCURSO=[
  {nome:'Praça',imagem:'🪵',sei:'Já sei andar e recolher.',seiRato:'Já sei clicar, arrastar e andar com as setas.',em:[125,455],empe:[265,1010],passos:[
   {nome:'Madeira',feito:e=>e.stage>=2,dica:()=>!stage?'💬 Fala com o Ticl@s':stock[0]?'🌉 Ponte':'🪵 Madeira',botao:()=>!stage?'💬 Falar':stock[0]?'🔨 Pôr as tábuas':'🪵 Recolher',
@@ -13088,26 +13089,33 @@ const PERCURSO=[
   {nome:'Ponte de carga',feito:e=>e.medal>=4,dica:'⚙️ Laboratório',botao:'🌉 Construir',lugar:[4,-7.2],pouso:[2,-4.2],fazer:()=>engine(1)},
   {nome:'Função',feito:e=>e.medal>=5,dica:'⚙️ Laboratório',botao:'🤖 Programar',lugar:[4,-7.2],pouso:[2,-4.2],fazer:()=>robot(3)},
   {nome:'Ponte da floresta',feito:e=>e.medal>=6,dica:'⚙️ Laboratório',botao:'🌉 Construir',lugar:[4,-7.2],pouso:[2,-4.2],fazer:()=>engine(2)}],
-  rever:()=>{place17(1);wv.lab59();document.getElementById('lab59').addEventListener('close',()=>wv?.exit())}}
+  rever:()=>{place17(1);wv.lab59();document.getElementById('lab59').addEventListener('close',()=>wv?.exit())}},
+ /* A GRANDE VOLTA: entra-se pelo Portal da Praça. «cedo» é a paragem que já deixa espreitar o mundo pelo mapa; -1 é logo desde o início (tempo livre). */
+ {nome:'A minha casa',imagem:'🏡',cedo:-1,sei:'Já sei construir com um plano.',em:[125,190],empe:[165,170],abrir:()=>place17(0),passos:[{nome:'Casa'}]},
+ {nome:'Vale Vivo',imagem:'🐸',cedo:4,sei:'Já sei cuidar dos animais.',em:[375,190],empe:[435,170],abrir:()=>live13(),passos:[{nome:'Abrigo'}]},
+ {nome:'Baía das Estrelas',imagem:'🐢',cedo:-1,sei:'Já sei resolver um problema por partes.',em:[625,190],empe:[435,420],abrir:()=>bay(true),passos:[{nome:'Recife'},{nome:'Luma'}]},
+ {nome:'Ilha do tesouro',imagem:'⛵',cedo:-1,sei:'Já sei testar antes de construir.',em:[875,190],empe:[165,420],abrir:()=>{atPort();portMenu()},passos:[{nome:'Tesouro'}]},
+ {nome:'Oceano',imagem:'🌊',cedo:5,sei:'Já sei orientar-me no mar.',em:[875,465],empe:[165,670],abrir:()=>sea43(voltarIlha),passos:[{nome:'Oceano'}]},
+ {nome:'Expedições',imagem:'🧭',cedo:6,sei:'Já sei seguir pistas até ao fim.',em:[625,465],empe:[435,670],abrir:()=>list46(),passos:[0,1,2,3,4,5,6,7].map(k=>({nome:'Expedição '+(k+1),abrir:()=>exp46(k,voltarIlha)}))},
+ {nome:'Cidade da Luz',imagem:'🏙',cedo:6,sei:'Já sei decidir o que é mais importante.',em:[375,465],empe:[435,920],abrir:()=>place17(18),passos:[{nome:'Cidade'}]}
 ]
-/* Prémios: abrem quando a paragem indicada em «depois» (0 a 6) fica concluída. */
+const PASSO_VOLTA=PERCURSO.slice(0,7).reduce((n,q)=>n+q.passos.length,0)
+PERCURSO.slice(7).flatMap(q=>{q.rever=q.abrir;return q.passos.map(s=>[q,s])}).forEach(([q,s],i)=>Object.assign(s,{feito:e=>!!(e.volta>>i&1),dica:q.imagem+' '+q.nome,botao:'🌀 Entrar',lugar:FRENTE_PORTAL_,mirar:PORTAL_,pouso:[0,13],perto:1.9,fazer:()=>entrarMundo(i,s.abrir||q.abrir)}))
+/* Prémios: abrem quando a paragem indicada em «depois» (0 a 6) fica concluída; com -1 estão sempre abertos. */
 const PREMIOS=[
  {id:'missoes',nome:'Missões',imagem:'🚪',depois:-1,em:[78,572],empe:[95,1010],abrir:()=>irPorta()},
  {id:'espaco',nome:'O meu espaço',imagem:'🎨',depois:0,em:[100,165],empe:[500,1000],abrir:()=>identity49(show,atlas,apply49,()=>snap49(S,mode===3?O:C,20),j=>j<0?hub17():place17(j))},
  {id:'cristal',nome:'Cristal',imagem:'💎',depois:1,em:[300,75],empe:[90,867],abrir:()=>{academy();prism()}},
  {id:'invencoes',nome:'Invenções',imagem:'🔧',depois:2,em:[204,590],empe:[90,724],abrir:()=>irInvencoes()},
- {id:'veleiro',nome:'Veleiro',imagem:'⛵',depois:2,em:[330,578],empe:[510,724],abrir:()=>{atPort();portMenu()}},
+ {id:'construir',nome:'Construir',imagem:'🏡',depois:-1,em:[470,62],empe:[90,581],abrir:()=>place17(0)},
+ {id:'baia',nome:'Baía',imagem:'🐢',depois:-1,em:[670,62],empe:[510,438],abrir:()=>bay(true)},
+ {id:'veleiro',nome:'Veleiro',imagem:'⛵',depois:-1,em:[330,578],empe:[510,724],abrir:()=>{atPort();portMenu()}},
  {id:'correio',nome:'Correio',imagem:'✉',depois:3,em:[450,590],empe:[510,867],abrir:()=>irCorreio()},
- {id:'construir',nome:'Construir',imagem:'🔨',depois:3,em:[470,62],empe:[90,581],abrir:()=>construir()},
- {id:'vale',nome:'Vale Vivo',imagem:'🐸',depois:4,em:[570,578],empe:[510,438],abrir:()=>live13()},
- {id:'baia',nome:'Baía das Estrelas',imagem:'🐢',depois:5,em:[670,62],empe:[114,300],abrir:()=>bay(true)},
- {id:'oceano',nome:'Oceano',imagem:'🌊',depois:5,em:[815,58],empe:[515,300],abrir:()=>sea43()},
- {id:'expedicoes',nome:'Expedições',imagem:'🧭',depois:6,em:[775,578],empe:[500,170],abrir:()=>list46()},
- {id:'mundos',nome:'Mais mundos',imagem:'🌍',depois:6,em:[918,158],empe:[105,140],abrir:()=>mundos()}
+ {id:'mundos',nome:'Mais mundos',imagem:'🌍',depois:13,em:[125,465],empe:[165,920],abrir:()=>mundos()}
 ]
 /* Imagens fáceis de desenhar. Trocar uma imagem, ou a ordem de duas, nunca dá outra senha válida. */
 const IMAGENS=[['Sol','☀'],['Lua','🌙'],['Estrela','⭐'],['Coração','❤'],['Casa','🏠'],['Flor','🌻'],['Peixe','🐟'],['Barco','⛵'],['Árvore','🌳']]
-const SENHAS='261 783 250 076 421 375 460 543 564 285 765 013 526 168 831 642'.split(' ')
+const SENHAS='261 783 250 076 421 375 460 543 564 285 765 013 526 168 831 642 741 651 047 102 184 805 587 035 432 637 354 704 123 827 720'.split(' ')
 
 const PASSOS=PERCURSO.flatMap((paragem,i)=>paragem.passos.map(passo=>Object.assign(passo,{paragem:i})))
 const valor=v=>typeof v==='function'?v():v
@@ -13116,8 +13124,8 @@ const fotos=n=>n?[...SENHAS[n-1]].map(i=>desenho(IMAGENS[i][1])).join(''):''
 const quadroSenha=n=>'<div class="senha" role="img" aria-label="'+[...SENHAS[n-1]].map(i=>IMAGENS[i][0]).join(', ')+'">'+[...SENHAS[n-1]].map(i=>'<span>'+desenho(IMAGENS[i][1])+'</span>').join('')+'</div>'
 
 /* ----- Estado: sempre calculado a partir do que o aluno já fez ----- */
-const estadoAtual=()=>({stage,rank,nexo:nexoTreino,plan,medal,agua:water10,flor:bloom10})
-const estadoDe=d=>({stage:d.stage,rank:d.rank,nexo:d.nexo,plan:d.plan,medal:d.medal,agua:d.farm?d.farm[9]==='1':!!d.gardenWin,flor:d.farm?d.farm[13]==='1':!!d.gardenWin})
+const estadoAtual=()=>({stage,rank,nexo:nexoTreino,plan,medal,agua:water10,flor:bloom10,volta})
+const estadoDe=d=>({stage:d.stage,rank:d.rank,nexo:d.nexo,plan:d.plan,medal:d.medal,agua:d.farm?d.farm[9]==='1':!!d.gardenWin,flor:d.farm?d.farm[13]==='1':!!d.gardenWin,volta:d.volta||0})
 function contarPassos(e=estadoAtual()){let n=PASSOS.findIndex(s=>!s.feito(e));return n<0?PASSOS.length:n}
 /* Um portão fechado vem sempre antes do passo a que dá acesso. */
 const passoAtual=()=>{if(training)return null;let n=contarPassos(),q=portaoFechado(n);return q?q.passo:PASSOS[n]||null}
@@ -13163,12 +13171,13 @@ function irPasso(){
 function acaoPerto(){
  if(flying)return ['↓ Aterrar',toggleFly]
  if(route.length||aVoar)return null
- if(nearPort()&&(training||premioAberto('veleiro')))return ['⚓ Cais',portMenu]
+ if(nearPort()&&(training||paragemFeita(0)||tested||portStep))return ['⚓ Cais',portMenu]
  let casa=near10(),trancada=portaoFechado()?.passo.paragem
  if(casa&&paragemAberta(4)&&trancada!==4)return ['🚪 Entrar',()=>enter10(casa)]
  if(atDoor()&&trancada!==3)return ['🚪 Entrar',()=>setCabin(true)]
  if(hypot(x+2.4,z-12.4)<1.6)return ['🚪 Missão',irPorta]
  if(marcoPerto()&&trancada!==3)return ['✉ Correio',()=>abrirMissao(MISSOES.find(q=>q.id==='correio'))]
+ if(contarPassos()===PASSOS.length&&!training&&pertoPortal())return ['🌍 Mais mundos',mundos]
  let maquina=maquinaPerto();if(maquina)return ['🔧 '+maquina.curto,()=>abrirInvencao(maquina)]
  let s=passoAtual()
  if(tarefaRato()&&!precisaAjuda())return null
@@ -13222,7 +13231,7 @@ function primeirosPassos(agora){
  /* Quando o objetivo muda, a câmara roda devagar para ele: «em frente» é sempre o caminho certo. */
  let chave=passo?passo.nome+stage+!!stock[0]:''
  if(chave!==alvoAnterior){alvoAnterior=chave;virar=stage&&passo&&!missaoAtual?agora+4000:0;ultimoGiro=agora;melhorDistancia=1e9;ultimoAvanco=agora;colhidas=0;if(stage===1||stage===2)prepararMontes()}
- orientar(agora,passo);animarPorta(agora);animarEstrela(agora);animarPortoes();animarInvencoes(agora)
+ orientar(agora,passo);animarPorta(agora);animarEstrela(agora);animarPortoes();animarInvencoes(agora);animarPortal(agora);animarTrilho(agora,passo)
  if(agora<virar&&!route.length&&!aVoar){
   if(drag||k.KeyQ||k.KeyE||k.ArrowLeft||k.ArrowRight){virar=0;return}
   let [X,Z]=vista(passo),falta=Math.atan2(X-x,z-Z)-a
@@ -13231,6 +13240,140 @@ function primeirosPassos(agora){
  ultimoGiro=agora
 }
 let virar=0,ultimoGiro=0
+
+/* =====================================================================
+   A GRANDE VOLTA — a segunda metade do percurso.
+   Depois do Laboratório, o Portal da Praça leva a um mundo de cada vez.
+   Em cada mundo há um objetivo curto; no fim, volta-se à ilha e o Portal
+   mostra o mundo seguinte. A ordem está em PERCURSO; os objetivos, aqui.
+     texto   o que aparece no mundo, enquanto o objetivo não está feito
+     conta   [feito, total]; quando são iguais, o passo está concluído
+   ===================================================================== */
+const VOLTA=[
+ {texto:'Constrói uma casa',conta:()=>casaFeita(),
+  partes:()=>{let [a,b]=pecasCasa();return '🧱 '+Math.min(a,6)+'/6　🔺 '+Math.min(b,2)+'/2'}},
+ {texto:'Prepara um abrigo na Reserva',conta:()=>[+/1/.test(valley13.slice(4,7)),1]},
+ {texto:'Salva o recife',conta:()=>[Math.min(1,quest.step),1]},
+ {texto:'Leva a Luma a casa',conta:()=>[quest.step,5]},
+ {texto:'Encontra o tesouro da ilha',conta:()=>[portStep,4]},
+ {texto:'Descobre um lugar no fundo do mar',conta:()=>[life24.ocean[4]>0?1:0,1]},
+ ...[0,1,2,3,4,5,6,7].map(k=>({texto:'Ganha as 3 estrelas',conta:()=>[life24.trails[k],3]})),
+ {texto:'Leva um serviço à cidade',conta:()=>[arc28.works?1:0,1]}
+]
+let volta=0,emVolta=-1,portalMundos=null,trilho=null
+const PORTAL=[5,12.4],FRENTE_PORTAL=[3.6,12.4]
+/* Paredes e telhados do terreno mais adiantado. Uma casa já pronta também conta. */
+function pecasCasa(){
+ let melhor=[0,0]
+ for(let f of plots17||[]){
+  let v=Object.values(f.land).flat(),q=[v.filter(k=>[4,5,7,12,18,20,26,28].includes(k)||kindParede(k)).length,v.filter(k=>k===8).length]
+  if(Math.min(q[0],6)+Math.min(q[1],2)>Math.min(melhor[0],6)+Math.min(melhor[1],2))melhor=q
+ }
+ return melhor
+}
+const kindParede=k=>k>=37&&k<70&&(k-30)%20>=7&&(k-30)%20<=14
+function casaFeita(){if(homes18.some(Boolean))return [8,8];let [a,b]=pecasCasa();return [Math.min(a,6)+Math.min(b,2),8]}
+function atualizarVolta(){
+ if(training)return false
+ let antes=volta
+ VOLTA.forEach((q,i)=>{try{let [a,b]=q.conta();if(a>=b)volta|=1<<i}catch{}})
+ return volta!==antes
+}
+/* Botão «seguir» no fim das histórias dos outros mundos e das missões. */
+const seguinteIlha=()=>'▶ '+(contarPassos()>=PASSO_VOLTA?'Voltar à ilha':passoAtual()?.nome||'Voltar à ilha')
+function continuarIlha(){
+ if(sheet50.open)fecharFolha()
+ if(contarPassos()>=PASSO_VOLTA||bayOpen||seaMode)return voltarIlha()
+ reporVista();if(!stage){arrive(...partida);setTimeout(historia,120)}else irPasso()
+}
+/* Entrar num mundo a partir do Portal (ou do mapa). */
+function entrarMundo(i,abrir){emVolta=volta>>i&1?-1:i;if(flying)flying=false;abrir();pintarObjetivo()}
+function voltarIlha(){
+ emVolta=-1
+ for(let n=0;n<4&&wv;n++)wv.exit()
+ if(bayOpen)bay(false)
+ if(seaMode)setSea(0)
+ clearTimeout(tick13);closeBox();arrive(0,13,0);virar=performance.now()+4000
+}
+function pintarObjetivo(){
+ let el=document.getElementById('objetivo');if(!el)return
+ if(emVolta>=0&&ready&&!training&&atualizarVolta())save()
+ let fora=wv||bayOpen||seaMode,ver=emVolta>=0&&ready&&!training&&fora&&dialogBox.hidden&&!sheet50.open&&!document.querySelector('#worldV.pop17,dialog[open]')
+ if(emVolta>=0&&!fora&&dialogBox.hidden&&volta>>emVolta&1)emVolta=-1
+ el.classList.toggle('ver',!!ver);if(!ver)return
+ let q=VOLTA[emVolta],feito=!!(volta>>emVolta&1),[a,b]=q.conta(),painel=document.querySelector('#worldV')
+ el.className='ver'+(feito?' feito':'')+(bayOpen?' baia':painel?.classList.contains('woods')?' terreno':' mar')
+ let html=feito?'<button>'+desenho('⭐')+'Conseguiste! Voltar à ilha</button>':'<span>'+desenho('🎯')+q.texto+'</span><b>'+(q.partes?q.partes().replace(/🧱|🔺/gu,k=>desenho(k)):b>1?a+' / '+b:'')+'</b>'
+ if(el.dataset.html!==html){el.dataset.html=html;el.innerHTML=html;let bt=el.querySelector('button');if(bt)bt.onclick=voltarIlha}
+}
+
+/* ----- O Portal na Praça ----- */
+function construirPortal(){
+ let g=group10(S,PORTAL[0],0,PORTAL[1]);g.rotation.y=-pi/2
+ const parte=(f,c,X,Y,Z,W,H,D)=>m(f,c,X,Y,Z,W,H,D,0,g)
+ parte(1,path,0,.03,1.2,2.3,.06,2.3)
+ parte(0,blue,0,.14,0,4,.28,1.1);parte(0,cream,0,.33,0,3.5,.12,.9)
+ // aro de pedras claras e escuras, como as colunas da Academia
+ for(let i=0;i<14;i++){
+  let t=-.32+i*(pi+.64)/13,b=parte(0,i%2?cream:navy,1.62*cos(t),2.02+1.62*sin(t),0,.5,.44,.62);b.rotation.z=t
+ }
+ parte(0,gold,0,3.98,0,.62,.62,.72)
+ juntar(g,[...g.children])
+ // o redemoinho
+ let c=document.createElement('canvas');c.width=c.height=256;let d=c.getContext('2d'),f=d.createRadialGradient(128,128,8,128,128,128)
+ f.addColorStop(0,'#fffbe0');f.addColorStop(.3,'#79f1d6');f.addColorStop(.75,'#1aa7b0');f.addColorStop(1,'#12688f');d.fillStyle=f;d.fillRect(0,0,256,256)
+ d.lineCap='round';for(let k=0;k<5;k++){d.beginPath();for(let r=14;r<124;r+=3){let t=k*2*pi/5+r*.028;d.lineTo(128+r*cos(t),128+r*sin(t))}d.strokeStyle='rgba(255,255,255,.5)';d.lineWidth=9;d.stroke()}
+ let mapa=new T.CanvasTexture(c);mapa.colorSpace=T.SRGBColorSpace
+ g.disco=new T.Mesh(new T.CircleGeometry(1.44,32),new T.MeshBasicMaterial({map:mapa,side:T.DoubleSide}));g.disco.position.set(0,2.02,0);g.add(g.disco)
+ g.placa=new T.Mesh(new T.PlaneGeometry(1.25,1.25),new T.MeshBasicMaterial({transparent:true,map:texturaPlaca('🔒')}));g.placa.position.set(0,2.02,.36);g.add(g.placa)
+ // uma lâmpada por mundo
+ g.luzes=[0,1,2,3,4,5,6].map(i=>{let b=parte(2,0x7d8fa0,-1.44+i*.48,.52,.62,.15,.15,.15);b.geometry=globe;return b})
+ wall(...PORTAL,.7,3.6,4)
+ return g
+}
+function animarPortal(agora){
+ let g=portalMundos;if(!g)return
+ let n=contarPassos(),s=PASSOS[n],aberto=training||n>=PASSO_VOLTA,k=!aberto?'🔒':s?PERCURSO[s.paragem].imagem:'🌍'
+ if(g.k!==k){g.k=k;g.placa.material.map=texturaPlaca(k);g.placa.material.needsUpdate=true;g.disco.material.color.set(aberto?0xffffff:0x5f7f93)}
+ let quieto=semAnimacoes()||light
+ if(aberto&&!quieto)g.disco.rotation.z=-agora*.0006
+ g.placa.position.y=2.02+(quieto||!aberto?0:.07*sin(agora*.002))
+ g.luzes.forEach((b,i)=>{let sim=PERCURSO[7+i].passos.every(p=>p.feito(estadoAtual()));if(b.sim===sim)return;b.sim=sim;b.material.color.set(sim?0xffd75a:0x7d8fa0);b.material.emissive.setHex(sim?0xe09a10:0)})
+}
+const pertoPortal=()=>!flying&&hypot(x-FRENTE_PORTAL[0],z-FRENTE_PORTAL[1])<1.9
+
+/* ----- O trilho dourado: liga sempre o aluno ao passo seguinte ----- */
+function caminhoAte(s){
+ let [X,Z]=valor(s.lugar),fila=[[Math.round(x*2)/2,Math.round(z*2)/2,null]],vistos=new Set()
+ for(let j=0;j<fila.length;j++){
+  let no=fila[j],[b,c]=no,chave=b*1000+c
+  if(vistos.has(chave))continue
+  vistos.add(chave)
+  if(hypot(b-X,c-Z)<alcance(s)-.45){let r=[];for(let t=no;t;t=t[2])r.unshift([t[0],t[1]]);return r}
+  for(let [l,r] of [[.5,0],[-.5,0],[0,.5],[0,-.5]])if(!vistos.has((b+l)*1000+c+r)&&ok(b+l,c+r))fila.push([b+l,c+r,no])
+ }
+ return []
+}
+let pontosTrilho=[],trilhoDe='',trilhoEm=0
+function animarTrilho(agora,s){
+ const MAX=12
+ if(!trilho){
+  let forma=new T.CylinderGeometry(.17,.2,.05,10)
+  trilho=new T.InstancedMesh(forma,new T.MeshStandardMaterial({color:0xffc23d,emissive:0x8a5200,flatShading:true}),MAX);trilho.frustumCulled=false;trilho.uma=new T.Object3D();S.add(trilho)
+ }
+ let ver=s&&stage&&contarPassos()>1&&!flying&&!aVoar&&distancia(s)>alcance(s)
+ trilho.visible=!!ver;if(!ver){trilhoDe='';return}
+ let chave=s.nome+stage,perto=0,melhor=1e9
+ pontosTrilho.forEach(([b,c],i)=>{let d=hypot(b-x,c-z);if(d<melhor){melhor=d;perto=i}})
+ if((chave!==trilhoDe||melhor>1.8)&&agora-trilhoEm>900){trilhoEm=agora;trilhoDe=chave;pontosTrilho=caminhoAte(s);perto=0}
+ let o=trilho.uma,n=0
+ for(let i=perto+3;i<pontosTrilho.length&&n<MAX;i++){
+  if(i%3)continue
+  let [b,c]=pontosTrilho[i],onda=semAnimacoes()||light?1:1+.28*Math.max(0,sin(agora*.004-i*.55))
+  o.position.set(b,.13,c);o.scale.set(onda,1,onda);o.updateMatrix();trilho.setMatrixAt(n++,o.matrix)
+ }
+ trilho.count=n;trilho.instanceMatrix.needsUpdate=true
+}
 
 /* ----- Acompanhar o progresso: chamado em cada gravação ----- */
 let passosFeitos=0,aCarregar=true,festaDe=-1,festaEm=0
@@ -13242,8 +13385,9 @@ function mostrarEstrelas(ganhas,total=ganhas){
 function indiceAventuras(){try{return JSON.parse(localStorage.getItem('ticlas.percurso'))||{}}catch{return {}}}
 function acompanhar(){
  if(aCarregar)return
+ atualizarVolta()
  let n=contarPassos()
- try{let t=indiceAventuras();t[slot]={...t[slot],t:Date.now(),n};localStorage.setItem('ticlas.percurso',JSON.stringify(t))}catch{}
+ try{let t=indiceAventuras();t[slot]={...t[slot],t:Date.now(),n,w:volta};localStorage.setItem('ticlas.percurso',JSON.stringify(t))}catch{}
  if(n>passosFeitos){
   let i=PASSOS[n-1].paragem,total=PERCURSO[i].passos.length
   if(paragemFeita(i)){festaDe=i;festaEm=performance.now()+(i===3?3600:900)}
@@ -13262,12 +13406,13 @@ function folha(titulo,corpo,botoes,classe=''){
 }
 const fecharFolha=()=>sheet50.close()
 function festa(i){
- let novos=PREMIOS.filter(q=>q.depois===i),n=contarPassos(),fim=n===PASSOS.length
+ let novos=PREMIOS.filter(q=>q.depois===i||!i&&q.depois<0&&q.id!=='missoes'),n=contarPassos(),fim=n===PASSOS.length,cedo=PERCURSO.filter(q=>q.cedo===i&&i<6&&q.imagem!=='⛵'),seguinte=fim?null:PERCURSO[paragemDe(n)]
  let papel=Array.from({length:26},(_,j)=>'<i style="left:'+(j*37%100)+'%;background:'+['#ffcd55','#f55c42','#37dacc','#8982fa'][j%4]+';animation-delay:'+(j*83%1300)+'ms"></i>').join('')
  folha(fim?'Percurso completo!':'Conseguiste!','<div class="ticlasFesta rosto"></div><p>'+(!usaToque&&PERCURSO[i].seiRato||PERCURSO[i].sei)+'</p>'+
-  '<div class="novos">'+novos.map(q=>'<button class="premioNovo" data-novo="'+q.id+'">'+desenho(q.imagem)+q.nome+'</button>').join('')+(PERCURSO[i].oferta?'<div class="premioNovo">'+desenho(PERCURSO[i].oferta[0])+PERCURSO[i].oferta[1]+'</div>':'')+'</div>'+
-  '<p>Desenha a tua senha no caderno.</p>'+quadroSenha(n),[['▶ Continuar',()=>{fecharFolha();atlas()}]],'festa')
+  '<div class="novos">'+novos.map(q=>'<button class="premioNovo" data-novo="'+q.id+'">'+desenho(q.imagem)+q.nome+'</button>').join('')+cedo.map(q=>'<button class="premioNovo" data-mundo="'+PERCURSO.indexOf(q)+'">'+desenho(q.imagem)+q.nome+'</button>').join('')+(PERCURSO[i].oferta?'<div class="premioNovo">'+desenho(PERCURSO[i].oferta[0])+PERCURSO[i].oferta[1]+'</div>':'')+'</div>'+
+  '<p>Desenha a tua senha no caderno.</p>'+quadroSenha(n)+(seguinte?'<div class="seguinte">'+desenho(seguinte.imagem)+'<span>'+(i===6?'O Portal da Praça abriu-se':'A seguir')+'<br>'+seguinte.nome+'</span></div>':''),fim?[['🌍 Mais mundos',()=>{fecharFolha();mundos()}],['🗺 Mapa',()=>{fecharFolha();atlas()}]]:[['▶ Seguir o trilho',()=>{fecharFolha();if(i>=6)arrive(0,13,0);virar=performance.now()+4000}],['🗺 Mapa',()=>{fecharFolha();atlas()}]],'festa')
  /* Carregar no prémio leva logo até ele. */
+ sheet50.querySelectorAll('[data-mundo]').forEach(b=>b.onclick=()=>{fecharFolha();abrirParagem(+b.dataset.mundo)})
  sheet50.querySelectorAll('[data-novo]').forEach(b=>b.onclick=()=>{fecharFolha();if(flying)flying=false;b.dataset.novo==='espaco'?abrirJogador():PREMIOS.find(q=>q.id===b.dataset.novo).abrir()})
  sheet50.insertAdjacentHTML('beforeend','<div class="confetes" aria-hidden="true">'+papel+'</div>')
 }
@@ -13325,7 +13470,8 @@ function dadosDaSenha(n){
  d.nexo=Math.max(0,Math.min(2,n-4))
  if(n>=7)d.plan=true
  if(n>=8){d.stage=4;d.deck=6;d.stock=[0,0]}
- if(n>=9){d.stage=6;d.stock=[20,15];d.medal=Math.max(1,n-10)}
+ if(n>=9){d.stage=6;d.stock=[20,15];d.medal=Math.min(6,Math.max(1,n-10))}
+ if(n>PASSO_VOLTA)d.volta=(1<<n-PASSO_VOLTA)-1
  if(n>=10)d.farm='02001121'+(n>=11?'111111':'110000')
  return d
 }
@@ -13336,7 +13482,7 @@ function aventuras(){
  try{
   for(let k of Object.keys(localStorage)){
    if(!/^ticlasC-[0-9A-Z]{5}$/.test(k)||indice[k]?.e)continue // as da turma têm entrada própria
-   try{let d=arrumar(unpack(localStorage.getItem(k))),n=contarPassos(estadoDe(d));if(n||indice[k]?.m)lista.push({k,n,t:indice[k]?.t||0})}catch{}
+   try{let d=arrumar(unpack(localStorage.getItem(k))),n=(d.volta=indice[k]?.w||0,contarPassos(estadoDe(d)));if(n||indice[k]?.m)lista.push({k,n,t:indice[k]?.t||0})}catch{}
   }
  }catch{}
  return lista.sort((a,b)=>b.t-a.t)
@@ -13388,34 +13534,55 @@ function curva(pontos){
  }
  return d
 }
-function atlas(){
- let empe=mh>mw,onde=empe?'empe':'em',feitas=training?7:PERCURSO.findIndex((_,i)=>!paragemFeita(i)),estado=estadoAtual()
- if(feitas<0)feitas=7
- let pontos=PERCURSO.map(q=>q[onde]),toda=curva(pontos),[L,A]=empe?[600,1100]:[1000,650]
- let traco=(cor,w,d=toda,extra='')=>'<path d="'+d+'" fill="none" stroke="'+cor+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>'
- let arte='<svg viewBox="0 0 '+L+' '+A+'" aria-hidden="true">'+traco('#7ed6e6',empe?208:232)+
-  PREMIOS.map(q=>'<circle cx="'+q[onde][0]+'" cy="'+q[onde][1]+'" r="'+(premioAberto(q.id)?50:0)+'" fill="#f6d295"/>').join('')+
-  traco('#f6d295',empe?184:206)+traco('#8bcf59',empe?160:180)+traco('#fff8e3',13,toda,'stroke-dasharray="1 25"')+
-  (feitas>0?traco('#f2a33a',13,curva(pontos.slice(0,Math.min(feitas,6)+1))):'')+'</svg>'
+function abrirParagem(i){
+ let q=PERCURSO[i],k=PASSOS.findIndex(s=>s.paragem===i&&!s.feito(estadoAtual()))
+ closeBox();if(flying)flying=false
+ i>6?entrarMundo(k<0?0:k-PASSO_VOLTA,q.abrir):q.rever()
+}
+/* O mapa tem duas folhas: a ilha (as 7 primeiras paragens e os prémios) e a Grande Volta. */
+function atlas(folhaMapa){
+ let empe=mh>mw,onde=empe?'empe':'em',feitas=training?PERCURSO.length:PERCURSO.findIndex((_,i)=>!paragemFeita(i)),estado=estadoAtual()
+ if(feitas<0)feitas=PERCURSO.length
+ let ilhaFeita=feitas>6,segunda=folhaMapa===2||folhaMapa!==1&&ilhaFeita&&!training
+ const espreitar=i=>PERCURSO[i].cedo!==undefined&&(PERCURSO[i].cedo<0||paragemFeita(PERCURSO[i].cedo))
+ let primeira=segunda?7:0,paragens=segunda?PERCURSO.slice(7):PERCURSO.slice(0,7),premios=PREMIOS.filter(q=>(q.id==='mundos')===segunda)
+ let pontos=paragens.map(q=>q[onde]),[L,A]=empe?[600,1100]:[1000,650],portal=empe?[105,140]:[918,158]
+ let traco=(cor,w,d,extra='')=>'<path d="'+d+'" fill="none" stroke="'+cor+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>'
+ let arte='<svg viewBox="0 0 '+L+' '+A+'" aria-hidden="true">'
+ if(segunda){
+  let reta=lista=>'M'+lista.join(' L'),tudo=[...pontos,premios[0][onde]],n=Math.min(feitas-7,7)
+  arte+=traco('#fff8e3',10,reta(tudo),'stroke-dasharray="1 24"')+(n>0?traco('#f2a33a',13,reta(tudo.slice(0,n+1))):'')+
+   tudo.map(([a,b])=>'<circle cx="'+a+'" cy="'+b+'" r="98" fill="#7ed6e6"/><circle cx="'+a+'" cy="'+b+'" r="86" fill="#f6d295"/><circle cx="'+a+'" cy="'+b+'" r="75" fill="#8bcf59"/>').join('')
+ }else{
+  let toda=curva(pontos)
+  arte+=traco('#7ed6e6',empe?208:232,toda)+premios.map(q=>'<circle cx="'+q[onde][0]+'" cy="'+q[onde][1]+'" r="'+(premioAberto(q.id)?50:0)+'" fill="#f6d295"/>').join('')+
+   traco('#f6d295',empe?184:206,toda)+traco('#8bcf59',empe?160:180,toda)+traco('#fff8e3',13,toda,'stroke-dasharray="1 25"')+
+   (feitas>0?traco('#f2a33a',13,curva(pontos.slice(0,Math.min(feitas,6)+1))):'')+
+   traco(ilhaFeita?'#f2a33a':'#fff8e3',13,'M'+pontos[6]+' L'+portal,ilhaFeita?'':'stroke-dasharray="1 25"')
+ }
+ arte+='</svg>'
  let botao=(classe,q,d,i,tipo,dentro)=>'<button class="'+classe+'" style="--x:'+q[onde][0]+';--y:'+q[onde][1]+';--d:'+d+'" data-'+tipo+'="'+i+'" aria-label="'+q.nome+(classe==='fechado'||classe==='nuvem'?' (fechado)':'')+'">'+dentro+'</button>'
- arte+=PERCURSO.map((q,i)=>{
-  let classe=i<feitas?'feito':i===feitas?'atual':'fechado'
-  let estrelas=classe==='fechado'?'':'<div class="estrelas">'+q.passos.map(s=>{let sim=training||s.feito(estado);return '<img alt="" class="'+(sim?'':'falta')+'" src="'+window.desenhos['⭐']+'">'}).join('')+'</div>'
-  return botao(classe,q,classe==='atual'?104:classe==='feito'?86:70,i,'paragem',desenho(classe==='fechado'?'🔒':q.imagem)+estrelas+(classe==='atual'&&portaoFechado()?'<i class="letrasNoMapa">'+desenho('🔤')+'</i>':'')+(classe==='fechado'?'':'<span>'+q.nome+'</span>'))
+ arte+=paragens.map((q,j)=>{
+  let i=j+primeira,classe=i<feitas?'feito':i===feitas?'atual':espreitar(i)?'premio':'fechado',feitos=q.passos.filter(s=>training||s.feito(estado)).length
+  let estrelas=classe==='fechado'?'':'<div class="estrelas">'+(q.passos.length>3?'<img alt="" src="'+window.desenhos['⭐']+'"><b>'+feitos+'/'+q.passos.length+'</b>':q.passos.map((_,k)=>'<img alt="" class="'+(k<feitos?'':'falta')+'" src="'+window.desenhos['⭐']+'">').join(''))+'</div>'
+  return botao(classe,q,classe==='atual'?104:classe==='feito'?86:70,i,'paragem',desenho(classe==='fechado'?'🔒':q.imagem)+estrelas+(classe==='atual'&&portaoFechado()?'<i class="letrasNoMapa">'+desenho('🔤')+'</i>':'')+(classe==='fechado'&&!segunda?'':'<span>'+q.nome+'</span>'))
  }).join('')
- arte+=PREMIOS.map((q,i)=>premioAberto(q.id)?botao('premio',q,70,i,'premio',desenho(q.imagem)+'<span>'+q.nome+'</span>'):botao('nuvem',q,92,i,'premio',desenho('nuvem'))).join('')
- show('Mapa','<div id="desenhoMapa">'+arte+'</div><div id="avisoMapa" role="status"></div>',[['✕']])
+ if(!segunda)arte+='<button class="'+(ilhaFeita?'feito':'fechado')+'" id="irVolta" style="--x:'+portal[0]+';--y:'+portal[1]+';--d:86" aria-label="Portal: ver a Grande Volta">'+desenho('🌀')+'<span>Portal</span></button>'
+ arte+=premios.map(q=>{let i=PREMIOS.indexOf(q);return premioAberto(q.id)?botao('premio',q,segunda?86:70,i,'premio',desenho(q.imagem)+'<span>'+q.nome+'</span>'):botao('nuvem',q,92,i,'premio',desenho('nuvem'))}).join('')
+ show('Mapa','<div id="folhasMapa"><button aria-pressed="'+!segunda+'">1 · Ilha</button><button aria-pressed="'+segunda+'">2 · Grande Volta</button></div><div id="desenhoMapa">'+arte+'</div><div id="avisoMapa" role="status"></div>',[['✕']])
  dialogBox.classList.add('mapa');dialogBox.classList.toggle('empe',empe)
  choices.firstChild.setAttribute('aria-label','Fechar o mapa')
  function fechado(b,i){
   b.classList.remove('abana');void b.offsetWidth;b.classList.add('abana')
   document.getElementById('avisoMapa').textContent='Primeiro: '+PERCURSO[Math.min(i,feitas)].nome
  }
+ msg.querySelectorAll('#folhasMapa button').forEach((b,i)=>b.onclick=()=>atlas(i+1))
+ msg.querySelector('#irVolta')?.addEventListener('click',()=>atlas(2))
  msg.querySelectorAll('[data-paragem]').forEach(b=>b.onclick=()=>{
   let i=+b.dataset.paragem
-  if(i>feitas)return fechado(b,i-1)
-  closeBox();if(flying)flying=false
-  if(i===feitas)irPasso();else PERCURSO[i].rever()
+  if(i>feitas&&!espreitar(i))return fechado(b,i-1)
+  if(i!==feitas)return abrirParagem(i)
+  closeBox();if(flying)flying=false;irPasso()
  })
  msg.querySelectorAll('[data-premio]').forEach(b=>b.onclick=()=>{
   let q=PREMIOS[+b.dataset.premio]
@@ -13525,6 +13692,7 @@ function clicarDuas(malha){
 /* Chamado em cada clique no mundo. Devolve true quando o clique já serviu para alguma coisa. */
 function cliqueMundo(){
  if(hypot(x+6,z-12.4)<16&&ray.intersectObject(portaMissoes,true).length){irPorta();return true}
+ if(portalMundos&&!training&&hypot(x-PORTAL[0],z-PORTAL[1])<16&&ray.intersectObject(portalMundos,true).length){let s=passoAtual(),n=contarPassos();if(n<PASSO_VOLTA)announce('🔒 Primeiro: '+PERCURSO[paragemDe(n)].nome);else if(!s)mundos();else distancia(s)<=alcance(s)?s.fazer():irPasso();return true}
  let portao=portaoFechado();if(portao&&hypot(x-portao.X,z-portao.Z)<16&&ray.intersectObject(portao.g,true).length){distancia(portao.passo)<=alcance(portao.passo)?portao.passo.fazer():irPasso();return true}
  if(training||aVoar||stage<1||stage>2||stage===1&&stock[0])return false
  let toque=ray.intersectObjects(pecasDe(stage-1),false)[0]
@@ -13571,7 +13739,7 @@ function passarRato(e){
   let tarefa=tarefaRato()
   if(tarefa==='clicar'||tarefa==='duplo')alvo=ray.intersectObjects(pecasDe(stage-1),false)[0]?.object
   if(alvo!==realce){realce?.material?.emissive.setHex(0);alvo?.material.emissive.setHex(0x553300);realce=alvo||null}
-  if(!alvo)alvo=ray.intersectObjects([portaMissoes,...(portaoFechado()?[portaoFechado().g]:[]),doorway,...birds,...(nexo.visible?[nexo]:[]),...actors],true)[0]
+  if(!alvo)alvo=ray.intersectObjects([portaMissoes,...(portalMundos?[portalMundos]:[]),...(portaoFechado()?[portaoFechado().g]:[]),doorway,...birds,...(nexo.visible?[nexo]:[]),...actors],true)[0]
  }
  canvas.style.cursor=alvo?'pointer':''
 }
@@ -13816,9 +13984,9 @@ function terminarMissao(q,n){p=-.05;guardarEstrelas(q,n);festaMissao(q,n)}
 let acesas=0,aberturaFeita=false,partida=[0,13,0]
 function festaMissao(q,n){
  folha('Conseguiste!','<div class="ticlasFesta rosto"></div><p>'+q.nome+'</p><div class="estrelasMissao">'+[0,1,2].map(i=>'<img alt="" class="'+(i<n?'':'falta')+'" src="'+window.desenhos['⭐']+'">').join('')+'</div>',
-  [['▶ Explorar o mundo',()=>{fecharFolha();reporVista();if(!stage){arrive(...partida);setTimeout(historia,120)}}],['Sair',()=>location.reload()]],'festa')
+  [...(!training?[[seguinteIlha(),continuarIlha]]:[]),['▶ Explorar o mundo',()=>{fecharFolha();reporVista();if(!stage){arrive(...partida);setTimeout(historia,120)}}],['Sair',()=>location.reload()]],'festa')
 }
-function guardarMissoes(){if(training)return;try{let t=indiceAventuras();t[slot]={n:contarPassos(),...t[slot],t:Date.now(),m:estrelasMissoes,l:portoes,v:VISTA,i:invencoes,c:dadosMissoes,...(turma?{e:turma}:{})};localStorage.setItem('ticlas.percurso',JSON.stringify(t))}catch{}}
+function guardarMissoes(){if(training)return;try{let t=indiceAventuras();t[slot]={n:contarPassos(),...t[slot],t:Date.now(),m:estrelasMissoes,l:portoes,v:VISTA,i:invencoes,c:dadosMissoes,w:volta,...(turma?{e:turma}:{})};localStorage.setItem('ticlas.percurso',JSON.stringify(t))}catch{}}
 /* O jogo da aula avisa quando abre, quando o aluno quer voltar e quando termina. */
 window.addEventListener('message',e=>{
  if(!missaoAberta||e.source!==missaoAberta.quadro?.contentWindow||e.data?.origem!=='ticlas')return
@@ -15448,11 +15616,11 @@ Y-=32;tile(n?'#bfdaeb':'#ffc176')
 function workshop(){save();
 if(stage<6)return show('Oficina livre','Acende o farol para abrir a oficina. Os materiais da ponte estão reservados.',[['Voltar']])
 if(hypot(x+9,z-11)>6)arrive(-9,12.6)
-show('Construção livre','Constrói no terreno ou usa a grelha. ↶ Desfazer.<div id="grid" style="display:grid;grid-template-columns:repeat(5,1fr)"></div>',[['🪵 '+stock[0],()=>{selected=0;workshop()}],['🪨 '+stock[1],()=>{selected=1;workshop()}],['↶',()=>{let q=placed.pop();if(q){S.remove(q.obj);blocks.splice(blocks.indexOf(q.block),1);stock[q.n]++}workshop()}],['Ver ilha',()=>{mode=vistaIlha();change();a=Math.atan2(-9-x,z-8);p=.35}]])
+show('Construção livre','Constrói no terreno ou usa a grelha. ↶ Desfazer.<div id="grid" style="display:grid;grid-template-columns:repeat(5,1fr)"></div>',[['🪵 '+stock[0],()=>{selected=0;workshop()}],['🪨 '+stock[1],()=>{selected=1;workshop()}],['↶',()=>{let q=placed.pop();if(q){S.remove(q.obj);q.obj.material.dispose();blocks.splice(blocks.indexOf(q.block),1);stock[q.n]++}workshop()}],['Ver ilha',()=>{mode=vistaIlha();change();a=Math.atan2(-9-x,z-8);p=.35}]])
 let direct=document.createElement('button');direct.textContent='Construir no terreno';direct.onclick=()=>{closeBox();field(true)};choices.prepend(direct);model();choices.children[1].className='';choices.children[selected+1].className='gold'
 for(let i=0;i<15;i++){let b=document.createElement('button'),X=-11+i%5,Z=7+Math.floor(i/5),stack=placed.filter(q=>q.i===i),h=stack.length
 b.style.padding='3px';b.textContent=h?['🪵','🪨'][stack.at(-1).n]+h:'＋';b.disabled=h>=4||!stock[selected]||Math.abs(x-X)<.85&&Math.abs(z-Z)<.85
-b.onclick=()=>{let obj=m(0,selected?0x76879b:0xc57940,X,.5+h,Z,.975,.98,.975,0,S);wall(X,Z,1,1,h+1);placed.push({obj,n:selected,block:blocks.at(-1),i});stock[selected]--;workshop()};document.getElementById('grid').append(b)}
+b.onclick=()=>{let obj=moduloIlha(selected,X,.5+h,Z);wall(X,Z,1,1,h+1);placed.push({obj,n:selected,block:blocks.at(-1),i});stock[selected]--;workshop()};document.getElementById('grid').append(b)}
 }
 let selected=0
 work.onclick=workshop
@@ -15474,7 +15642,7 @@ let slot='',ready=false,plan=false,errors=0
 
 function illuminate(){beaconRotor.visible=true;m(2,0xfffcad,16,9.3,-12,1.62,1,1.62,0,S).material=new T.MeshBasicMaterial({color:0xfffa92})}
 function startGame(data){
-aCarregar=true;festaDe=-1;if(data)arrumar(data)
+aCarregar=true;festaDe=-1;emVolta=-1;volta=training?0:(data?.volta|0)|((data?.registo||indiceAventuras()[slot]||{}).w|0);if(data)arrumar(data)
 reset17(data)
 last22=data?.back22||null;let settings21=data?.options21||[0,0,0,0]
 prefs21={view:settings21[0],slot:settings21[1],yaw:settings21[2]};here21=-1
@@ -15490,7 +15658,7 @@ while(deck<data.deck){bridgePiece(deck%3===0);deck++}
 if(data.farol){let f=data.farol;observed=!!+f[0];lensFound=!!+f[1];mirrors=+f[2];dials=[...f[3]].map(Number)}
 if(stage===6){illuminate();lensFound=observed=true;if(!data.farol)mirrors=15}clock=data.clock||0;cycle=data.cycle!==false
 for(let [i,n] of data.builds){let X=-11+i%5,Z=7+Math.floor(i/5),h=placed.filter(q=>q.i===i).length
-let obj=m(0,n?0x76879b:0xc57940,X,.5+h,Z,.975,.98,.975,0,S);wall(X,Z,1,1,h+1);placed.push({obj,n,block:blocks.at(-1),i})}
+let obj=moduloIlha(n,X,.5+h,Z);wall(X,Z,1,1,h+1);placed.push({obj,n,block:blocks.at(-1),i})}
 }
 ready=true
 if(data?.position){let [X,Z,A,P,F,H]=data.position;if(F||ok(X,Z)){x=X;z=Z;a=A;p=P;flying=!!F;high=!!H;y=F?(H?21:12):0}}
@@ -15501,7 +15669,7 @@ else if(!data)abertura()
 if(data?.farm)loadGarden(data.farm);else if(data?.gardenWin)loadGarden('02001121111111')
 if(data?.farol?.[4]==='1'&&(site10||stage>=5))setCabin(true);if(data?.sail)seaLoad(data.sail);else if(data?.trip){portStep=data.trip;tested=15;if(portStep>=2)loads=[0,1,1]}
 if(data&&!data.position&&!inside&&!seaMode)arrive(...(passoAtual()?valor(passoAtual().pouso):[0,13]))
-restore12(data);{let reg=data?.registo||indiceAventuras()[slot]||{};estrelasMissoes=reg.m||{};invencoes=reg.i||{};dadosMissoes=reg.c||{};turma=reg.e||turmaNova;turmaNova=null;pintarTurma();if(turma)porAnunciar=true;portoes=reg.l||0;VISTA=reg.v??(data?.mode||null)};reporVista();PORTOES.forEach(q=>{q.feitas=0;q.estado=''});acesas=Math.max(0,...Object.values(estrelasMissoes));aCarregar=false;passosFeitos=contarPassos();save();if(data?.registo)guardarMissoes()
+restore12(data);{let reg=data?.registo||indiceAventuras()[slot]||{};estrelasMissoes=reg.m||{};invencoes=reg.i||{};dadosMissoes=reg.c||{};turma=reg.e||turmaNova;turmaNova=null;pintarTurma();if(turma)porAnunciar=true;portoes=reg.l||0;VISTA=reg.v??(data?.mode||null)};reporVista();PORTOES.forEach(q=>{q.feitas=0;q.estado=''});acesas=Math.max(0,...Object.values(estrelasMissoes));aCarregar=false;atualizarVolta();passosFeitos=contarPassos();save();if(data?.registo)guardarMissoes()
 if(data)announce(nomeParagem())
 }
 
@@ -17189,10 +17357,10 @@ function woods15(){
  }
  if(k<=6){
  if(k<=4&&(installed48(i)?.[6]&2))k=outputs48.get(i)||i===f.pos?4:3
- for(let x of [-.46,.46])box(brown,x,.69,0,.08,1.38,.13)
- box(brown,0,1.38,0,1,.1,.15)
- if(k===3){box(0xb46738,0,.67,0,.84,1.34,.1);box(gold,.28,.66,.08,.08,.08,.08)}
- if(k===4)box(0xb46738,-.4,.67,-.38,.08,1.34,.8)
+ for(let x of [-.45,.45])box(0xffefcf,x,.69,0,.12,1.38,.3)
+ box(0xffefcf,0,1.38,0,1.02,.12,.3)
+ if(k===3){box(0x128ca6,0,.67,0,.8,1.34,.1);for(let s of [-1,1]){box(0x164164,0,.3,s*.055,.62,.38,.02);box(0xffe07a,0,.98,s*.055,.36,.36,.02);box(gold,.28,.64,s*.08,.08,.08,.08)}}
+ if(k===4)box(0x128ca6,-.4,.67,-.38,.08,1.34,.8)
  if(k>=5){box(0xe4bd85,0,.24,0,.88,.48,.12);if(k===5)box(teal,0,.92,0,.84,.83,.08);else box(teal,-.41,.92,-.34,.06,.83,.72)}
  solid[i]=k!==4;return h
  }
@@ -17241,7 +17409,7 @@ function woods15(){
  if(add&&v>=71&&loc41(zone17,v-71)!=null)return say("Já existe um habitat deste tipo.");if(add&&(col.length>=16||Object.values(f.land).flat().length>=600||plots17.reduce((n,p)=>n+Object.values(p.land).flat().length,0)>=3600))return say('Limite de construção atingido.')
  if(!charge22(v,add?-1:1))return say('Verifica os materiais na mochila.')
  if(add)col.push(v);else col.pop()
- dst.push(src.pop());tile(i);if(v>=71)rebuild41();for(let n of [i-15,i+15,i-1,i+1])if(pool22(n))tile(n);if(eco)refresh20();save();bar21();say((redo?'Refeito · ':'Desfeito · ')+label22(v))
+ dst.push(src.pop());tile(i);if(v>=71)rebuild41();for(let n of [i-15,i+15,i-1,i+1])if(pool22(n)||f.land[n]?.includes(7))tile(n);if(eco)refresh20();save();bar21();say((redo?'Refeito · ':'Desfeito · ')+label22(v))
  }
  function builds22(){
  if(!available17(zone17))return open(3)
@@ -18874,17 +19042,112 @@ function network59(){
  }
  cache54.set(g,sets)
  }
+ /* ===== CONSTRUÇÕES no estilo da ilha =====
+    Paredes com pedras e tábuas de vários tons, janelas viradas para o lado certo e um
+    telhado único, de águas inclinadas, por cima da casa inteira (e não um cone por bloco). */
+ const PAREDES=new Set([4,5,7,12])
+ const eParede=v=>PAREDES.has(v)||v>=37&&v<70&&(v-30)%20>=7&&(v-30)%20<=14||v>=33&&v<70&&(v-30)%20>=3&&(v-30)%20<=6
+ const vizinho=(i,dx,dz)=>{let X=i%15+dx,Z=Math.floor(i/15)+dz;return X<0||Z<0||X>14||Z>14?-1:Z*15+X}
+ const temParede=j=>j>=0&&!!f.land[j]?.some(eParede)
+ /* A parede corre de este a oeste (true) ou de norte a sul (false)? */
+ const paredeEO=i=>!((temParede(vizinho(i,0,1))||temParede(vizinho(i,0,-1)))&&!(temParede(vizinho(i,1,0))||temParede(vizinho(i,-1,0))))
+ function blocoCasa(g,v,h,i,j){
+  if(v===4){ // tábuas
+   for(let k=0;k<2;k++)b(g,[0xd9924e,0xe3a25f,0xcf8745][(i*3+j+k)%3],0,h+.125+k*.25,0,k?.985:1,.235,k?.985:1)
+   return .5
+  }
+  if(v===5){ // pedra: duas fiadas desencontradas
+   b(g,0x9c9484,0,h+.25,0,.955,.5,.955)
+   for(let k=0;k<2;k++){
+    let corta=[.62,.4][(k+j+i)%2],tom=[0xe9dfc9,0xd3c8b2,0xf3ead6,0xc4baa8]
+    b(g,tom[(i+k*2+j)%4],-.5+corta/2-.01,h+.125+k*.25,0,corta-.02,.225,1);b(g,tom[(i+k*2+j+1)%4],corta/2+.01,h+.125+k*.25,0,.98-corta,.225,1)
+   }
+   return .5
+  }
+  if(v===12){ // azulejo com losango claro
+   b(g,0x1c84b8,0,h+.25,0,1,.5,1)
+   let d=[[0,1],[0,-1],[1,0],[-1,0]]
+   for(let [X,Z] of d){let o=b(g,0xfff3d6,X*.497,h+.25,Z*.497,X?.03:.25,.25,X?.25:.03);if(X)o.rotation.x=Math.PI/4;else o.rotation.z=Math.PI/4}
+   return .5
+  }
+  // janela com moldura, peitoril e portadas
+  let a=group10(g,0,h,0);if(!paredeEO(i))a.rotation.y=Math.PI/2
+  b(a,0xffefcf,0,.08,0,1,.16,.98);b(a,0xffefcf,0,.94,0,1,.12,.98)
+  for(let s of [-1,1])b(a,0xffefcf,s*.44,.52,0,.12,.74,.98)
+  let vidro=b(a,0x8fe0f5,0,.52,0,.78,.74,.1);vidro.material.emissive.setHex(0x1d5a72)
+  b(a,0x164164,0,.52,0,.05,.74,.16);b(a,0x164164,0,.52,0,.78,.05,.16)
+  for(let s of [-1,1]){b(a,0x9b5630,0,.13,s*.52,.92,.09,.12);for(let t of [-1,1])b(a,0x128ca6,t*.4,.53,s*.515,.17,.72,.06)}
+  return 1
+ }
+ let coberta=new Set(),cobertura=null
+ const baseTelhado=[] // altura a que assenta o telhado de cada quadrado
+ function telhados(){
+  if(cobertura){scene.remove(cobertura);cobertura.geometry.dispose();cobertura.material.dispose();cobertura=null}
+  coberta=new Set()
+  let niveis=new Map()
+  for(let i=0;i<225;i++)if(f.land[i]?.at(-1)===8){let n=baseTelhado[i].toFixed(2);if(!niveis.has(n))niveis.set(n,new Set());niveis.get(n).add(i)}
+  if(!niveis.size)return
+  let pos=[],cor=[],celas=[],c=new T.Color()
+  const tri=(cela,tom,...v)=>{for(let q of v)pos.push(...q);c.setHex(tom);for(let k=0;k<3;k++)cor.push(c.r,c.g,c.b);celas.push(cela)}
+  const quad=(cela,tom,A,B,D,E)=>{tri(cela,tom,A,B,D);tri(cela,tom,A,D,E)}
+  for(let [nome,R] of niveis){
+   let y=+nome,livre=i=>(heights[i]??0)<=y+.01||f.land[i]?.at(-1)===8,beirais=new Set(R)
+   // vãos de portas: um quadrado entre dois telhados
+   for(let i=0;i<225;i++)if(!R.has(i)&&livre(i)){
+    let eo=R.has(vizinho(i,1,0))&&R.has(vizinho(i,-1,0)),ns=R.has(vizinho(i,0,1))&&R.has(vizinho(i,0,-1))
+    if(eo||ns){beirais.add(i)}
+   }
+   // o que fica fechado lá dentro também leva telhado
+   let fora=new Set(),fila=[]
+   for(let i=0;i<225;i++)if((i%15===0||i%15===14||i<15||i>=210)&&!beirais.has(i)){fora.add(i);fila.push(i)}
+   while(fila.length){let i=fila.pop();for(let [X,Z] of [[1,0],[-1,0],[0,1],[0,-1]]){let j=vizinho(i,X,Z);if(j>=0&&!fora.has(j)&&!beirais.has(j)){fora.add(j);fila.push(j)}}}
+   let casa=new Set();for(let i=0;i<225;i++)if(!fora.has(i)&&livre(i))casa.add(i)
+   const dentro=(X,Z)=>X>=0&&Z>=0&&X<15&&Z<15&&casa.has(Z*15+X)
+   // altura em cada ponto: distância à borda da casa
+   const alto=(X,Z)=>{let m=9;for(let u=Math.floor(X)-5;u<=X+5;u++)for(let w=Math.floor(Z)-5;w<=Z+5;w++)if(!dentro(u,w)){let dx=Math.max(u-X,X-u-1,0),dz=Math.max(w-Z,Z-w-1,0);m=Math.min(m,Math.max(dx,dz))}return Math.min(m,4)*.72}
+   for(let i of casa){
+    coberta.add(i);let X=i%15,Z=Math.floor(i/15),px=[0,.5,1].map(d=>X+d),pz=[0,.5,1].map(d=>Z+d)
+    let H=pz.map(w=>px.map(u=>alto(u,w)))
+    // o beiral sai um pouco para fora
+    const ponto=(u,w)=>{
+     let ex=0,ez=0
+     if(u===0&&!dentro(X-1,Z))ex=-.16;if(u===2&&!dentro(X+1,Z))ex=.16;if(w===0&&!dentro(X,Z-1))ez=-.16;if(w===2&&!dentro(X,Z+1))ez=.16
+     return [px[u]-7.5+ex,y+.12+H[w][u]-(ex||ez?.115:0),pz[w]-7.5+ez]
+    }
+    let tom=[0xf0653f,0xea5c38,0xf46f48][(X*5+Z*3)%3]
+    for(let w=0;w<2;w++)for(let u=0;u<2;u++){
+     let A=ponto(u,w),B=ponto(u,w+1),D=ponto(u+1,w+1),E=ponto(u+1,w)
+     if(H[w][u]+H[w+1][u+1]>=H[w+1][u]+H[w][u+1])quad(i,tom,A,B,D,E);else{tri(i,tom,A,B,E);tri(i,tom,B,D,E)}
+    }
+    // forro e rebordo claro
+    let l=X-7.5,r=l+1,t=Z-7.5,k=t+1,o=.16,L=dentro(X-1,Z)?l:l-o,Rr=dentro(X+1,Z)?r:r+o,Tt=dentro(X,Z-1)?t:t-o,K=dentro(X,Z+1)?k:k+o
+    quad(i,0xffe8bc,[L,y-.06,Tt],[Rr,y-.06,Tt],[Rr,y-.06,K],[L,y-.06,K])
+    const aba=(A,B)=>quad(i,0xffefcf,[A[0],y-.06,A[1]],[B[0],y-.06,B[1]],[B[0],y+.03,B[1]],[A[0],y+.03,A[1]])
+    if(K!==k)aba([L,K],[Rr,K]);if(Tt!==t)aba([Rr,Tt],[L,Tt]);if(Rr!==r)aba([Rr,K],[Rr,Tt]);if(L!==l)aba([L,Tt],[L,K])
+    // por cima da porta, a parede continua até ao telhado
+    if(!R.has(i)&&beirais.has(i)&&(!dentro(X-1,Z)||!dentro(X+1,Z)||!dentro(X,Z-1)||!dentro(X,Z+1))){
+     let chao=Math.max(heights[i]||0,0),b0=chao+1.44
+     if(y>b0+.05){
+      let eo=R.has(vizinho(i,1,0))&&R.has(vizinho(i,-1,0)),a0=eo?l:l+.06,a1=eo?r:r-.06,z0=eo?t+.06:t,z1=eo?k-.06:k,T0=0xffefcf
+      quad(i,T0,[a0,b0,z1],[a1,b0,z1],[a1,y,z1],[a0,y,z1]);quad(i,T0,[a1,b0,z0],[a0,b0,z0],[a0,y,z0],[a1,y,z0]);quad(i,T0,[a1,b0,z1],[a1,b0,z0],[a1,y,z0],[a1,y,z1]);quad(i,T0,[a0,b0,z0],[a0,b0,z1],[a0,y,z1],[a0,y,z0]);quad(i,T0,[a0,b0,z0],[a1,b0,z0],[a1,b0,z1],[a0,b0,z1])
+     }
+    }
+   }
+  }
+  let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('color',new T.Float32BufferAttribute(cor,3));geo.computeVertexNormals()
+  cobertura=new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide}));cobertura.userData.celas=celas;scene.add(cobertura)
+ }
  function tile(i){
  let g=tiles[i];if(!g)g=tiles[i]=group10(scene,xx(i),0,zz(i));else clear(g)
  g.userData.cell=i
  let wet=water(i),h=wet?-.52:i<45&&i%15<8?1:i<60&&i%15<8?.5:0
  h=Math.max(h,mountain37(i)||-1)
- b(g,wet?0x218baf:mountain37(i)?0x687d8b:0xa76942,0,(h-3.6)/2,0,1,h+3.6,1)
+ b(g,wet?0x218baf:mountain37(i)?0x687d8b:0xa76942,0,(h-3.62)/2,0,.985,h+3.58,.985)
  if(mountain37(i)&&ridge37(i)){
  for(let k=0;k<Math.round(h-(i===22?2.5:i===37?1:0))*3;k++)b(g,k%2?gold:white,k%2?.19:-.19,h-.19-k*.31,.515,.26,.1,.11)
  if(i===22){b(g,blue,-.39,h+.72,0,.06,1.44,.06);b(g,0xff653e,-.13,h+1.26,0,.52,.33,.06)}
  }
- b(g,wet?0x34bbd8:i%15===10||i%15===13?0xf0cd88:[[0x91c75d,0x82bd58,0x87c65c],[0x9aca83,0x84b96b,0x9ac77d],[0xd8b376,0xe0c487,0xe7be79],[0x95b5bd,0xacc5c8,0x95bfc3],[0x9ac390,0x99ccaa,0x92be86],[0xa8d26e,0xbedd79,0xafd26b],[0xe3bd83,0xeac88b,0xe2c78c],[0x68caba,0x72cfb7,0x85d7bc],[0x7bc886,0x70ba7d,0x92d483],[0xd4ac70,0xbc905b,0xd4ac78],[0x409765,0x58ab78,0x4e9967],[0x765868,0x966565,0x645369],[0xdde8fa,0xbfddeb,0xe6f2fa],[0xface64,0xf5bd4b,0xffda73],[0x32b5c5,0x45c0ba,0x45afbf],[0xbfe9ff,0xe4f6ff,0xade7ff],[0xe19549,0xf5b660,0xe8a951],[0x8160ae,0x986bc5,0xab79d4],[0x91acaf,0x879aab,0x91a1a7]][zone17][(i*7+zz(i))%3<0?0:(i*7+zz(i))%3],0,h-.06,0,.987,.13,.987)
+ b(g,wet?0x34bbd8:i%15===10||i%15===13?0xf0cd88:[[0x91c75d,0x82bd58,0x87c65c],[0x9aca83,0x84b96b,0x9ac77d],[0xd8b376,0xe0c487,0xe7be79],[0x95b5bd,0xacc5c8,0x95bfc3],[0x9ac390,0x99ccaa,0x92be86],[0xa8d26e,0xbedd79,0xafd26b],[0xe3bd83,0xeac88b,0xe2c78c],[0x68caba,0x72cfb7,0x85d7bc],[0x7bc886,0x70ba7d,0x92d483],[0xd4ac70,0xbc905b,0xd4ac78],[0x409765,0x58ab78,0x4e9967],[0x765868,0x966565,0x645369],[0xdde8fa,0xbfddeb,0xe6f2fa],[0xface64,0xf5bd4b,0xffda73],[0x32b5c5,0x45c0ba,0x45afbf],[0xbfe9ff,0xe4f6ff,0xade7ff],[0xe19549,0xf5b660,0xe8a951],[0x8160ae,0x986bc5,0xab79d4],[0x91acaf,0x879aab,0x91a1a7]][zone17][(i*7+zz(i))%3<0?0:(i*7+zz(i))%3],0,h-.06,0,1,.13,1)
  if(wet){
  if(f.mode===4){
  let base=g.children[0],surface=g.children[1]
@@ -18909,12 +19172,10 @@ function network59(){
  if(res===2)flowers()
  if(res===3)for(let s of [-1,0,1])shape(g,3,0x41edff,s*.2,h+.28,0,.17,s?.46:.9,.17)
  }
- for(let v of f.land[i]||[]){
- if(v===4){for(let j=-1;j<=1;j++)b(g,0xd78b47,0,h+.25,j*.327,.985,.5,.317);h+=.5}
- if(v===5||v===12){b(g,v===5?0x9babb4:0x2384c2,0,h+.25,0,.98,.5,.98);if(v===5)b(g,0xc7d6d3,0,h+.507,0,.96,.018,.96);h+=.5}
+ for(let [andar,v] of (f.land[i]||[]).entries()){
+ if(PAREDES.has(v))h+=blocoCasa(g,v,h,i,andar)
  if(v===6){b(g,0xedab59,0,h+.125,0,.99,.25,.99);b(g,0xffca7a,0,h+.375,-.24,.99,.25,.49);h+=.5}
- if(v===7){b(g,0x68d8f6,0,h+.5,0,.91,.9,.16);for(let s of [-1,1]){b(g,brown,s*.45,h+.5,0,.1,1,.22);b(g,brown,0,h+.5+s*.45,0,1,.1,.22)}h++}
- if(v===8){shape(g,3,0xe05d3a,0,h+.35,0,.76,.7,.76).rotation.y=Math.PI/4;solid[i]=true}
+ if(v===8){baseTelhado[i]=h;solid[i]=true}
  if(v===9){b(g,brown,0,h+.42,0,.11,.84,.11);b(g,gold,0,h+.94,0,.41,.42,.41).material.emissive.setHex((installed48(i)?.[6]&1)&&!outputs48.get(i)?0:0xff9211);b(g,blue,0,h+1.2,0,.51,.12,.51);solid[i]=true}
  if(v===10){tree();solid[i]=true}
  if(v===11)flowers();if(v>=71){shelter41(g,h,v-71);solid[i]=true}else if(v===70){
@@ -19078,7 +19339,7 @@ function network59(){
  }else if(!charge22(tool,-1))return detail22((tool-14)%8)
  col.push(tool);remember22(i,tool,true);if(tool>=30&&kind38(tool)<=6){say(label22(tool)+' · toca para usar.');tool=-1}else say(label22(tool)+(tool<14?' × '+f.bag[tool]:'')+' · 🖐 para desmontar')
  }
- tile(i);for(let n of [i-15,i+15,i-1,i+1])if(pool22(n))tile(n);save()
+ tile(i);for(let n of [i-15,i+15,i-1,i+1])if(pool22(n)||f.land[n]?.includes(7))tile(n);save()
  if(eco){refresh20();if(zone17===0&&res===0&&!targets20[3].length) say('🐦 O melro perdeu o abrigo. Planta uma árvore.');if(zone17===0&&res===2&&!targets20[2].length)say('🐝 Sem flores, as abelhas afastam-se.')}
  if(i===target17)target17=-1
  if(!available17(zone17))guide17()
@@ -19228,7 +19489,8 @@ function network59(){
  function pick21(x,y){
  if(refresh21)rebuild21()
  let ray=new T.Raycaster();ray.setFromCamera({x:(x-mx)/mw*2-1,y:1-(y-my)/mh*2},visible21)
- let hit=ray.intersectObjects([...tiles,...clusters21,...gatesGroup22],true)[0]
+ let hit=ray.intersectObjects([...tiles,...clusters21,...gatesGroup22,...(cobertura?.visible?[cobertura]:[])],true)[0]
+ if(hit?.object===cobertura&&hit)return use(cobertura.userData.celas[hit.faceIndex])
  if(hit?.object.parent.userData.dir!==undefined)return travel21(hit.object.parent.userData.dir)
  if(!hit)return say('Aponta para um objeto ou para o chão.')
  if(hit.object.userData.cells54)return use(hit.object.userData.cells54[hit.instanceId]);let g=hit.object;while(g&&g.userData.cell===undefined)g=g.parent
@@ -19269,6 +19531,7 @@ function network59(){
  clusters21=[]
  }
  function rebuild21(){
+ telhados()
  let previous53=new Map(clusters21.map(m=>[m.geometry,m]));clusters21=[]
  let groups=new Map()
  scene.fog=f.mode===4?new T.FogExp2(0x298bbc,view21===1?.14:.022):null
@@ -19316,6 +19579,7 @@ function network59(){
  if(view21===3)hero.rotation.y=yaw21
  let a=mw/mh,h=Math.max(4.4,3.8/a)*zoom,focus=hero.position.clone()
  hero.visible=view21!==1
+ if(cobertura)cobertura.visible=view21===1||!coberta.has(f.pos)
  if(zone17===0)for(let {g} of animals)g.visible=!(view21===1&&g.position.distanceTo(hero.position)<1.56)
  if(view21===0){
  visible21=cam
@@ -19862,10 +20126,40 @@ jump.textContent=flying?'↕ Altura':stage>=6?'⇈ Salto':'↑ Saltar'
 }
 function nearResource(){return spots.findIndex(g=>g.visible&&hypot(x-g.position.x,z-g.position.z)<3)}
 for(let i=0;i<63;i++){let b=roomPart(i%2?0xa0e3c3:0x69c5aa,-36+i%9,.044,2+Math.floor(i/9),.95,.05,.95);b.visible=false;lots.push(b)}
+// O núcleo mantém a área de seleção. Os detalhes partilham materiais.
+const acabamentos=new Map()
+function moduloIlha(n,X,Y,Z){
+ const obj=roomPart([0x78422d,0x596878,0x883b32,0x157882][n],X,Y,Z,.975,.98,.975)
+ function detalhe(c,x,y,z,w,h,d){
+  if(!acabamentos.has(c))acabamentos.set(c,new T.MeshStandardMaterial({color:c}))
+  const o=new T.Mesh(shapes[0],acabamentos.get(c))
+  o.position.set(x,y,z);o.scale.set(w,h,d);obj.add(o)
+ }
+ if(n===0){
+  for(let j=-1;j<=1;j++)detalhe(j?0xcb773e:0xe49951,0,j*.33,0,1.016,.303,1.016)
+  for(let x of [-.46,.46])for(let z of [-.46,.46])detalhe(0x935333,x,0,z,.102,1,.102)
+  detalhe(0xffc674,0,.502,0,.88,.014,.88)
+ }else if(n===3){
+  obj.material.emissive.setHex(0x128c86)
+  for(let y of [-.45,.45])detalhe(0xffbd54,0,y,0,1.02,.09,1.02)
+  for(let s of [-1,1]){
+   detalhe(0x72fff1,0,0,s*.503,.44,.44,.012)
+   detalhe(0x72fff1,s*.503,0,0,.012,.44,.44)
+  }
+ }else{
+  const cores=n===1?[0x94a9b5,0xb6c8ce]:[0xd35d39,0xf1854b]
+  for(let j=0;j<2;j++)for(let lado of [-1,1]){
+   const y=j*.49-.245
+   detalhe(cores[j],lado*.254,y,0,.484,.46,1.014)
+   detalhe(cores[1-j],0,y,lado*.254,1.014,.46,.484)
+  }
+  detalhe(cores[1],0,.502,0,.96,.012,.96)
+ }
+ return obj
+}
 function addHouse(i,n){
 let X=-36+i%9,Z=2+Math.floor(i/9),h=settlement.filter(q=>q.i===i).length
-let obj=roomPart(palette[n],X,.5+h,Z,.975,.98,.975)
-if(n===3)obj.material.emissive.setHex(0x169b84)
+let obj=moduloIlha(n,X,.5+h,Z)
 wall(X,Z,1,1,h+1);settlement.push({i,n,obj,block:blocks.at(-1)})}
 function construct(i){
 let tower=settlement.filter(q=>q.i===i),n=selected
@@ -19899,12 +20193,14 @@ brick.textContent='🧱 '+extra[0];crys.textContent='💎 '+extra[1]
 
 wood.textContent='🪵 '+stock[0];stone.textContent='🪨 '+stock[1]
 ;[wood,stone,brick,crys,minus].forEach((el,i)=>el.classList.toggle('gold',i===(erase?4:selected)))
-buildHint.textContent=note||(erase?'Toca para retirar a peça de cima':village?'Aldeia · 9 × 7 · até 6 peças':'Toca no terreno para construir · até 4 peças')
+buildHint.textContent='↻ Rodar  ·  '+(note||(erase?'Retira a peça de cima':village?'Aldeia · 9 × 7 · até 6 peças':'Oficina · 5 × 3 · até 4 peças'))
 }
 wood.onclick=()=>{erase=false;selected=0;toolbar()}
 stone.onclick=()=>{erase=false;selected=1;toolbar()}
 minus.onclick=()=>{erase=!erase;toolbar()}
-doneBuild.onclick=()=>field(false)
+let anguloObra=0
+buildHint.onclick=()=>{anguloObra=(anguloObra+1)%5;toolbar()}
+doneBuild.onclick=()=>{anguloObra=0;field(false)}
 function lay(i){
 let tower=placed.filter(q=>q.i===i),h=tower.length
 if(erase){
@@ -19912,13 +20208,18 @@ let q=tower.at(-1);if(!q)return toolbar('Esta casa está vazia.')
 placed.splice(placed.indexOf(q),1);S.remove(q.obj);q.obj.material.dispose();blocks.splice(blocks.indexOf(q.block),1);stock[q.n]++
 }else{
 if(h>=4||!stock[selected])return toolbar(h>=4?'Altura máxima atingida.':'Escolhe outro material.')
-let X=-11+i%5,Z=7+Math.floor(i/5),obj=roomPart(selected?0x76879b:0xc57940,X,.5+h,Z,.975,.98,.975)
+let X=-11+i%5,Z=7+Math.floor(i/5),obj=moduloIlha(selected,X,.5+h,Z)
 wall(X,Z,1,1,h+1);placed.push({obj,n:selected,block:blocks.at(-1),i});stock[selected]--}
 save();toolbar()}
 function drawField(){
 let aspect=mw/mh,H=village?Math.max(7,5.25/aspect):Math.max(5,3.8/aspect)
+if(anguloObra)H=Math.max(H,village?8:5,(village?6.6:3.8)/aspect)
 Object.assign(fieldCamera,{left:-H*aspect,right:H*aspect,top:H,bottom:-H})
-if(village){fieldCamera.position.set(-32,30,11);fieldCamera.lookAt(-32,2,5)}else{fieldCamera.position.set(-9,20,13);fieldCamera.lookAt(-9,1,8)};fieldCamera.updateProjectionMatrix();R.render(S,fieldCamera)}
+if(anguloObra){
+ const theta=(anguloObra-.5)*Math.PI/2,X=village?-32:-9,Z=village?5:8
+ fieldCamera.position.set(X+16*Math.sin(theta),19,Z+16*Math.cos(theta))
+ fieldCamera.lookAt(X,village?3:2,Z)
+}else if(village){fieldCamera.position.set(-32,30,11);fieldCamera.lookAt(-32,2,5)}else{fieldCamera.position.set(-9,20,13);fieldCamera.lookAt(-9,1,8)};fieldCamera.updateProjectionMatrix();R.render(S,fieldCamera)}
 let inside=false,observed=false,lensFound=false,mirrors=6,dials=[],cx=0,cz=2.84
 const cabin=new T.Scene(),eye=new T.PerspectiveCamera(61,1,.04,40),targets=[],objects=[]
 cabin.background=new T.Color(0x183043)
@@ -20370,7 +20671,7 @@ marina('Carta de navegação','<div style="text-align:center;letter-spacing:3px;
 function shore(n){
 if(n<2){clue11|=1<<n;save()
 return marina(n?'A palmeira':'A concha',n?'<div class="natureArt">☀　?　☾</div>O primeiro sinal nasce de manhã. O último pode brilhar à noite.':'<div class="natureArt">?　★　?</div>A estrela fica no meio.',[['Ver o baú',()=>shore(2)],['Voltar']])}
-if(portStep===4)return marina('A estrela da ilha','O cristal da Academia ganhou um novo brilho. Podes regressar ao porto e navegar de novo.',[['⚓ Porto',()=>setSea(0)],['Ficar']])
+if(portStep===4)return marina('A estrela da ilha','O cristal da Academia ganhou um novo brilho. Podes regressar ao porto e navegar de novo.',[[seguinteIlha(),()=>{setSea(0);continuarIlha()}],['⚓ Porto',()=>setSea(0)],['Ficar']])
 if(clue11!==3)return marina('O baú das marés','Há duas marcas no cadeado. Já investigaste a concha e a palmeira?', [['Explorar']])
 lock11=[];lockBox11()}
 function lockBox11(hint=''){
@@ -20379,7 +20680,7 @@ lock11.push(n)
 if(lock11.length<3)return lockBox11()
 if(lock11.join('')!=='201'){lock11=[];return lockBox11('Observa os símbolos da concha e da palmeira.')}
 portStep=4;save();vHint.textContent='★ Estrela recuperada'
-marina('A estrela da ilha','<div class="natureArt">🌊　💎　🌊</div>Encontraste a estrela! O Nexo instalou-a no cristal da Academia. O veleiro fica contigo para novas viagens.',[['Ver o tesouro'],['⚓ Porto',()=>setSea(0)]])}
+marina('A estrela da ilha','<div class="natureArt">🌊　💎　🌊</div>Encontraste a estrela! O Nexo instalou-a no cristal da Academia. O veleiro fica contigo para novas viagens.',[...(!training?[[seguinteIlha(),()=>{setSea(0);continuarIlha()}]]:[]),['Ver o tesouro'],['⚓ Porto',()=>setSea(0)]])}
 marina('O baú das marés','<div class="slots">'+[0,1,2].map((_,i)=>signals11[lock11[i]]||'＿').join('　')+'</div>'+hint,[['★',()=>key(0)],['☾',()=>key(1)],['☀',()=>key(2)],['Voltar']])}
 dockBack.onclick=()=>setSea(0);vChart.onclick=chart11;vSave.onclick=exitMenu
 document.querySelectorAll('[data-course]').forEach(el=>el.onclick=()=>steer(+el.dataset.course))
@@ -20475,7 +20776,7 @@ function earn12(text){
 let i=quest.step;quest.step++;refresh12();save()
 page12(badges12[i]+' '+['Recife protegido','Material a bordo','Rota descoberta','Boias acesas','Missão cumprida'][i],text,[[i===4?'Ver a Luma':'Seguir para '+titles12[i+1],()=>access12(i+1)]])}
 function home12(){
-page12('A Luma voltou!','<div class="natureArt">🐢　🌊　⛵</div>Nas próximas viagens, a Luma vai nadar ao lado do teu veleiro. A tua insígnia de Guardião da Baía ficou no passaporte.<p>Qual foi a pista que mais te ajudou a encontrar o caminho?</p>',[['Ir ao porto',()=>{bay(false);atPort()}],['Ver a baía']])}
+page12('A Luma voltou!','<div class="natureArt">🐢　🌊　⛵</div>Nas próximas viagens, a Luma vai nadar ao lado do teu veleiro. A tua insígnia de Guardião da Baía ficou no passaporte.<p>Qual foi a pista que mais te ajudou a encontrar o caminho?</p>',[[seguinteIlha(),()=>{bay(false);continuarIlha()}],['Ir ao porto',()=>{bay(false);atPort()}],['Ver a baía']])}
 leave12.onclick=()=>bay(false);go12.onclick=()=>access12(quest.step);save12.onclick=exitMenu
 window.addEventListener('keydown',e=>{if(!bayOpen)return
 if(e.code==='Escape'){if(dialogBox.hidden)bay(false);else closeBox()}
@@ -20616,7 +20917,7 @@ text53(passportBtn,training?'Sair':'💾 Guardar')
 text53(logout,training?'Sair do treino':'Guardar e sair')
 
 let passo=passoAtual(),perto=acaoPerto(),d=passo?distancia(passo):0
-marker.visible=!mostra&&!!passo&&!(stage===5&&d<=4)&&!(mode&&d<=alcance(passo))
+marker.visible=!mostra&&!!passo&&passo.lugar!==FRENTE_PORTAL_&&!(stage===5&&d<=4)&&!(mode&&d<=alcance(passo))
 if(passo){let [X,Z]=valor(passo.lugar);marker.position.set(X,2.65+(light?0:.15*sin(now*.004)),Z)}
 ripples.position.z=light?0:1.55*sin(now*.001)
 for(let g of actors){g.rotation.y=Math.atan2(x-g.position.x,z-g.position.z);g.userData.animate(light?1:now*.001,hypot(x-g.position.x,z-g.position.z))}
@@ -21480,6 +21781,25 @@ body #worldV :is(#lab59,#net59)[open]{max-width:calc(var(--mw) - 12px);max-heigh
 
 </html>
 <style>
+/* ===== Objetivo da Grande Volta, dentro dos outros mundos ===== */
+#objetivo{display:none}
+body #objetivo.ver{position:fixed;z-index:10000;left:50%;top:60px;transform:translateX(-50%);display:flex!important;align-items:center;gap:12px;background:#fff8e3;color:#0d3350;border:3px solid #174b69;border-radius:18px;padding:7px 14px;font:800 17px/1.2 system-ui;pointer-events:none;max-width:calc(100vw - 24px)}
+#objetivo span,#objetivo b,#objetivo button{display:flex;align-items:center;gap:7px}
+#objetivo b:empty{display:none}
+#objetivo img{width:26px;height:26px}
+body #objetivo.feito{background:none;border:0;padding:0;pointer-events:auto}
+#objetivo button{background:#ffcd55;color:#0d3350;border:3px solid #fff;border-radius:18px;padding:11px 18px;font:800 18px system-ui;box-shadow:0 4px 0 #b9791d;cursor:pointer}
+body #objetivo.mar,body #objetivo.baia{left:12px;top:12px;transform:none}
+body #objetivo.mar.feito,body #objetivo.baia.feito{left:50%;top:150px;transform:translateX(-50%)}
+@media(max-width:820px){body #objetivo.ver{font-size:15px;padding:6px 10px;width:max-content}body #objetivo.mar,body #objetivo.baia{left:50%;top:150px;transform:translateX(-50%)}body #objetivo.terreno.ver{top:60px}}
+@media(max-width:560px){body #objetivo.terreno.ver{gap:8px;font-size:14px}#objetivo.terreno img{width:21px;height:21px}}
+.seguinte{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:19px;margin:8px 0}
+.seguinte img{width:40px;height:40px;background:#fff8e3;border-radius:11px;padding:4px}
+#folhasMapa{display:flex;gap:6px;padding:2px 74px 9px 0}
+#dialog #folhasMapa button{flex:1;margin:0;padding:4px 8px;min-height:44px;border-radius:14px;font:800 clamp(14px,2.4vw,18px) system-ui;background:#205675;color:white;border:0;box-shadow:none}
+#dialog #folhasMapa [aria-pressed=true]{background:#ffd264;color:#12344a}
+#desenhoMapa .estrelas b{white-space:nowrap;color:#0d3350;background:#fff8e3e6;border-radius:9px;padding:1px 6px;font:800 max(13px,calc(20*var(--u))) system-ui}
+
 /* ===== Ecrã inicial ===== */
 #cover63{display:none}
 body.welcome63> :not(canvas,#cover63,dialog,#warning){display:none!important}
@@ -21504,8 +21824,8 @@ body.welcome63 #cover63{display:block;position:fixed;inset:0;z-index:50000;backg
 @media(max-height:520px) and (min-aspect-ratio:6/5){#entrada{gap:7px;bottom:4%}#entrada button{min-height:46px;font-size:16px;padding:4px 12px}#entrada button.principal{min-height:54px;font-size:20px}#entrada img{width:32px;height:32px}}
 
 /* ===== Mapa ===== */
-#dialog.mapa{--u:calc(min(var(--mw) - 40px,(var(--mh) - 56px)*1.5385)/1000);width:auto!important;max-width:none;padding:10px;background:#0f3b5c;border:2px solid #9fdcec;overflow:hidden}
-#dialog.mapa.empe{--u:calc(min(var(--mw) - 50px,(var(--mh) - 70px)*.5454)/600)}
+#dialog.mapa{--u:calc(min(var(--mw) - 40px,(var(--mh) - 112px)*1.5385)/1000);width:auto!important;max-width:none;padding:10px;background:#0f3b5c;border:2px solid #9fdcec;overflow:hidden}
+#dialog.mapa.empe{--u:calc(min(var(--mw) - 50px,(var(--mh) - 126px)*.5454)/600)}
 body.tightM #dialog.mapa{width:auto!important;padding:10px}
 #dialog.mapa :is(#face,#who,small){display:none}
 #dialog.mapa #msg{margin:0;padding:0;line-height:1.15}
@@ -21613,6 +21933,7 @@ body.computador #act::after{content:'Enter';margin-left:9px;padding:2px 7px;bord
 #rumo.certo{color:#ffcd55}
 #rumo[hidden]{display:none}
 #dica{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:92vw;padding:10px 20px;border-radius:20px;background:#0f3b5cee;color:white;border:2px solid #9fdcec;font:800 21px system-ui;z-index:3;pointer-events:none}
+body:is(.bayOpen,.sailing,.inV) :is(#dica,#cesto,#alvoRato,#rumo){display:none!important}
 #dica[hidden],body.welcome63 #dica,body:has(aside:not([hidden])) #dica,body.motor54 #dica{display:none}
 .rato{width:30px;height:40px;flex:none}.mao{font-size:28px;line-height:1}
 #dica .rato:first-child,#dica .rato+.rato{animation:clicar 1.3s ease-in-out infinite}
@@ -22020,7 +22341,7 @@ tabuas=[0,1,2,3].map(i=>{let b=m(0,0xd98a45,6.2+i*.4,.04,4,.38,.09,3.8,0,S);b.vi
 document.body.insertAdjacentHTML('beforeend','<div id="dica" role="status" hidden></div><div id="alvoRato" hidden aria-hidden="true"></div><div id="teclas" aria-hidden="true">'+tecla('↑','ArrowUp')+'<span>'+tecla('←','ArrowLeft')+tecla('↓','ArrowDown')+tecla('→','ArrowRight')+'</span>'+tecla('espaço','Space')+'</div>')
 ligarArrasto(document.getElementById('cesto'))
 zonaPonte=new T.Mesh(new T.PlaneGeometry(4.6,4),new T.MeshBasicMaterial({color:0xffd75a,transparent:true,opacity:.4,depthWrite:false}));zonaPonte.rotation.x=-pi/2;zonaPonte.position.set(8,.12,4);zonaPonte.visible=false;S.add(zonaPonte)
-portaMissoes=construirPorta();PORTOES.forEach(construirPortao);construirInvencoes();marcoCorreio=construirMarco();partida=[x,z,a]
+portaMissoes=construirPorta();PORTOES.forEach(construirPortao);construirInvencoes();portalMundos=construirPortal();document.body.insertAdjacentHTML('beforeend','<div id="objetivo" role="status"></div>');setInterval(pintarObjetivo,400);marcoCorreio=construirMarco();partida=[x,z,a]
 canvas.addEventListener('pointermove',passarRato)
 document.body.insertAdjacentHTML('beforeend','<button id="vistaBtn" hidden></button>')
 document.getElementById('vistaBtn').onclick=e=>{mudarVista();e.currentTarget.blur()}
@@ -22281,7 +22602,8 @@ const FALAS={
  'Sensor':'O Nexo tem um sensor novo. Vamos experimentar.',
  'Ponte de carga':'No laboratório há outra ponte para construir.',
  'Função':'Agora, o Nexo vai aprender uma função.',
- 'Ponte da floresta':'Falta só a última ponte.'
+ 'Ponte da floresta':'Falta só a última ponte.',
+ 'Casa':'O Portal da Praça abriu-se! Segue o trilho dourado.','Abrigo':'O Portal mostra outro mundo: o Vale Vivo.','Recife':'O Portal leva agora à Baía das Estrelas.','Luma':'A Luma ainda não chegou a casa. Volta à baía.','Tesouro':'Há um tesouro escondido no mar. Entra no Portal.','Oceano':'O Portal abre-se para o oceano.','Expedição 1':'Começam as expedições. Entra no Portal.','Expedição 8':'Falta só uma expedição.','Cidade':'Falta só a Cidade da Luz.'
 }
 let passoDito=''
 const mundoLivre=()=>ready&&!training&&dialogBox.hidden&&info.hidden&&!inside&&!wv&&!seaMode&&!bayOpen&&!buildMode&&!escrita&&!missaoAberta&&!aVoar&&festaDe<0&&!document.querySelector('dialog[open]')
@@ -22290,7 +22612,7 @@ function lerPasso(){
  let s=passoAtual(),chave=s?s.nome+(s.nome==='Farol'?stage:''):'fim'
  if(chave===passoDito)return
  let primeira=!passoDito;passoDito=chave
- let t=!s?(primeira?'':'Percurso completo! Agora, o mundo é teu.'):/^Portão/.test(s.nome)?'O portão está fechado. Escreve as palavras para o abrir.':valor(FALAS[s.nome]||'')
+ let t=!s?(primeira?'':'Percurso completo! O Portal leva-te onde quiseres.'):/^Portão/.test(s.nome)?'O portão está fechado. Escreve as palavras para o abrir.':valor(FALAS[s.nome]||'')
  if(!t&&primeira&&/^Nexo/.test(s?.nome))t=FALAS['Nexo · 2 setas']
  if(t)dizer(t,{juntar:true})
 }
@@ -22440,7 +22762,7 @@ const SEMANAS=[['SNSCSSC','todos',1],['SSSNSCN','sol',2],['SSCNSCC','sol',1],['S
 
 let turma=null,turmaNova=null // {nome, nivel (1 a 3), vez, estrelas:[…]}
 let ultimoPonto=0,ultimaPassagem=0,porAnunciar=false,rapido=null,sacoT=[]
-const aventurasTurma=()=>{let lista=[],t=indiceAventuras();for(let k in t)if(t[k].e)try{let d=arrumar(unpack(localStorage.getItem(k)));lista.push({k,n:contarPassos(estadoDe(d)),t:t[k].t,e:t[k].e})}catch{}return lista.sort((a,b)=>b.t-a.t)}
+const aventurasTurma=()=>{let lista=[],t=indiceAventuras();for(let k in t)if(t[k].e)try{let d=arrumar(unpack(localStorage.getItem(k)));d.volta=t[k].w||0;lista.push({k,n:contarPassos(estadoDe(d)),t:t[k].t,e:t[k].e})}catch{}return lista.sort((a,b)=>b.t-a.t)}
 
 /* ----- Preparar o jogo da turma ----- */
 function jogarComTurma(){
