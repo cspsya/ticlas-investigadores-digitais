@@ -31,8 +31,6 @@
 #casaNova footer{bottom:20px;padding:10px 24px;gap:.65em;font-size:1.34em;border-radius:32px}
 #casaNova footer svg{width:2.6em;height:2.2em}
 #casaNova .material{background:#fff9e5;padding:6px;position:relative}
-#casaNova .falta svg{filter:grayscale(1);opacity:.62}
-#casaNova .tem:after{content:'✓';position:absolute;right:-8px;top:-8px;background:#1f9962;border-radius:50%;width:1.2em}
 #casaNova .zona{position:absolute;transform:translate(-50%,-50%);opacity:0;padding:0}
 #casaNova .mao{position:absolute;pointer-events:none;animation:indicar 1.15s infinite;filter:drop-shadow(0 4px 1px #10365344)}
 #casaNova .mao svg{width:clamp(45px,5vw,82px);height:auto}
@@ -91,6 +89,40 @@
 #casaNova .zona{z-index:0}
 #casaNova footer,#casaNova .ganho,#casaNova .trilho,#casaNova .passosCasa{z-index:1}
 #casaNova .mao{z-index:5}
+#casaNova footer>svg,#casaNova .pecas button:enabled>svg,#casaNova .passosCasa b:not(.ativo)>svg,#casaNova .ganho strong svg{filter:drop-shadow(1px 0 #fff) drop-shadow(-1px 0 #fff) drop-shadow(0 1px #fff) drop-shadow(0 -1px #fff)}
+#casaNova .material.falta{border:3px dashed #536479;background:#ecf0f3}
+#casaNova .falta svg,#casaNova .falta img{filter:grayscale(1);opacity:.58}
+#casaNova .material:after{position:absolute;right:-8px;top:-8px;border:2px solid white;color:white;width:1.16em;height:1.16em;border-radius:50%;font:bold .9em/1.16 Arial}
+#casaNova .falta:after{content:'?';background:#394e64}
+#casaNova .tem:after{content:'✓';background:#127953}
+#casaNova .ideias{gap:7px;padding:5px 9px}
+#casaNova .ideias button{width:50px;height:48px;padding:2px;background:#d9f4ff;border:2px solid #86b8ca;border-radius:15px;box-shadow:none}
+#casaNova .ideias button:hover{background:#ffdf75}
+#casaNova .ideias svg{width:100%;height:100%}
+#casaNova .escolha{z-index:2;background:#0f3653b8}
+#casaNova .escolha .ideia{width:clamp(170px,21vw,290px);min-width:0;height:clamp(135px,24vh,230px);padding:10px;font-size:clamp(16px,1.5vw,25px)}
+#casaNova .ideia svg{width:min(12vw,14vh);height:min(12vw,14vh)}
+#casaNova .amostra{position:absolute;z-index:9;inset:0;background:#0f365395;display:grid;place-items:center}
+#casaNova .amostra button{display:grid;position:relative;padding:0 0 12px;gap:12px;background:#fff8df;border:6px solid white;color:#123650;overflow:hidden;font-size:24px}
+#casaNova .amostra svg{width:min(82vw,82vh,470px);height:auto}
+#casaNova .amostra b{position:absolute;right:9px;top:9px;width:44px;background:#123650;color:white;line-height:44px;border-radius:50%}
+@media(max-width:570px){
+#casaNova .escolha .ideia{width:76vw;height:min(17vh,126px);flex-direction:row;justify-content:start;padding-left:6vw;gap:16px}
+#casaNova .ideia svg{width:18vw;height:18vw}
+#casaNova footer{gap:6px;padding:6px;font-size:clamp(14px,4.4vw,18px)}
+#casaNova .material{padding:4px}
+#casaNova .fazer{padding:.55em}
+}
+@media(max-height:540px) and (min-width:571px){
+#casaNova .ideias{top:5px;left:46%;padding:3px}
+#casaNova .ideias button{width:44px;height:42px}
+#casaNova .caixa{bottom:4px;gap:3px}
+#casaNova .caixa button{min-height:38px;height:39px}
+#casaNova .pecas{padding:4px}
+#casaNova .trilho{top:55px}
+#casaNova .ganho{padding:6px;bottom:6px}
+}
+
 </style><style>#worldV.woods button{font-size:14px;padding:7px;touch-action:manipulation}#worldV.woods .topV{gap:1px;padding:3px}#foot15{position:absolute;bottom:10px;width:100%;display:flex;justify-content:space-between;align-items:end;padding:0 10px;pointer-events:none}#foot15 button{pointer-events:auto;font-size:17px!important}#worldV #build15{background:#ffcf56;color:#153753}#tray15{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#102e48fa;padding:14px;border:1px solid #68dbcf;border-radius:22px;width:min(94vw,450px);max-height:88dvh;overflow:auto;z-index:10;touch-action:pan-y}#tray15 small{display:block;color:#89edda;margin-top:5px;font-size:13px}#tray15 p{color:#ffdc81;font-size:15px}#tray15 button{border-radius:11px}#dialog #woodGate{background:#62e1bb;color:#0c324a;width:98%;min-height:44px}</style><style>#seed14{text-align:center;font-size:15px}#seed14 [role=status]{color:#ffe49e;margin-bottom:8px}.grid14{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;max-width:275px;margin:6px auto}.grid14 div{border-radius:8px;font-size:23px;line-height:clamp(30px,6vh,48px)}#dialog #seed14 button{min-width:43px;padding:7px;touch-action:manipulation}.gear14,.trace14,.cmd14{font-size:23px;background:#08233c;border-radius:12px;padding:7px;margin:8px 0}.gear14 button{font-size:21px!important}.trace14{color:#69e8db}#seed14 p{margin:8px}#dialog #seedGate{background:#ffcf56;color:#153753;width:98%;min-height:44px}</style><style>
 body.inV> :not(canvas):not(#worldV):not(#save50):not(#warning):not(#somHud):not(#vistaBtn):not(#objetivo){display:none!important}
 #worldV{position:fixed;inset:0;z-index:9999;text-align:center;touch-action:none}
@@ -16757,7 +16789,7 @@ function construirCasa(){
  panel.id='casaNova'
  document.body.classList.add('naCasa')
  document.body.append(panel)
- wv={panel,keys,frame,scene,cam,exit,act:ajudar,key21:teclado}
+ wv={panel,keys,frame,scene,cam,exit:()=>q('.amostra')?q('.amostra').click():exit(),act:ajudar,key21:teclado}
  const q=s=>panel.querySelector(s), icon=k=>window.desenhos[k]?desenho(k):k
  const folha='<path fill="#278959" d="M0 0l-30 -18 6 -33 24 -14 28 20 3 28Z"/><path fill="#83c940" d="M-23 -36l4 -22 18 -15 23 14 5 21 -20 13Z"/><path fill="#aee951" d="M-19 -58l18 -15 18 12 -14 13Z"/>'
  const arvore='<path fill="#99512e" d="M-6 15V-16H6V15Z"/>'+folha+'<g fill="#ff9542"><circle cx="-17" cy="-19" r="6"/><circle cx="13" cy="-12" r="6"/></g>'
@@ -16791,9 +16823,31 @@ function construirCasa(){
  const c=casaActual
  let livre=false,tempo=0,inativo=0,indo=-1,guia=-1,salto=-1,maoAte=0
  const nomes=['Parede','Muro','Telhado','Porta','Árvore','Flores','Janela','Candeeiro','Degrau','Vedação']
- const desenhos=[svg(parede),icon('🧱'),svg('<path fill="#f35a32" d="M-64 0L0 -68 64 0Z"/><path fill="#b63621" d="M0 -68L64 0H30Z"/>'),icon('🚪'),svg(arvore,'-42 -76 86 94'),icon('🌼'),icon('🪟'),icon('🏮'),icon('🪜'),icon('🚧')]
- const caminho=[desenhos[0],icon('🏠'),desenhos[6],icon('🌻'),icon('💡')]
- const recursos=[tronco,icon('🪨'),icon('🌾'),icon('💎')],rnomes=['Tronco','Pedra','Palha','Cristal']
+ // Desenhos vetoriais locais. As cores e as formas seguem os modelos de modelo().
+ const figura=d=>svg('<g stroke="#163752" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+d+'</g>','0 0 100 100')
+ const prancha='<path fill="#ffb24f" d="M7 16h86v72H7z"/><path stroke="#b86033" d="M8 34h84M8 52h84M8 70h84"/><path fill="#9c502c" d="M7 15h9v74H7zM84 15h9v74h-9z"/>'
+ const pedra='<path fill="#c6d5de" d="M5 26h90v60H5z"/><path fill="#9aafc0" d="M5 46h90v20H5z"/><path d="M50 26v20M30 46v20m40-20v20M50 66v20"/><path fill="#e1ebf2" d="M5 26l13-10h76l1 10z"/>'
+ const porta='<path fill="#fff1bc" d="M28 27h44v62H28z"/><path fill="#78391f" d="M34 34h32v54H34z"/><circle fill="#ffd83d" cx="57" cy="61" r="4"/>'
+ const vidro='<path fill="#62ddff" stroke="#fff4cc" stroke-width="6" d="M25 25h50v51H25zM50 25v51M25 51h50"/><path fill="none" d="M21 21h58v59H21z"/>'
+ const telha='<path fill="#fff0b8" d="M12 75L50 32l38 43z"/><path fill="#f45331" d="M3 73L49 17l48 56-10 8-38-44-36 44z"/>'
+ const flores=[22,50,78].map((x,i)=>'<g transform="translate('+x+' '+(i===1?20:36)+')"><path stroke="#197342" stroke-width="7" d="M0 0V47"/><path fill="#60bd44" d="M0 33q-18 0-17-17Q0 17 0 33"/><circle r="15" fill="'+(i===1?'#ffe163':'#ff6888')+'"/></g>').join('')
+ const luz='<path fill="#265371" d="M44 48h12v43H44z"/><path fill="#fff36b" d="M30 29h40v33H30z"/><path fill="#255775" d="M20 33L50 5l30 28zM34 88h32v7H34z"/>'
+ const degrau=[0,1,2].map(j=>'<g transform="translate('+(6+13*j)+' '+(72-24*j)+')"><path fill="#ffa440" d="M0 0h56v17H0z"/><path fill="#ffe195" d="M0 0l11-10h56L56 0z"/><path fill="#c2672b" d="M56 0l11-10V7L56 17z"/></g>').join('')
+ const vedacao='<path fill="#ffb24f" d="M15 12h16v77H15zM69 12h16v77H69zM4 23h92v14H4zM4 58h92v14H4z"/>'
+ const desenhos=[figura(prancha),figura(pedra),figura(telha),figura(prancha+porta),svg(arvore,'-42 -76 86 94'),figura(flores),figura(prancha+vidro),figura(luz),figura(degrau),figura(vedacao)]
+ const torre='<path fill="#b5cada" d="M20 92V9h14v14h10V9h12v14h10V9h14v83z"/><path d="M21 37h58M21 73h58M50 73v19M33 37V24"/><path fill="#64d8f6" stroke="#854827" stroke-width="5" d="M39 43h22v24H39z"/>'
+ const ponte='<path fill="#47cced" d="M12 87l25-58h26l25 58z"/><path fill="#bccedb" d="M5 45h18v30H5zM77 45h18v30H77z"/><path fill="#ffb24f" d="M4 38h92v14H4zM9 19h8v20H9zM83 19h8v20h-8zM6 22h88v7H6z"/>'
+ const casinha='<path fill="#ffb44d" d="M13 38h74v48H13z"/><path fill="#ff5833" d="M4 43L50 7l46 36z"/><path fill="#873c21" d="M40 54h20v32H40z"/><path fill="#60dbff" d="M19 54h13v17H19zM68 54h13v17H68z"/>'
+ const noRamo='<path fill="#92502d" d="M41 94V42h18v52z"/><path fill="#67c442" d="M5 61L2 36 20 9 59 4 91 19 98 57 77 73 32 77z"/><g transform="translate(11 6) scale(.78)">'+casinha+'</g><path stroke="#9c502c" stroke-width="5" d="M29 70v25M51 70v25M28 79h24M28 88h24"/>'
+ const castelo='<path fill="#b1c8d8" d="M6 90V27h20v20h48V27h20v63z"/><path fill="#ed5442" d="M2 28L16 6l14 22zM70 28L84 6l14 22z"/><path fill="#839daf" d="M28 90V24h10v9h7v-9h10v9h7v-9h10v66z"/><path fill="#774025" d="M41 90V71a9 9 0 0 1 18 0v19z"/><path fill="#54e2ff" d="M12 42h8v13h-8zM80 42h8v13h-8zM46 43h8v12h-8z"/>'
+ const quinta='<path fill="#f05a38" d="M10 77V37L24 15l27-9 25 9 14 22v40z"/><path fill="#823f25" stroke="#fff3cd" stroke-width="5" d="M31 77V40h38v37zM31 40l38 37M69 40L31 77"/><path fill="#8bd344" d="M3 78h94v14H3z"/><path fill="#ffcb54" d="M6 58h10v33H6zM84 58h10v33H84zM3 66h23v8H3zM74 66h23v8H74z"/>'
+ const opcoes=[torre,ponte,noRamo].map(figura)
+ const inspiracao=[casinha,castelo,quinta].map(figura)
+ const caminho=[desenhos[0],inspiracao[0],desenhos[6],desenhos[5],icon('💡')]
+ const rocha=figura('<path fill="#91a2ae" d="M6 64L21 31 56 18 86 35 96 65 69 84 26 81z"/><path fill="#c4d2da" d="M21 31L56 18 86 35 60 51 35 54z"/>')
+ const palha=figura('<path stroke="#d98b23" stroke-width="9" d="M30 89L14 20M40 89L32 14M50 89V10M60 89L68 14M70 89L86 20"/><path fill="#ffdf58" d="M5 26L10 6l14 16-6 10zM23 18L29 3l12 14-7 11zM41 18L50 2l9 16-9 11zM59 17L71 3l6 15-11 10zM76 22L90 6l5 20-13 6z"/><path fill="#9c502c" d="M15 50h70v15H15z"/>')
+ const cristal=figura('<path fill="#26dbf5" d="M5 82L16 31l15 21L50 6l18 47 15-22 12 51z"/><path fill="#abfaff" d="M27 82L50 6v76zM66 82l17-51v51z"/>')
+ const recursos=[tronco,rocha,palha,cristal],rnomes=['Tronco','Pedra','Palha','Cristal']
  const planos=[[],[0],[0,2],[6],[1,7],[0,2]],receitas={0:[0],2:[0,2],6:[0,3],1:[1],7:[1,3]}
  const escolher=()=>c.n===5&&!c.choice
  const lista=()=>c.n===5&&c.choice===1?[1,6]:c.n===5&&c.choice===2?[1,0]:planos[c.n],peca=()=>lista()[c.i],fim=()=>c.i===lista().length
@@ -16817,14 +16871,15 @@ function construirCasa(){
  function desafio(){
  panel.className='desafio'
  if(escolher()){
- base(troca()+'<div class="escolha"><strong>'+icon('💡')+' A minha ideia</strong>'+['Torre','Ponte','Casa da árvore'].map((t,j)=>'<button class="ideia">'+[icon('🏰'),icon('🌉'),desenhos[4]+icon('🏠')][j]+t+'</button>').join('')+'</div>')
+ montar()
+ base(troca()+'<div class="escolha"><strong>'+icon('💡')+' A minha ideia</strong>'+['Torre','Ponte','Casa da árvore'].map((t,j)=>'<button class="ideia">'+opcoes[j]+t+'</button>').join('')+'</div>')
  panel.querySelectorAll('.ideia').forEach((a,i)=>a.onclick=()=>{c.choice=i+1;guardar()})
  q('.troca').onclick=()=>abrir(2);return
  }
  const p=passo(),k=peca(),i=c.n-1
  let barra=''
  if(!fim()){
- const materiais=receitas[k].map(j=>'<button aria-label="'+rnomes[j]+'" data-m="'+j+'" class="material '+(c.ready||c.bag&1<<j?'tem':'falta')+'">'+recursos[j]+'</button>').join(' + ')
+ const materiais=receitas[k].map(j=>'<button aria-label="'+rnomes[j]+(c.ready||c.bag&1<<j?' recolhido':' em falta')+'" data-m="'+j+'" class="material '+(c.ready||c.bag&1<<j?'tem':'falta')+'">'+recursos[j]+'</button>').join(' + ')
  barra='<footer>'+materiais+' = '+desenhos[k]+(p===1?'<button class="fazer">Fazer ➜</button>':'')+'</footer>'
  }else{
  const premio=[6,7,8,9][i]
@@ -16924,25 +16979,90 @@ function construirCasa(){
  for(let v of pilha(i))h=pilhar(g,v,h)
  g.userData.h=h
  }
+ // A faixa das obras usa apenas o progresso da aventura. Não ocupa células
+ // editáveis, mesmo quando o terreno herdado já tem as 225 células preenchidas.
+ const legado=grupo(0,0,campo)
+ let centroZ=0,alturaVista=0,topoLivre=0,fimLivre=0
+ function obrasGanhas(){
+ legado.clear()
+ if(c.n===1&&!c.i)return
+ const duas=c.n===5&&c.i>0
+ const base=grupo(duas?-2:0,0,legado)
+ base.scale.setScalar(.78);base.rotation.y=-.12
+ if(c.n===1||c.n===2&&!c.i)edificio(base,1,1,0,false)
+ else if(c.n===2||c.n===3&&!c.i)edificio(base,2,c.n===2?c.i:2,0,false)
+ else if(c.n===3||c.n===4&&!c.i)edificio(base,3,1,0,false)
+ else edificio(base,4,c.n===4?c.i:2,0,false)
+ if(duas){
+ const extra=grupo(2,0,legado)
+ extra.scale.setScalar(.8);extra.rotation.y=-.13
+ edificio(extra,5,c.i,c.choice,false)
+ }
+ objeto(0x92cd51,0,-.14,0,raio*2+1,.28,4.5,cubo,legado)
+ objeto(0xf8d77e,0,-.42,0,raio*2+1.65,.3,4.85,cubo,legado)
+ }
+ // Espaçar apenas as filas em que uma construção taparia a de trás.
+ const filas=[],inclinacao=.61
+ function enquadrar(){
+ let z=0,topo=0
+ const anteriores=new Map()
+ for(const fila of filas){
+ let inicio=z
+ for(const g of fila.casas)if(g.userData.h){
+ const x=g.position.x
+ if(anteriores.has(x))z=Math.max(z,anteriores.get(x)+g.userData.h/inclinacao+.4)
+ }
+ for(const g of fila.casas){
+ g.position.z=z
+ if(g.userData.h)anteriores.set(g.position.x,z)
+ topo=Math.max(topo,g.userData.h/inclinacao-z)
+ }
+ fila.z=z;fila.fundo.position.z=(inicio+z)/2-.5
+ fila.fundo.scale.z=Math.max(.001,z-inicio+.02)
+ for(const piso of fila.pisos)piso.position.z=z
+ z++
+ }
+ previa.position.z=celulas[cursor].position.z
+ for(const m of bases){m.position.z=(z-1)/2;m.scale.z=z+m.userData.margem}
+ topo=Math.max(topo,1.55/inclinacao);topoLivre=topo;fimLivre=z
+ if(legado.children.length){legado.position.z=-topo-2.25;topo+=8.05}
+ centroZ=(z-1-topo)/2
+ alturaVista=(z+topo)*inclinacao/Math.hypot(1,inclinacao)+.65
+ }
+ const bases=[]
+ function mostrarIdeia(j){
+ previa.visible=false
+ const nome=['Casa','Castelo','Quinta'][j]
+ const desenho=[casinha,castelo,quinta][j]
+ const miniatura=svg('<rect width="300" height="192" fill="#91def9"/><circle fill="#ffef80" cx="239" cy="36" r="20"/><path fill="#8ed24d" d="M0 130L55 91 166 122 236 94 300 119V192H0Z"/><ellipse fill="#65ad42" cx="150" cy="151" rx="94" ry="15"/><g transform="translate(49 134) scale(.86)">'+arvore+'</g><g transform="translate(249 145) scale(.7)">'+arvore+'</g><g stroke="#163752" stroke-width="2" stroke-linejoin="round" transform="translate(74 12) scale(1.52)">'+desenho+'</g><g stroke="#174530" stroke-width="3" transform="translate(23 137) scale(.51)">'+flores+'</g>','0 0 300 192')
+ panel.insertAdjacentHTML('beforeend','<div class="amostra"><button aria-label="Fechar modelo">'+miniatura+nome+'<b>×</b></button></div>')
+ const el=q('.amostra')
+ el.onclick=e=>{e.stopPropagation();el.remove();q('[data-ideia="'+j+'"]').focus()}
+ el.querySelector('button').focus()
+ }
  function criar(){
  panel.className='livre'
  if(!celulas.length){
- objeto(0xd8964f,0,-.45,0,2*raio+1,.55,2*raio+1,cubo,campo)
+ bases.push(objeto(0xd8964f,0,-.45,0,2*raio+1,.55,1,cubo,campo));bases[0].userData.margem=0
  for(let j=0;j<68;j++){
  const lado=j%2?1:-1
  objeto(0x9de8e9,lado*(raio+1.1+j*1.41%16),-.61,(j*3.47%22)-11,.33+j%4*.18,.014,.067,cubo,campo)
  }
- objeto(0xf8d77e,0,-.34,0,2*raio+1.65,.17,2*raio+1.65,cubo,campo)
+ bases.push(objeto(0xf8d77e,0,-.34,0,2*raio+1.65,.17,1,cubo,campo));bases[1].userData.margem=.65
  for(let i=0;i<225;i++){
  const x=i%15-7,z=Math.floor(i/15)-7
  if(Math.abs(x)>raio||Math.abs(z)>raio){celulas.push(null);continue}
- objeto(i%2?0xa9d958:0xb6e364,x,-.1,z,.984,.2,.984,cubo,campo)
- celulas.push(grupo(x,z,campo));redesenhar(i)
+ if(x===-raio)filas.push({casas:[],pisos:[],fundo:objeto(0x9acf53,0,-.11,z,raio*2+1,.19,1,cubo,campo)})
+ const fila=filas.at(-1)
+ fila.pisos.push(objeto(i%2?0xa9d958:0xb6e364,x,-.1,z,.984,.2,.984,cubo,campo))
+ const g=grupo(x,z,campo);fila.casas.push(g);celulas.push(g);redesenhar(i)
  }
  }
+ obrasGanhas();enquadrar()
  let ganhos=c.n-1+Number(fim())
- base(troca()+'<div class="ideias">'+['🏠','🏰','🚜'].map(icon).join('')+'</div><div class="caixa"><div class="acoes">'+['↻ Rodar','● Cor','✕ Apagar','↶ Desfazer'].map(t=>'<button>'+t+'</button>').join('')+'</div><div class="pecas">'+desenhos.map((v,j)=>'<button aria-label="'+nomes[j]+'" '+(j>=6+ganhos?'disabled':'')+'>'+v+(j>=6+ganhos?'<small>'+caminho[j-6]+'</small>':'')+'</button>').join('')+'</div></div>')
+ base(troca()+'<div class="ideias">'+inspiracao.map((v,j)=>'<button data-ideia="'+j+'" aria-label="'+['Casa','Castelo','Quinta'][j]+'">'+v+'</button>').join('')+'</div><div class="caixa"><div class="acoes">'+['↻ Rodar','● Cor','✕ Apagar','↶ Desfazer'].map(t=>'<button>'+t+'</button>').join('')+'</div><div class="pecas">'+desenhos.map((v,j)=>'<button aria-label="'+nomes[j]+'" '+(j>=6+ganhos?'disabled':'')+'>'+v+(j>=6+ganhos?'<small>'+caminho[j-6]+'</small>':'')+'</button>').join('')+'</div></div>')
  q('.troca').onclick=()=>abrir(1)
+ panel.querySelectorAll('[data-ideia]').forEach((a,j)=>a.onclick=()=>mostrarIdeia(j))
  panel.querySelectorAll('.pecas button').forEach((a,i)=>a.onclick=()=>{selecao=i;apagar=false;preview()})
  const a=panel.querySelectorAll('.acoes button')
  a[0].onclick=()=>{rot=(rot+1)%4;preview()}
@@ -16952,12 +17072,12 @@ function construirCasa(){
  if(!historico.length)return
  const [i,v]=historico.pop();cursor=i
  if(v)c.free[i]=v;else delete c.free[i]
- redesenhar(i);preview();save()
+ redesenhar(i);enquadrar();preview();save()
  }
- preview()
+ preview();previa.visible=!pilha(cursor).length
  }
  function preview(){
- prever=-1
+ previa.visible=true;prever=-1
  panel.querySelectorAll('.pecas button').forEach((a,i)=>a.classList.toggle('escolhida',i===selecao&&!apagar))
  const a=panel.querySelectorAll('.acoes button')
  a[1].style.borderColor='#'+cores[cor].toString(16).padStart(6,'0')
@@ -16978,26 +17098,33 @@ function construirCasa(){
  return celulas.indexOf(hit)
  }
  const [x,y]=pos(0,0,0),dy=pos(0,0,1)[1]-y
- const u=Math.round((e.clientX-x)/escala),v=Math.round((e.clientY-y)/dy)
- if(Math.abs(u)>raio||Math.abs(v)>raio)return -1
- return 112+u+15*v
+ const u=Math.round((e.clientX-x)/escala),z=(e.clientY-y)/dy
+ const fila=filas.findIndex(f=>Math.abs(f.z-z)<=.5)
+ if(Math.abs(u)>raio||fila<0)return -1
+ return 112+u+15*(fila-raio)
  }
  panel.onpointermove=e=>{
- if(!livre||e.target!==panel||e.pointerType==='touch')return
- let i=localizar(e);if(i>=0&&cursor!==i){cursor=i;preview()}
+ if(!livre||e.pointerType==='touch')return
+ const i=e.target===panel?localizar(e):-1
+ previa.visible=i>=0
+ if(i>=0&&cursor!==i){cursor=i;preview()}
  }
  function colocar(e){
  const i=e?localizar(e):cursor
  if(i<0||e&&e.target!==panel)return
  if(cursor!==i){cursor=i;preview()}
- if(e&&e.pointerType==='touch'&&prever!==i){prever=i;return}
+ if(e&&e.pointerType==='touch'&&prever!==i){previa.visible=true;prever=i;return}
  const v=pilha(i)
  if(apagar?!v.length:v.length>=12)return ajudar()
  historico.push([i,c.free[i]])
  c.free[i]=apagar?v.slice(0,-1):[...v,selecao+10*rot+40*cor]
- redesenhar(i);preview();save()
+ redesenhar(i);enquadrar();preview()
+ if(e)previa.visible=false
+ save()
  }
  function teclado(code){
+ if(q('.amostra')){if(code==='Enter'||code==='Space')q('.amostra').click();return}
+ if((code==='Enter'||code==='Space')&&document.activeElement?.matches('#casaNova [data-ideia]')){document.activeElement.click();return}
  if(code==='Enter'||code==='Space')return livre?colocar():alvo()?.click()
  if(!livre)return
  let i=cursor+({ArrowLeft:-1,ArrowRight:1,ArrowDown:15,ArrowUp:-15}[code]||0)
@@ -17055,8 +17182,21 @@ function construirCasa(){
  const borda=new T.LineSegments(new T.EdgesGeometry(cubo),new T.LineBasicMaterial({color:0xffffff}))
  obra.add(borda)
  let parte,alvoY=1.25,alvoH=2.8
+ const casaJardim=grupo(.18,-.7)
+ casaJardim.scale.setScalar(.68);casaJardim.rotation.y=-.14
  function montar(){
- obra.clear();obra.add(borda);borda.visible=!fim()&&c.n===1
+ const final=c.n===5
+ casaJardim.visible=final
+ if(final&&!casaJardim.children.length)edificio(casaJardim,4,2,0,false)
+ obra.clear();obra.visible=!escolher()
+ obra.position.x=final?3.92:2;obra.scale.setScalar(final?.79:1)
+ if(!obra.visible)return
+ obra.add(borda);borda.visible=!fim()&&c.n===1
+ const alvo=edificio(obra,c.n,c.i,c.choice,true)
+ parte=alvo.parte;alvoY=alvo.y;alvoH=alvo.h
+ }
+ function edificio(obra,n,i,escolha,ativo){
+ let alvoY=1.35,alvoH=2.7
  const a=grupo(0,0,obra),b=grupo(0,0,obra),fixo=grupo(0,0,obra)
  function por(g,k,x,y,z,w=1,h=1,d=1,cor=0){
  const m=grupo(x,z,g);m.position.y=y;m.scale.set(w,h,d);modelo(k,m,cor);return m
@@ -17070,21 +17210,20 @@ function construirCasa(){
  objeto(0xffefb8,0,j*.43,.15,.86,.06,.05,cubo,v)
  }
  }
- alvoY=1.35;alvoH=2.7
- if(c.n===1){
+ if(n===1){
  for(let i=0;i<6;i++)objeto(i%2?0xf69944:0xffb656,0,.215+i*.424,0,3.56,.409,.4,cubo,a)
  for(let x of [-1.69,1.69])objeto(0xac572e,x,1.32,.08,.23,2.64,.45,cubo,a)
- borda.scale.set(3.66,2.67,.57);borda.position.y=alvoY
- }else if(c.n<5){
- const paredes=c.n===2?a:fixo,telhado=c.n===2?b:fixo
+ if(ativo){borda.scale.set(3.66,2.67,.57);borda.position.y=alvoY}
+ }else if(n<5){
+ const paredes=n===2?a:fixo,telhado=n===2?b:fixo
  por(paredes,0,0,0,0,3.4,2.18,2.45)
  objeto(0xffe6aa,0,.9,1.2,1.18,1.8,.15,cubo,paredes)
  objeto(0x853c20,0,.84,1.3,1,1.68,.09,cubo,paredes)
  objeto(0xffcf41,.31,.76,1.39,.16,.16,.12,bola,paredes)
  por(telhado,2,0,2.17,0,3.45,2.28,2.55)
- if(c.n===2&&c.i){alvoY=2.9;alvoH=2.1}
- if(c.n>=3)for(let s of [-1,1])janela(c.n===3?a:fixo,s*1.04,1.19,1.24,.82)
- if(c.n===4){
+ if(n===2&&i){alvoY=2.9;alvoH=2.1}
+ if(n>=3)for(let s of [-1,1])janela(n===3?a:fixo,s*1.04,1.19,1.24,.82)
+ if(n===4){
  for(let s of [-1,1]){
  for(let j=0;j<4;j++)por(a,1,2.12*s,0,-1.16+j*.91,.94,1.08,.7).rotation.y=Math.PI/2
  por(a,1,1.7*s,0,2.11,1.49,1.08,.74)
@@ -17092,26 +17231,28 @@ function construirCasa(){
  por(b,7,1.35,0,2.1,1.1,1.34,1.1)
  alvoY=.35;alvoH=3.45
  }
- }else if(c.choice===1){
+ }else if(escolha===1){
  for(let j=0;j<3;j++)por(a,1,0,j*.95,0,2.15,1.52,2.9)
  for(let j of [-1,0,1])por(a,1,j*.82,2.84,0,.58,.86,2.95)
  janela(b,0,1.9,.95,1.15)
- }else if(c.choice===2){
+ }else if(escolha===2){
  objeto(0x2dacce,0,.05,0,2.45,.1,3.65,cubo,fixo)
  for(let s of [-1,1])por(a,1,1.58*s,0,0,.75,1.9,3.1)
  for(let j=-3;j<=3;j++)por(b,0,.58*j,1.2,0,.56,.25,2.16)
  for(let s of [-1,1])por(b,9,0,1.45,s*.95,3.8,1,.7)
- }else if(c.choice===3){
+ }else if(escolha===3){
  por(fixo,4,0,0,-.52,4.2,2.13,3.85)
  por(a,3,0,1.46,.56,2.68,1.3,2)
  por(b,2,0,2.76,.56,2.64,1.71,2)
  for(let i=0;i<5;i++)objeto(0xb46731,0,.21+i*.28,1.6,.83,.12,.19,cubo,a)
  for(let s of [-1,1])objeto(0x793d25,.39*s,.71,1.61,.12,1.48,.13,cubo,a)
- if(c.i)alvoY=3.26
+ if(i)alvoY=3.26
  }
- if(c.i===0)fantasma(a)
- if(c.i<2)fantasma(b)
- parte=c.i===0?a:b
+ if(ativo){
+ if(i===0)fantasma(a)
+ if(i<2)fantasma(b)
+ }else if(i<2&&n!==1)b.visible=false
+ return {parte:i===0?a:b,y:alvoY,h:alvoH}
  }
  function andar(dt,esc){
  const p=player.position,alvos=falta(),dest=guia>=0?guia:alvos[0]
@@ -17149,7 +17290,7 @@ function construirCasa(){
  }
  for(let m of transparentes.values())m.opacity=c.ready?.5+.18*pulso:.29
  parte.position.y=c.ready?bounce:0
- zona('.parede',2,alvoY,-.55,4.52,alvoH+.94,esc)
+ zona('.parede',obra.position.x,alvoY*obra.scale.y,-.55,4.52*obra.scale.x,(alvoH+.94)*obra.scale.y,esc)
  for(let j of alvos){
  const t=itens[j].position
  if((indo===j||indo<0&&(dx||dz))&&Math.hypot(p.x-t.x,p.z-t.z)<1.02){
@@ -17161,13 +17302,29 @@ function construirCasa(){
  tempo+=dt
  if(jogo||livre){
  const W=innerWidth,H=innerHeight,pequeno=W<=720||H<=540
- const topo=livre?(pequeno?112:85):pequeno?(H<=540?102:172):Math.max(145,W*.11)
- const baixo=livre?(W<610?184:146):pequeno?98:132
+ const topo=livre?(H<=540&&W>570?56:pequeno?112:85):pequeno?(H<=540?102:172):Math.max(145,W*.11)
+ const baixo=livre?(W<610?184:H<=540?104:146):pequeno?98:132
  const espaco=Math.max(H*.41,H-topo-baixo)
- escala=Math.min(W/(livre?raio*2+1.6:10.35),espaco/(livre?raio*1.48+2:c.n===1?5.86:6.14))
+ let centroX=0,focoZ=centroZ
+ if(livre){
+ const largura=raio*2+1.8
+ escala=Math.min(W/largura,espaco/alturaVista)
+ if(legado.children.length){
+ const lado=Math.min(W/(largura*2+.6),espaco/((fimLivre+topoLivre)*inclinacao/Math.hypot(1,inclinacao)+.65))
+ if(lado>escala){
+ escala=lado;centroX=(largura+.6)/2;focoZ=(fimLivre-1-topoLivre)/2
+ legado.position.set(2*centroX,0,focoZ+1.25)
+ }else legado.position.set(0,0,-topoLivre-2.25)
+ }
+ }else escala=Math.min(W/(c.n===5?12:10.35),espaco/(c.n===1?5.86:6.14))
  const offset=(topo-baixo)/2/escala
  Object.assign(cam,{left:-W/2/escala,right:W/2/escala,top:H/2/escala+offset,bottom:-H/2/escala+offset})
- cam.position.set(0,livre?17:10.6,16);cam.lookAt(0,livre?.4:c.n===1?1.05:1.65,0);cam.updateProjectionMatrix();cam.updateMatrixWorld()
+ if(livre){
+ cam.position.set(centroX,16*inclinacao,focoZ+16);cam.lookAt(centroX,0,focoZ)
+ }else{
+ cam.position.set(0,10.6,16);cam.lookAt(0,c.n===1?1.05:c.n===5?1.24:1.65,0)
+ }
+ cam.updateProjectionMatrix();cam.updateMatrixWorld()
  if(jogo&&!escolher())andar(dt,escala)
  else for(let m of transparentes.values())m.opacity=.48
  R.render(scene,cam)
