@@ -13643,7 +13643,7 @@ function aventuras(){
  try{
   for(let k of Object.keys(localStorage)){
    if(!chaveAventura(k)||indice[k]?.e)continue // as da turma têm entrada própria
-   try{let d=arrumar(unpack(localStorage.getItem(k))),n=(d.volta=indice[k]?.w||0,contarPassos(estadoDe(d)));if(n||temProgresso(d,indice[k],k))lista.push({k,n,t:indice[k]?.t||0})}catch{}
+   try{let d=arrumar(unpack(localStorage.getItem(k))),n=(d.volta=indice[k]?.w||0,contarPassos(estadoDe(d)));if(n||temProgresso(d,indice[k],k))lista.push({k,n,t:indice[k]?.t||0,destino:retomaCasa(d)?PERCURSO[7]:fase(n)})}catch{}
   }
  }catch{}
  return lista.sort((a,b)=>b.t-a.t)
@@ -13654,17 +13654,22 @@ function quando(t){
  return (dias?dias===1?'ontem':d.toLocaleDateString('pt-PT',{day:'numeric',month:'long'}):'hoje')+', '+hora
 }
 const fase=n=>n===PASSOS.length?{nome:'Percurso completo',imagem:'⭐'}:PERCURSO[paragemDe(n)]
-function abrirAventura(a){
+// A casa guarda o seu modo à parte dos terrenos de here21.
+function retomaCasa(d){
+ return (d.casa?.mode===1||d.casa?.mode===2)&&!d.options21?.[3]&&!d.part12?.[0]&&!Number(d.sail?.split('.')[4])&&d.farol?.[4]!=='1'
+}
+function abrirAventura(a,continuar=false){
  let d;try{d=unpack(localStorage.getItem(a.k))}catch{return restoreMenu()}
  if(sheet50.open)fecharFolha()
  leave63();resumeData(d)
+ if(continuar&&retomaCasa(d))place17(0,true)
 }
 function escolherAventura(lista){
  folha('Qual é a tua?','<div id="lista"></div>',[['Voltar',fecharFolha]])
  for(let a of lista){
   let b=document.createElement('button');b.className='aventura'
-  b.innerHTML=desenho(fase(a.n).imagem)+'<span>'+fase(a.n).nome+'<small>'+quando(a.t)+'</small></span><b>'+fotos(a.n)+'</b>'
-  b.onclick=()=>abrirAventura(a);sheet50.querySelector('#lista').append(b)
+  b.innerHTML=desenho(a.destino.imagem)+'<span>'+a.destino.nome+'<small>'+quando(a.t)+'</small></span><b>'+fotos(a.n)+'</b>'
+  b.onclick=()=>abrirAventura(a,true);sheet50.querySelector('#lista').append(b)
  }
 }
 // Se a gravação for desconhecida, incompleta ou ilegível, conservá-la.
@@ -13690,8 +13695,8 @@ function mostrarInicio(){
  el('continuar').hidden=!a
  if(a){
   let varias=lista.length>1
-  el('continuar').innerHTML=desenho(varias?'▶':fase(a.n).imagem)+'<span>Continuar<small>'+(varias?lista.length+' aventuras':fase(a.n).nome+' · '+quando(a.t))+'</small></span>'
-  el('continuar').onclick=()=>varias?escolherAventura(lista):abrirAventura(a)
+  el('continuar').innerHTML=desenho(varias?'▶':a.destino.imagem)+'<span>Continuar<small>'+(varias?lista.length+' aventuras':a.destino.nome+' · '+quando(a.t))+'</small></span>'
+  el('continuar').onclick=()=>varias?escolherAventura(lista):abrirAventura(a,true)
  }
  el('comecar').className=a?'':'principal'
  el('comecar').innerHTML=a?'Jogar do início':desenho('▶')+'Jogar'
@@ -16873,7 +16878,7 @@ function construirCasa(){
  panel.insertAdjacentHTML('beforeend','<button class="ouvir">'+icon('👂')+' Ouvir</button>')
  q('.ouvir').onclick=()=>dizer(frase())
  }
- q('.ilha').onclick=()=>{c.mode=0;save();voltarIlha()};q('.ajuda').onclick=ajudar
+ q('.ilha').onclick=voltarIlha;q('.ajuda').onclick=ajudar
  }
  function entrada(){
  jogo=false;indo=-1;panel.className='entrada'
@@ -16945,7 +16950,8 @@ function construirCasa(){
  barra='<footer>'+materiais+' = '+desenhos[k]+(p===1?'<button class="fazer">Fazer ➜</button>':'')+'</footer>'
  }else{
  const premio=[6,7,8,9][i]
- barra='<div class="ganho">'+icon('⭐')+' Conseguiste!'+(premio!=null?'<strong>'+desenhos[premio]+' '+nomes[premio]+'</strong>':contarPassos()?'<strong>'+icon('🔑')+' Senha do percurso '+fotos(contarPassos())+'</strong>':'<strong>'+(storageOK&&!training?'✓ Guardado aqui':'⭐ A minha casa')+'</strong>')+'<button class="seguir">'+(c.n===5?'Criar livre':'Seguinte')+' ➜</button></div>'
+ const mensagem=c.n===5&&storageOK&&!training?'<strong>✓ Guardado aqui</strong>':icon('⭐')+' Conseguiste!'
+ barra='<div class="ganho">'+mensagem+(premio!=null?'<strong>'+desenhos[premio]+' '+nomes[premio]+'</strong>':'')+'<button class="seguir">'+(c.n===5?'Criar livre':'Seguinte')+' ➜</button></div>'
  }
  const zonas=recursos.map((_,j)=>'<button aria-label="'+rnomes[j]+'" class="zona r'+j+'"></button>').join('')
  base(troca()+'<div class="passosCasa">'+['Apanhar','Fazer','Pôr'].map((t,j)=>'<b class="'+(p===j?'ativo':'')+'">'+[desenhos[4],icon('🔨'),desenhos[k??0]][j]+t+'</b>').join(' › ')+'</div><div class="trilho">'+caminho.map((v,j)=>'<b class="'+(j===i?'agora':'')+'">'+v+'<i>'+(j<i||j===i&&fim()?'✓':j+1)+'</i></b>').join('')+'</div>'+zonas+'<button class="zona parede" aria-label="Pôr"></button>'+barra)
@@ -17399,6 +17405,7 @@ function construirCasa(){
  }
  }
  function exit(){
+ c.mode=0;save()
  wv=null;panel.remove();document.body.classList.remove('naCasa');clearInput()
  const lixo=new Set()
  scene.traverse(m=>{if(m.geometry)lixo.add(m.geometry);if(m.material)lixo.add(m.material)})
