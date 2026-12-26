@@ -13520,7 +13520,7 @@ function exitMenu(){
  if(turma)return sairTurma()
  if(training)return folha('Sair do treino?','<p>O treino não guarda o que fizeste.</p>',[['▶ Continuar',fecharFolha],['Sair',()=>location.reload()]])
  save()
- let n=contarPassos(),falha=!storageOK||!stored49,obras=placed.length||settlement.length||homes18.some(Boolean)||memories49.photos.length
+ let n=contarPassos(),falha=!storageOK||!stored49,obras=placed.length||settlement.length||homes18.some(Boolean)||memories49.photos.length||Object.keys(casaActual.free).length||casaActual.i||casaActual.n>1||plots17.some(f=>Object.keys(f.land).length)
  folha(n?'A tua senha':'Guardar',
   (n?quadroSenha(n)+'<p>Desenha-a no caderno para continuares noutro dia.</p>':'<p>Termina o primeiro desafio para ganhares uma senha.</p>')+
   (falha?'<p class="bad50">⚠ Este computador não está a guardar. Usa a senha.</p>':'')+
@@ -13554,7 +13554,15 @@ function pedirSenha(soMissao=false,antes=null){
  })
  pintar();teclado.firstChild.focus({preventScroll:true})
 }
-const novoId=()=>1+crypto.getRandomValues(new Uint32Array(1))[0]%33554431
+function novoId(){
+ const indice=indiceAventuras()
+ for(;;){
+  const id=1+crypto.getRandomValues(new Uint32Array(1))[0]%33554431,k='ticlasC-'+encode(id,5)
+  if(k in indice)continue
+  try{if(localStorage.getItem(k)!==null||localStorage.getItem(k+'-album49')!==null)continue}catch{}
+  return id
+ }
+}
 function dadosDaSenha(n){
  let d={id:novoId(),stage:0,deck:0,plan:false,rank:0,medal:0,nexo:0,stock:[0,0],extra:[0,0],picked:[],homes:[],builds:[],mode:0,light,errors:0}
  if(n>=1){d.stage=2;d.stock=[4,0]}
@@ -13571,12 +13579,39 @@ function dadosDaSenha(n){
 }
 
 /* ----- Aventuras guardadas neste computador ----- */
+// A lista e a limpeza têm de avaliar a mesma gravação, mesmo antes da Praça.
+const chaveAventura=k=>/^ticlasC-[0-9A-Z]{5}$/.test(k)
+function temProgresso(d,r={},k){
+ if(r.n||r.w||r.l||r.e||[r.m,r.c,r.i].some(v=>v&&Object.keys(v).length))return true
+ if(d.stage||d.rank||d.nexo||d.plan||d.medal||d.gardenWin||d.trip||d.expedition||d.picked.length||d.builds.length||d.homes.length)return true
+ const c=d.casa
+ if(c&&(c.n>1||c.i||c.bag||c.ready||c.choice||Object.keys(c.free).length)||d.options21?.[4])return true
+ const terreno=f=>f&&(f.cut.size||f.bag.some(Boolean)||Object.keys(f.land).length)
+ if(terreno(d.forest)||d.plots?.some(terreno)||d.homes18?.some(Boolean))return true
+ if(d.part12?.some((v,i)=>i>0&&v!==(i===9?20:0)))return true
+ if(d.sail&&d.sail!=='0.0.0..0.20.0.0.0.0')return true
+ if(d.farm&&d.farm!=='00011001000000'||d.seed&&d.seed!=='000.00..2000020000'||/[1-9]/.test((d.valley||'')+(d.heights||'')))return true
+ if(d.farol&&d.farol.join('.')!=='0.0.6..0')return true
+ const diferente=(a,b)=>JSON.stringify(a)!==JSON.stringify(b)
+ if(d.lab&&diferente(d.lab,readLab('..0..0110')))return true
+ if(d.plan19&&diferente(read19(d.plan19),read19()))return true
+ if(d.eco20&&diferente(readFarms40(d.eco20),readFarms40()))return true
+ if(d.arc&&diferente(read28(d.arc),read28()))return true
+ if(d.life){
+  const vida=read24(d.life),inicial=read24()
+  // O relógio corre mesmo sem interação. O motor inicial recebe três peças.
+  inicial.time=vida.time
+  if(vida.eng){inicial.eng=Array(30).fill(0);inicial.eng[22]=3}
+  if(diferente(vida,inicial))return true
+ }
+ return localStorage.getItem(k+'-album49')!==null
+}
 function aventuras(){
  let lista=[],indice=indiceAventuras()
  try{
   for(let k of Object.keys(localStorage)){
-   if(!/^ticlasC-[0-9A-Z]{5}$/.test(k)||indice[k]?.e)continue // as da turma têm entrada própria
-   try{let d=arrumar(unpack(localStorage.getItem(k))),n=(d.volta=indice[k]?.w||0,contarPassos(estadoDe(d)));if(n||indice[k]?.m)lista.push({k,n,t:indice[k]?.t||0})}catch{}
+   if(!chaveAventura(k)||indice[k]?.e)continue // as da turma têm entrada própria
+   try{let d=arrumar(unpack(localStorage.getItem(k))),n=(d.volta=indice[k]?.w||0,contarPassos(estadoDe(d)));if(n||temProgresso(d,indice[k],k))lista.push({k,n,t:indice[k]?.t||0})}catch{}
   }
  }catch{}
  return lista.sort((a,b)=>b.t-a.t)
@@ -13594,15 +13629,28 @@ function abrirAventura(a){
 }
 function escolherAventura(lista){
  folha('Qual é a tua?','<div id="lista"></div>',[['Voltar',fecharFolha]])
- for(let a of lista.slice(0,8)){
+ for(let a of lista){
   let b=document.createElement('button');b.className='aventura'
   b.innerHTML=desenho(fase(a.n).imagem)+'<span>'+fase(a.n).nome+'<small>'+quando(a.t)+'</small></span><b>'+fotos(a.n)+'</b>'
   b.onclick=()=>abrirAventura(a);sheet50.querySelector('#lista').append(b)
  }
 }
-/* Apaga só as aventuras desta versão que ficaram sem nenhum passo feito. */
+// Se a gravação for desconhecida, incompleta ou ilegível, conservá-la.
 function limparVazias(){
- try{let t=indiceAventuras();for(let k in t)if(!t[k].n&&!t[k].m&&!t[k].e?.estrelas?.some(Boolean)){localStorage.removeItem(k);delete t[k]}localStorage.setItem('ticlas.percurso',JSON.stringify(t))}catch{}
+ const t=indiceAventuras()
+ let mudou=false
+ for(const k of Object.keys(t)){
+  if(!chaveAventura(k)||t[k]?.e)continue
+  try{
+   const token=localStorage.getItem(k)
+   if(!token?.startsWith('TIO.'))continue
+   const d=unpack(token)
+   if('ticlasC-'+encode(d.id,5)!==k||temProgresso(d,t[k],k))continue
+   if(localStorage.getItem(k)!==token)continue
+   localStorage.removeItem(k);delete t[k];mudou=true
+  }catch{}
+ }
+ if(mudou)try{localStorage.setItem('ticlas.percurso',JSON.stringify(t))}catch{}
 }
 function mostrarInicio(){
  if(!window.desenhos)return
@@ -15764,7 +15812,7 @@ else if(!data)abertura()
 if(data?.farm)loadGarden(data.farm);else if(data?.gardenWin)loadGarden('02001121111111')
 if(data?.farol?.[4]==='1'&&(site10||stage>=5))setCabin(true);if(data?.sail)seaLoad(data.sail);else if(data?.trip){portStep=data.trip;tested=15;if(portStep>=2)loads=[0,1,1]}
 if(data&&!data.position&&!inside&&!seaMode)arrive(...(passoAtual()?valor(passoAtual().pouso):[0,13]))
-restore12(data);{let reg=data?.registo||indiceAventuras()[slot]||{};estrelasMissoes=reg.m||{};invencoes=reg.i||{};dadosMissoes=reg.c||{};turma=reg.e||turmaNova;turmaNova=null;pintarTurma();if(turma)porAnunciar=true;portoes=reg.l||0;VISTA=reg.v??(data?.mode||null)};reporVista();PORTOES.forEach(q=>{q.feitas=0;q.estado=''});acesas=Math.max(0,...Object.values(estrelasMissoes));aCarregar=false;atualizarVolta();passosFeitos=contarPassos();save();if(data?.registo)guardarMissoes()
+restore12(data);{let reg=data?.registo||indiceAventuras()[slot]||{};estrelasMissoes=reg.m||{};invencoes=reg.i||{};dadosMissoes=reg.c||{};turma=reg.e||turmaNova;turmaNova=null;pintarTurma();if(turma)porAnunciar=true;portoes=reg.l||0;VISTA=reg.v??(data?.mode||null)};reporVista();PORTOES.forEach(q=>{q.feitas=0;q.estado=''});acesas=Math.max(0,...Object.values(estrelasMissoes));aCarregar=false;atualizarVolta();passosFeitos=contarPassos();save();if(data?.registo||turma)guardarMissoes()
 if(data)announce(nomeParagem())
 }
 
@@ -15968,7 +16016,7 @@ function identity49(menu,back,update,photo,home,animals){
 function attach(id){pid=id;slot='ticlasC-'+encode(pid,5)}
 function begin(practice=false){limparVazias();training=practice;attach(novoId());startGame(null);window.start54fn?.(practice)}
 function save(){
-if(!ready||training||!pid)return
+if(!ready||training||!pid||aCarregar)return
 earned49()
 if(stage===6&&rank===2&&!medal)medal=1
 try{localStorage.setItem(slot,snapshot());storageOK=true}catch{storageOK=false}warning50()
@@ -16042,12 +16090,12 @@ show('Continuar aventura','<label for="keyInput">Código de 12 caracteres</label
 keyInput.onkeydown=e=>{if(e.key==='Enter')useCode()};photoFile.onchange=readPhoto}
 function useCode(){
 try{
-let d=baseData(keyInput.value);attach(d.id)
+let d=baseData(keyInput.value),destino='ticlasC-'+encode(d.id,5)
 let token
-try{token=localStorage.getItem(slot)}catch{}
+try{token=localStorage.getItem(destino)}catch{}
 if(token){let old;try{old=unpack(token)}catch{}
-if(!old||old.id!==pid)return show('Gravação ilegível','A gravação local será preservada. Abre uma cópia completa ou começa uma aventura separada com os dados do código.',[['Abrir uma cópia',restoreMenu],['Usar só o código',()=>branch(d)]])
-if(old&&old.id===pid)return show('Progresso encontrado','Neste navegador existe uma gravação desta aventura ('+fase(contarPassos(estadoDe(arrumar(old)))).nome+'), com as construções. O código curto repõe apenas as conquistas e os materiais.',[['Usar gravação local',()=>resumeData(old)],['Usar só o código',()=>branch(d)],['Voltar',restoreMenu]])}
+if(!old||old.id!==d.id)return show('Gravação ilegível','A gravação local será preservada. Abre uma cópia completa ou começa uma aventura separada com os dados do código.',[['Abrir uma cópia',restoreMenu],['Usar só o código',()=>branch(d)]])
+if(old&&old.id===d.id)return show('Progresso encontrado','Neste navegador existe uma gravação desta aventura ('+fase(contarPassos(estadoDe(arrumar(old)))).nome+'), com as construções. O código curto repõe apenas as conquistas e os materiais.',[['Usar gravação local',()=>resumeData(old)],['Usar só o código',()=>branch(d)],['Voltar',restoreMenu]])}
 resumeData(d)
 }catch{feedback.textContent='Verifica os 12 caracteres. O código não foi reconhecido.'}}
 function branch(d){d.id=novoId();resumeData(d)}
@@ -16064,8 +16112,8 @@ c.width=im.width*scale;c.height=im.height*scale
 let ctx=c.getContext('2d');ctx.drawImage(im,0,0,c.width,c.height);im.close()
 q=jsQR(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height)}
 if(!q)throw Error()
-let d=unpack(q.data);if(q.archive49)d.archive49=q.archive49;if(q.registo&&typeof q.registo==='object')d.registo=q.registo;attach(d.id)
-let local;try{local=localStorage.getItem(slot)}catch{}
+let d=unpack(q.data);if(q.archive49)d.archive49=q.archive49;if(q.registo&&typeof q.registo==='object')d.registo=q.registo
+let local;try{local=localStorage.getItem('ticlasC-'+encode(d.id,5))}catch{}
 if(local&&(local!==q.data||q.archive49))return show('Cartão encontrado','Já existe uma gravação diferente neste equipamento. Podes abrir o cartão como uma nova cópia.',[['Abrir cópia',()=>branch(d)],['Voltar',restoreMenu]])
 resumeData(d)
 }catch{feedback.textContent='Não consegui abrir a gravação. Usa o PNG original ou o ficheiro .ticlas.';photoFile.value=''}}
@@ -23327,8 +23375,19 @@ function jogarComTurma(){
  function vai(comSenha){
   let ja=guardadas.find(a=>a.e.nome===esc.nome);fecharFolha();if(!SOM.ligado)ligarSom(true)
   if(ja)return abrirAventura(ja)
-  if(esc.apagar)try{let t=indiceAventuras();delete t[esc.apagar];localStorage.setItem('ticlas.percurso',JSON.stringify(t));localStorage.removeItem(esc.apagar)}catch{}
-  const nova=()=>{turmaNova={nome:esc.nome||'',nivel:esc.nivel,vez:0,estrelas:Array(esc.n).fill(0)}}
+  const nova=()=>{
+   // Uma nova turma ou uma senha cancelada não devem apagar a anterior.
+   if(esc.apagar)try{
+    const t=indiceAventuras(),anterior=t[esc.apagar]?.e
+    if(anterior&&anterior.nome===esc.nome){
+     const nome=anterior.nome||'Turma'
+     let i=1
+     while(Object.values(t).some(r=>r.e?.nome===nome+' ('+i+')'))i++
+     anterior.nome=nome+' ('+i+')'
+     localStorage.setItem('ticlas.percurso',JSON.stringify(t))
+    }
+   }catch{}
+   turmaNova={nome:esc.nome||'',nivel:esc.nivel,vez:0,estrelas:Array(esc.n).fill(0)}}
   if(comSenha)return pedirSenha(false,nova)
   leave63();nova();begin();guardarMissoes()
  }
