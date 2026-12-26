@@ -50,9 +50,9 @@ Para abrir diretamente um ano no painel: `https://cspsya.github.io/ticlas-invest
 
 A secção `#inclusao` do portal liga a recursos de apoio que não são missões semanais. A ferramenta «Olá! Português Língua Não Materna» está em `inclusao/ola-plnm.html`: para a atualizar, substituir esse ficheiro mantendo o nome.
 
-## Ticl@s Universe (em teste)
+## Ticl@s Universe (em evolução)
 
-O jogo 3D «A Ponte de Maré» está em `universe/index.html`, o «Correio do Farol» (também incluído no jogo) em `universe/correio/` e a página para professores em `universe/professores/`. Durante os testes não há ligações para ele no portal: abre-se pelo endereço `https://cspsya.github.io/ticlas-investigadores-digitais/universe/`.
+O jogo 3D «A Ponte de Maré» está em `universe/index.html`, o «Correio do Farol» (também incluído no jogo) em `universe/correio/` e a página para professores em `universe/professores/`. No portal, o botão aparece nas atividades permanentes do 1.º ao 4.º ano (constante `UNIVERSE` em `index.html`).
 
 As missões Ordem alfabética, Primeiros socorros, Guardiões do computador e O Dia de Reis são lidas da pasta `jogos/`: se um destes ficheiros mudar de nome ou de pasta, a missão deixa de abrir no mundo.
 
