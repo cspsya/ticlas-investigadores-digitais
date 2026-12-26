@@ -13355,9 +13355,9 @@ function primeirosPassos(agora){
  }
  /* Quando o objetivo muda, a câmara roda devagar para ele: «em frente» é sempre o caminho certo. */
  let chave=passo?passo.nome+stage+!!stock[0]:''
- if(chave!==alvoAnterior){alvoAnterior=chave;virar=stage&&passo&&!missaoAtual?agora+4000:0;ultimoGiro=agora;melhorDistancia=1e9;ultimoAvanco=agora;colhidas=0;if(stage===1||stage===2)prepararMontes()}
+ if(chave!==alvoAnterior){alvoAnterior=chave;virar=stage&&passo&&!missaoAtual?agora+4000:0;ultimoGiro=agora;melhorDistancia=1e9;ultimoAvanco=agora;if(stage===1||stage===2)prepararMontes()}
  orientar(agora,passo);animarPorta(agora);animarEstrela(agora);animarPortoes();animarInvencoes(agora);animarPortal(agora);animarTrilho(agora,passo)
- if(agora<virar&&!route.length&&!aVoar){
+ if(passo&&agora<virar&&!route.length&&!aVoar){
   if(drag||k.KeyQ||k.KeyE||k.ArrowLeft||k.ArrowRight){virar=0;return}
   let [X,Z]=vista(passo),falta=Math.atan2(X-x,z-Z)-a
   falta=Math.atan2(sin(falta),cos(falta));a+=falta*(semAnimacoes()?1:1-Math.exp(-(agora-ultimoGiro)/220));if(Math.abs(falta)<.01)virar=0
@@ -13554,9 +13554,9 @@ function exitMenu(){
  save()
  let n=contarPassos(),falha=!storageOK||!stored49,obras=placed.length||settlement.length||homes18.some(Boolean)||memories49.photos.length||Object.keys(casaActual.free).length||casaActual.i||casaActual.n>1||plots17.some(f=>Object.keys(f.land).length)
  folha(n?'A tua senha':'Guardar',
-  (n?quadroSenha(n)+'<p>Desenha-a no caderno para continuares noutro dia.</p>':'<p>Termina o primeiro desafio para ganhares uma senha.</p>')+
-  (falha?'<p class="bad50">⚠ Este computador não está a guardar. Usa a senha.</p>':'')+
-  (obras?'<p class="pequena">A senha guarda os desafios. As construções e as fotografias ficam neste computador.</p>':''),
+  (n?quadroSenha(n)+'<p>Desenha-a no caderno para continuares noutro dia.</p>':'<p>Termina o primeiro passo do percurso para ganhares uma senha.</p>')+
+  (falha?'<p class="bad50">⚠ Falha ao guardar. Faz uma cópia completa.</p>':'')+
+  (obras?'<p class="pequena">A senha retoma o percurso. Para levares as construções e as fotografias, faz uma cópia completa.</p>':''),
   [['▶ Continuar a jogar',fecharFolha],['Sair',()=>location.reload()],['Outras formas de guardar',copias]])
 }
 /* Escrever a senha no ecrã inicial */
@@ -13576,7 +13576,7 @@ function pedirSenha(soMissao=false,antes=null){
    let n=soMissao?0:SENHAS.indexOf(tecla.join(''))+1,missao=missaoDe(tecla.join(''));bloqueio=true
    aviso(missao?'⭐ '+missao.nome:n?'⭐ '+(n===PASSOS.length?'Percurso completo':PERCURSO[paragemDe(n)].nome):soMissao?'A porta não abriu. Vê outra vez.':'Essa senha não existe. Vê o caderno.')
    setTimeout(()=>{
-    if(!sheet50.open)return
+    if(!sheet50.open||!teclado.isConnected)return
     if(missao){fecharFolha();if(welcome63)leave63();antes?.();entrarNaMissao(missao);return}
     if(n){fecharFolha();leave63();antes?.();resumeData(dadosDaSenha(n));return}
     tecla=[];bloqueio=false;pintar()
@@ -13722,7 +13722,7 @@ function atlas(folhaMapa){
  let primeira=segunda?7:0,paragens=segunda?PERCURSO.slice(7):PERCURSO.slice(0,7),premios=PREMIOS.filter(q=>(q.id==='mundos')===segunda)
  let pontos=paragens.map(q=>q[onde]),[L,A]=empe?[600,1100]:[1000,650],portal=empe?[105,140]:[918,158]
  let traco=(cor,w,d,extra='')=>'<path d="'+d+'" fill="none" stroke="'+cor+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>'
- let arte='<svg viewBox="0 0 '+L+' '+A+'" aria-hidden="true">'
+ let arte='<svg viewBox="0 0 '+L+' '+A+'" preserveAspectRatio="none" aria-hidden="true">'
  if(segunda){
   let reta=lista=>'M'+lista.join(' L'),tudo=[...pontos,premios[0][onde]],n=Math.min(feitas-7,7)
   arte+=traco('#fff8e3',10,reta(tudo),'stroke-dasharray="1 24"')+(n>0?traco('#f2a33a',13,reta(tudo.slice(0,n+1))):'')+
@@ -13836,26 +13836,47 @@ function tarefaRato(){
  if(training||!s||aVoar||stage<1||stage>2||distancia(s)>alcance(s)||route.length)return ''
  return stage===2?'duplo':stock[0]?'arrastar':'clicar'
 }
+function retomarPraca(){
+ const [madeira,pedra]=piles
+ let progresso=casaActual.praca
+ colhidas=cheios=postas=0
+ if((stage!==1&&stage!==2)||!progresso)return
+ let [mascara,n]=progresso
+ if(stage===2)mascara&=5
+ if(stage===1&&mascara===15){
+  stock[0]=4;madeira.visible=false;postas=n;cheios=4-n
+  tabuas.forEach((b,i)=>b.visible=i<n)
+  if(n===4){stage=2;cheios=postas=0;delete casaActual.praca}
+ }else if(stage===2&&mascara===5){
+  stock[1]=2;pedra.visible=false;stage=3;delete casaActual.praca
+ }else{
+  colhidas=cheios=piles[stage-1].children.filter((_,i)=>mascara>>i&1).length
+ }
+}
 function prepararMontes(){
  let [madeira,pedra]=piles
- madeira.children[4].visible=stage>1
- pedra.children.forEach((o,i)=>{o.visible=i===0||i===2;if(i===0||i===2){o.scale.set(.52,.5,.5);o.position.set(i?.62:-.62,.42,0)}})
+ let mascara=casaActual.praca?.[0]||0
+ madeira.children.forEach((o,i)=>o.visible=stage>1||i<4&&!(mascara>>i&1))
+ pedra.children.forEach((o,i)=>{o.visible=(i===0||i===2)&&(stage!==2||!(mascara>>i&1));if(i===0||i===2){o.scale.set(.52,.5,.5);o.position.set(i?.62:-.62,.42,0)}})
 }
 function colher(n,malha){
- if(!malha.visible||colhidas>=totalPecas(n))return
+ if(stage!==n+1||!malha.visible||colhidas>=totalPecas(n))return
  let lugar=malha.getWorldPosition(new T.Vector3()),i=colhidas++
- malha.visible=false;avancou();if(colhidas===totalPecas(n))aVoar=true
+ malha.visible=false;avancou()
+ casaActual.praca=[(casaActual.praca?.[0]||0)|1<<piles[n].children.indexOf(malha),0];save()
+ if(colhidas===totalPecas(n))aVoar=true
  voar(['🪵','🪨'][n],1,()=>noEcra(lugar.x,lugar.y+.2,lugar.z),()=>casaCesto(i),()=>{},()=>{cheios++},()=>{
   if(cheios<totalPecas(n))return
   piles[n].visible=false;stock[n]=totalPecas(n)
-  setTimeout(()=>{aVoar=false;colhidas=0;if(n)next();else mostrarEstrelas(1)},350)
+  setTimeout(()=>{aVoar=false;colhidas=0;if(n){delete casaActual.praca;next()}else mostrarEstrelas(1)},350)
  })
 }
 /* Para quem ficou parado: faz o que falta. */
 function apanhar(n){pecasDe(n).slice().reverse().forEach((o,i)=>setTimeout(()=>colher(n,o),i*200))}
 function porTabua(){
- let i=postas++;cheios--;avancou();tabuas[i].visible=true;cair(tabuas[i],0)
- if(postas===4){aVoar=true;setTimeout(()=>{aVoar=false;cheios=0;postas=0;next()},1400)}
+ if(stage!==1||!stock[0]||postas>=4||!cheios)return
+ let i=postas++;cheios--;avancou();casaActual.praca=[15,postas];save();tabuas[i].visible=true;cair(tabuas[i],0)
+ if(postas===4){aVoar=true;setTimeout(()=>{aVoar=false;cheios=0;postas=0;delete casaActual.praca;next()},1400)}
 }
 function porTabuas(){let faltam=4-postas;for(let i=0;i<faltam;i++)setTimeout(porTabua,i*260)}
 function clicarDuas(malha){
@@ -14160,7 +14181,7 @@ function festaMissao(q,n){
  folha('Conseguiste!','<div class="ticlasFesta rosto"></div><p>'+q.nome+'</p><div class="estrelasMissao">'+[0,1,2].map(i=>'<img alt="" class="'+(i<n?'':'falta')+'" src="'+window.desenhos['⭐']+'">').join('')+'</div>',
   [...(!training?[[seguinteIlha(),continuarIlha]]:[]),['▶ Explorar o mundo',()=>{fecharFolha();reporVista();if(!stage){arrive(...partida);setTimeout(historia,120)}}],['Sair',()=>location.reload()]],'festa')
 }
-function guardarMissoes(){if(training)return;try{let t=indiceAventuras();t[slot]={n:contarPassos(),...t[slot],t:Date.now(),m:estrelasMissoes,l:portoes,v:VISTA,i:invencoes,c:dadosMissoes,w:volta,...(turma?{e:turma}:{})};localStorage.setItem('ticlas.percurso',JSON.stringify(t))}catch{}}
+function guardarMissoes(){if(training)return;try{if(separarAventura())return;let t=indiceAventuras();t[slot]={n:contarPassos(),...t[slot],t:Date.now(),m:estrelasMissoes,l:portoes,v:VISTA,i:invencoes,c:dadosMissoes,w:volta,...(turma?{e:turma}:{})};localStorage.setItem('ticlas.percurso',JSON.stringify(t))}catch{}}
 /* O jogo da aula avisa quando abre, quando o aluno quer voltar e quando termina. */
 window.addEventListener('message',e=>{
  if(!missaoAberta||e.source!==missaoAberta.quadro?.contentWindow||e.data?.origem!=='ticlas')return
@@ -15416,7 +15437,10 @@ function adapt53(dt){
  if(Math.abs(old-scale53)>.005)resize()
 }
 function text53(el,val){if(el.textContent!==val)el.textContent=val}
-function resize(){let a=mw/mh;C.fov=a<.85?80:65;C.aspect=a;C.updateProjectionMatrix();Object.assign(O,{left:-10*a,right:10*a,top:10,bottom:-10});O.updateProjectionMatrix();R.setDrawingBufferSize(mw,mh,auto53?scale53:Math.min(devicePixelRatio,.68));canvas.style.width=mw+"px";canvas.style.height=mh+"px";repintar=true}
+function resize(){let a=mw/mh;C.fov=a<.85?80:65;C.aspect=a;C.updateProjectionMatrix();Object.assign(O,{left:-10*a,right:10*a,top:10,bottom:-10});O.updateProjectionMatrix();R.setDrawingBufferSize(mw,mh,auto53?scale53:Math.min(devicePixelRatio,.68));canvas.style.width=mw+"px";canvas.style.height=mh+"px";repintar=true
+ const folha=document.querySelector('#dialog.mapa:not([hidden]) #folhasMapa [aria-pressed=true]')
+ if(folha&&dialogBox.classList.contains('empe')!==(mh>mw))atlas(folha===folha.parentNode.firstElementChild?1:2)
+}
 onresize=()=>{measureM();scale53=ceiling53();resize()};resize();quality.onclick=()=>{light=!light;auto53=!light;scale53=ceiling53();quality.textContent=light?'Qualidade leve':'Qualidade automática';resize()}
 S.background=new T.Color(0x99defa);S.fog=new T.FogExp2(0xbdeaff,.017)
 S.add(new T.HemisphereLight(0xfffaff,0xd3c5b6,1.95))
@@ -15828,7 +15852,7 @@ if(data){
 medal=data.medal||0;if(data.lab){let l=data.lab;commands=l.commands;routine=l.routine;boardKind=l.boardKind;design=l.design;focusSlot=Math.max(0,design.indexOf(-1));built=l.built}rank=data.rank||0;nexoTreino=data.nexo;extra=data.extra||[0,0];picked=data.picked||[];picked.forEach(i=>spots[i].visible=false);for(let pair of data.homes||[])addHouse(...pair)
 stage=data.stage;stock=data.stock;plan=data.plan;errors=data.errors;mode=data.mode;change()
 if(light!==data.light)quality.click()
-piles[0].visible=stage<2;piles[1].visible=stage<3
+piles[0].visible=stage<2;piles[1].visible=stage<3;retomarPraca()
 while(deck<data.deck){bridgePiece(deck%3===0);deck++}
 if(data.farol){let f=data.farol;observed=!!+f[0];lensFound=!!+f[1];mirrors=+f[2];dials=[...f[3]].map(Number)}
 if(stage===6){illuminate();lensFound=observed=true;if(!data.farol)mirrors=15}clock=data.clock||0;cycle=data.cycle!==false
@@ -15937,7 +15961,7 @@ let brokenAlbum50=false
 function persist49(){
  stored49=false
  if(training)return
- try{if(!brokenAlbum50){localStorage.setItem(slot+'-album49',JSON.stringify(memories49));stored49=true}}catch{}warning50()
+ try{if(separarAventura())return;if(!brokenAlbum50){localStorage.setItem(slot+'-album49',JSON.stringify(memories49));stored49=true}}catch{}warning50()
 }
 function load49(data){
  brokenAlbum50=false
@@ -16045,13 +16069,50 @@ function identity49(menu,back,update,photo,home,animals){
  main()
 }
 
-function attach(id){pid=id;slot='ticlasC-'+encode(pid,5)}
+let ultimaGravacao=null,alteradaFora=false
+// Missões e fotografias também podem mudar sem alterar o estado 3D.
+window.addEventListener('storage',e=>{
+ if(!slot||training||!ready||e.storageArea!==localStorage)return
+ if(e.key===slot+'-album49')alteradaFora=true
+ if(e.key!=='ticlas.percurso')return
+ const registo=raw=>{
+  const r=JSON.parse(raw||'{}')[slot]
+  if(r)delete r.t
+  return JSON.stringify(r)
+ }
+ try{if(registo(e.oldValue)!==registo(e.newValue))alteradaFora=true}catch{alteradaFora=true}
+})
+function attach(id){
+ pid=id;slot='ticlasC-'+encode(pid,5);alteradaFora=false
+ try{ultimaGravacao=localStorage.getItem(slot)}catch{ultimaGravacao=null}
+}
+// Uma janela com dados antigos continua numa cópia, sem substituir a outra.
+function separarAventura(){
+ if(!ready||training||aCarregar||!pid||(!alteradaFora&&localStorage.getItem(slot)===ultimaGravacao))return
+ const indice=indiceAventuras()
+ if(turma){
+  let nome=turma.nome||'Turma',i=1
+  while(Object.values(indice).some(r=>r.e?.nome===nome+' ('+i+')'))i++
+  turma={...turma,nome:nome+' ('+i+')'};pintarTurma()
+ }
+ attach(novoId())
+ gravarEstado()
+ guardarMissoes()
+ persist49()
+ announce('💾 Guardámos duas aventuras')
+ return true
+}
+function gravarEstado(){
+ const dados=snapshot()
+ localStorage.setItem(slot,dados)
+ ultimaGravacao=dados
+}
 function begin(practice=false){limparVazias();training=practice;attach(novoId());startGame(null);window.start54fn?.(practice)}
 function save(){
 if(!ready||training||!pid||aCarregar)return
 earned49()
 if(stage===6&&rank===2&&!medal)medal=1
-try{localStorage.setItem(slot,snapshot());storageOK=true}catch{storageOK=false}warning50()
+try{if(!separarAventura())gravarEstado();storageOK=true}catch{storageOK=false}warning50()
 acompanhar()}
 let announceTimer
 function announce(txt){notice.className='';notice.textContent=txt;notice.hidden=false;clearTimeout(announceTimer);announceTimer=setTimeout(()=>notice.hidden=true,3000)}
@@ -16173,8 +16234,8 @@ body #warning:not([hidden]){display:block!important;position:fixed;top:24%;left:
 @media print{body:has(#save50[open])>*:not(#save50){display:none!important}body #save50[open]{position:static;background:white!important;color:black!important;max-height:none;overflow:visible}#save50 img{max-height:none;max-width:100%}#save50 button,#save50 p{display:none!important}}
 </style>`)
 function warning50(){
- alert50.hidden=training||!ready||storageOK&&stored49||!contarPassos()
- if(!alert50.hidden)alert50.textContent='⚠ Este computador não guarda. Vê a tua senha.'
+ alert50.hidden=training||!ready||storageOK&&stored49
+ if(!alert50.hidden)alert50.textContent='⚠ Não foi possível guardar. Faz uma cópia.'
 }
 alert50.onclick=()=>exitMenu()
 function resetKeys50(){
@@ -16780,6 +16841,7 @@ let casaActual=novaCasa()
 function lerCasa(raw){
  const c=JSON.parse(atob(raw)),inteiro=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max
  if(!inteiro(c.n,5)||!c.n||!inteiro(c.i,[0,1,2,1,2,2][c.n])||!inteiro(c.bag,15)||!inteiro(c.choice,3)||!inteiro(c.mode,2)||typeof c.ready!=='boolean'||!c.free||Array.isArray(c.free)||typeof c.free!=='object')throw Error()
+ if(c.praca!==undefined&&(!Array.isArray(c.praca)||c.praca.length!==2||!inteiro(c.praca[0],15)||!inteiro(c.praca[1],4)))throw Error()
  for(let [k,v] of Object.entries(c.free))if(!inteiro(+k,224)||String(+k)!==k||!Array.isArray(v)||v.length>12||!v.every(x=>inteiro(x,239)))throw Error()
  return c
 }
@@ -16867,7 +16929,7 @@ function construirCasa(){
  if(livre)criar();else if(jogo)desafio();else entrada()
  save()
  }
- function guardar(){indo=guia=-1;inativo=tempo;maoAte=0;desafio();save()}
+ function guardar(){indo=guia=-1;inativo=tempo;maoAte=0;save();desafio()}
  function desafio(){
  panel.className='desafio'
  if(escolher()){
@@ -16883,7 +16945,7 @@ function construirCasa(){
  barra='<footer>'+materiais+' = '+desenhos[k]+(p===1?'<button class="fazer">Fazer ➜</button>':'')+'</footer>'
  }else{
  const premio=[6,7,8,9][i]
- barra='<div class="ganho">'+icon('⭐')+' Conseguiste!'+(premio!=null?'<strong>'+desenhos[premio]+' '+nomes[premio]+'</strong>':'<strong>'+icon('🔑')+' Senha '+fotos(PASSO_VOLTA+1)+'</strong>')+'<button class="seguir">'+(c.n===5?'Criar livre':'Seguinte')+' ➜</button></div>'
+ barra='<div class="ganho">'+icon('⭐')+' Conseguiste!'+(premio!=null?'<strong>'+desenhos[premio]+' '+nomes[premio]+'</strong>':contarPassos()?'<strong>'+icon('🔑')+' Senha do percurso '+fotos(contarPassos())+'</strong>':'<strong>'+(storageOK&&!training?'✓ Guardado aqui':'⭐ A minha casa')+'</strong>')+'<button class="seguir">'+(c.n===5?'Criar livre':'Seguinte')+' ➜</button></div>'
  }
  const zonas=recursos.map((_,j)=>'<button aria-label="'+rnomes[j]+'" class="zona r'+j+'"></button>').join('')
  base(troca()+'<div class="passosCasa">'+['Apanhar','Fazer','Pôr'].map((t,j)=>'<b class="'+(p===j?'ativo':'')+'">'+[desenhos[4],icon('🔨'),desenhos[k??0]][j]+t+'</b>').join(' › ')+'</div><div class="trilho">'+caminho.map((v,j)=>'<b class="'+(j===i?'agora':'')+'">'+v+'<i>'+(j<i||j===i&&fim()?'✓':j+1)+'</i></b>').join('')+'</div>'+zonas+'<button class="zona parede" aria-label="Pôr"></button>'+barra)
@@ -17123,12 +17185,12 @@ function construirCasa(){
  save()
  }
  function teclado(code){
+ if((code==='Enter'||code==='Space')&&document.activeElement?.matches('#casaNova button:enabled')){document.activeElement.click();return}
  if(q('.amostra')){if(code==='Enter'||code==='Space')q('.amostra').click();return}
- if((code==='Enter'||code==='Space')&&document.activeElement?.matches('#casaNova [data-ideia]')){document.activeElement.click();return}
  if(code==='Enter'||code==='Space')return livre?colocar():alvo()?.click()
  if(!livre)return
  let i=cursor+({ArrowLeft:-1,ArrowRight:1,ArrowDown:15,ArrowUp:-15}[code]||0)
- if(celulas[i]&&Math.abs(i%15-cursor%15)<=1){cursor=i;preview()}
+ if(i!==cursor&&celulas[i]&&Math.abs(i%15-cursor%15)<=1){document.activeElement?.blur();cursor=i;preview()}
  }
  scene.background=new T.Color(0x54cddd)
  const sol=new T.DirectionalLight(0xffefd2,2.1);sol.position.set(-5,9,4)
@@ -22579,12 +22641,12 @@ body.tightM #dialog.mapa{width:auto!important;padding:10px}
 #dialog.mapa #msg{margin:0;padding:0;line-height:1.15}
 #dialog.mapa #choices{position:absolute;top:16px;right:16px;margin:0;z-index:3}
 #dialog.mapa #choices button{margin:0;min-width:48px;min-height:48px;font-size:18px}
-#desenhoMapa{position:relative;width:calc(1000*var(--u));height:calc(650*var(--u));border-radius:16px;overflow:hidden;background:#4fc3da}
-.empe #desenhoMapa{width:calc(600*var(--u));height:calc(1100*var(--u))}
+#desenhoMapa{--largura:1000;--altura:650;--ux:clamp(var(--u),.76px,(var(--mw) - 40px)/1000);position:relative;width:calc(1000*var(--ux));height:calc(650*var(--u));border-radius:16px;overflow:hidden;background:#4fc3da}
+.empe #desenhoMapa{--largura:600;--altura:1100;--ux:var(--u);width:calc(600*var(--u));height:calc(1100*var(--u))}
 #desenhoMapa>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#dialog #desenhoMapa button{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--d)*var(--u));height:calc(var(--d)*var(--u));transform:translate(-50%,-50%);margin:0;padding:0;min-height:0;min-width:0;border-radius:50%;display:grid;place-items:center;background:#fff8e3;border:calc(5*var(--u)) solid #174b69;box-shadow:none;color:#0d3350}
+#dialog #desenhoMapa button{position:absolute;left:calc(var(--x)*var(--ux));top:min(calc(var(--y)*var(--u)),calc((var(--altura) - var(--d)/2)*var(--u) - 24px));width:calc(var(--d)*var(--u));height:calc(var(--d)*var(--u));transform:translate(-50%,-50%);margin:0;padding:0;min-height:0;min-width:0;border-radius:50%;display:grid;place-items:center;background:#fff8e3;border:calc(5*var(--u)) solid #174b69;box-shadow:none;color:#0d3350}
 #desenhoMapa button>img{width:64%;height:64%;display:block;pointer-events:none}
-#desenhoMapa button>span{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);width:max-content;font:800 max(13px,calc(21*var(--u)))/1.1 system-ui;color:#0d3350;background:#fff8e3e6;border-radius:9px;padding:2px 8px;pointer-events:none}
+#desenhoMapa button>span{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(clamp(calc(4px - var(--x)*var(--ux)), -50%, calc((var(--largura) - var(--x))*var(--ux) - 100% - 4px)));width:max-content;font:800 max(13px,calc(21*var(--u)))/1.1 system-ui;color:#0d3350;background:#fff8e3e6;border-radius:9px;padding:2px 8px;pointer-events:none}
 #desenhoMapa .estrelas{position:absolute;bottom:calc(100% - 9*var(--u));left:50%;transform:translateX(-50%);display:flex;pointer-events:none}
 #desenhoMapa .estrelas img{width:max(15px,calc(26*var(--u)));height:max(15px,calc(26*var(--u)))}
 #desenhoMapa .estrelas .falta{filter:grayscale(1) brightness(1.5);opacity:.75}
@@ -23530,7 +23592,7 @@ function jogarComTurma(){
   principal.textContent=ja?'▶ Continuar':'▶ Jogar';principal.nextSibling.hidden=!!ja
  }
  function vai(comSenha){
-  let ja=guardadas.find(a=>a.e.nome===esc.nome);fecharFolha();if(!SOM.ligado)ligarSom(true)
+  let ja=guardadas.find(a=>a.e.nome===esc.nome);fecharFolha()
   if(ja)return abrirAventura(ja)
   const nova=()=>{
    // Uma nova turma ou uma senha cancelada não devem apagar a anterior.
@@ -23630,8 +23692,8 @@ function desafioBandeiras(n){
 const pontosT=()=>'<div class="pontosT grandeT">'+turma.estrelas.map((n,i)=>'<span style="--cor:'+EQUIPAS[i].cor+'">'+desenho(EQUIPAS[i].imagem)+EQUIPAS[i].nome+'<b>'+desenho('⭐')+n+'</b></span>').join('')+'</div>'
 function sairTurma(){
  save();let n=contarPassos(),total=turma.estrelas.reduce((a,b)=>a+b,0),falha=!storageOK||!stored49
- folha('Acabam por hoje?',pontosT()+(n?'<p>Para continuarem noutro computador:</p>'+quadroSenha(n):'')+(falha?'<p class="bad50">⚠ Este computador não está a guardar. Usem a senha.</p>':'<p class="pequena">A aventura da turma'+(turma.nome?' '+turma.nome:'')+' fica guardada neste computador.</p>'),
-  [['▶ Continuar a jogar',fecharFolha],['Terminar',()=>{
+ folha('Acabam por hoje?',pontosT()+(n?'<p>Para retomarem o percurso:</p>'+quadroSenha(n):'')+(falha?'<p class="bad50">⚠ Falha ao guardar. Façam uma cópia completa.</p>':'<p class="pequena">A aventura da turma'+(turma.nome?' '+turma.nome:'')+' fica guardada neste computador.</p>'),
+  [['▶ Continuar a jogar',fecharFolha],...(falha?[['Outras formas de guardar',copias]]:[]),['Terminar',()=>{
    let papel=Array.from({length:26},(_,j)=>'<i style="left:'+(j*37%100)+'%;background:'+['#ffcd55','#f55c42','#37dacc','#8982fa'][j%4]+';animation-delay:'+(j*83%1300)+'ms"></i>').join('')
    folha(total?'Juntos, '+(total===1?'conseguiram 1 estrela!':'conseguiram '+total+' estrelas!'):'Até à próxima!','<div class="ticlasFesta rosto"></div>'+pontosT(),[['Sair',()=>location.reload()]],'festa')
    sheet50.insertAdjacentHTML('beforeend','<div class="confetes" aria-hidden="true">'+papel+'</div>');som('festa')
