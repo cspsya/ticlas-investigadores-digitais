@@ -2396,5 +2396,38 @@
     "publicacao": "agendada",
     "publicarEm": "2027-01-22",
     "publicarHora": "08:00"
+  },
+  {
+    "id": "2027-01-08-3ano-uma-escola-para-todos",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "Uma escola para todos com o Ticl@s",
+    "descricao": "12 missões e 5 bónus: em cada missão feita, a escola cresce no mapa. Matemática: construir, ler e decompor números até 3000 com o MAB virtual, trocar 10 por 1 e valor de cada algarismo. Português (DAC «Pequenos Leitores, Grandes Escritores»): história ilustrada da Malala Yousafzai, com leitura em voz alta, e quiz de compreensão; cópia de palavras, frases e de um texto no teclado; escrita de uma mensagem. Pensamento computacional e Ciências da Computação: programar com quartos de volta, repetição, encontrar e corrigir erros, passos por ordem (algoritmo) e imagens com zeros e uns. Modo apoio com 9 missões simples. Guião de 60 minutos no painel do professor.",
+    "disciplina": "Matemática, Português e TIC",
+    "data": "2027-01-08",
+    "semana": "4–8 jan. 2027",
+    "url": "jogos/2027-01-04/2027-01-08_3ano_UmaEscolaParaTodos_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Constrói uma escola com peças do MAB e conhece a história da Malala!",
+    "focoTic": [
+      "Rato: clicar e arrastar",
+      "Teclado: palavras, frases e texto",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "numeros",
+      "conta": [
+        "2000",
+        "+",
+        "300"
+      ]
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-08",
+    "publicarHora": "08:00"
   }
 ]
