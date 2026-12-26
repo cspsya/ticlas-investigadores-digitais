@@ -16950,7 +16950,8 @@ function construirCasa(){
  barra='<footer>'+materiais+' = '+desenhos[k]+(p===1?'<button class="fazer">Fazer ➜</button>':'')+'</footer>'
  }else{
  const premio=[6,7,8,9][i]
- barra='<div class="ganho">'+icon('⭐')+' Conseguiste!'+(premio!=null?'<strong>'+desenhos[premio]+' '+nomes[premio]+'</strong>':storageOK&&!training?'<strong>✓ Guardado aqui</strong>':'')+'<button class="seguir">'+(c.n===5?'Criar livre':'Seguinte')+' ➜</button></div>'
+ const mensagem=c.n===5&&storageOK&&!training?'<strong>✓ Guardado aqui</strong>':icon('⭐')+' Conseguiste!'
+ barra='<div class="ganho">'+mensagem+(premio!=null?'<strong>'+desenhos[premio]+' '+nomes[premio]+'</strong>':'')+'<button class="seguir">'+(c.n===5?'Criar livre':'Seguinte')+' ➜</button></div>'
  }
  const zonas=recursos.map((_,j)=>'<button aria-label="'+rnomes[j]+'" class="zona r'+j+'"></button>').join('')
  base(troca()+'<div class="passosCasa">'+['Apanhar','Fazer','Pôr'].map((t,j)=>'<b class="'+(p===j?'ativo':'')+'">'+[desenhos[4],icon('🔨'),desenhos[k??0]][j]+t+'</b>').join(' › ')+'</div><div class="trilho">'+caminho.map((v,j)=>'<b class="'+(j===i?'agora':'')+'">'+v+'<i>'+(j<i||j===i&&fim()?'✓':j+1)+'</i></b>').join('')+'</div>'+zonas+'<button class="zona parede" aria-label="Pôr"></button>'+barra)
