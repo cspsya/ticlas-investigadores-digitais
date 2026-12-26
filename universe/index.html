@@ -15310,9 +15310,24 @@ function construirInvencoes(){
  for(let s of [-1,1]){bola(c,'bola',pelo,s*.065,.7,-.16,.04,.16,.03);bola(c,'conta',0xffb9ab,s*.065,.7,-.19,.02,.11,.012);bola(c,'conta',0x14334f,s*.065,.49,-.33,.02);bola(c,'bola',pelo,s*.1,.06,-.13,.06,.05,.1)}
  bola(c,'conta',0xff8f78,0,.45,-.35,.022,.016,.012);juntar(c,[...c.children]);c.scale.setScalar(1.35)
  let b=M.cabra=grupo(-39.9,-3.1),la=0xe9edf0;b.rotation.y=-1.9
- bola(b,'bola',la,0,.72,.1,.27,.27,.42);for(let s of [-1,1])for(let Z of [-.14,.34])bola(b,'tubo',0xcfd6dc,s*.14,.25,Z,.05,.5,.05)
- let cabeca=M.cabeca=group10(b,0,.98,-.3);bola(cabeca,'bola',la,0,.12,-.1,.14,.16,.19);bola(cabeca,'bola',0xffffff,0,.05,-.25,.09,.08,.1);bola(cabeca,'bico',0xffffff,0,-.09,-.25,.05,-.14,.05)
- for(let s of [-1,1]){bola(cabeca,'bico',0xa9855c,s*.075,.34,-.02,.035,.22,.035).rotation.x=.5;bola(cabeca,'bola',0xcfd6dc,s*.2,.13,-.04,.1,.035,.05);bola(cabeca,'conta',0x14334f,s*.1,.16,-.24,.022)}
+ bola(b,'bola',la,0,.69,.1,.28,.29,.45)
+ bola(b,'bola',la,0,.89,-.237,.158,.29,.164).rotation.x=-.58
+ bola(b,'bola',la,0,.83,.525,.068,.135,.065).rotation.x=.85
+ for(let s of [-1,1])for(let Z of [-.13,.33]){
+  bola(b,'tubo',0xdce1df,s*.14,.354,Z,.059,.565,.059)
+  bola(b,'bola',la,s*.14,.56,Z,.094,.16,.104)
+  bola(b,'tubo',0x584439,s*.14,.06,Z-.009,.068,.12,.079)
+ }
+ let cabeca=M.cabeca=group10(b,0,.98,-.3)
+ bola(cabeca,'bola',la,0,.12,-.1,.15,.166,.196)
+ bola(cabeca,'bola',0xffefda,0,.05,-.25,.107,.081,.105)
+ bola(cabeca,'bico',0xfff6e8,0,-.074,-.25,.053,-.145,.053)
+ for(let s of [-1,1]){
+  bola(cabeca,'bico',0x997552,s*.071,.32,-.043,.042,.218,.042).rotation.x=.48
+  bola(cabeca,'bola',0xcfd6dc,s*.17,.13,-.055,.112,.046,.057)
+  bola(cabeca,'conta',0x14334f,s*.102,.16,-.228,.027)
+  bola(cabeca,'conta',0x84645a,s*.037,.065,-.346,.012,.009,.009)
+ }
  juntar(cabeca,[...cabeca.children]);juntar(b,[...b.children].filter(q=>q!==cabeca))
  // candeeiro do caminho
  let p=grupo(-29.95,-2.6);peca(p,1,0x5b7387,0,.1,0,.26,.2,.26);peca(p,1,0x5b7387,0,1.45,0,.07,2.7,.07);peca(p,3,navy,0,3.05,0,.42,.34,.42);juntar(p,[...p.children]);wall(-29.95,-2.6,.3,.3,3)
