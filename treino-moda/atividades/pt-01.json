@@ -1,0 +1,259 @@
+{
+  "id": "pt-01",
+  "titulo": "O moinho dos sons",
+  "disciplina": "Português",
+  "data": "5 de janeiro de 2027",
+  "objetivos": "Localizar pistas, cruzar uma narrativa com um aviso e escrever uma carta.",
+  "ano": 4,
+  "minutos": 40,
+  "modo": "prova",
+  "sugestoes": {
+    "Compreender textos": "Relê a ação da Lira e procura a regra correspondente no aviso.",
+    "Produzir textos": "Sublinha as três ideias da carta e verifica se mudaste de parágrafo."
+  },
+  "suportes": {
+    "A": "<h2>A · O moinho dos sons</h2><p>Na vila de Vale das Nuvens havia um moinho sem velas. De longe parecia um saleiro enorme. Lá dentro, a avó de Lira guardava sons em caixas de madeira. Pelo menos, era o que dizia a placa presa à porta.</p><p>Na véspera da primeira visita da escola, Lira entrou no moinho com o amigo Nuno. No chão da sala redonda, doze caixas formavam um círculo. Cada tampa tinha um desenho. Nuno escolheu a que mostrava um barco e levantou a tampa. Silêncio.</p><p>— Perdeste o mar, avó? — perguntou Lira.</p><p>A avó sorriu e entregou aos dois uma lanterna. Depois desceu à oficina. Nuno espreitou para dentro da caixa. Havia apenas pedrinhas soltas e uma tábua ondulada. Lira inclinou a caixa para a frente e para trás. As pedras correram sobre a madeira, primeiro devagar, depois à pressa. Uma onda rebentou aos pés dos dois.</p><p>— Já sei! Temos de ajudar os sons a sair!</p><p>Durante uma hora descobriram a chuva num tubo de sementes e o vento numa garrafa vazia. Só a caixa da coruja ficou calada. Por mais que soprassem no pequeno apito de barro, não se ouvia nada.</p><p>Lira acendeu a lanterna. No fundo do apito brilhava uma gota amarela. Cheirava a mel. Nuno lembrou-se das velas que a avó fazia na oficina. Chamaram-na. Com uma agulha, a avó retirou um pedacinho de cera. Dessa vez, a coruja respondeu.</p><p>Antes de sair, Lira pegou num lápis. Queria escrever as instruções nas tampas. Mas, ao olhar para o barco, recordou o espanto de ouvir o mar tão longe da praia. Pousou o lápis e foi buscar pequenos cartões. Em cada cartão escreveu uma pista e escondeu-o debaixo da caixa correspondente.</p><p>Na manhã seguinte, à porta do moinho, um rapaz perguntou se ali podia ouvir um comboio. Lira olhou para a caixa que desenhara nessa noite e apertou contra o peito um saco de botões. Ainda tinha trabalho a fazer.</p>",
+    "B": "<h2>B · Visita ao moinho</h2><p>Terça-feira, 5 de janeiro • Vale das Nuvens</p><p>09h15 — Encontro junto à fonte<br>09h30 — Exploração das caixas na sala redonda<br>10h15 — Oficina de brinquedos sonoros<br>11h00 — Regresso à fonte</p><p>Entrada por criança — 3 €<br>Adulto acompanhante — 5 €<br>Materiais incluídos.</p><h3>Regras</h3><p>Deixa a mochila à entrada. Na sala, experimenta cada caixa antes de consultares a pista. Na oficina, usa apenas os materiais distribuídos. Se alguma peça estiver presa, pede ajuda a um adulto.</p>",
+    "AB": "<h2>A · O moinho dos sons</h2><p>Na vila de Vale das Nuvens havia um moinho sem velas. De longe parecia um saleiro enorme. Lá dentro, a avó de Lira guardava sons em caixas de madeira. Pelo menos, era o que dizia a placa presa à porta.</p><p>Na véspera da primeira visita da escola, Lira entrou no moinho com o amigo Nuno. No chão da sala redonda, doze caixas formavam um círculo. Cada tampa tinha um desenho. Nuno escolheu a que mostrava um barco e levantou a tampa. Silêncio.</p><p>— Perdeste o mar, avó? — perguntou Lira.</p><p>A avó sorriu e entregou aos dois uma lanterna. Depois desceu à oficina. Nuno espreitou para dentro da caixa. Havia apenas pedrinhas soltas e uma tábua ondulada. Lira inclinou a caixa para a frente e para trás. As pedras correram sobre a madeira, primeiro devagar, depois à pressa. Uma onda rebentou aos pés dos dois.</p><p>— Já sei! Temos de ajudar os sons a sair!</p><p>Durante uma hora descobriram a chuva num tubo de sementes e o vento numa garrafa vazia. Só a caixa da coruja ficou calada. Por mais que soprassem no pequeno apito de barro, não se ouvia nada.</p><p>Lira acendeu a lanterna. No fundo do apito brilhava uma gota amarela. Cheirava a mel. Nuno lembrou-se das velas que a avó fazia na oficina. Chamaram-na. Com uma agulha, a avó retirou um pedacinho de cera. Dessa vez, a coruja respondeu.</p><p>Antes de sair, Lira pegou num lápis. Queria escrever as instruções nas tampas. Mas, ao olhar para o barco, recordou o espanto de ouvir o mar tão longe da praia. Pousou o lápis e foi buscar pequenos cartões. Em cada cartão escreveu uma pista e escondeu-o debaixo da caixa correspondente.</p><p>Na manhã seguinte, à porta do moinho, um rapaz perguntou se ali podia ouvir um comboio. Lira olhou para a caixa que desenhara nessa noite e apertou contra o peito um saco de botões. Ainda tinha trabalho a fazer.</p><h2>B · Visita ao moinho</h2><p>Terça-feira, 5 de janeiro • Vale das Nuvens</p><p>09h15 — Encontro junto à fonte<br>09h30 — Exploração das caixas na sala redonda<br>10h15 — Oficina de brinquedos sonoros<br>11h00 — Regresso à fonte</p><p>Entrada por criança — 3 €<br>Adulto acompanhante — 5 €<br>Materiais incluídos.</p><h3>Regras</h3><p>Deixa a mochila à entrada. Na sala, experimenta cada caixa antes de consultares a pista. Na oficina, usa apenas os materiais distribuídos. Se alguma peça estiver presa, pede ajuda a um adulto.</p>"
+  },
+  "itens": [
+    {
+      "id": "1",
+      "tipo": "unica",
+      "dimensao": "Compreender textos",
+      "nivel": 1,
+      "suporte": "A",
+      "enunciado": "Onde estavam as doze caixas?",
+      "resposta": [
+        "No chão"
+      ],
+      "pontos": 2,
+      "explicacao": "Procura a frase que descreve o círculo.",
+      "opcoes": [
+        "Na oficina",
+        "No chão",
+        "Junto à porta"
+      ]
+    },
+    {
+      "id": "2",
+      "tipo": "curta",
+      "dimensao": "Compreender textos",
+      "nivel": 1,
+      "suporte": "A",
+      "enunciado": "Que objeto deu a avó aos dois amigos para iluminar?",
+      "resposta": [
+        "lanterna",
+        "uma lanterna",
+        "a lanterna"
+      ],
+      "pontos": 2,
+      "explicacao": "A avó entregou a lanterna antes de descer."
+    },
+    {
+      "id": "3",
+      "tipo": "espacos",
+      "dimensao": "Compreender textos",
+      "nivel": 1,
+      "suporte": "B",
+      "enunciado": "Completa o programa.",
+      "resposta": [
+        "09h15",
+        "10h15"
+      ],
+      "pontos": 2,
+      "explicacao": "Lê a hora que antecede cada atividade.",
+      "opcoes": [
+        "09h15",
+        "09h30",
+        "10h15",
+        "11h00"
+      ],
+      "campos": [
+        "Encontro",
+        "Início da oficina"
+      ]
+    },
+    {
+      "id": "4",
+      "tipo": "tabela",
+      "dimensao": "Compreender textos",
+      "nivel": 1,
+      "suporte": "B",
+      "enunciado": "Regista os preços em euros.",
+      "resposta": [
+        "3",
+        "5"
+      ],
+      "pontos": 2,
+      "explicacao": "Cada linha do aviso indica o preço para uma pessoa.",
+      "cabecalho": [
+        "Visitante",
+        "Preço (€)"
+      ],
+      "numero": true,
+      "unidade": "€",
+      "campos": [
+        "Criança",
+        "Adulto acompanhante"
+      ]
+    },
+    {
+      "id": "5",
+      "tipo": "pares",
+      "dimensao": "Compreender textos",
+      "nivel": 2,
+      "suporte": "AB",
+      "enunciado": "Liga cada tarefa inspirada na história ao local da atividade correspondente no programa.",
+      "resposta": [
+        "Sala redonda",
+        "Oficina"
+      ],
+      "pontos": 2,
+      "explicacao": "Experimentar pertence à exploração. Construir é trabalho de oficina.",
+      "opcoes": [
+        "Fonte",
+        "Oficina",
+        "Sala redonda"
+      ],
+      "campos": [
+        "Testar a caixa do barco",
+        "Fazer uma nova caixa com botões"
+      ]
+    },
+    {
+      "id": "6",
+      "tipo": "vf",
+      "dimensao": "Compreender textos",
+      "nivel": 2,
+      "suporte": "AB",
+      "enunciado": "Decide se cada criança seguiu as regras da visita.",
+      "resposta": [
+        "Falso",
+        "Verdadeiro"
+      ],
+      "pontos": 2,
+      "explicacao": "A pista vem depois da tentativa. Um adulto deve ajudar se algo ficar preso.",
+      "campos": [
+        "A Eva leu o cartão antes de mexer na caixa.",
+        "O Rui chamou a avó de Lira para soltar uma peça presa."
+      ]
+    },
+    {
+      "id": "7",
+      "tipo": "varias",
+      "dimensao": "Compreender textos",
+      "nivel": 2,
+      "suporte": "AB",
+      "enunciado": "Compara o tempo de descoberta da chuva e do vento com a exploração prevista no aviso. Que duas conclusões podes tirar?",
+      "resposta": [
+        "Os amigos demoraram uma hora.",
+        "A escola tem menos um quarto de hora."
+      ],
+      "pontos": 2,
+      "explicacao": "A narrativa refere uma hora. Das 09h30 às 10h15 passam 45 minutos, menos 15 minutos.",
+      "opcoes": [
+        "Os amigos demoraram uma hora.",
+        "A escola tem mais tempo do que os amigos.",
+        "A escola tem menos um quarto de hora.",
+        "A escola tem exatamente o mesmo tempo."
+      ]
+    },
+    {
+      "id": "8",
+      "tipo": "unica",
+      "dimensao": "Compreender textos",
+      "nivel": 2,
+      "suporte": "AB",
+      "enunciado": "Que projeto de Lira poderia ser continuado na oficina com materiais distribuídos?",
+      "resposta": [
+        "Criar o som de um comboio"
+      ],
+      "pontos": 2,
+      "explicacao": "O saco de botões e a pergunta final sugerem um brinquedo por acabar.",
+      "opcoes": [
+        "Desenhar o mapa da vila",
+        "Criar o som de um comboio",
+        "Preparar uma visita à praia"
+      ]
+    },
+    {
+      "id": "9",
+      "tipo": "assinalar",
+      "dimensao": "Compreender textos",
+      "nivel": 3,
+      "suporte": "A",
+      "enunciado": "Assinala a palavra que introduz uma comparação.",
+      "resposta": [
+        "parecia"
+      ],
+      "pontos": 2,
+      "explicacao": "O verbo aproxima a forma do moinho da de um saleiro.",
+      "opcoes": [
+        "De",
+        "longe",
+        "parecia",
+        "um",
+        "saleiro",
+        "enorme."
+      ]
+    },
+    {
+      "id": "10",
+      "tipo": "ordenar",
+      "dimensao": "Compreender textos",
+      "nivel": 3,
+      "suporte": "A",
+      "enunciado": "Ordena as expressões pelo momento em que situam a ação, da mais antiga à mais recente.",
+      "resposta": [
+        "Na véspera (durante a visita dos amigos)",
+        "Nessa noite",
+        "Na manhã seguinte"
+      ],
+      "pontos": 2,
+      "explicacao": "A noite separa a exploração dos amigos da chegada da escola.",
+      "opcoes": [
+        "Na manhã seguinte",
+        "Na véspera (durante a visita dos amigos)",
+        "Nessa noite"
+      ]
+    },
+    {
+      "id": "11",
+      "tipo": "justificar",
+      "dimensao": "Compreender textos",
+      "nivel": 3,
+      "suporte": "A",
+      "enunciado": "Numa ou duas frases, explica por que razão a onda não molhou os amigos. Usa uma pista do texto.",
+      "resposta": [
+        "Era o som das pedras a correr sobre a madeira. Não havia água na caixa."
+      ],
+      "pontos": 2,
+      "explicacao": "A imagem da onda descreve o que ouviram.",
+      "lista": [
+        "Identifiquei o que produziu o som?",
+        "Expliquei por que não havia água?"
+      ],
+      "criterios": "Um ponto pela interpretação e outro pela prova retirada do texto."
+    },
+    {
+      "id": "12",
+      "tipo": "longa",
+      "dimensao": "Produzir textos",
+      "nivel": 3,
+      "suporte": "AB",
+      "enunciado": "Escreve uma carta de 60 a 80 palavras a Lira. Descreve um som que gostarias de guardar, indica os materiais e explica como os usarias. Não assines com o teu nome.",
+      "resposta": [
+        "Olá, Lira!\nGostava de guardar o som das folhas secas debaixo dos pés. Faz-me lembrar os passeios de outono com os meus primos.\nPrecisava de uma caixa de cartão, de papel fino e de algumas cascas de noz. Amarrotava o papel e colocava tudo na caixa. Depois, bastava apertar a tampa com cuidado para ouvir o caminho da floresta.\nUm abraço!"
+      ],
+      "pontos": 2,
+      "explicacao": "Organiza a descrição e as instruções em parágrafos.",
+      "lista": [
+        "Saudei a Lira e despedi-me?",
+        "Descrevi o som, os materiais e os gestos?",
+        "Contei 60 a 80 palavras e revi a pontuação?"
+      ],
+      "criterios": "Até um ponto pelo género e pelas três ideias. Até um pela organização, vocabulário e correção da escrita."
+    }
+  ]
+}
