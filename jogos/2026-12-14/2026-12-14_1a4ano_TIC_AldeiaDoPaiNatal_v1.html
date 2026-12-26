@@ -252,6 +252,11 @@ body:not(.em-jogo) #comandos .jogar{opacity:.35}
 #ecra-intro .regras{font-size:15px;line-height:1.2}
 #comandos{min-height:46px}
 }
+@media(max-width:620px) and (orientation:portrait){
+body.neveVertical #palco{aspect-ratio:600/540}
+body.neveVertical #jogo{width:160%;left:-30%}
+body.neveVertical #app{max-width:calc((100dvh - 166px)*1.111)}
+}
 </style>
 </head>
 <body>
@@ -676,6 +681,8 @@ const W = 960, H = 540, CHAO = 470, TRENO_X = 230;
 const cv = $("jogo"); let ctx = cv.getContext("2d");
 let escala = 1;
 function ajustar(){
+  const vertical=document.body.classList.contains('neveVertical')&&matchMedia('(max-width:620px) and (orientation:portrait)').matches;
+  if(typeof BURACOS!=='undefined') BURACOS.forEach((b,i)=>Object.assign(b,vertical?{x:286+194*(i%3),y:i<3?290:461,s:i<3?.94:1.04}:posNeve[i]));
   const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
   cv.width = Math.max(1, Math.round(r.width*dpr)); cv.height = Math.max(1, Math.round(r.height*dpr));
   escala = cv.width / W;
@@ -1045,6 +1052,8 @@ function bonecoNeve(x, y, s){
 function mostrar(id){
   document.querySelectorAll(".ecra").forEach(e => e.classList.toggle("ativo", e.id === id));
   document.body.classList.toggle("em-jogo", !id);
+  const vertical=cena==="neve"&&!id;
+  if(document.body.classList.contains("neveVertical")!==vertical){document.body.classList.toggle("neveVertical",vertical);ajustar()}
   const alvo = id && $(id).querySelector(".botao:not([hidden])");
   if (alvo) alvo.focus({preventScroll:true}); else if (document.activeElement) document.activeElement.blur();
 }
@@ -1669,6 +1678,7 @@ CENAS.apanha = {
    ============================================================ */
 const BURACOS = [ {x:240,y:300,s:.78}, {x:480,y:292,s:.78}, {x:720,y:300,s:.78},
                   {x:150,y:440,s:1},   {x:480,y:450,s:1},   {x:810,y:440,s:1} ];
+const posNeve=BURACOS.map(b=>({...b}));
 CENAS.neve = {
   titulo:"Bolas de Neve",
   regras:[["👆","Toca nos duendes para lançar bolas de neve."],
@@ -1754,7 +1764,7 @@ CENAS.neve = {
     const b = BURACOS[k];
     ctx.fillStyle = "#c9d6ea"; elipse(b.x, b.y+6*b.s, 84*b.s, 34*b.s);
     ctx.fillStyle = "#f4f8ff"; elipse(b.x, b.y, 80*b.s, 30*b.s);
-    ctx.fillStyle = "#9fb2cf"; ctx.font = `bold ${Math.round(18*b.s)}px ${FONTE}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "#486080"; ctx.font = `bold ${Math.round(26*b.s)}px ${FONTE}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(k+1, b.x, b.y+10*b.s);
   },
   desenhar(){
@@ -1769,7 +1779,12 @@ CENAS.neve = {
       const t = clamp(bola.t,0,1), x = bola.x0 + (bola.x1-bola.x0)*t, y = bola.y0 + (bola.y1-bola.y0)*t - Math.sin(Math.PI*t)*90;
       ctx.fillStyle = "#fff"; circulo(x, y, 11 - t*4); ctx.strokeStyle = "#b9c8de"; ctx.lineWidth = 1.5; ctx.stroke();
     }
-    if (this.ativo || pausado) hudMini(`Pontos: ${this.pontos}`, "Bolas de Neve", `Tempo: ${Math.ceil(this.tempo)} s`, this.tempo/60);
+    if(this.ativo && BURACOS[0].x===286){
+      ctx.fillStyle="#081b37";retArred(194,12,572,58,18);ctx.fill();
+      ctx.fillStyle="#fff";ctx.font="bold 29px "+FONTE;ctx.textAlign="left";ctx.fillText("Pontos: "+this.pontos,214,41);
+      ctx.textAlign="right";ctx.fillText("Tempo: "+Math.ceil(this.tempo)+" s",745,41);
+      ctx.fillStyle="#ffcd55";ctx.fillRect(207,76,546*clamp(this.tempo/60,0,1),6);
+    }else if (this.ativo || pausado) hudMini(`Pontos: ${this.pontos}`, "Bolas de Neve", `Tempo: ${Math.ceil(this.tempo)} s`, this.tempo/60);
     desenharAmbiente();
   }
 };
