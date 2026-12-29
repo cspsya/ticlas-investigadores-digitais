@@ -914,6 +914,46 @@ def imagens(ficheiros):
 
 
 # ---------- verificação do site inteiro (GitHub Actions) ----------
+def verificar_biblioteca(ids_jogos, erros):
+    try:
+        recursos = json.loads((RAIZ / "apresentacoes.json").read_text(encoding="utf-8"))
+        if not isinstance(recursos, list):
+            raise ValueError("tem de ser uma lista [ ... ]")
+    except (OSError, ValueError) as err:
+        erros.append(f"apresentacoes.json não é válido: {err}")
+        return 0
+    ids = set(ids_jogos)
+    for i, recurso in enumerate(recursos, 1):
+        onde = f"apresentacoes.json, registo {i}"
+        if not isinstance(recurso, dict):
+            erros.append(f"{onde}: tem de ser um objeto {{ ... }}.")
+            continue
+        for campo in ("id", "titulo", "data", "url"):
+            if not isinstance(recurso.get(campo), str) or not recurso[campo].strip():
+                erros.append(f"{onde}: falta «{campo}».")
+        ano = recurso.get("ano")
+        if type(ano) is not int or ano not in range(5):
+            erros.append(f"{onde}: «ano» tem de ser 0 (pré-escolar), 1, 2, 3 ou 4.")
+        identificador = recurso.get("id")
+        if isinstance(identificador, str):
+            if identificador in ids:
+                erros.append(f"{onde}: o id «{identificador}» está repetido.")
+            ids.add(identificador)
+        url = recurso.get("url")
+        if isinstance(url, str) and not (RAIZ / url).is_file():
+            erros.append(f"{onde}: o ficheiro «{url}» não existe.")
+        if recurso.get("genero") not in ("historia", "apresentacao"):
+            erros.append(f"{onde}: «genero» tem de ser «historia» ou «apresentacao».")
+        jogos = recurso.get("jogosRelacionados", [])
+        if not isinstance(jogos, list):
+            erros.append(f"{onde}: «jogosRelacionados» tem de ser uma lista.")
+            continue
+        for jogo in jogos:
+            if not isinstance(jogo, str) or jogo not in ids_jogos:
+                erros.append(f"{onde}: o jogo «{jogo}» não existe em jogos.json.")
+    return len(recursos)
+
+
 def verificar_site():
     erros, avisos = [], []
     cat_path = RAIZ / "jogos.json"
@@ -945,6 +985,7 @@ def verificar_site():
             ids.add(c["id"])
         if tem_texto(c.get("url")) and not (RAIZ / c["url"]).is_file():
             erros.append(f"{onde}: o ficheiro «{c['url']}» não existe.")
+    total_biblioteca = verificar_biblioteca(ids, erros)
     registados = {c.get("url") for c in catalogo if isinstance(c, dict)}
     for f in sorted((RAIZ / "jogos").rglob("*.html")):
         rel = f.relative_to(RAIZ).as_posix()
@@ -968,7 +1009,7 @@ def verificar_site():
         for x in erros:
             print("  -", x)
         return False
-    print(f"✓ Site verificado: {len(catalogo)} jogos em jogos.json, todos os jogos V3 com conteúdo válido.")
+    print(f"✓ Site verificado: {len(catalogo)} jogos e {total_biblioteca} recursos na Biblioteca, todos os jogos V3 com conteúdo válido.")
     return True
 
 

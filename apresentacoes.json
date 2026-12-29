@@ -14,7 +14,13 @@
     "estado": "em validação",
     "tipo": "Apresentação interativa",
     "resumo": "Viaja com o Ticl@s pela Europa e descobre como se festeja o Natal em cada país.",
-    "focoTic": "Apresentação multimédia"
+    "focoTic": "Apresentação multimédia",
+    "genero": "apresentacao",
+    "precisaDeSom": false,
+    "jogosRelacionados": [
+      "2026-12-09-3ano-natal-pela-europa"
+    ],
+    "soProfessores": false
   },
   {
     "id": "2026-12-03_preescolar_Casa_Mil_Maneiras",
@@ -39,7 +45,15 @@
         "tu",
         "nós"
       ]
-    }
+    },
+    "genero": "historia",
+    "precisaDeSom": true,
+    "jogosRelacionados": [
+      "2026-12-03-preescolar-casa-mil-maneiras",
+      "2026-12-04-preescolar-casa-mil-maneiras-atividade",
+      "2026-12-04-preescolar-casa-mil-maneiras-jogos"
+    ],
+    "soProfessores": false
   },
   {
     "id": "2026-12-03_1ano_Casa_Mil_Maneiras",
@@ -64,7 +78,13 @@
         "tu",
         "nós"
       ]
-    }
+    },
+    "genero": "historia",
+    "precisaDeSom": true,
+    "jogosRelacionados": [
+      "2026-12-03-1ano-casa-mil-maneiras"
+    ],
+    "soProfessores": false
   },
   {
     "id": "2026-12-03_2ano_Casa_Mil_Maneiras",
@@ -89,7 +109,13 @@
         "tu",
         "nós"
       ]
-    }
+    },
+    "genero": "historia",
+    "precisaDeSom": true,
+    "jogosRelacionados": [
+      "2026-12-03-2ano-casa-mil-maneiras"
+    ],
+    "soProfessores": false
   },
   {
     "id": "2026-12-03_3ano_Casa_Mil_Maneiras",
@@ -114,7 +140,13 @@
         "tu",
         "nós"
       ]
-    }
+    },
+    "genero": "historia",
+    "precisaDeSom": true,
+    "jogosRelacionados": [
+      "2026-12-03-3ano-casa-mil-maneiras"
+    ],
+    "soProfessores": false
   },
   {
     "id": "2026-12-03_4ano_Casa_Mil_Maneiras",
@@ -139,7 +171,13 @@
         "tu",
         "nós"
       ]
-    }
+    },
+    "genero": "historia",
+    "precisaDeSom": true,
+    "jogosRelacionados": [
+      "2026-12-03-4ano-casa-mil-maneiras"
+    ],
+    "soProfessores": false
   },
   {
     "id": "2026-11-26_3ano_Gerir_Bem_o_Dinheiro",
@@ -156,7 +194,13 @@
     "estado": "em validação",
     "tipo": "Apresentação interativa",
     "resumo": "Aprende com o Ticl@s a gerir bem o dinheiro: necessidades, orçamento, poupança, imprevistos e pagamentos.",
-    "focoTic": "Apresentação multimédia"
+    "focoTic": "Apresentação multimédia",
+    "genero": "apresentacao",
+    "precisaDeSom": false,
+    "jogosRelacionados": [
+      "2026-11-26-3ano-educacao-financeira-minijogos"
+    ],
+    "soProfessores": false
   },
   {
     "id": "2026-11-25_3ano_Educacao_Financeira",
@@ -173,7 +217,13 @@
     "estado": "em validação",
     "tipo": "Apresentação interativa",
     "resumo": "Aprende com o Ticl@s a usar bem o dinheiro: ganhar, escolher, poupar e gastar bem.",
-    "focoTic": "Apresentação multimédia"
+    "focoTic": "Apresentação multimédia",
+    "genero": "apresentacao",
+    "precisaDeSom": false,
+    "jogosRelacionados": [
+      "2026-11-25-3ano-educacao-financeira-compras-simples"
+    ],
+    "soProfessores": false
   },
   {
     "id": "2026-11-17_3ano_O_Funchal",
@@ -193,7 +243,13 @@
       "tipo": "natureza"
     },
     "resumo": "Descobre a cidade onde fica a nossa escola, com fotografias reais.",
-    "focoTic": "Pesquisa de informação"
+    "focoTic": "Pesquisa de informação",
+    "genero": "apresentacao",
+    "precisaDeSom": false,
+    "jogosRelacionados": [
+      "2026-11-17-3ano-pesquisa-funchal"
+    ],
+    "soProfessores": false
   },
   {
     "id": "2026-11-11_4ano_Agentes_Internet_Segura",
@@ -213,7 +269,11 @@
       "tipo": "digital"
     },
     "resumo": "Descobre os principais perigos da Internet e os dados que ficam guardados no cofre.",
-    "focoTic": "Segurança digital"
+    "focoTic": "Segurança digital",
+    "genero": "apresentacao",
+    "precisaDeSom": false,
+    "jogosRelacionados": [],
+    "soProfessores": false
   },
   {
     "id": "2026-11-02_1ano_Sala_TIC_apresentacao",
@@ -233,7 +293,11 @@
       "tipo": "digital"
     },
     "resumo": "Conhece a Sala TIC, as partes do computador e as regras para o usar bem.",
-    "focoTic": "Conhecer o computador"
+    "focoTic": "Conhecer o computador",
+    "genero": "apresentacao",
+    "precisaDeSom": false,
+    "jogosRelacionados": [],
+    "soProfessores": false
   },
   {
     "id": "2026-11-02_1ano_Pequenos_Guardioes_Internet",
@@ -253,7 +317,11 @@
       "tipo": "digital"
     },
     "resumo": "Descobre os perigos da Internet e os tesouros que guardamos na toca.",
-    "focoTic": "Segurança digital"
+    "focoTic": "Segurança digital",
+    "genero": "apresentacao",
+    "precisaDeSom": false,
+    "jogosRelacionados": [],
+    "soProfessores": false
   },
   {
     "id": "2026-12-04_preescolar_Casa_Mil_Maneiras_historia",
@@ -278,7 +346,15 @@
         "tu",
         "nós"
       ]
-    }
+    },
+    "genero": "historia",
+    "precisaDeSom": true,
+    "jogosRelacionados": [
+      "2026-12-03-preescolar-casa-mil-maneiras",
+      "2026-12-04-preescolar-casa-mil-maneiras-atividade",
+      "2026-12-04-preescolar-casa-mil-maneiras-jogos"
+    ],
+    "soProfessores": false
   },
   {
     "id": "2026-12-04_3ano_Malala_Direito_de_Aprender",
@@ -306,7 +382,13 @@
         "tu",
         "nós"
       ]
-    }
+    },
+    "genero": "historia",
+    "precisaDeSom": false,
+    "jogosRelacionados": [
+      "2026-12-04-3ano-malala-cartaz"
+    ],
+    "soProfessores": false
   },
   {
     "id": "2026-12-04_3ano_Quatro_Cantinhos_Leitura",
@@ -331,6 +413,58 @@
         "tu",
         "nós"
       ]
-    }
+    },
+    "genero": "historia",
+    "precisaDeSom": true,
+    "jogosRelacionados": [],
+    "soProfessores": true
+  },
+  {
+    "id": "2026-10-28-2ano-guardioes-internet",
+    "turma": "2.º ano",
+    "ano": 2,
+    "titulo": "Guardiões da Internet com o Ticl@s",
+    "descricao": "Apresentação interativa estilo vídeo: principais perigos na Internet e os dados pessoais que não se partilham. Jogo «Toca ou partilha?», regra Para, Pensa, Pede ajuda e certificado.",
+    "disciplina": "Cidadania Digital",
+    "data": "2026-10-28",
+    "semana": "26–30 out. 2026",
+    "url": "jogos/2026-10-26/Ticlas_Guardioes_da_Internet_2ano.html",
+    "duracao": "30 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "ilustracao": {
+      "tipo": "digital"
+    },
+    "resumo": "Descobre os perigos da Internet e os dados pessoais que guardamos só para nós.",
+    "focoTic": "Segurança digital",
+    "categoria": "apresentacao",
+    "genero": "apresentacao",
+    "precisaDeSom": false,
+    "jogosRelacionados": [],
+    "soProfessores": false
+  },
+  {
+    "id": "2026-10-28-3ano-detetives-internet",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "Detetives da Internet Segura com o Ticl@s",
+    "descricao": "Apresentação interativa estilo vídeo para o quadro: dados pessoais, palavras-passe fortes, mensagens falsas, armadilhas e sites amigáveis. Com sorteio do n.º do aluno, cartaz da turma e certificado.",
+    "disciplina": "Cidadania Digital",
+    "data": "2026-10-28",
+    "semana": "26–30 out. 2026",
+    "url": "jogos/2026-10-26/Ticlas_Detetives_da_Internet_Segura_3ano.html",
+    "duracao": "60 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "ilustracao": {
+      "tipo": "digital"
+    },
+    "resumo": "Investiga palavras-passe fortes, mensagens falsas e armadilhas na Internet.",
+    "focoTic": "Segurança digital",
+    "categoria": "apresentacao",
+    "genero": "apresentacao",
+    "precisaDeSom": false,
+    "jogosRelacionados": [],
+    "soProfessores": false
   }
 ]
