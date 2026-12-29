@@ -397,7 +397,9 @@ footer .contentor{align-items:center}
 .livro .botao-ativ small{color:var(--tinta-2)}
 .jogar svg,.recurso-aba svg{display:block;width:26px;height:26px;margin:0 auto 2px}
 .livro .botao-ativ i svg{display:block;width:22px;height:22px}
-.jogar{padding:12px 8px;color:#145d59;font-weight:700;text-underline-offset:4px}
+.acao-recurso{display:block;color:#145d59;font-size:.95rem;margin-top:5px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:540px){.livro{flex-direction:column;align-items:stretch;gap:4px}.livro .jogar{display:flex;justify-content:center;align-items:center;gap:8px;background:#e1f4ec;border-radius:14px}.livro .jogar svg{margin:0}}
+.jogar{text-align:center;padding:12px 8px;color:#145d59;font-weight:700;text-underline-offset:4px}
 .livro :focus-visible,.recurso-aba:focus-visible{outline-color:#17324b}
 @media(max-width:480px){.livro .botao-ativ i{display:none}.livro .botao-ativ b{font-size:16px}}
 .botoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px;margin-top:14px}
@@ -484,6 +486,9 @@ function norm(s){return String(s||'').toLocaleLowerCase('pt-PT').normalize('NFD'
 function modalidadesDe(d){const m=Array.isArray(d.modalidade)?d.modalidade:d.modalidade?[d.modalidade]:[];const valid=m.map(norm).filter(x=>x==='curricular'||x==='aec');if(valid.length)return [...new Set(valid)];return /portugues|matematica|estudo do meio/.test(norm(d.disciplina))?['curricular']:['aec']}
 function gruposModalidade(lista,destino){for(const [id,nome] of [['curricular','TIC Curricular'],['aec','TIC AEC']]){const itens=lista.filter(d=>modalidadesDe(d).includes(id));if(!itens.length)continue;const sec=el('section','modalidade-grupo');sec.append(el('h3','modalidade-titulo '+id,nome));const g=el('div','fichas');itens.forEach(d=>g.append(ficha(d)));sec.append(g);destino.append(sec)}}
 function ePermanente(d){return d.permanente===true}
+function acaoRecurso(d){
+ return d.genero==='historia'?(d.plano==='casa-video'?'Ver história':'Ler história'):eApresentacao(d)?'Ver apresentação':'Começar';
+}
 function eApresentacao(d){return Boolean(d.genero)}
 function turmaBonita(t){const m=String(t).match(/^(\d)\s*\.?º?\s*([A-Z])$/i);return m?m[1]+'.º '+m[2].toUpperCase():t}
 function eTurmaAno(t){return !/^\d\.º [A-Z]$/.test(turmaBonita(t))}
@@ -545,7 +550,7 @@ function cartao(d){
   if(d.duracao){const s=el('span');s.innerHTML=ICONE_TEMPO;s.append(d.duracao);info.append(s)}
   {const s=el('span');s.innerHTML=ICONE_JOGO;s.append(d.tipo||'Jogo interativo');info.append(s)}
   const ac=el('div','acoes');
-  const a=el('a','comecar');a.href=d.url;a.innerHTML=(eApresentacao(d)?'Abrir aula ':'Começar ')+ICONE_PLAY;a.setAttribute('aria-label','Começar '+d.titulo);ac.append(a);
+  const a=el('a','comecar');a.href=d.url;a.innerHTML=(acaoRecurso(d)+' ')+ICONE_PLAY;a.setAttribute('aria-label',acaoRecurso(d)+' '+d.titulo);ac.append(a);
   corpo.append(info,ac);c.append(il,corpo);return c}
 
 /* Atividades da semana: fichas afixadas (fita-cola na cor do ano). Permanentes, apresentações e catálogo: botões simples. */
@@ -605,8 +610,8 @@ const UNIVERSE={titulo:'Ticl@s Universe',disciplina:'Em evolução',url:'univers
 function infoLinha(d,extra){return [d.disciplina,extra].filter(Boolean).join(' · ')}
 function ficha(d){
   const a=el('a','ficha');a.href=d.url;a.dataset.ano=d.ano;
-  a.setAttribute('aria-label',(eApresentacao(d)?'Abrir aula ':'Começar ')+d.titulo);
-  const pe=el('div','pe');pe.append(el('em','',(eApresentacao(d)?'Abrir aula':'Começar')+' ▶'));
+  a.setAttribute('aria-label',(acaoRecurso(d)+' ')+d.titulo);
+  const pe=el('div','pe');pe.append(el('em','',acaoRecurso(d)+' ▶'));
   const pi=pista(d);if(pi)a.append(pi);
   a.append(el('small','',infoLinha(d)),el('b','',d.titulo),el('p','',d.resumo||d.descricao||''),pe);return a}
 const jogosPublicados=new Map();
@@ -618,7 +623,7 @@ function grupoBiblioteca(titulo,recursos){
   linha.append(botaoAtiv(d));
   const jogo=(d.jogosRelacionados||[]).map(id=>jogosPublicados.get(id)).find(Boolean);
   if(jogo){
-   const a=el('a','jogar','Jogar');
+   const a=el('a','jogar',jogo.titulo.endsWith('— missões')?'Jogar as missões':'Jogar');
    a.insertAdjacentHTML('afterbegin',ICONE_JOGO);
    a.href=jogo.url;a.setAttribute('aria-label','Jogar '+jogo.titulo);
    linha.append(a);
@@ -636,6 +641,7 @@ function botaoAtiv(d){
    som.setAttribute('role','img');som.setAttribute('aria-label','Precisa de som');
    t.querySelector('small').append(som);
   }
+  if(eApresentacao(d))t.append(el('strong','acao-recurso',acaoRecurso(d)));
   const i=el('i');i.setAttribute('aria-hidden','true');
   if(eApresentacao(d))i.innerHTML=ICONE_PLAY;else i.textContent='▶';
   const pi=pista(d);if(pi)a.append(pi);

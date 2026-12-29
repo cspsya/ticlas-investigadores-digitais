@@ -959,6 +959,40 @@ def verificar_biblioteca(ids_jogos, erros):
     return len(recursos)
 
 
+def verificar_ligacoes(catalogo, erros):
+    jogos = {j["id"]: j for j in catalogo}
+    recursos = json.loads((RAIZ / "apresentacoes.json").read_text(encoding="utf-8"))
+    paginas = {"index.html", "professores/index.html", "familias/index.html",
+               "professores/planos/index.html", "guias-digitais/index.html",
+               "universe/index.html", "universe/ilha-natal.html", "universe/natal/index.html",
+               "inclusao/ola-plnm.html"}
+    for a in recursos:
+        for i in a.get("jogosRelacionados", []):
+            j = jogos[i]
+            if j["ano"] != a["ano"]:
+                erros.append(f"Anos diferentes em {a['id']} e {i}")
+            if a["titulo"].startswith("A Casa das Mil Maneiras") and not j["titulo"].startswith("A Casa das Mil Maneiras"):
+                erros.append(f"Rever o destino de {a['id']} — {i}")
+    for r in catalogo + recursos:
+        if not urllib.parse.urlsplit(r["url"]).scheme:
+            paginas.add(r["url"])
+    for pagina in sorted(paginas):
+        f = RAIZ / pagina
+        if not f.is_file():
+            erros.append(f"Página em falta — {pagina}")
+            continue
+        texto = f.read_text(encoding="utf-8")
+        for href in re.findall(r"""<a\b[^>]*?\bhref\s*=\s*["']([^"']+)["']""", texto, re.I):
+            url = urllib.parse.urlsplit(href)
+            if url.scheme or url.netloc or not url.path or any(c in href for c in "{}$"):
+                continue
+            alvo = (f.parent / urllib.parse.unquote(url.path)).resolve()
+            if alvo.is_dir():
+                alvo /= "index.html"
+            if not alvo.is_relative_to(RAIZ) or not alvo.is_file():
+                erros.append(f"Ligação inválida em {pagina} — {href}")
+
+
 def verificar_site():
     erros, avisos = [], []
     cat_path = RAIZ / "jogos.json"
@@ -991,6 +1025,8 @@ def verificar_site():
         if tem_texto(c.get("url")) and not (RAIZ / c["url"]).is_file():
             erros.append(f"{onde}: o ficheiro «{c['url']}» não existe.")
     total_biblioteca = verificar_biblioteca(ids, erros)
+    if not erros:
+        verificar_ligacoes(catalogo, erros)
     registados = {c.get("url") for c in catalogo if isinstance(c, dict)}
     for f in sorted((RAIZ / "jogos").rglob("*.html")):
         rel = f.relative_to(RAIZ).as_posix()
@@ -1024,10 +1060,21 @@ def preparar_site(destino):
         shutil.rmtree(destino)
     shutil.copytree(RAIZ, destino, ignore=shutil.ignore_patterns(".git", ".github", ".cache-emojis", "__pycache__", destino.name))
     total = 0
+    from html import escape
+    titulos = {}
+    for nome in ("jogos.json", "apresentacoes.json"):
+        for r in json.loads((RAIZ / nome).read_text(encoding="utf-8")):
+            titulos.setdefault(r["url"], r["titulo"])
     for f in sorted(destino.rglob("*.html")):
         texto = f.read_text(encoding="utf-8")
         if f.is_relative_to(destino / "jogos"):
             texto = com_musica(com_botao_portal(texto), f.relative_to(destino / "jogos"))
+        titulo = titulos.get(f.relative_to(destino).as_posix())
+        if titulo:
+            texto = re.sub(r"<title>.*?</title>", lambda m: "<title>" + escape(titulo) + " · Ticl@s</title>", texto, count=1, flags=re.I | re.S)
+            if f.is_relative_to(destino / "apresentacoes") and 'id="ticlas-voltar-portal"' not in texto:
+                volta = '<style>@media print{#ticlas-voltar-portal{display:none!important}}</style>' + BOTAO_PORTAL.replace('<a ', '<a style="position:fixed;top:6px;left:6px;z-index:9999;background:white;color:#174e59;border:1px solid #174e59;border-radius:12px;padding:8px 12px;font:700 14px system-ui;text-decoration:none" ')
+                texto = re.sub(r"<body\b[^>]*>", lambda m: m.group() + volta, texto, count=1, flags=re.I)
         # O Ticl@s Universe traz os seus próprios desenhos.
         html, n, falta = (texto, 0, []) if f.is_relative_to(destino / "universe") else embutir_emojis(texto)
         if f.relative_to(destino).parts[0] not in ('admin', 'base', 'rascunhos'):
@@ -1039,7 +1086,7 @@ def preparar_site(destino):
                                     html.split(ESTATISTICAS, 1)[1], re.I)
             ):
                 raise ValueError(f"Contador fora do fim da página: {f}")
-        if html != texto or f.is_relative_to(destino / "jogos"):
+        if titulo or html != texto or f.is_relative_to(destino / "jogos"):
             f.write_text(html, encoding="utf-8")
         if n:
             total += 1
