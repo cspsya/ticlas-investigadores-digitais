@@ -259,6 +259,7 @@ function linha(d){
    par('Domínio de TIC',dominiosDe(d).join(', '));
    par('Competências',focosDe(d).join('; '));
    det.append(dl);
+   if(d.plano){const link=el('a','','Plano de aula');link.href=ligacao('professores/planos/#'+d.plano);link.setAttribute('aria-label','Plano de aula: '+d.titulo);det.append(link)}
    const jogos=(d.jogosRelacionados||[]).map(id=>jogosPublicados.get(id)).filter(Boolean);
    if(jogos.length){
     det.append(el('b','','Jogos relacionados'));

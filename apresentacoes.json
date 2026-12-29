@@ -20,7 +20,8 @@
     "jogosRelacionados": [
       "2026-12-09-3ano-natal-pela-europa"
     ],
-    "soProfessores": false
+    "soProfessores": false,
+    "plano": "natal-europa"
   },
   {
     "id": "2026-12-03_preescolar_Casa_Mil_Maneiras",
@@ -53,7 +54,8 @@
       "2026-12-04-preescolar-casa-mil-maneiras-atividade",
       "2026-12-04-preescolar-casa-mil-maneiras-jogos"
     ],
-    "soProfessores": false
+    "soProfessores": false,
+    "plano": "casa-perguntas"
   },
   {
     "id": "2026-12-03_1ano_Casa_Mil_Maneiras",
@@ -84,7 +86,8 @@
     "jogosRelacionados": [
       "2026-12-03-1ano-casa-mil-maneiras"
     ],
-    "soProfessores": false
+    "soProfessores": false,
+    "plano": "casa-1ciclo"
   },
   {
     "id": "2026-12-03_2ano_Casa_Mil_Maneiras",
@@ -115,7 +118,8 @@
     "jogosRelacionados": [
       "2026-12-03-2ano-casa-mil-maneiras"
     ],
-    "soProfessores": false
+    "soProfessores": false,
+    "plano": "casa-1ciclo"
   },
   {
     "id": "2026-12-03_3ano_Casa_Mil_Maneiras",
@@ -146,7 +150,8 @@
     "jogosRelacionados": [
       "2026-12-03-3ano-casa-mil-maneiras"
     ],
-    "soProfessores": false
+    "soProfessores": false,
+    "plano": "casa-1ciclo"
   },
   {
     "id": "2026-12-03_4ano_Casa_Mil_Maneiras",
@@ -177,7 +182,8 @@
     "jogosRelacionados": [
       "2026-12-03-4ano-casa-mil-maneiras"
     ],
-    "soProfessores": false
+    "soProfessores": false,
+    "plano": "casa-1ciclo"
   },
   {
     "id": "2026-11-26_3ano_Gerir_Bem_o_Dinheiro",
@@ -200,7 +206,8 @@
     "jogosRelacionados": [
       "2026-11-26-3ano-educacao-financeira-minijogos"
     ],
-    "soProfessores": false
+    "soProfessores": false,
+    "plano": "gerir-dinheiro"
   },
   {
     "id": "2026-11-25_3ano_Educacao_Financeira",
@@ -223,7 +230,8 @@
     "jogosRelacionados": [
       "2026-11-25-3ano-educacao-financeira-compras-simples"
     ],
-    "soProfessores": false
+    "soProfessores": false,
+    "plano": "educacao-financeira"
   },
   {
     "id": "2026-11-17_3ano_O_Funchal",
@@ -249,7 +257,8 @@
     "jogosRelacionados": [
       "2026-11-17-3ano-pesquisa-funchal"
     ],
-    "soProfessores": false
+    "soProfessores": false,
+    "plano": "funchal"
   },
   {
     "id": "2026-11-11_4ano_Agentes_Internet_Segura",
@@ -273,7 +282,8 @@
     "genero": "apresentacao",
     "precisaDeSom": false,
     "jogosRelacionados": [],
-    "soProfessores": false
+    "soProfessores": false,
+    "plano": "agentes"
   },
   {
     "id": "2026-11-02_1ano_Sala_TIC_apresentacao",
@@ -297,7 +307,8 @@
     "genero": "apresentacao",
     "precisaDeSom": false,
     "jogosRelacionados": [],
-    "soProfessores": false
+    "soProfessores": false,
+    "plano": "sala-tic"
   },
   {
     "id": "2026-11-02_1ano_Pequenos_Guardioes_Internet",
@@ -321,7 +332,8 @@
     "genero": "apresentacao",
     "precisaDeSom": false,
     "jogosRelacionados": [],
-    "soProfessores": false
+    "soProfessores": false,
+    "plano": "pequenos-guardioes"
   },
   {
     "id": "2026-12-04_preescolar_Casa_Mil_Maneiras_historia",
@@ -354,7 +366,8 @@
       "2026-12-04-preescolar-casa-mil-maneiras-atividade",
       "2026-12-04-preescolar-casa-mil-maneiras-jogos"
     ],
-    "soProfessores": false
+    "soProfessores": false,
+    "plano": "casa-video"
   },
   {
     "id": "2026-12-04_3ano_Malala_Direito_de_Aprender",
@@ -388,7 +401,8 @@
     "jogosRelacionados": [
       "2026-12-04-3ano-malala-cartaz"
     ],
-    "soProfessores": false
+    "soProfessores": false,
+    "plano": "malala"
   },
   {
     "id": "2026-12-04_3ano_Quatro_Cantinhos_Leitura",
@@ -417,7 +431,8 @@
     "genero": "historia",
     "precisaDeSom": true,
     "jogosRelacionados": [],
-    "soProfessores": true
+    "soProfessores": true,
+    "plano": "quatro-cantinhos"
   },
   {
     "id": "2026-10-28-2ano-guardioes-internet",
@@ -441,7 +456,8 @@
     "genero": "apresentacao",
     "precisaDeSom": false,
     "jogosRelacionados": [],
-    "soProfessores": false
+    "soProfessores": false,
+    "plano": "guardioes"
   },
   {
     "id": "2026-10-28-3ano-detetives-internet",
@@ -465,6 +481,7 @@
     "genero": "apresentacao",
     "precisaDeSom": false,
     "jogosRelacionados": [],
-    "soProfessores": false
+    "soProfessores": false,
+    "plano": "detetives"
   }
 ]

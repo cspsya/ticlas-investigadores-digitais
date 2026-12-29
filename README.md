@@ -56,6 +56,7 @@ As duas vistas leem `apresentacoes.json`. Cada registo tem `id` único, `titulo`
 | `precisaDeSom` | `true` se o som for necessário para compreender o recurso, `false` se bastarem o texto e as imagens |
 | `jogosRelacionados` | Lista ordenada de identificadores de `jogos.json` ou `[]`. Os alunos veem «Jogar» para o primeiro jogo publicado. Os professores encontram todos os publicados em «Detalhes». |
 | `soProfessores` | `true` para excluir o recurso da vista dos alunos, `false` nos restantes casos. O ficheiro continua acessível pelo endereço direto. |
+| `plano` | Opcional. Identificador do plano de aula em `professores/planos/index.html` (por exemplo, `"funchal"` para o bloco `id="p-funchal"`). Os professores veem a ligação «Plano de aula» em «Detalhes». |
 
 A Biblioteca mostra os recursos publicados por género, dos mais recentes aos mais antigos. Os alunos também veem os recursos da semana selecionada nas atividades. Para ocultar ambos os espaços aos alunos, defina `mostrarApresentacoes` como `false` em `portal-config.json`.
 

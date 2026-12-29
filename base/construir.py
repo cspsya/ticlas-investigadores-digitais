@@ -923,6 +923,8 @@ def verificar_biblioteca(ids_jogos, erros):
         erros.append(f"apresentacoes.json não é válido: {err}")
         return 0
     ids = set(ids_jogos)
+    pagina_planos = RAIZ / "professores" / "planos" / "index.html"
+    planos = pagina_planos.read_text(encoding="utf-8") if pagina_planos.is_file() else ""
     for i, recurso in enumerate(recursos, 1):
         onde = f"apresentacoes.json, registo {i}"
         if not isinstance(recurso, dict):
@@ -944,6 +946,9 @@ def verificar_biblioteca(ids_jogos, erros):
             erros.append(f"{onde}: o ficheiro «{url}» não existe.")
         if recurso.get("genero") not in ("historia", "apresentacao"):
             erros.append(f"{onde}: «genero» tem de ser «historia» ou «apresentacao».")
+        plano = recurso.get("plano")
+        if plano is not None and (not isinstance(plano, str) or f'id="p-{plano}"' not in planos):
+            erros.append(f"{onde}: o plano «{plano}» não existe em professores/planos/index.html.")
         jogos = recurso.get("jogosRelacionados", [])
         if not isinstance(jogos, list):
             erros.append(f"{onde}: «jogosRelacionados» tem de ser uma lista.")
