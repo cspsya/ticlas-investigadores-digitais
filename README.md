@@ -1,6 +1,6 @@
 # Investigadores Digitais — com o Ticl@s
 
-Portal HTML estático para GitHub Pages. Os alunos escolhem o ano nas placas do Ticl@s e veem as missões da semana; os professores têm um catálogo por semana, com filtros por ano, disciplina, tipo e pesquisa (`professores/`), e os encarregados de educação têm uma página breve de orientação (`familias/`).
+Portal HTML estático para GitHub Pages. Os alunos escolhem o ano nas placas do Ticl@s e veem as missões da semana; os professores têm um catálogo de atividades por semana e uma Biblioteca, com filtros por ano, disciplina e pesquisa (`professores/`), e os encarregados de educação têm uma página breve de orientação (`familias/`).
 
 ## Publicar no GitHub Free
 
@@ -45,6 +45,19 @@ Os jogos novos partem de `base/modelo-jogo.html`: copia-se o ficheiro e muda-se 
 | `ilustracao` | não | `{"tipo":"letras","letras":["nh","lh"]}` | Desenho do cartão. Tipos: `letras`, `numeros` (com `"conta":["7","+","3"]`), `mistura` (letras e conta), `natureza`, `digital`. Sem este campo, o desenho é escolhido a partir da disciplina e do título. |
 
 Para abrir diretamente um ano no painel: `https://cspsya.github.io/ticlas-investigadores-digitais/#ano-2`.
+
+## Biblioteca do Ticl@s
+
+As duas vistas leem `apresentacoes.json`. Cada registo tem `id` único, `titulo`, `ano` (0 a 4), `data` e `url` relativo à raiz. Use um registo por ano. Os professores veem uma só linha por ficheiro, com os jogos de todos os anos.
+
+| Campo | Como preencher |
+|---|---|
+| `genero` | `"historia"` ou `"apresentacao"` |
+| `precisaDeSom` | `true` se o som for necessário para compreender o recurso, `false` se bastarem o texto e as imagens |
+| `jogosRelacionados` | Lista ordenada de identificadores de `jogos.json` ou `[]`. Os alunos veem «Jogar» para o primeiro jogo publicado. Os professores encontram todos os publicados em «Detalhes». |
+| `soProfessores` | `true` para excluir o recurso da vista dos alunos, `false` nos restantes casos. O ficheiro continua acessível pelo endereço direto. |
+
+A Biblioteca mostra os recursos publicados por género, dos mais recentes aos mais antigos. Os alunos também veem os recursos da semana selecionada nas atividades. Para ocultar ambos os espaços aos alunos, defina `mostrarApresentacoes` como `false` em `portal-config.json`.
 
 ## Inclusão e Aprendizagem
 

@@ -51,10 +51,14 @@ footer .contentor{display:flex;justify-content:space-between;gap:8px 28px;flex-w
 .anos button{border:0;background:none;padding:10px 0 9px;margin-bottom:-1px;border-bottom:3px solid transparent;cursor:pointer;color:var(--tinta-2)}
 .anos button:hover{color:var(--tinta);border-color:var(--linha)}
 .anos button[aria-pressed="true"]{color:var(--tinta);font-weight:700;border-color:var(--c,var(--tinta))}
-.filtros{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto;gap:14px;align-items:end;margin-top:20px}
+.filtros{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:14px;align-items:end;margin-top:20px}
 .filtros label,.mais label{display:block;font-size:15px;color:var(--tinta-2)}
 .filtros input,.filtros select,.mais select{display:block;width:100%;min-height:46px;margin-top:3px;padding:8px 12px;border:1px solid #8b98aa;border-radius:6px;background:#fff;color:var(--tinta);font-size:16px}
 .botao{min-height:46px;padding:8px 16px;border:1px solid #8b98aa;border-radius:6px;background:#fff;cursor:pointer;white-space:nowrap}
+.vistas{display:flex;gap:8px;margin-top:22px}
+.vistas [aria-pressed=true]{background:var(--acao);border-color:var(--acao);color:white}
+#catalogo :focus-visible{outline-color:var(--acao)}
+.detalhe a{display:block;padding:6px 0;color:var(--acao)}
 .botao:hover{background:var(--suave)}
 .mais{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px;padding:14px 16px 18px;background:var(--suave);border-radius:6px}
 .contagem{display:flex;flex-wrap:wrap;gap:4px 18px;margin:22px 0 8px;color:var(--tinta-2);font-size:16px}
@@ -83,7 +87,7 @@ footer .contentor{display:flex;justify-content:space-between;gap:8px 28px;flex-w
 .aula dd{margin:0}
 .aula dd a{margin-right:14px}
 @media (max-width:760px){
-  .filtros{grid-template-columns:1fr 1fr}
+  .filtros{grid-template-columns:1fr}
   .filtros .larga{grid-column:1/-1}
   .filtros .botao{grid-column:1/-1}
   .mais{grid-template-columns:1fr}
@@ -118,6 +122,7 @@ main>.contentor{padding-top:10px}
 /* Títulos sombreados: separam visualmente as partes da página. */
 main h2.barra{margin:0;padding:11px 16px;border:0;border-left:6px solid var(--acao);border-radius:6px;background:var(--tom);font-size:20px}
 .caixa{margin-top:12px;border:1px solid var(--linha);border-radius:8px;overflow:hidden;background:#fff}
+.caixa>h2{font-size:19px;margin:0;padding:14px 18px;background:var(--tom);border-left:6px solid var(--acao)}
 .caixa>summary{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 18px;border:0;border-left:6px solid var(--acao);background:var(--tom);cursor:pointer;list-style:none}
 .caixa>summary::-webkit-details-marker{display:none}
 .caixa>summary::after{content:"";flex:none;width:10px;height:10px;margin:0 4px 4px auto;border-right:2.5px solid var(--acao);border-bottom:2.5px solid var(--acao);transform:rotate(45deg);transition:transform .15s}
@@ -149,11 +154,14 @@ main h2.barra{margin:0;padding:11px 16px;border:0;border-left:6px solid var(--ac
 <div class="contentor">
   <p class="aviso" id="indisponivel" hidden>O catálogo não está disponível de momento.</p>
   <div id="catalogo">
+    <div class="vistas" role="group" aria-label="Catálogo">
+      <button class="botao" type="button" aria-pressed="true" data-vista="atividade">Atividades</button>
+      <button class="botao" type="button" aria-pressed="false" data-vista="biblioteca">Biblioteca</button>
+    </div>
     <div class="anos" id="anos" role="group" aria-label="Escolher o ano"></div>
     <div class="filtros">
       <label class="larga">Procurar<input id="f-texto" type="search" placeholder="Título, tema ou turma" autocomplete="off"></label>
       <label>Disciplina<select id="f-disciplina"><option value="">Todas</option></select></label>
-      <label>Tipo<select id="f-tipo"><option value="">Todos</option><option value="atividade">Atividades</option><option value="apresentacao">Apresentações</option></select></label>
       <button type="button" class="botao" id="ver-mais" aria-expanded="false" aria-controls="mais">Mais filtros</button>
     </div>
     <div class="mais" id="mais" hidden>
@@ -190,13 +198,19 @@ const COMPETENCIAS=[
  ['Construção 3D e projetos digitais',/construcao 3d|projetos digitais/]];
 const RAIZ=new URL('../',location.href);
 const $=s=>document.querySelector(s);
-let dados=[],ano='';
+let dados=[],ano='',biblioteca=false;
+const jogosPublicados=new Map();
+const vistas=document.querySelectorAll('[data-vista]');
+vistas.forEach(b=>b.onclick=()=>{
+ biblioteca=b.dataset.vista==='biblioteca';
+ vistas.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ mostrar();
+});
 
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function norm(s){return String(s||'').toLocaleLowerCase('pt-PT').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function modalidadesDe(d){const m=Array.isArray(d.modalidade)?d.modalidade:d.modalidade?[d.modalidade]:[];const valid=m.map(norm).filter(x=>x==='curricular'||x==='aec');if(valid.length)return [...new Set(valid)];return /portugues|matematica|estudo do meio/.test(norm(d.disciplina))?['curricular']:['aec']}
 function ePermanente(d){return d.permanente===true}
-function eApresentacao(d){return /apresenta|aula/i.test(String(d.categoria||d.tipo||''))}
 function turmaBonita(t){const m=String(t).match(/^(\d)\s*\.?º?\s*([A-Z])$/i);return m?m[1]+'.º '+m[2].toUpperCase():''}
 function focosDe(d){const f=d.focoTic;return (Array.isArray(f)?f:f?[f]:[]).map(x=>String(x).trim()).filter(Boolean)}
 function competenciasDe(d){const f=focosDe(d).map(norm);if(norm(d.disciplina)==='pensamento computacional')f.push('pensamento computacional');return COMPETENCIAS.filter(([,r])=>f.some(x=>r.test(x))).map(([n])=>n)}
@@ -230,11 +244,11 @@ function opcoes(sel,nomes){nomes.forEach(n=>{const o=el('option','',n);o.value=n
 
 function linha(d){
  const li=el('li','recurso');
- const turma=turmaBonita(d.turma);
+ const turma=biblioteca?'':turmaBonita(d.turma);
  const a=el('span','ano',d.anos.length===4&&!d.anos.includes(0)?'1.º ao 4.º':d.anos.length>1?juntar(d.anos.map(x=>ANOS[x])):turma||ANOS[d.anos[0]]);
  if(d.anos.length===1)a.dataset.ano=d.anos[0];
  const t=el('div','titulo');
- t.append(el('b','',d.titulo),el('span','',[d.disciplina,eApresentacao(d)?'apresentação':'',/\d/.test(d.duracao||'')?d.duracao:''].filter(Boolean).join(', ')));
+ t.append(el('b','',d.titulo),el('span','',[d.disciplina,biblioteca||/\d/.test(d.duracao||'')?d.duracao:'',d.precisaDeSom?'com som':'',d.soProfessores?'só para professores':''].filter(Boolean).join(', ')));
  const det=el('div','detalhe');det.hidden=true;
  const b=el('button','texto-botao','Detalhes');b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Detalhes de '+d.titulo);
  b.onclick=()=>{
@@ -245,6 +259,14 @@ function linha(d){
    par('Domínio de TIC',dominiosDe(d).join(', '));
    par('Competências',focosDe(d).join('; '));
    det.append(dl);
+   const jogos=(d.jogosRelacionados||[]).map(id=>jogosPublicados.get(id)).filter(Boolean);
+   if(jogos.length){
+    det.append(el('b','','Jogos relacionados'));
+    for(const jogo of jogos){
+     const link=el('a','',ANOS[jogo.ano]+' — '+jogo.titulo);
+     link.href=ligacao(jogo.url);det.append(link);
+    }
+   }
   }
   det.hidden=!det.hidden;b.setAttribute('aria-expanded',String(!det.hidden));b.textContent=det.hidden?'Detalhes':'Fechar';
  };
@@ -253,15 +275,26 @@ function linha(d){
 }
 
 function mostrar(){
- const v=id=>$(id).value,q=norm(v('#f-texto').trim()),fd=v('#f-disciplina'),ft=v('#f-tipo'),fm=v('#f-modalidade'),fo=v('#f-dominio'),fc=v('#f-competencia');
- const r=dados.filter(d=>(ano===''||d.anos.includes(Number(ano)))&&(!ft||eApresentacao(d)===(ft==='apresentacao'))&&(!fd||disciplinasDe(d).includes(fd))&&(!fm||modalidadesDe(d).includes(fm))&&(!fo||dominiosDe(d).includes(fo))&&(!fc||competenciasDe(d).includes(fc))
+ const v=id=>$(id).value,q=norm(v('#f-texto').trim()),fd=v('#f-disciplina'),fm=v('#f-modalidade'),fo=v('#f-dominio'),fc=v('#f-competencia');
+ const vista=dados.filter(d=>Boolean(d.genero)===biblioteca);
+ const r=vista.filter(d=>(ano===''||d.anos.includes(Number(ano)))&&(!fd||disciplinasDe(d).includes(fd))&&(!fm||modalidadesDe(d).includes(fm))&&(!fo||dominiosDe(d).includes(fo))&&(!fc||competenciasDe(d).includes(fc))
   &&(!q||norm([d.titulo,d.descricao,d.resumo,d.disciplina,d.turma,turmaBonita(d.turma),d.semana,...d.anos.map(x=>ANOS[x]),...focosDe(d),...dominiosDe(d)].join(' ')).includes(q)));
- const extra=[fm,fo,fc].filter(Boolean).length,ativos=extra||q||fd||ft||ano!=='';
+ const extra=[fm,fo,fc].filter(Boolean).length,ativos=extra||q||fd||ano!=='';
  $('#ver-mais').textContent='Mais filtros'+(extra?' ('+extra+')':'');
  $('#limpar').hidden=!ativos;
- $('#contagem').textContent=ativos?quantos(r.length)+' de '+dados.length:quantos(r.length);
+ $('#contagem').textContent=ativos?quantos(r.length)+' de '+vista.length:quantos(r.length);
  const lista=$('#lista');lista.replaceChildren();
  if(!r.length){lista.append(el('p','nada','Nenhum recurso corresponde a esta escolha. Experimente retirar um filtro ou procurar outra palavra.'));return}
+ if(biblioteca){
+  for(const [genero,titulo] of [['historia','Histórias'],['apresentacao','Apresentações']]){
+   const itens=r.filter(d=>d.genero===genero).sort((a,b)=>b.data.localeCompare(a.data));
+   if(!itens.length)continue;
+   const grupo=el('section','caixa'),ul=el('ul','recursos');
+   itens.forEach(d=>ul.append(linha(d)));
+   grupo.append(el('h2','',titulo),ul);lista.append(grupo);
+  }
+  return;
+ }
  /* Uma linha por semana, da mais recente para a mais antiga; os recursos permanentes ficam no fim. */
  const grupos=new Map();
  r.forEach(d=>{const k=ePermanente(d)?'':segunda(d.data);if(!grupos.has(k))grupos.set(k,[]);grupos.get(k).push(d)});
@@ -274,10 +307,10 @@ function mostrar(){
  });
 }
 
-['#f-tipo','#f-disciplina','#f-modalidade','#f-dominio','#f-competencia'].forEach(s=>$(s).addEventListener('change',mostrar));
+['#f-disciplina','#f-modalidade','#f-dominio','#f-competencia'].forEach(s=>$(s).addEventListener('change',mostrar));
 $('#f-texto').addEventListener('input',mostrar);
 $('#ver-mais').addEventListener('click',e=>{const m=$('#mais');m.hidden=!m.hidden;e.currentTarget.setAttribute('aria-expanded',String(!m.hidden))});
-$('#limpar').addEventListener('click',()=>{ano='';['#f-texto','#f-tipo','#f-disciplina','#f-modalidade','#f-dominio','#f-competencia'].forEach(s=>$(s).value='');botoesAno();mostrar();$('#f-texto').focus()});
+$('#limpar').addEventListener('click',()=>{ano='';['#f-texto','#f-disciplina','#f-modalidade','#f-dominio','#f-competencia'].forEach(s=>$(s).value='');botoesAno();mostrar();$('#f-texto').focus()});
 
 Promise.all([
  fetch(new URL('portal-config.json',RAIZ),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),
@@ -294,10 +327,19 @@ Promise.all([
  /* «publicarHora» (HH:MM, hora da Madeira) é opcional: sem ela, o recurso aparece às 00:00 do dia «publicarEm» */
  const horaMadeira=()=>new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Madeira',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
  const jaSaiu=d=>typeof d.publicarEm==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.publicarEm)&&(d.publicarEm<hoje||(d.publicarEm===hoje&&(!/^\d{2}:\d{2}$/.test(d.publicarHora||'')||d.publicarHora<=horaMadeira())));
- const visiveis=[...jogos,...apresentacoes].filter(d=>d&&d.url&&d.data&&ANOS[d.ano]!==undefined&&!['rascunho','arquivada'].includes(d.publicacao)&&(d.publicacao!=='agendada'||jaSaiu(d)));
+ const publicado=d=>d&&d.url&&d.data&&ANOS[d.ano]!==undefined&&!['rascunho','arquivada'].includes(d.publicacao)&&(d.publicacao!=='agendada'||jaSaiu(d));
+ const visiveis=jogos.filter(publicado);
+ visiveis.forEach(d=>jogosPublicados.set(d.id,d));
+ visiveis.push(...apresentacoes.filter(publicado));
  /* O mesmo ficheiro registado em vários anos aparece uma só vez, com todos os anos. */
  const porUrl=new Map();
- visiveis.forEach(d=>{const x=porUrl.get(d.url);if(x){if(!x.anos.includes(Number(d.ano)))x.anos.push(Number(d.ano))}else porUrl.set(d.url,{...d,anos:[Number(d.ano)]})});
+ visiveis.forEach(d=>{const x=porUrl.get(d.url);if(x){
+   if(!x.anos.includes(Number(d.ano)))x.anos.push(Number(d.ano));
+   if(d.genero){
+    x.jogosRelacionados=[...new Set([...(x.jogosRelacionados||[]),...(d.jogosRelacionados||[])])];
+    if(d.data>x.data)x.data=d.data;
+   }
+  }else porUrl.set(d.url,{...d,anos:[Number(d.ano)]})});
  dados=[...porUrl.values()];dados.forEach(d=>d.anos.sort());
  opcoes('#f-disciplina',[...new Set(dados.flatMap(disciplinasDe))].sort((a,b)=>a.localeCompare(b,'pt')));
  opcoes('#f-dominio',DOMINIOS.filter(n=>dados.some(d=>dominiosDe(d).includes(n))));

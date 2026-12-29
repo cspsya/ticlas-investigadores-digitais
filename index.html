@@ -348,7 +348,7 @@ footer .contentor{align-items:center}
 /* Cor do ano: identifica o ano escolhido (título e separador ativo). O botão «Começar» mantém a cor de ação. */
 .missoes[data-ano] .cabeca h2{display:flex;align-items:center;gap:14px}
 .missoes[data-ano] .cabeca h2::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent)}
-.missoes[data-ano] .recurso-aba[aria-pressed="true"]{background:var(--c);border-color:var(--c)}
+.missoes[data-ano] .recurso-aba[aria-pressed="true"]{background:var(--c);background:color-mix(in srgb,var(--c) 80%,black);border-color:transparent}
 /* Antes de escolher o ano */
 .escolhe{grid-template-columns:120px 1fr}.escolhe img{width:120px}
 .escolhe span{color:var(--tinta-2)}
@@ -389,6 +389,17 @@ footer .contentor{align-items:center}
 .ficha p{margin:0 0 14px;color:var(--tinta-2);font-size:16px;line-height:1.45}
 .ficha .pe{display:flex;justify-content:flex-end;align-items:center;gap:10px;border-top:1px dashed #e9dfd0;padding-top:11px}
 .ficha .pe em{font-style:normal;font-weight:700;font-size:18px;color:var(--acao-escura)}
+.biblioteca{margin:24px 0}
+.biblioteca .botoes{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
+.livro{display:flex;align-items:center;gap:8px}
+.livro .botao-ativ{flex:1;align-self:stretch;min-width:0;overflow-wrap:anywhere;gap:8px;padding:12px}
+.livro .botao-ativ .pista{flex-basis:36px}
+.livro .botao-ativ small{color:var(--tinta-2)}
+.jogar svg,.recurso-aba svg{display:block;width:26px;height:26px;margin:0 auto 2px}
+.livro .botao-ativ i svg{display:block;width:22px;height:22px}
+.jogar{padding:12px 8px;color:#145d59;font-weight:700;text-underline-offset:4px}
+.livro :focus-visible,.recurso-aba:focus-visible{outline-color:#17324b}
+@media(max-width:480px){.livro .botao-ativ i{display:none}.livro .botao-ativ b{font-size:16px}}
 .botoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px;margin-top:14px}
 .botao-ativ{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:2px solid #e9dfd0;border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--tinta)}
 .botao-ativ:hover,.botao-ativ:focus-visible{border-color:var(--acao)}
@@ -473,7 +484,7 @@ function norm(s){return String(s||'').toLocaleLowerCase('pt-PT').normalize('NFD'
 function modalidadesDe(d){const m=Array.isArray(d.modalidade)?d.modalidade:d.modalidade?[d.modalidade]:[];const valid=m.map(norm).filter(x=>x==='curricular'||x==='aec');if(valid.length)return [...new Set(valid)];return /portugues|matematica|estudo do meio/.test(norm(d.disciplina))?['curricular']:['aec']}
 function gruposModalidade(lista,destino){for(const [id,nome] of [['curricular','TIC Curricular'],['aec','TIC AEC']]){const itens=lista.filter(d=>modalidadesDe(d).includes(id));if(!itens.length)continue;const sec=el('section','modalidade-grupo');sec.append(el('h3','modalidade-titulo '+id,nome));const g=el('div','fichas');itens.forEach(d=>g.append(ficha(d)));sec.append(g);destino.append(sec)}}
 function ePermanente(d){return d.permanente===true}
-function eApresentacao(d){return /apresenta|aula/i.test(String(d.categoria||d.tipo||''))}
+function eApresentacao(d){return Boolean(d.genero)}
 function turmaBonita(t){const m=String(t).match(/^(\d)\s*\.?º?\s*([A-Z])$/i);return m?m[1]+'.º '+m[2].toUpperCase():t}
 function eTurmaAno(t){return !/^\d\.º [A-Z]$/.test(turmaBonita(t))}
 function focosDe(d){const f=d.focoTic;return (Array.isArray(f)?f:f?[f]:[]).map(x=>String(x).trim()).filter(Boolean)}
@@ -519,6 +530,7 @@ function ilustracao(d){
 }
 
 const ICONE_TEMPO='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 6v4.5l3 1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const ICONE_LIVRO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>';
 const ICONE_JOGO='<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 7.5v5l4-2.5z" fill="currentColor"/></svg>';
 const ICONE_PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z" fill="currentColor"/></svg>';
 
@@ -597,11 +609,38 @@ function ficha(d){
   const pe=el('div','pe');pe.append(el('em','',(eApresentacao(d)?'Abrir aula':'Começar')+' ▶'));
   const pi=pista(d);if(pi)a.append(pi);
   a.append(el('small','',infoLinha(d)),el('b','',d.titulo),el('p','',d.resumo||d.descricao||''),pe);return a}
+const jogosPublicados=new Map();
+function grupoBiblioteca(titulo,recursos){
+ if(!recursos.length)return;
+ const grupo=el('section','biblioteca'),g=el('div','botoes');
+ for(const d of recursos){
+  const linha=el('div','livro');
+  linha.append(botaoAtiv(d));
+  const jogo=(d.jogosRelacionados||[]).map(id=>jogosPublicados.get(id)).find(Boolean);
+  if(jogo){
+   const a=el('a','jogar','Jogar');
+   a.insertAdjacentHTML('afterbegin',ICONE_JOGO);
+   a.href=jogo.url;a.setAttribute('aria-label','Jogar '+jogo.titulo);
+   linha.append(a);
+  }
+  g.append(linha);
+ }
+ grupo.append(el('h3','titulo-semana',titulo),g);area.append(grupo);
+}
 function botaoAtiv(d){
   const a=el('a','botao-ativ');a.href=d.url;a.dataset.ano=d.ano;
-  a.setAttribute('aria-label',(eApresentacao(d)?'Abrir aula ':'Começar ')+d.titulo);
+  if(!eApresentacao(d))a.setAttribute('aria-label','Começar '+d.titulo);
   const t=el('span');t.append(el('b','',d.titulo),el('small','',infoLinha(d)));
-  const i=el('i','','▶');i.setAttribute('aria-hidden','true');const pi=pista(d);if(pi)a.append(pi);a.append(t,i);return a}
+  if(d.precisaDeSom){
+   const som=el('span','',' 🔊');
+   som.setAttribute('role','img');som.setAttribute('aria-label','Precisa de som');
+   t.querySelector('small').append(som);
+  }
+  const i=el('i');i.setAttribute('aria-hidden','true');
+  if(eApresentacao(d))i.innerHTML=ICONE_PLAY;else i.textContent='▶';
+  const pi=pista(d);if(pi)a.append(pi);
+  a.append(t,i);return a;
+}
 function semanaRecente(lista){if(!lista.length)return null;const k=lista.map(d=>segunda(d.data)).sort().pop();return{k,itens:lista.filter(d=>segunda(d.data)===k).sort((a,b)=>a.ano-b.ano||a.turma.localeCompare(b.turma))}}
 
 function mostrar(){
@@ -620,20 +659,28 @@ function mostrar(){
  if(portalConfig.mostrarApresentacoes===false)tipoAtual='atividade';
  const cab=el('div','cabeca');cab.append(el('h2','',ano===0?'Recursos do pré-escolar':'Recursos do '+ANOS[ano]));area.append(cab);
  const abas=el('div','recurso-abas');abas.setAttribute('role','group');abas.setAttribute('aria-label','Selecionar tipo de recurso');
- [['atividade','Atividades semanais'],['apresentacao','Aulas e apresentações']].filter(([id])=>id!=='apresentacao'||portalConfig.mostrarApresentacoes!==false).forEach(([id,nome])=>{
+ [['atividade','Atividades semanais'],['apresentacao','Biblioteca']].filter(([id])=>id!=='apresentacao'||portalConfig.mostrarApresentacoes!==false).forEach(([id,nome])=>{
   const b=el('button','recurso-aba',nome);b.type='button';b.setAttribute('aria-pressed',String(tipoAtual===id));
-  b.onclick=()=>{tipoAtual=id;semanaEscolhida='';mostrar()};abas.append(b)
+  b.insertAdjacentHTML('afterbegin',id==='atividade'?ICONE_JOGO:ICONE_LIVRO);
+  b.onclick=()=>{tipoAtual=id;semanaEscolhida='';mostrar();area.querySelector('.recurso-aba[aria-pressed=true]').focus({preventScroll:true})};abas.append(b)
  });area.append(abas);
+ const biblioteca=meus.filter(eApresentacao).sort((a,b)=>b.data.localeCompare(a.data));
+ if(tipoAtual==='apresentacao'){
+  grupoBiblioteca('Histórias',biblioteca.filter(d=>d.genero==='historia'));
+  grupoBiblioteca('Apresentações',biblioteca.filter(d=>d.genero==='apresentacao'));
+  if(!biblioteca.length)area.append(el('p','','Ainda não há recursos na Biblioteca.'));
+  return;
+ }
  const destacados=meus.filter(d=>Array.isArray(portalConfig.destaques)&&portalConfig.destaques.includes(d.id)&&(!eApresentacao(d)||portalConfig.mostrarApresentacoes!==false));if(destacados.length){const bloco=el('section','portal-featured');bloco.append(el('h3','','Em destaque'));const g=el('div','fichas');destacados.forEach(d=>g.append(ficha(d)));bloco.append(g);area.append(bloco)}
  const explorar=()=>{if(tipoAtual!=='atividade'||portalConfig.mostrarExplorar===false)return;const bloco=el('section','permanentes');bloco.append(el('h3','','Explorar todas as atividades'));const nav=el('div','recurso-abas');nav.setAttribute('role','group');nav.setAttribute('aria-label','Modalidade do catálogo');for(const [id,nome] of [['curricular','TIC Curricular'],['aec','TIC AEC']]){const b=el('button','recurso-aba',nome);b.type='button';b.setAttribute('aria-pressed',String(catalogoModalidade===id));b.onclick=()=>{catalogoModalidade=catalogoModalidade===id?'':id;mostrar();$('#catalogo-ano').scrollIntoView({block:'start'})};nav.append(b)}bloco.id='catalogo-ano';bloco.append(nav);if(catalogoModalidade){const itens=meus.filter(d=>!eApresentacao(d)&&modalidadesDe(d).includes(catalogoModalidade)).sort((a,b)=>b.data.localeCompare(a.data));if(!itens.length)bloco.append(el('p','','Ainda não há atividades nesta modalidade.'));else{const g=el('div','botoes');itens.forEach(d=>g.append(botaoAtiv(d)));bloco.append(g)}}area.append(bloco)};
  const permanentes=portalConfig.mostrarPermanentes===false?[]:meus.filter(d=>ePermanente(d)&&!eApresentacao(d));
  if(permanentes.length&&Number(permanentes[0].ano)>0)permanentes.unshift({...UNIVERSE,ano:permanentes[0].ano});
  const mostrarPermanentes=()=>{if(tipoAtual==='atividade'&&permanentes.length){const bloco=el('section','permanentes');bloco.append(el('h3','','Atividades permanentes'),el('p','','Disponíveis durante todo o ano letivo.'));const g=el('div','botoes');permanentes.forEach(d=>g.append(botaoAtiv(d)));bloco.append(g);area.append(bloco)}};
- const lista=meus.filter(d=>!ePermanente(d)&&eApresentacao(d)===(tipoAtual==='apresentacao'));
+ const lista=meus.filter(d=>!ePermanente(d)&&!eApresentacao(d));
  if(!lista.length){
   if(tipoAtual==='atividade'&&permanentes.length){mostrarPermanentes();explorar();return;}
   const v=el('div','vazio'),img=el('img');img.src='assets/ticlas-duvida.webp';img.alt='';
-  const t=el('div');t.append(el('b','',tipoAtual==='atividade'?'Ainda não há atividades.':'Ainda não há apresentações.'),
+  const t=el('div');t.append(el('b','','Ainda não há atividades.'),
    el('span','','Os recursos serão apresentados aqui à medida que forem publicados.'));
   v.append(img,t);area.append(v);explorar();return
  }
@@ -645,7 +692,8 @@ function mostrar(){
  const nomeSemana=k=>{const d=lista.find(x=>segunda(x.data)===k);return d.semana||'Semana de '+k};
  if(semanaEscolhida!==destaque)area.append(el('p','semana-ver','Missões da semana '+nomeSemana(semanaEscolhida)));
  const itens=lista.filter(d=>segunda(d.data)===semanaEscolhida);
- if(tipoAtual==='atividade')gruposModalidade(itens,area);else{const g=el('div','botoes');itens.forEach(d=>g.append(botaoAtiv(d)));area.append(g)}
+ gruposModalidade(itens,area);
+ grupoBiblioteca('Na Biblioteca esta semana',biblioteca.filter(d=>segunda(d.data)===semanaEscolhida));
  /* Missões anteriores: botões discretos por baixo, só as últimas semanas (o catálogo completo está na página dos professores). */
  const antes=semanas.filter(k=>k<destaque).slice(0,3);
  if(antes.length){
@@ -662,7 +710,7 @@ function mostrar(){
 function escolher(n,{rolar=true}={}){
   ano=n;semanaEscolhida='';catalogoModalidade='';document.querySelectorAll('.placa button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.ano)===n)));
   const tem=dados.some(d=>Number(d.ano)===n);
-  fala1.textContent=tem?'Boa escolha! Escolhe atividades ou apresentações.':'Ainda não há recursos neste ano.';
+  fala1.textContent=tem?(portalConfig.mostrarApresentacoes===false?'Boa escolha! Escolhe uma atividade.':'Boa escolha! Escolhe atividades ou a Biblioteca.'):'Ainda não há recursos neste ano.';
   pergunta.textContent=tem?'Vamos aprender!':'Volta em breve!';
   ticlas.classList.remove('salta');void ticlas.offsetWidth;ticlas.classList.add('salta');
   mostrar();
@@ -690,7 +738,10 @@ Promise.all([
  /* «publicarHora» (HH:MM, hora da Madeira) é opcional: sem ela, o recurso aparece às 00:00 do dia «publicarEm» */
  const horaMadeira=()=>new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Madeira',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
  const jaSaiu=d=>typeof d.publicarEm==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.publicarEm)&&(d.publicarEm<hoje||(d.publicarEm===hoje&&(!/^\d{2}:\d{2}$/.test(d.publicarHora||'')||d.publicarHora<=horaMadeira())));
- dados=[...jogos,...apresentacoes].filter(d=>d&&d.url&&d.data&&ANOS[d.ano]!==undefined&&!['rascunho','arquivada'].includes(d.publicacao)&&(d.publicacao!=='agendada'||jaSaiu(d)));
+ const publicado=d=>d&&!d.soProfessores&&d.url&&d.data&&ANOS[d.ano]!==undefined&&!['rascunho','arquivada'].includes(d.publicacao)&&(d.publicacao!=='agendada'||jaSaiu(d));
+ dados=jogos.filter(publicado);
+ dados.forEach(d=>jogosPublicados.set(d.id,d));
+ if(portalConfig.mostrarApresentacoes!==false)dados.push(...apresentacoes.filter(publicado));
  const v=new Set();dados=dados.filter(d=>{const k=d.id||d.url;if(v.has(k))return false;v.add(k);return true});
  const m=location.hash.match(/ano-(\d)/);
  if(!portalConfig.manutencao&&m&&ANOS[m[1]])escolher(Number(m[1]),{rolar:false});else mostrar();
