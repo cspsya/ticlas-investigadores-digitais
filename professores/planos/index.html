@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planos de aula · Investigadores Digitais com o Ticl@s</title><meta name="description" content="Sugestões de planos de aula para as histórias e apresentações da Biblioteca do Ticl@s."><meta name="theme-color" content="#17655f">
+<link rel="icon" href="../../assets/ticlas-ola.webp">
+<style>
+@font-face{font-family:"Andika";font-weight:400;src:url("../../assets/fontes/andika-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Andika";font-weight:700;src:url("../../assets/fontes/andika-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Grandstander";font-weight:800;src:url("../../assets/fontes/grandstander-latin-800-normal.woff2") format("woff2")}
+:root{--tinta:#233553;--tinta-2:#506079;--linha:#d8dee6;--suave:#f3f6f8;--acao:#17655f;--tom:#e5f0ee;--ano0:#8f6d1f;--ano1:#208b83;--ano2:#a8589e;--ano3:#526fba;--ano4:#d16e3e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--tinta);font-family:"Andika","Trebuchet MS","Segoe UI",sans-serif;font-size:17px;line-height:1.55}
+button{font:inherit;color:inherit}a{color:var(--acao);text-underline-offset:3px}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px;border-radius:4px}h2:focus{outline:0}
+.contentor{width:min(1040px,calc(100% - 40px));margin-inline:auto}
+.pular{position:absolute;left:12px;top:-90px;z-index:9;padding:10px 16px;background:var(--tinta);color:#fff}.pular:focus{top:12px}
+[data-ano="0"]{--c:var(--ano0)}[data-ano="1"]{--c:var(--ano1)}[data-ano="2"]{--c:var(--ano2)}[data-ano="3"]{--c:var(--ano3)}[data-ano="4"]{--c:var(--ano4)}
+.topo,.faixa{background:var(--acao);color:#fff}
+.topo .contentor{display:flex;align-items:center;justify-content:space-between;gap:6px 28px;flex-wrap:wrap;padding:14px 0}
+.marca{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
+.marca img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#e8f5f3}
+.marca b{font-family:"Grandstander","Trebuchet MS",sans-serif;font-weight:800;font-size:19px;line-height:1.1;display:block}.marca span span{font-size:14px;opacity:.88}
+.topo nav{display:flex;flex-wrap:wrap;gap:4px 24px}.topo nav a{color:#fff;text-decoration:none;padding:7px 0 5px;border-bottom:3px solid transparent}
+.topo nav a:hover{border-color:rgba(255,255,255,.5)}.topo nav a.aqui{font-weight:700;border-color:#fff}
+.faixa{position:relative;overflow:hidden}
+.faixa::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:26px;background:#fff;clip-path:polygon(0 47%,6% 35%,14% 44%,24% 25%,34% 45%,44% 32%,53% 43%,64% 27%,75% 40%,85% 31%,93% 43%,100% 30%,100% 100%,0 100%)}
+.faixa .contentor{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;min-height:184px}
+.faixa .contentor>div{align-self:center;padding:24px 0 46px}.faixa img{display:block;height:172px;margin-bottom:6px}
+h1{font-size:clamp(28px,3.4vw,38px);line-height:1.15;letter-spacing:-.4px;margin:0 0 6px}.intro{max-width:62ch;margin:0;font-size:18px}
+main{padding:10px 0 64px}
+.anos{display:flex;flex-wrap:wrap;gap:0 26px;margin:14px 0 0;border-bottom:1px solid var(--linha)}
+.anos button{border:0;background:none;padding:10px 0 9px;margin-bottom:-1px;border-bottom:3px solid transparent;cursor:pointer;color:var(--tinta-2)}
+.anos button:hover{color:var(--tinta);border-color:var(--linha)}.anos button[aria-pressed=true]{color:var(--tinta);font-weight:700;border-color:var(--c,var(--tinta))}
+.contagem{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;margin:20px 0 6px;color:var(--tinta-2)}.contagem p{margin:0}
+.recursos{list-style:none;margin:0;padding:0;border-block:1px solid var(--linha)}
+.recurso{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:2px 20px;align-items:center;padding:12px 0;border-top:1px solid var(--linha)}.recurso:first-child{border-top:0}
+.ano{display:flex;align-items:center;gap:9px;font-size:16px;white-space:nowrap;margin:0}.ano::before{content:"";flex:none;width:5px;height:26px;border-radius:2px;background:var(--c,var(--tinta-2))}
+.titulo b{display:block;line-height:1.35}.titulo span{font-size:15px;color:var(--tinta-2)}
+.abrir{display:inline-block;padding:7px 18px;border-radius:6px;border:1.5px solid var(--acao);color:var(--acao);text-decoration:none;font-weight:700}
+.abrir:hover,.abrir.cheio{background:var(--acao);color:#fff}
+.botao{min-height:44px;padding:7px 16px;border:1px solid #8b98aa;border-radius:6px;background:#fff;color:var(--tinta);cursor:pointer}.botao:hover{background:var(--suave)}
+.plano{max-width:820px}
+.voltar{margin:18px 0 20px}
+.cab h2{font-size:clamp(25px,3vw,32px);line-height:1.2;letter-spacing:-.3px;margin:8px 0 2px}.meta{margin:0;color:var(--tinta-2)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+.objetivo{margin:0 0 8px;font-size:19px;line-height:1.5}.objetivo b{display:block;font-size:16px;color:var(--acao)}
+.nota{margin:0;color:var(--tinta-2)}
+.barra{margin:26px 0 0;padding:11px 16px;border-left:6px solid var(--acao);border-radius:6px;background:var(--tom);font-size:20px;line-height:1.3}
+.passos{list-style:none;margin:0;padding:0;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;padding:13px 0 13px 22px;border-top:1px solid var(--linha)}.passos li:first-child{border-top:0}
+.min{font-weight:700;color:var(--acao);white-space:nowrap}.passos b::before{content:counter(p) ". "}.passos p{margin:1px 0 0}
+.extra{margin:14px 0 0;padding:4px 22px;background:var(--suave);border-radius:6px}
+.extra>div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:2px 18px;padding:12px 0;border-top:1px solid var(--linha)}.extra>div:first-child{border-top:0}
+.extra dt{font-weight:700}.extra dd{margin:0}
+.papel{display:none}
+.outros{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;margin-top:34px;font-size:16px}
+footer{border-top:1px solid var(--linha);padding:20px 0 30px;font-size:15px;color:var(--tinta-2)}footer .contentor{display:flex;justify-content:space-between;gap:8px 28px;flex-wrap:wrap}
+@media(max-width:760px){
+ .faixa .contentor{gap:12px;min-height:0}.faixa .contentor>div{padding:18px 0 40px}.faixa img{height:104px}.anos{gap:0 20px}
+ .recurso{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.recurso .titulo{grid-column:1/-1;grid-row:1}.recurso .ano{font-size:15px}.recurso .ano::before{height:16px}
+ .passos li{grid-template-columns:1fr;gap:0;padding-left:0}.extra{padding:4px 16px}.extra>div{grid-template-columns:1fr}
+}
+@page{size:A4;margin:16mm 17mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{font-size:11.5pt;line-height:1.45}.topo,.faixa,footer,.acoes,.voltar,.outros,#lista{display:none!important}
+ main{padding:0}.contentor{width:auto}.plano{max-width:none}
+ body.todos .plano{display:block!important}body.todos .plano+.plano{break-before:page}
+ .cab{padding-bottom:10pt;border-bottom:2.5pt solid var(--c,var(--tinta-2))}.cab h2{font-size:21pt}.ano,.meta{font-size:11.5pt}
+ .objetivo{font-size:13pt;margin-top:14pt}.objetivo b{font-size:11.5pt}.barra{font-size:13pt;margin-top:16pt;padding:7pt 12pt}
+ .passos li,.extra>div{break-inside:avoid}.passos li{grid-template-columns:52pt minmax(0,1fr);gap:12pt;padding:8pt 0 8pt 14pt}
+ .extra{padding:2pt 14pt;margin-top:12pt}.extra>div{grid-template-columns:96pt minmax(0,1fr);padding:8pt 0}
+ .papel{display:block;margin:16pt 0 0;font-size:10pt;color:var(--tinta-2)}
+}
+</style></head><body>
+<a class="pular" href="#conteudo">Saltar para o conteúdo</a>
+<header class="topo"><div class="contentor"><a class="marca" href="../../"><img src="../../assets/ticlas-ola.webp" alt=""><span><b>Investigadores Digitais</b><span>com o Ticl@s</span></span></a>
+<nav aria-label="Áreas do portal"><a href="../../">Alunos</a><a class="aqui" href="../../professores/">Professores</a><a href="../../familias/">Famílias</a></nav></div></header>
+<div class="faixa"><div class="contentor"><div><h1>Planos de aula</h1><p class="intro">Uma sugestão simples para cada história e apresentação da Biblioteca, em 30 ou 60 minutos.</p></div><img src="../../assets/ticlas-portatil.webp" alt=""></div></div>
+<main id="conteudo">
+<section id="lista"><div class="contentor">
+<div class="anos" role="group" aria-label="Escolher o ano"><button type="button" data-v="" aria-pressed="true">Todos os anos</button><button type="button" data-v="0" data-ano=0 aria-pressed="false">Pré-escolar</button><button type="button" data-v="1" data-ano=1 aria-pressed="false">1.º ano</button><button type="button" data-v="2" data-ano=2 aria-pressed="false">2.º ano</button><button type="button" data-v="3" data-ano=3 aria-pressed="false">3.º ano</button><button type="button" data-v="4" data-ano=4 aria-pressed="false">4.º ano</button></div>
+<div class="contagem"><p role="status" id="conta"></p><button type="button" class="botao" id="tudo">Imprimir todos</button></div>
+<ul class="recursos">
+<li class="recurso" data-ano="0"><span class="ano">Pré-escolar</span><div class="titulo"><b>A Casa das Mil Maneiras, história em vídeo</b><span>Formação Pessoal e Social, 30 min</span></div><a class="abrir" href="#casa-video" aria-label="Ver o plano A Casa das Mil Maneiras, história em vídeo">Ver plano</a></li>
+<li class="recurso" data-ano="0"><span class="ano">Pré-escolar</span><div class="titulo"><b>A Casa das Mil Maneiras, história com perguntas</b><span>Formação Pessoal e Social, 30 min</span></div><a class="abrir" href="#casa-perguntas" aria-label="Ver o plano A Casa das Mil Maneiras, história com perguntas">Ver plano</a></li>
+<li class="recurso" data-ano="t"><span class="ano">1.º ao 4.º ano</span><div class="titulo"><b>A Casa das Mil Maneiras, história do Poupadinho</b><span>Cidadania e Desenvolvimento, 60 min</span></div><a class="abrir" href="#casa-1ciclo" aria-label="Ver o plano A Casa das Mil Maneiras, história do Poupadinho">Ver plano</a></li>
+<li class="recurso" data-ano="1"><span class="ano">1.º ano</span><div class="titulo"><b>A Sala TIC com o Ticl@s</b><span>TIC, 60 min</span></div><a class="abrir" href="#sala-tic" aria-label="Ver o plano A Sala TIC com o Ticl@s">Ver plano</a></li>
+<li class="recurso" data-ano="1"><span class="ano">1.º ano</span><div class="titulo"><b>Pequenos Guardiões da Internet com o Ticl@s</b><span>Cidadania Digital, 60 min</span></div><a class="abrir" href="#pequenos-guardioes" aria-label="Ver o plano Pequenos Guardiões da Internet com o Ticl@s">Ver plano</a></li>
+<li class="recurso" data-ano="2"><span class="ano">2.º ano</span><div class="titulo"><b>Guardiões da Internet com o Ticl@s</b><span>Cidadania Digital, 30 min</span></div><a class="abrir" href="#guardioes" aria-label="Ver o plano Guardiões da Internet com o Ticl@s">Ver plano</a></li>
+<li class="recurso" data-ano="3"><span class="ano">3.º ano</span><div class="titulo"><b>Detetives da Internet Segura com o Ticl@s</b><span>Cidadania Digital, 60 min</span></div><a class="abrir" href="#detetives" aria-label="Ver o plano Detetives da Internet Segura com o Ticl@s">Ver plano</a></li>
+<li class="recurso" data-ano="3"><span class="ano">3.º ano</span><div class="titulo"><b>O Funchal, vídeo-apresentação</b><span>Estudo do Meio, 60 min</span></div><a class="abrir" href="#funchal" aria-label="Ver o plano O Funchal, vídeo-apresentação">Ver plano</a></li>
+<li class="recurso" data-ano="3"><span class="ano">3.º ano</span><div class="titulo"><b>Educação Financeira com o Ticl@s</b><span>Educação Financeira, 60 min</span></div><a class="abrir" href="#educacao-financeira" aria-label="Ver o plano Educação Financeira com o Ticl@s">Ver plano</a></li>
+<li class="recurso" data-ano="3"><span class="ano">3.º ano</span><div class="titulo"><b>Gerir bem o dinheiro com o Ticl@s</b><span>Educação Financeira, 60 min</span></div><a class="abrir" href="#gerir-dinheiro" aria-label="Ver o plano Gerir bem o dinheiro com o Ticl@s">Ver plano</a></li>
+<li class="recurso" data-ano="3"><span class="ano">3.º ano</span><div class="titulo"><b>Quatro cantinhos de nada, leitura com o audiolivro</b><span>Cidadania e Desenvolvimento, 30 min</span></div><a class="abrir" href="#quatro-cantinhos" aria-label="Ver o plano Quatro cantinhos de nada, leitura com o audiolivro">Ver plano</a></li>
+<li class="recurso" data-ano="3"><span class="ano">3.º ano</span><div class="titulo"><b>O direito de aprender, a história da Malala</b><span>Cidadania e Desenvolvimento, 60 min</span></div><a class="abrir" href="#malala" aria-label="Ver o plano O direito de aprender, a história da Malala">Ver plano</a></li>
+<li class="recurso" data-ano="3"><span class="ano">3.º ano</span><div class="titulo"><b>Natal pela Europa, a viagem do Ticl@s</b><span>Estudo do Meio, 60 min</span></div><a class="abrir" href="#natal-europa" aria-label="Ver o plano Natal pela Europa, a viagem do Ticl@s">Ver plano</a></li>
+<li class="recurso" data-ano="4"><span class="ano">4.º ano</span><div class="titulo"><b>Agentes da Internet Segura com o Ticl@s</b><span>Cidadania Digital, 60 min</span></div><a class="abrir" href="#agentes" aria-label="Ver o plano Agentes da Internet Segura com o Ticl@s">Ver plano</a></li></ul></div></section>
+<div class="contentor"><article class="plano" id="p-casa-video" data-ano="0" hidden>
+<p class="voltar"><a href="#">Todos os planos</a></p>
+<header class="cab"><p class="ano">Pré-escolar</p><h2 tabindex="-1">A Casa das Mil Maneiras, história em vídeo</h2><p class="meta">Formação Pessoal e Social, 30 minutos</p></header>
+<div class="acoes"><a class="abrir cheio" href="../../apresentacoes/2026-11-30/Ticlas_Casa_Mil_Maneiras_PreEscolar_Historia.html" target="_blank" rel="noopener">Abrir a história</a><a class="abrir" href="../../jogos/2026-11-30/Ticlas_Casa_Mil_Maneiras_PreEscolar_Jogos.html" target="_blank" rel="noopener">Abrir os jogos</a><button type="button" class="botao imprimir">Imprimir</button></div>
+<p class="objetivo"><b>Objetivo</b>Ouvir a história do Poupadinho e recontá-la pela ordem certa.</p>
+<h3 class="barra">Passos da aula</h3><ol class="passos">
+<li><span class="min">3 min</span><div><b>Conversar</b><p>Perguntar quem vive em cada casa e o que lá se faz.</p></div></li>
+<li><span class="min">7 min</span><div><b>Ver e ouvir</b><p>Passar a história sem interrupções.</p></div></li>
+<li><span class="min">5 min</span><div><b>Recontar</b><p>Ordenar as imagens da história no painel, nos 6 jogos sem movimento.</p></div></li>
+<li><span class="min">10 min</span><div><b>Jogar</b><p>Escolher a memória ou «Festa ou Sossego?», com uma criança de cada vez.</p></div></li>
+<li><span class="min">5 min</span><div><b>Desenhar</b><p>Cada criança começa o desenho da sua personagem preferida.</p></div></li></ol>
+<dl class="extra"><div><dt>Observar</dt><dd>Reconta a história com apoio das imagens e espera pela sua vez.</dd></div></dl>
+<p class="papel">Biblioteca do Ticl@s: cspsya.github.io/ticlas-investigadores-digitais/professores</p>
+<nav class="outros" aria-label="Outros planos"><span></span><a href="#casa-perguntas">Seguinte: A Casa das Mil Maneiras, história com perguntas</a></nav></article>
+
+<article class="plano" id="p-casa-perguntas" data-ano="0" hidden>
+<p class="voltar"><a href="#">Todos os planos</a></p>
+<header class="cab"><p class="ano">Pré-escolar</p><h2 tabindex="-1">A Casa das Mil Maneiras, história com perguntas</h2><p class="meta">Formação Pessoal e Social, 30 minutos</p></header>
+<div class="acoes"><a class="abrir cheio" href="../../apresentacoes/2026-11-30/Ticlas_Casa_Mil_Maneiras_PreEscolar.html" target="_blank" rel="noopener">Abrir a história</a><a class="abrir" href="../../jogos/2026-11-30/Ticlas_Casa_Mil_Maneiras_PreEscolar.html" target="_blank" rel="noopener">Abrir as missões</a><button type="button" class="botao imprimir">Imprimir</button></div>
+<p class="objetivo"><b>Objetivo</b>Perceber que todos podem brincar juntos quando o espaço se adapta.</p><p class="nota">Funciona bem como segunda sessão, depois do vídeo.</p>
+<h3 class="barra">Passos da aula</h3><ol class="passos">
+<li><span class="min">3 min</span><div><b>Lembrar</b><p>Perguntar o que recordam da casa do Poupadinho.</p></div></li>
+<li><span class="min">12 min</span><div><b>Ouvir e responder</b><p>Passar a história e parar nas perguntas de sim ou não.</p></div></li>
+<li><span class="min">5 min</span><div><b>Conversar</b><p>«Na nossa sala, como podemos brincar todos juntos?»</p></div></li>
+<li><span class="min">8 min</span><div><b>Jogar</b><p>Fazer «Onde está?» e «Todos juntos!», nas missões.</p></div></li>
+<li><span class="min">2 min</span><div><b>Combinar</b><p>Escolher uma ideia da turma para pôr em prática.</p></div></li></ol>
+<dl class="extra"><div><dt>Observar</dt><dd>Responde às perguntas e dá uma ideia para incluir os colegas.</dd></div></dl>
+<p class="papel">Biblioteca do Ticl@s: cspsya.github.io/ticlas-investigadores-digitais/professores</p>
+<nav class="outros" aria-label="Outros planos"><a href="#casa-video">Anterior: A Casa das Mil Maneiras, história em vídeo</a><a href="#casa-1ciclo">Seguinte: A Casa das Mil Maneiras, história do Poupadinho</a></nav></article>
+
+<article class="plano" id="p-casa-1ciclo" data-ano="t" hidden>
+<p class="voltar"><a href="#">Todos os planos</a></p>
+<header class="cab"><p class="ano">1.º ao 4.º ano</p><h2 tabindex="-1">A Casa das Mil Maneiras, história do Poupadinho</h2><p class="meta">Cidadania e Desenvolvimento, 60 minutos</p></header>
+<div class="acoes"><a class="abrir cheio" href="../../apresentacoes/2026-11-30/Ticlas_Casa_Mil_Maneiras_1ciclo.html" target="_blank" rel="noopener">Abrir a história</a><a class="abrir" href="../../jogos/2026-11-30/Ticlas_Casa_Mil_Maneiras_1ano.html" target="_blank" rel="noopener">Missões do 1.º ano</a><a class="abrir" href="../../jogos/2026-11-30/Ticlas_Casa_Mil_Maneiras_2ano.html" target="_blank" rel="noopener">2.º ano</a><a class="abrir" href="../../jogos/2026-11-30/Ticlas_Casa_Mil_Maneiras_3ano.html" target="_blank" rel="noopener">3.º ano</a><a class="abrir" href="../../jogos/2026-11-30/Ticlas_Casa_Mil_Maneiras_4ano.html" target="_blank" rel="noopener">4.º ano</a><button type="button" class="botao imprimir">Imprimir</button></div>
+<p class="objetivo"><b>Objetivo</b>Compreender que é o espaço que se deve adaptar para receber todos.</p>
+<h3 class="barra">Passos da aula</h3><ol class="passos">
+<li><span class="min">5 min</span><div><b>Conversar</b><p>«Já houve algum sítio onde não conseguiste entrar ou participar?»</p></div></li>
+<li><span class="min">15 min</span><div><b>Ouvir</b><p>Passar a história e parar nas perguntas para a turma.</p></div></li>
+<li><span class="min">10 min</span><div><b>Pensar em conjunto</b><p>«Quem tinha de mudar: os amigos ou a casa?» Procurar exemplos na escola, como rampas, portas largas ou espaços calmos.</p></div></li>
+<li><span class="min">20 min</span><div><b>Jogar</b><p>Fazer as missões do ano da turma. No 1.º ano, fazer no painel com toda a turma.</p></div></li>
+<li><span class="min">10 min</span><div><b>Registar</b><p>«Uma mudança para a nossa escola receber todos»: desenho no 1.º ano, uma frase no 2.º, um texto curto no computador no 3.º e no 4.º.</p></div></li></ol>
+<dl class="extra"><div><dt>Em 30 minutos</dt><dd>Passos 2 e 3, com 5 minutos para partilhar ideias. As missões ficam para a aula seguinte.</dd></div><div><dt>Observar</dt><dd>Explica por que razão a casa mudou e propõe uma mudança concreta.</dd></div></dl>
+<p class="papel">Biblioteca do Ticl@s: cspsya.github.io/ticlas-investigadores-digitais/professores</p>
+<nav class="outros" aria-label="Outros planos"><a href="#casa-perguntas">Anterior: A Casa das Mil Maneiras, história com perguntas</a><a href="#sala-tic">Seguinte: A Sala TIC com o Ticl@s</a></nav></article>
+
+<article class="plano" id="p-sala-tic" data-ano="1" hidden>
+<p class="voltar"><a href="#">Todos os planos</a></p>
+<header class="cab"><p class="ano">1.º ano</p><h2 tabindex="-1">A Sala TIC com o Ticl@s</h2><p class="meta">TIC, 60 minutos</p></header>
+<div class="acoes"><a class="abrir cheio" href="../../apresentacoes/2026-11-02/Ticlas_Sala_TIC_1ano.html" target="_blank" rel="noopener">Abrir a apresentação</a><button type="button" class="botao imprimir">Imprimir</button></div>
+<p class="objetivo"><b>Objetivo</b>Conhecer as regras da sala e as partes do computador, e saber ligá-lo e desligá-lo.</p>
+<h3 class="barra">Passos da aula</h3><ol class="passos">
+<li><span class="min">10 min</span><div><b>Regras da sala</b><p>Ver as seis regras e jogar «Certo ou errado?».</p></div></li>
+<li><span class="min">5 min</span><div><b>Mexer</b><p>«O Ticl@s manda!», terminando sentados e em silêncio.</p></div></li>
+<li><span class="min">15 min</span><div><b>O computador</b><p>Conhecer o monitor, a CPU, o teclado, o rato e as colunas. Jogar «Toca no…» e «Para que serve?».</p></div></li>
+<li><span class="min">10 min</span><div><b>Periféricos</b><p>Descobrir a impressora, os auscultadores, o microfone e a câmara.</p></div></li>
+<li><span class="min">15 min</span><div><b>Experimentar</b><p>A pares, ligar o computador, reconhecer o ambiente de trabalho e desligar corretamente.</p></div></li>
+<li><span class="min">5 min</span><div><b>Fechar</b><p>Cada aluno diz uma regra ou o nome de uma parte. Mostrar o certificado.</p></div></li></ol>
+<dl class="extra"><div><dt>Em 30 minutos</dt><dd>Passos 1 a 3. Os restantes ficam para a aula seguinte.</dd></div><div><dt>Observar</dt><dd>Nomeia as partes do computador e liga-o e desliga-o com ajuda.</dd></div></dl>
+<p class="papel">Biblioteca do Ticl@s: cspsya.github.io/ticlas-investigadores-digitais/professores</p>
+<nav class="outros" aria-label="Outros planos"><a href="#casa-1ciclo">Anterior: A Casa das Mil Maneiras, história do Poupadinho</a><a href="#pequenos-guardioes">Seguinte: Pequenos Guardiões da Internet com o Ticl@s</a></nav></article>
+
+<article class="plano" id="p-pequenos-guardioes" data-ano="1" hidden>
+<p class="voltar"><a href="#">Todos os planos</a></p>
+<header class="cab"><p class="ano">1.º ano</p><h2 tabindex="-1">Pequenos Guardiões da Internet com o Ticl@s</h2><p class="meta">Cidadania Digital, 60 minutos</p></header>
+<div class="acoes"><a class="abrir cheio" href="../../apresentacoes/2026-11-02/Ticlas_Pequenos_Guardioes_da_Internet_1ano.html" target="_blank" rel="noopener">Abrir a apresentação</a><button type="button" class="botao imprimir">Imprimir</button></div>
+<p class="objetivo"><b>Objetivo</b>Distinguir o que se guarda do que se pode partilhar e saber pedir ajuda a um adulto.</p>
+<h3 class="barra">Passos da aula</h3><ol class="passos">
+<li><span class="min">5 min</span><div><b>Conversar</b><p>«O que gostas de fazer no tablet ou no computador?»</p></div></li>
+<li><span class="min">15 min</span><div><b>Os meus tesouros</b><p>Ver os dados que ficam na toca. Jogar «Toca ou partilha?» e o jogo do esconderijo.</p></div></li>
+<li><span class="min">10 min</span><div><b>Pessoas desconhecidas</b><p>Ver a mensagem de exemplo e responder a «Sim ou não?».</p></div></li>
+<li><span class="min">10 min</span><div><b>Prémios e janelas</b><p>Encontrar as armadilhas no painel.</p></div></li>
+<li><span class="min">10 min</span><div><b>A regra de ouro</b><p>Ver o que fazer quando algo corre mal e repetir a regra em conjunto.</p></div></li>
+<li><span class="min">10 min</span><div><b>Missão Guardião</b><p>Fazer a missão final e mostrar o certificado. Cada aluno diz a que adulto pediria ajuda.</p></div></li></ol>
+<dl class="extra"><div><dt>Em 30 minutos</dt><dd>Passos 1 a 3. Os restantes ficam para a aula seguinte.</dd></div><div><dt>Observar</dt><dd>Dá um exemplo do que não se partilha e diz a quem pediria ajuda.</dd></div></dl>
+<p class="papel">Biblioteca do Ticl@s: cspsya.github.io/ticlas-investigadores-digitais/professores</p>
+<nav class="outros" aria-label="Outros planos"><a href="#sala-tic">Anterior: A Sala TIC com o Ticl@s</a><a href="#guardioes">Seguinte: Guardiões da Internet com o Ticl@s</a></nav></article>
+
+<article class="plano" id="p-guardioes" data-ano="2" hidden>
+<p class="voltar"><a href="#">Todos os planos</a></p>
+<header class="cab"><p class="ano">2.º ano</p><h2 tabindex="-1">Guardiões da Internet com o Ticl@s</h2><p class="meta">Cidadania Digital, 30 minutos</p></header>
+<div class="acoes"><a class="abrir cheio" href="../../jogos/2026-10-26/Ticlas_Guardioes_da_Internet_2ano.html" target="_blank" rel="noopener">Abrir a apresentação</a><a class="abrir" href="../../jogos/2026-11-02/Ticlas_Escape_Room_Internet_Segura_2ano.html" target="_blank" rel="noopener">Abrir o Escape Room</a><button type="button" class="botao imprimir">Imprimir</button></div>
+<p class="objetivo"><b>Objetivo</b>Reconhecer quatro perigos da Internet e aplicar a regra «Para, Pensa, Pede ajuda».</p>
+<h3 class="barra">Passos da aula</h3><ol class="passos">
+<li><span class="min">3 min</span><div><b>Conversar</b><p>«Para que usas a Internet?»</p></div></li>
+<li><span class="min">9 min</span><div><b>Os meus tesouros</b><p>Ver os dados pessoais e jogar «Toca ou partilha?».</p></div></li>
+<li><span class="min">10 min</span><div><b>Atenção aos perigos</b><p>Ver os quatro perigos e parar em cada pergunta para a turma responder.</p></div></li>
+<li><span class="min">4 min</span><div><b>A regra de ouro</b><p>De pé, dizer e fazer os gestos: Para! Pensa! Pede ajuda!</p></div></li>
+<li><span class="min">4 min</span><div><b>Missão e promessa</b><p>Fazer a missão final e a promessa dos Guardiões.</p></div></li></ol>
+<dl class="extra"><div><dt>Em 60 minutos</dt><dd>Continuar nos computadores com o jogo Escape Room: Liberta o Ticl@s!, a pares.</dd></div><div><dt>Observar</dt><dd>Aplica a regra numa situação nova e identifica um adulto de confiança.</dd></div></dl>
+<p class="papel">Biblioteca do Ticl@s: cspsya.github.io/ticlas-investigadores-digitais/professores</p>
+<nav class="outros" aria-label="Outros planos"><a href="#pequenos-guardioes">Anterior: Pequenos Guardiões da Internet com o Ticl@s</a><a href="#detetives">Seguinte: Detetives da Internet Segura com o Ticl@s</a></nav></article>
+
+<article class="plano" id="p-detetives" data-ano="3" hidden>
+<p class="voltar"><a href="#">Todos os planos</a></p>
+<header class="cab"><p class="ano">3.º ano</p><h2 tabindex="-1">Detetives da Internet Segura com o Ticl@s</h2><p class="meta">Cidadania Digital, 60 minutos</p></header>
+<div class="acoes"><a class="abrir cheio" href="../../jogos/2026-10-26/Ticlas_Detetives_da_Internet_Segura_3ano.html" target="_blank" rel="noopener">Abrir a apresentação</a><button type="button" class="botao imprimir">Imprimir</button></div>
+<p class="objetivo"><b>Objetivo</b>Proteger os dados pessoais, criar palavras-passe fortes e reconhecer armadilhas.</p>
+<h3 class="barra">Passos da aula</h3><ol class="passos">
+<li><span class="min">5 min</span><div><b>Conversar</b><p>«Que perigos da Internet já conheces?»</p></div></li>
+<li><span class="min">10 min</span><div><b>Os meus dados</b><p>Classificar exemplos no semáforo: nunca, só com um adulto, posso partilhar.</p></div></li>
+<li><span class="min">15 min</span><div><b>Palavras-passe</b><p>Escolher a mais forte e usar a fábrica de palavras-passe. Inventar exemplos, sem usar palavras-passe verdadeiras.</p></div></li>
+<li><span class="min">10 min</span><div><b>Armadilhas e perigos</b><p>Ver os casos e responder a «Verdadeiro ou falso?».</p></div></li>
+<li><span class="min">5 min</span><div><b>Sites amigáveis</b><p>Conversar sobre os sites que a turma usa.</p></div></li>
+<li><span class="min">5 min</span><div><b>Regra de ouro e missão</b><p>Rever a regra e fazer a missão final.</p></div></li>
+<li><span class="min">10 min</span><div><b>Cartaz e promessa</b><p>Construir o cartaz da turma e fazer a promessa.</p></div></li></ol>
+<dl class="extra"><div><dt>Em 30 minutos</dt><dd>Passos 1 a 3. Os restantes ficam para a aula seguinte.</dd></div><div><dt>Observar</dt><dd>Justifica a cor que escolheu no semáforo e explica o que torna forte uma palavra-passe.</dd></div></dl>
+<p class="papel">Biblioteca do Ticl@s: cspsya.github.io/ticlas-investigadores-digitais/professores</p>
+<nav class="outros" aria-label="Outros planos"><a href="#guardioes">Anterior: Guardiões da Internet com o Ticl@s</a><a href="#funchal">Seguinte: O Funchal, vídeo-apresentação</a></nav></article>
+
+<article class="plano" id="p-funchal" data-ano="3" hidden>
+<p class="voltar"><a href="#">Todos os planos</a></p>
+<header class="cab"><p class="ano">3.º ano</p><h2 tabindex="-1">O Funchal, vídeo-apresentação</h2><p class="meta">Estudo do Meio, 60 minutos</p></header>
+<div class="acoes"><a class="abrir cheio" href="../../apresentacoes/2026-11-16/Ticlas_O_Funchal_3ano.html" target="_blank" rel="noopener">Abrir a apresentação</a><a class="abrir" href="../../jogos/2026-11-16/2026-11-17_3ano_EstudoDoMeio_PesquisaFunchal_v1.html" target="_blank" rel="noopener">Abrir a pesquisa</a><button type="button" class="botao imprimir">Imprimir</button></div>
+<p class="objetivo"><b>Objetivo</b>Pesquisar informação sobre a cidade e indicar de onde veio.</p><p class="nota">Precisa de Internet para as fotografias.</p>
+<h3 class="barra">Passos da aula</h3><ol class="passos">
+<li><span class="min">5 min</span><div><b>Conversar</b><p>Registar no quadro o que os alunos já sabem sobre o Funchal.</p></div></li>
+<li><span class="min">5 min</span><div><b>Ver</b><p>Passar a apresentação e parar nas fotografias que reconhecem.</p></div></li>
+<li><span class="min">25 min</span><div><b>Pesquisar em grupos</b><p>Cada grupo lê a sua ficha em «Pesquisa: o Funchal» e responde às perguntas.</p></div></li>
+<li><span class="min">15 min</span><div><b>Juntar</b><p>Completar no painel o Bilhete de Identidade do Funchal.</p></div></li>
+<li><span class="min">10 min</span><div><b>Verificar</b><p>Abrir duas das fontes e confirmar uma resposta em cada uma.</p></div></li></ol>
+<dl class="extra"><div><dt>Em 30 minutos</dt><dd>Passos 1 e 2, com 20 minutos de pesquisa. O Bilhete de Identidade fica para a aula seguinte.</dd></div><div><dt>Observar</dt><dd>Encontra a resposta na ficha e indica a fonte.</dd></div></dl>
+<p class="papel">Biblioteca do Ticl@s: cspsya.github.io/ticlas-investigadores-digitais/professores</p>
+<nav class="outros" aria-label="Outros planos"><a href="#detetives">Anterior: Detetives da Internet Segura com o Ticl@s</a><a href="#educacao-financeira">Seguinte: Educação Financeira com o Ticl@s</a></nav></article>
+
+<article class="plano" id="p-educacao-financeira" data-ano="3" hidden>
+<p class="voltar"><a href="#">Todos os planos</a></p>
+<header class="cab"><p class="ano">3.º ano</p><h2 tabindex="-1">Educação Financeira com o Ticl@s</h2><p class="meta">Educação Financeira, 60 minutos</p></header>
+<div class="acoes"><a class="abrir cheio" href="../../apresentacoes/2026-11-23/Ticlas_Educacao_Financeira_3ano.html" target="_blank" rel="noopener">Abrir a apresentação</a><a class="abrir" href="../../jogos/2026-11-23/2026-11-25_3ano_DAC_EducacaoFinanceira_ComprasSimples_v1.html" target="_blank" rel="noopener">Abrir o jogo</a><button type="button" class="botao imprimir">Imprimir</button></div>
+<p class="objetivo"><b>Objetivo</b>Distinguir necessidades de desejos e perceber para que serve um orçamento.</p>
+<h3 class="barra">Passos da aula</h3><ol class="passos">
+<li><span class="min">5 min</span><div><b>Conversar</b><p>«O que compra uma família todas as semanas?»</p></div></li>
+<li><span class="min">10 min</span><div><b>Ver</b><p>Passar a apresentação e parar em «necessidades e desejos» e em «orçamento».</p></div></li>
+<li><span class="min">35 min</span><div><b>Jogar</b><p>Fazer «Às compras com o Ticl@s» nos computadores.</p></div></li>
+<li><span class="min">10 min</span><div><b>Fechar</b><p>A pares, escolher três necessidades e um desejo e explicar a escolha à turma.</p></div></li></ol>
+<dl class="extra"><div><dt>Em 30 minutos</dt><dd>Passos 1 e 2, com 15 minutos para o passo 4. O jogo fica para a aula seguinte.</dd></div><div><dt>Observar</dt><dd>Justifica se um exemplo é uma necessidade ou um desejo.</dd></div></dl>
+<p class="papel">Biblioteca do Ticl@s: cspsya.github.io/ticlas-investigadores-digitais/professores</p>
+<nav class="outros" aria-label="Outros planos"><a href="#funchal">Anterior: O Funchal, vídeo-apresentação</a><a href="#gerir-dinheiro">Seguinte: Gerir bem o dinheiro com o Ticl@s</a></nav></article>
+
+<article class="plano" id="p-gerir-dinheiro" data-ano="3" hidden>
+<p class="voltar"><a href="#">Todos os planos</a></p>
+<header class="cab"><p class="ano">3.º ano</p><h2 tabindex="-1">Gerir bem o dinheiro com o Ticl@s</h2><p class="meta">Educação Financeira, 60 minutos</p></header>
+<div class="acoes"><a class="abrir cheio" href="../../apresentacoes/2026-11-23/Ticlas_Gerir_Bem_o_Dinheiro_3ano.html" target="_blank" rel="noopener">Abrir a apresentação</a><a class="abrir" href="../../jogos/2026-11-23/2026-11-26_3ano_DAC_EducacaoFinanceira_Minijogos_v1.html" target="_blank" rel="noopener">Abrir os minijogos</a><button type="button" class="botao imprimir">Imprimir</button></div>
+<p class="objetivo"><b>Objetivo</b>Compreender a poupança, os imprevistos e os meios de pagamento.</p><p class="nota">Continua o plano «Educação Financeira com o Ticl@s».</p>
+<h3 class="barra">Passos da aula</h3><ol class="passos">
+<li><span class="min">5 min</span><div><b>Lembrar</b><p>Rever necessidades, desejos e orçamento com um exemplo da turma.</p></div></li>
+<li><span class="min">12 min</span><div><b>Ver</b><p>Passar a apresentação e parar em «compras por impulso» e em «imprevistos».</p></div></li>
+<li><span class="min">30 min</span><div><b>Jogar</b><p>Escolher alguns minijogos nos computadores.</p></div></li>
+<li><span class="min">8 min</span><div><b>As cinco regras de ouro</b><p>Escolher a regra mais útil e explicar porquê.</p></div></li>
+<li><span class="min">5 min</span><div><b>Fechar</b><p>Mostrar o certificado e recolher dúvidas.</p></div></li></ol>
+<dl class="extra"><div><dt>Em 30 minutos</dt><dd>Passos 1, 2 e 4, com 5 minutos para dúvidas. Os minijogos ficam para a aula seguinte.</dd></div><div><dt>Observar</dt><dd>Explica por que razão é útil poupar e dá um exemplo de imprevisto.</dd></div></dl>
+<p class="papel">Biblioteca do Ticl@s: cspsya.github.io/ticlas-investigadores-digitais/professores</p>
+<nav class="outros" aria-label="Outros planos"><a href="#educacao-financeira">Anterior: Educação Financeira com o Ticl@s</a><a href="#quatro-cantinhos">Seguinte: Quatro cantinhos de nada, leitura com o audiolivro</a></nav></article>
+
+<article class="plano" id="p-quatro-cantinhos" data-ano="3" hidden>
+<p class="voltar"><a href="#">Todos os planos</a></p>
+<header class="cab"><p class="ano">3.º ano</p><h2 tabindex="-1">Quatro cantinhos de nada, leitura com o audiolivro</h2><p class="meta">Cidadania e Desenvolvimento, 30 minutos</p></header>
+<div class="acoes"><a class="abrir cheio" href="../../apresentacoes/2026-11-30/Ticlas_Quatro_Cantinhos_de_Nada_Leitura.html" target="_blank" rel="noopener">Abrir o leitor</a><button type="button" class="botao imprimir">Imprimir</button></div>
+<p class="objetivo"><b>Objetivo</b>Ouvir a história do Quadradinho e refletir sobre o que tem de mudar para todos entrarem.</p><p class="nota">Só para professores. Antes da aula, ter o MP3 do audiolivro e as fotografias das páginas do seu exemplar, e marcar os tempos de cada página.</p>
+<h3 class="barra">Passos da aula</h3><ol class="passos">
+<li><span class="min">3 min</span><div><b>Antes de ouvir</b><p>Mostrar a capa e pedir previsões a partir do título.</p></div></li>
+<li><span class="min">12 min</span><div><b>Ouvir</b><p>Passar a leitura com as páginas no painel.</p></div></li>
+<li><span class="min">10 min</span><div><b>Responder</b><p>Fazer as cinco perguntas. Ouvir a turma antes de mostrar cada resposta.</p></div></li>
+<li><span class="min">5 min</span><div><b>Ligar à escola</b><p>«Que “portas” podemos mudar na nossa escola?»</p></div></li></ol>
+<dl class="extra"><div><dt>Observar</dt><dd>Participa na conversa e dá um exemplo da escola.</dd></div></dl>
+<p class="papel">Biblioteca do Ticl@s: cspsya.github.io/ticlas-investigadores-digitais/professores</p>
+<nav class="outros" aria-label="Outros planos"><a href="#gerir-dinheiro">Anterior: Gerir bem o dinheiro com o Ticl@s</a><a href="#malala">Seguinte: O direito de aprender, a história da Malala</a></nav></article>
+
+<article class="plano" id="p-malala" data-ano="3" hidden>
+<p class="voltar"><a href="#">Todos os planos</a></p>
+<header class="cab"><p class="ano">3.º ano</p><h2 tabindex="-1">O direito de aprender, a história da Malala</h2><p class="meta">Cidadania e Desenvolvimento, 60 minutos</p></header>
+<div class="acoes"><a class="abrir cheio" href="../../apresentacoes/2026-11-30/Ticlas_Malala_Direito_de_Aprender_3ano.html" target="_blank" rel="noopener">Abrir a apresentação</a><a class="abrir" href="../../jogos/2026-11-30/Ticlas_Malala_Cartaz_da_Turma_3ano.html" target="_blank" rel="noopener">Abrir o jogo e o cartaz</a><button type="button" class="botao imprimir">Imprimir</button></div>
+<p class="objetivo"><b>Objetivo</b>Compreender que aprender é um direito de todas as crianças e comunicar essa ideia num cartaz.</p><p class="nota">Pode seguir-se a «Quatro cantinhos de nada».</p>
+<h3 class="barra">Passos da aula</h3><ol class="passos">
+<li><span class="min">5 min</span><div><b>Conversar</b><p>«Como seria a tua vida se não pudesses vir à escola?»</p></div></li>
+<li><span class="min">20 min</span><div><b>Descobrir</b><p>Passar os diapositivos e parar em «1 em cada 6» e nas cinco razões. Terminar com o minuto de silêncio.</p></div></li>
+<li><span class="min">10 min</span><div><b>Verdadeiro ou falso</b><p>Responder às seis afirmações no painel, um aluno de cada vez.</p></div></li>
+<li><span class="min">15 min</span><div><b>Fazer o cartaz</b><p>A pares, completar «Todas as crianças devem ir à escola porque…» e juntar as frases no cartaz da turma.</p></div></li>
+<li><span class="min">10 min</span><div><b>Partilhar</b><p>Ler o cartaz em voz alta, corrigir e imprimir.</p></div></li></ol>
+<dl class="extra"><div><dt>Em 30 minutos</dt><dd>Passos 2 e 3. O cartaz fica para a aula seguinte.</dd></div><div><dt>Observar</dt><dd>Explica uma das razões que impedem crianças de ir à escola e escreve uma frase para o cartaz.</dd></div></dl>
+<p class="papel">Biblioteca do Ticl@s: cspsya.github.io/ticlas-investigadores-digitais/professores</p>
+<nav class="outros" aria-label="Outros planos"><a href="#quatro-cantinhos">Anterior: Quatro cantinhos de nada, leitura com o audiolivro</a><a href="#natal-europa">Seguinte: Natal pela Europa, a viagem do Ticl@s</a></nav></article>
+
+<article class="plano" id="p-natal-europa" data-ano="3" hidden>
+<p class="voltar"><a href="#">Todos os planos</a></p>
+<header class="cab"><p class="ano">3.º ano</p><h2 tabindex="-1">Natal pela Europa, a viagem do Ticl@s</h2><p class="meta">Estudo do Meio, 60 minutos</p></header>
+<div class="acoes"><a class="abrir cheio" href="../../apresentacoes/2026-12-07/Ticlas_Natal_pela_Europa_Apresentacao_3ano.html" target="_blank" rel="noopener">Abrir a apresentação</a><a class="abrir" href="../../jogos/2026-12-07/2026-12-09_3ano_EstudoDoMeio_NatalPelaEuropa_v1.html" target="_blank" rel="noopener">Abrir o jogo</a><button type="button" class="botao imprimir">Imprimir</button></div>
+<p class="objetivo"><b>Objetivo</b>Localizar países europeus no mapa e conhecer tradições de Natal.</p><p class="nota">Para dezembro.</p>
+<h3 class="barra">Passos da aula</h3><ol class="passos">
+<li><span class="min">5 min</span><div><b>Conversar</b><p>Localizar Portugal e a Madeira no mapa e perguntar que outros países conhecem.</p></div></li>
+<li><span class="min">10 min</span><div><b>Ver</b><p>Passar a apresentação e parar no «Feliz Natal», para os alunos ensinarem a língua da família.</p></div></li>
+<li><span class="min">30 min</span><div><b>Jogar</b><p>Fazer «Natal pela Europa com o Ticl@s» nos computadores.</p></div></li>
+<li><span class="min">10 min</span><div><b>Escrever</b><p>Fazer o rascunho do convite para a festa: quem, o quê, quando e onde.</p></div></li>
+<li><span class="min">5 min</span><div><b>Partilhar</b><p>Ler dois ou três convites à turma.</p></div></li></ol>
+<dl class="extra"><div><dt>Em 30 minutos</dt><dd>Passos 1 e 2, com 15 minutos para o mapa do jogo no painel. O convite fica para a aula seguinte.</dd></div><div><dt>Observar</dt><dd>Localiza Portugal e mais dois países e inclui os quatro dados no convite.</dd></div></dl>
+<p class="papel">Biblioteca do Ticl@s: cspsya.github.io/ticlas-investigadores-digitais/professores</p>
+<nav class="outros" aria-label="Outros planos"><a href="#malala">Anterior: O direito de aprender, a história da Malala</a><a href="#agentes">Seguinte: Agentes da Internet Segura com o Ticl@s</a></nav></article>
+
+<article class="plano" id="p-agentes" data-ano="4" hidden>
+<p class="voltar"><a href="#">Todos os planos</a></p>
+<header class="cab"><p class="ano">4.º ano</p><h2 tabindex="-1">Agentes da Internet Segura com o Ticl@s</h2><p class="meta">Cidadania Digital, 60 minutos</p></header>
+<div class="acoes"><a class="abrir cheio" href="../../apresentacoes/2026-11-11/Ticlas_Agentes_da_Internet_Segura_4ano.html" target="_blank" rel="noopener">Abrir a apresentação</a><button type="button" class="botao imprimir">Imprimir</button></div>
+<p class="objetivo"><b>Objetivo</b>Reconhecer sinais de alerta em conversas e mensagens e proteger os dados pessoais.</p>
+<h3 class="barra">Passos da aula</h3><ol class="passos">
+<li><span class="min">5 min</span><div><b>Conversar</b><p>«Já te apareceu alguma coisa estranha na Internet?»</p></div></li>
+<li><span class="min">15 min</span><div><b>Dados que não se partilham</b><p>Procurar as pistas na publicação de exemplo. Jogar «Cofre ou partilha?» e escolher nicknames seguros.</p></div></li>
+<li><span class="min">10 min</span><div><b>Desconhecidos e perfis falsos</b><p>Fazer o «Detetive de conversas» e assinalar os sinais de alerta.</p></div></li>
+<li><span class="min">10 min</span><div><b>Phishing e armadilhas</b><p>Analisar as mensagens de exemplo e dizer o que as denuncia.</p></div></li>
+<li><span class="min">10 min</span><div><b>A chave do cofre e palavras de agente</b><p>Criar palavras-passe inventadas e rever o vocabulário.</p></div></li>
+<li><span class="min">10 min</span><div><b>Respeito, regras e missão final</b><p>Escolher as regras para o cartaz da turma e fazer a missão final.</p></div></li></ol>
+<dl class="extra"><div><dt>Em 30 minutos</dt><dd>Passos 1 a 3. Os restantes ficam para a aula seguinte.</dd></div><div><dt>Observar</dt><dd>Identifica dois sinais de alerta e diz o que faria em cada caso.</dd></div></dl>
+<p class="papel">Biblioteca do Ticl@s: cspsya.github.io/ticlas-investigadores-digitais/professores</p>
+<nav class="outros" aria-label="Outros planos"><a href="#natal-europa">Anterior: Natal pela Europa, a viagem do Ticl@s</a></nav></article></div>
+</main>
+<footer><div class="contentor"><span>Investigadores Digitais, TIC no 1.º ciclo</span><span>Coordenadora TIC C. Sofia O.</span></div></footer>
+<script>
+'use strict';
+const lista=document.getElementById('lista'),planos=[...document.querySelectorAll('.plano')],linhas=[...document.querySelectorAll('.recurso')],faixa=document.querySelector('.faixa'),titulo=document.title;
+function filtrar(v){let n=0;linhas.forEach(l=>{const a=l.dataset.ano;l.hidden=!(v===''||a===v||(a==='t'&&v!=='0'));if(!l.hidden)n++});document.querySelectorAll('.anos button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));document.getElementById('conta').textContent=n+(n===1?' plano':' planos')}
+document.querySelectorAll('.anos button').forEach(b=>b.onclick=()=>filtrar(b.dataset.v));
+function abrir(foco){const h=location.hash.slice(1);if(h==='conteudo')return;const p=planos.find(x=>x.id==='p-'+h);planos.forEach(x=>x.hidden=x!==p);lista.hidden=faixa.hidden=Boolean(p);document.title=p?p.querySelector('h2').textContent+' · Plano de aula':titulo;scrollTo(0,0);if(p&&foco)p.querySelector('h2').focus({preventScroll:true})}
+addEventListener('hashchange',()=>abrir(true));
+document.querySelectorAll('.imprimir').forEach(b=>b.onclick=()=>print());
+document.getElementById('tudo').onclick=()=>{document.body.classList.add('todos');print()};
+addEventListener('afterprint',()=>document.body.classList.remove('todos'));
+filtrar('');abrir(false);
+</script></body></html>
