@@ -1,5 +1,117 @@
 [
   {
+    "id": "permanente_1ano_Copiar_Colar_Endereco",
+    "categoria": "apresentacao",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "Copiar, colar e dizer de onde veio",
+    "descricao": "Demonstração interativa narrada para o quadro, igual para os quatro anos: escolhe-se o ano na capa. Selecionar uma frase numa página, copiar, colar no Word e juntar o endereço. No 1.º e no 2.º ano usa-se o botão direito do rato; no 3.º e no 4.º, Ctrl + C e Ctrl + V. Depois de cada passo, a turma repete no painel. Tem legendas, guião e um cartão dos passos para imprimir.",
+    "disciplina": "TIC",
+    "data": "2026-12-30",
+    "semana": "Todo o ano letivo",
+    "url": "apresentacoes/permanentes/Ticlas_Copiar_Colar_Endereco.html",
+    "duracao": "10 a 15 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "resumo": "Vê como se copia uma frase e se diz de onde veio.",
+    "focoTic": [
+      "Copiar e colar",
+      "Indicar a fonte"
+    ],
+    "genero": "apresentacao",
+    "precisaDeSom": false,
+    "jogosRelacionados": [],
+    "soProfessores": false,
+    "modalidade": [
+      "aec"
+    ],
+    "permanente": true
+  },
+  {
+    "id": "permanente_2ano_Copiar_Colar_Endereco",
+    "categoria": "apresentacao",
+    "turma": "2.º ano",
+    "ano": 2,
+    "titulo": "Copiar, colar e dizer de onde veio",
+    "descricao": "Demonstração interativa narrada para o quadro, igual para os quatro anos: escolhe-se o ano na capa. Selecionar uma frase numa página, copiar, colar no Word e juntar o endereço. No 1.º e no 2.º ano usa-se o botão direito do rato; no 3.º e no 4.º, Ctrl + C e Ctrl + V. Depois de cada passo, a turma repete no painel. Tem legendas, guião e um cartão dos passos para imprimir.",
+    "disciplina": "TIC",
+    "data": "2026-12-30",
+    "semana": "Todo o ano letivo",
+    "url": "apresentacoes/permanentes/Ticlas_Copiar_Colar_Endereco.html",
+    "duracao": "10 a 15 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "resumo": "Vê como se copia uma frase e se diz de onde veio.",
+    "focoTic": [
+      "Copiar e colar",
+      "Indicar a fonte"
+    ],
+    "genero": "apresentacao",
+    "precisaDeSom": false,
+    "jogosRelacionados": [],
+    "soProfessores": false,
+    "modalidade": [
+      "aec"
+    ],
+    "permanente": true
+  },
+  {
+    "id": "permanente_3ano_Copiar_Colar_Endereco",
+    "categoria": "apresentacao",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "Copiar, colar e dizer de onde veio",
+    "descricao": "Demonstração interativa narrada para o quadro, igual para os quatro anos: escolhe-se o ano na capa. Selecionar uma frase numa página, copiar, colar no Word e juntar o endereço. No 1.º e no 2.º ano usa-se o botão direito do rato; no 3.º e no 4.º, Ctrl + C e Ctrl + V. Depois de cada passo, a turma repete no painel. Tem legendas, guião e um cartão dos passos para imprimir.",
+    "disciplina": "TIC",
+    "data": "2026-12-30",
+    "semana": "Todo o ano letivo",
+    "url": "apresentacoes/permanentes/Ticlas_Copiar_Colar_Endereco.html",
+    "duracao": "10 a 15 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "resumo": "Copia, cola no Word e junta o endereço da página.",
+    "focoTic": [
+      "Copiar e colar",
+      "Indicar a fonte"
+    ],
+    "genero": "apresentacao",
+    "precisaDeSom": false,
+    "jogosRelacionados": [],
+    "soProfessores": false,
+    "modalidade": [
+      "aec"
+    ],
+    "permanente": true
+  },
+  {
+    "id": "permanente_4ano_Copiar_Colar_Endereco",
+    "categoria": "apresentacao",
+    "turma": "4.º ano",
+    "ano": 4,
+    "titulo": "Copiar, colar e dizer de onde veio",
+    "descricao": "Demonstração interativa narrada para o quadro, igual para os quatro anos: escolhe-se o ano na capa. Selecionar uma frase numa página, copiar, colar no Word e juntar o endereço. No 1.º e no 2.º ano usa-se o botão direito do rato; no 3.º e no 4.º, Ctrl + C e Ctrl + V. Depois de cada passo, a turma repete no painel. Tem legendas, guião e um cartão dos passos para imprimir.",
+    "disciplina": "TIC",
+    "data": "2026-12-30",
+    "semana": "Todo o ano letivo",
+    "url": "apresentacoes/permanentes/Ticlas_Copiar_Colar_Endereco.html",
+    "duracao": "10 a 15 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "resumo": "Copia, cola no Word e junta o endereço da página.",
+    "focoTic": [
+      "Copiar e colar",
+      "Indicar a fonte"
+    ],
+    "genero": "apresentacao",
+    "precisaDeSom": false,
+    "jogosRelacionados": [],
+    "soProfessores": false,
+    "modalidade": [
+      "aec"
+    ],
+    "permanente": true
+  },
+  {
     "id": "2027-01-04_3ano_Caso_do_Lobo_Marinho_Gigante",
     "categoria": "apresentacao",
     "turma": "3.º ano",

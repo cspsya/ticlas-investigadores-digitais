@@ -672,8 +672,9 @@ function mostrar(){
  });area.append(abas);
  const biblioteca=meus.filter(eApresentacao).sort((a,b)=>b.data.localeCompare(a.data));
  if(tipoAtual==='apresentacao'){
-  grupoBiblioteca('Histórias',biblioteca.filter(d=>d.genero==='historia'));
-  grupoBiblioteca('Apresentações',biblioteca.filter(d=>d.genero==='apresentacao'));
+  grupoBiblioteca('Apresentações permanentes',biblioteca.filter(ePermanente));
+  grupoBiblioteca('Histórias',biblioteca.filter(d=>d.genero==='historia'&&!ePermanente(d)));
+  grupoBiblioteca('Apresentações',biblioteca.filter(d=>d.genero==='apresentacao'&&!ePermanente(d)));
   if(!biblioteca.length)area.append(el('p','','Ainda não há recursos na Biblioteca.'));
   return;
  }
@@ -699,7 +700,7 @@ function mostrar(){
  if(semanaEscolhida!==destaque)area.append(el('p','semana-ver','Missões da semana '+nomeSemana(semanaEscolhida)));
  const itens=lista.filter(d=>segunda(d.data)===semanaEscolhida);
  gruposModalidade(itens,area);
- grupoBiblioteca('Na Biblioteca esta semana',biblioteca.filter(d=>segunda(d.data)===semanaEscolhida));
+ grupoBiblioteca('Na Biblioteca esta semana',biblioteca.filter(d=>!ePermanente(d)&&segunda(d.data)===semanaEscolhida));
  /* Missões anteriores: botões discretos por baixo, só as últimas semanas (o catálogo completo está na página dos professores). */
  const antes=semanas.filter(k=>k<destaque).slice(0,3);
  if(antes.length){
