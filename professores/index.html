@@ -287,8 +287,8 @@ function mostrar(){
  const lista=$('#lista');lista.replaceChildren();
  if(!r.length){lista.append(el('p','nada','Nenhum recurso corresponde a esta escolha. Experimente retirar um filtro ou procurar outra palavra.'));return}
  if(biblioteca){
-  for(const [genero,titulo] of [['historia','Histórias'],['apresentacao','Apresentações']]){
-   const itens=r.filter(d=>d.genero===genero).sort((a,b)=>b.data.localeCompare(a.data));
+  for(const [genero,titulo] of [['permanente','Apresentações permanentes'],['historia','Histórias'],['apresentacao','Apresentações']]){
+   const itens=r.filter(d=>(ePermanente(d)?'permanente':d.genero)===genero).sort((a,b)=>b.data.localeCompare(a.data));
    if(!itens.length)continue;
    const grupo=el('section','caixa'),ul=el('ul','recursos');
    itens.forEach(d=>ul.append(linha(d)));
