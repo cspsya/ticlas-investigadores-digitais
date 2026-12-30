@@ -1,5 +1,32 @@
 [
   {
+    "id": "2027-01-12-4ano-duas-fontes",
+    "turma": "4.º ano",
+    "ano": 4,
+    "titulo": "Confirma em duas fontes",
+    "descricao": "6 missões e 2 bónus sobre pesquisa e fontes, com o Pico Ruivo como caso: ver quem publica, escolher duas fontes diferentes, prever e procurar a prova em cada página, descobrir porque não concordam, planear todos os passos e copiar um excerto para um documento novo com o endereço. Prepara a 2.ª parte do DCB. Funciona sem som. Modo apoio e guião das duas aulas no painel do professor.",
+    "disciplina": "TIC",
+    "data": "2027-01-12",
+    "semana": "11–15 jan. 2027",
+    "url": "jogos/2027-01-11/2027-01-12_4ano_DuasFontes_v1.html",
+    "duracao": "cerca de 35 min, em duas aulas",
+    "estado": "em validação",
+    "resumo": "Compara duas páginas e descobre se a informação está certa.",
+    "focoTic": [
+      "Confirmar em duas fontes",
+      "Copiar um excerto com o endereço"
+    ],
+    "ilustracao": {
+      "tipo": "digital"
+    },
+    "modalidade": [
+      "aec"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-12",
+    "publicarHora": "08:00"
+  },
+  {
     "id": "2027-01-11-1ano-real-ou-inventado",
     "turma": "1.º ano",
     "ano": 1,
