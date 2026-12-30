@@ -1,5 +1,59 @@
 [
   {
+    "id": "2027-01-22-4ano-correio-de-treino",
+    "turma": "4.º ano",
+    "ano": 4,
+    "titulo": "Correio de treino",
+    "descricao": "8 missões e 3 bónus num simulador de correio eletrónico: Para, Cc e Cco, assunto e texto com os dados pedidos, anexar o ficheiro certo, rever antes de enviar, vários contactos, pastas e reencaminhar. A última missão é a 3.ª parte do DCB, sem ajudas e com o tempo a contar. Nada é enviado e nunca se pede a palavra-passe. Funciona sem som. Modo apoio e indicação da aula para cada missão no painel do professor.",
+    "data": "2027-01-22",
+    "url": "jogos/2027-01-18/2027-01-22_4ano_CorreioDeTreino_v1.html",
+    "duracao": "em quatro aulas",
+    "resumo": "Treina a parte do correio eletrónico da prova.",
+    "focoTic": [
+      "Correio eletrónico: Para, Cc e anexos",
+      "Preparar o DCB"
+    ],
+    "publicarEm": "2027-01-22",
+    "disciplina": "TIC",
+    "semana": "18–22 jan. 2027",
+    "estado": "em validação",
+    "ilustracao": {
+      "tipo": "digital"
+    },
+    "modalidade": [
+      "aec"
+    ],
+    "publicacao": "agendada",
+    "publicarHora": "08:00"
+  },
+  {
+    "id": "2027-01-21-3ano-correio-de-treino",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "Correio de treino",
+    "descricao": "8 missões e 3 bónus num simulador de correio eletrónico: distinguir endereço de página e de correio, escolher e escrever um endereço, encontrar e ler mensagens, decidir se uma mensagem é de confiança, ordenar as partes de uma mensagem, escrever ao professor, responder e reencaminhar, guardar um contacto. Nada é enviado e nunca se pede a palavra-passe. Funciona sem som. Modo apoio e indicação da aula para cada missão no painel do professor.",
+    "data": "2027-01-21",
+    "url": "jogos/2027-01-18/2027-01-21_3ano_CorreioDeTreino_v1.html",
+    "duracao": "em três aulas",
+    "resumo": "Aprende a ler e a escrever mensagens de correio eletrónico.",
+    "focoTic": [
+      "Correio eletrónico",
+      "Segurança nas mensagens"
+    ],
+    "publicarEm": "2027-01-21",
+    "disciplina": "TIC",
+    "semana": "18–22 jan. 2027",
+    "estado": "em validação",
+    "ilustracao": {
+      "tipo": "digital"
+    },
+    "modalidade": [
+      "aec"
+    ],
+    "publicacao": "agendada",
+    "publicarHora": "08:00"
+  },
+  {
     "id": "2027-01-15-3ano-dois-feijoes",
     "turma": "3.º ano",
     "ano": 3,
