@@ -1,5 +1,32 @@
 [
   {
+    "id": "2027-01-04-3ano-lobo-marinho",
+    "turma": "3.º ano",
+    "ano": 3,
+    "disciplina": "TIC",
+    "data": "2027-01-04",
+    "semana": "4–8 jan. 2027",
+    "estado": "em validação",
+    "modalidade": [
+      "aec"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-04",
+    "publicarHora": "08:00",
+    "titulo": "O Ticl@s investiga o lobo-marinho",
+    "descricao": "6 missões e 2 bónus sobre pesquisa na Internet: navegador e motor de busca, palavras-chave, comparar duas páginas (quem publicou, quando e o que diz), copiar e colar e guardar a fonte. Funciona sem som. Modo apoio e guião da aula no painel do professor.",
+    "url": "jogos/2027-01-04/2027-01-04_3ano_LoboMarinho_v1.html",
+    "duracao": "cerca de 20 min",
+    "resumo": "Pesquisa, compara páginas e descobre em qual confiar.",
+    "focoTic": [
+      "Pesquisa na Internet",
+      "Comparar fontes"
+    ],
+    "ilustracao": {
+      "tipo": "digital"
+    }
+  },
+  {
     "id": "2026-10-19-1A",
     "turma": "1A",
     "ano": 1,
