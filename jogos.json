@@ -1,5 +1,32 @@
 [
   {
+    "id": "2027-01-11-1ano-real-ou-inventado",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "Real ou inventado?",
+    "descricao": "8 missões e 3 bónus sobre o que existe e o que é inventado no digital: classificar imagens, descobrir o que não é dali, ver de que imagens foi feita, prever o que o computador vai mostrar, separar a vida das histórias e dos jogos, saber a quem perguntar, pôr os passos por ordem e criar uma imagem com o selo de inventada. Joga-se sem som e quase sem ler. Modo apoio e guião da aula no painel do professor.",
+    "disciplina": "TIC",
+    "data": "2027-01-11",
+    "semana": "11–15 jan. 2027",
+    "url": "jogos/2027-01-11/2027-01-11_1ano_RealOuInventado_v1.html",
+    "duracao": "cerca de 25 min",
+    "estado": "em validação",
+    "resumo": "Descobre o que existe e o que é inventado.",
+    "focoTic": [
+      "Real e inventado no digital",
+      "Pensamento computacional"
+    ],
+    "ilustracao": {
+      "tipo": "digital"
+    },
+    "modalidade": [
+      "aec"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-11",
+    "publicarHora": "08:00"
+  },
+  {
     "id": "2027-01-04-3ano-lobo-marinho",
     "turma": "3.º ano",
     "ano": 3,
