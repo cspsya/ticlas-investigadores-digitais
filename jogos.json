@@ -1,17 +1,17 @@
 [
   {
-    "id": "2027-01-15-3ano-estufa",
+    "id": "2027-01-15-3ano-dois-feijoes",
     "turma": "3.º ano",
     "ano": 3,
-    "titulo": "A estufa do Ticl@s",
-    "descricao": "12 missões e 5 bónus à volta de uma experiência com dois feijões. Português: partes do guião experimental, passos por ordem, palavras de ordem (primeiro, depois, a seguir, por fim), s ou z, cópia de palavras, frases e texto no teclado e escrita de uma frase. Matemática: estratégias de cálculo (trocar a ordem das parcelas, associar as que dão dezenas certas, usar uma conta já feita, comparar com 100 e estimar) e números pares e ímpares, sem o algoritmo da adição. Estudo do Meio: prever, observar e concluir. Pensamento computacional e Ciências da Computação: algoritmo com decisões, programar com quartos de volta, repetição, encontrar e corrigir erros. Modo apoio com 9 missões simples. Guião de 60 minutos no painel do professor.",
+    "titulo": "O caso dos dois feijões",
+    "descricao": "12 missões e 5 bónus à volta de uma experiência: dois feijões, um à luz e outro às escuras. Cada missão deixa uma linha no caderno de registo e, no fim, há um relatório para imprimir. Português: partes do guião experimental, passos por ordem, palavras de ordem (primeiro, depois, a seguir, por fim), s ou z, cópia de palavras, frases e texto no teclado e escrita de uma frase. Matemática: estratégias de cálculo (trocar a ordem das parcelas, associar as que dão dezenas certas, usar uma conta já feita, comparar com 100 e estimar) e números pares e ímpares, sem o algoritmo da adição. Estudo do Meio: prever, observar e concluir. Pensamento computacional e Ciências da Computação: algoritmo com decisões, programar com quartos de volta, repetição, encontrar e corrigir erros. Modo apoio com 9 missões simples. Guião de 60 minutos no painel do professor.",
     "disciplina": "Português, Matemática e TIC",
     "data": "2027-01-15",
     "semana": "11–15 jan. 2027",
-    "url": "jogos/2027-01-11/2027-01-15_3ano_EstufaDoTiclas_v1.html",
+    "url": "jogos/2027-01-11/2027-01-15_3ano_CasoDosDoisFeijoes_v1.html",
     "duracao": "até 60 min",
     "estado": "em validação",
-    "resumo": "Prepara uma experiência, junta parcelas e faz crescer a estufa!",
+    "resumo": "Dois feijões, a mesma terra e a mesma água. O que vai acontecer?",
     "focoTic": [
       "Teclado: palavras, frases e texto",
       "Rato: clicar e arrastar",
