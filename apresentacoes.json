@@ -1,5 +1,32 @@
 [
   {
+    "id": "2027-02-02_4ano_Caso_da_Pegada_Digital",
+    "categoria": "apresentacao",
+    "turma": "4.º ano",
+    "ano": 4,
+    "titulo": "O caso da pegada digital",
+    "descricao": "Caso interativo para a turma: o Duarte, uma personagem inventada, chega a uma escola nova e os colegas já sabem muito sobre ele. Votar uma hipótese, analisar três publicações, ver quem as deixou, calcular há quanto tempo, prever o que acontece quando se apaga e decidir o que fazer. Segue-se um percurso individual com três desafios e um relatório escrito. Tem modo com mais ajuda, legendas e guião. As páginas são inventadas.",
+    "disciplina": "TIC",
+    "data": "2027-02-02",
+    "semana": "1–5 fev. 2027",
+    "url": "apresentacoes/2027-02-01/Ticlas_Caso_da_Pegada_Digital_4ano.html",
+    "duracao": "60 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "resumo": "O Duarte é novo na escola. Como é que a turma já sabia tanto?",
+    "focoTic": "Pegada digital",
+    "genero": "apresentacao",
+    "precisaDeSom": false,
+    "jogosRelacionados": [],
+    "soProfessores": false,
+    "modalidade": [
+      "aec"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-02-02",
+    "publicarHora": "08:00"
+  },
+  {
     "id": "2027-02-02_2ano_Cartoes_Guardo_Partilho_Pergunto",
     "categoria": "apresentacao",
     "turma": "2.º ano",
