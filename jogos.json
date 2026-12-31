@@ -1,5 +1,33 @@
 [
   {
+    "id": "2027-01-29-3ano-jornal-da-escola",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "O jornal da escola",
+    "descricao": "9 missões e 3 bónus de revisão da unidade 3. Matemática: números até 3000, adição por estratégias de cálculo, sem algoritmo na vertical, problemas, números pares e ímpares, quilómetro e milímetro, estimativas e orientação espacial. Português: escrita de uma adivinha ou de uma anedota e treino de teclado. Modo apoio com 6 missões. No fim, imprime-se a última página do jornal. Guião no painel do professor.",
+    "disciplina": "Matemática, Português e TIC",
+    "data": "2027-01-29",
+    "semana": "25–29 jan. 2027",
+    "url": "jogos/2027-01-25/2027-01-29_3ano_JornalDaEscola_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "O jornal sai hoje. Confirma os números e escreve a última página.",
+    "focoTic": [
+      "Teclado: palavras e texto",
+      "Rato: clicar e arrastar",
+      "Copiar e colar"
+    ],
+    "ilustracao": {
+      "tipo": "digital"
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-29",
+    "publicarHora": "08:00"
+  },
+  {
     "id": "2027-01-22-3ano-duas-igrejas",
     "turma": "3.º ano",
     "ano": 3,
