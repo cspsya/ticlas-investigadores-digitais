@@ -1,5 +1,33 @@
 [
   {
+    "id": "2027-01-22-3ano-duas-igrejas",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "As duas igrejas de São Martinho",
+    "descricao": "9 missões e 3 bónus sobre o passado de São Martinho. Estudo do Meio: fontes, linha do tempo, década e século, vestígios do passado. Matemática: comprimento em km, m, cm e mm, estimativas e cálculo por saltos na reta. Português: texto descritivo e treino de teclado. Modo apoio com 6 missões. Relatório para imprimir e guião no painel do professor.",
+    "disciplina": "Estudo do Meio, Matemática, Português e TIC",
+    "data": "2027-01-22",
+    "semana": "18–22 jan. 2027",
+    "url": "jogos/2027-01-18/2027-01-22_3ano_DuasIgrejas_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "Porque há duas igrejas em São Martinho? Segue as pistas.",
+    "focoTic": [
+      "Teclado: palavras e texto",
+      "Rato: clicar e arrastar",
+      "Consultar fontes"
+    ],
+    "ilustracao": {
+      "tipo": "digital"
+    },
+    "modalidade": [
+      "curricular"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-22",
+    "publicarHora": "08:00"
+  },
+  {
     "id": "2027-01-22-4ano-correio-de-treino",
     "turma": "4.º ano",
     "ano": 4,
