@@ -1,5 +1,33 @@
 [
   {
+    "id": "2027-02-01-3ano-quem-pode-ver",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "Quem pode ver isto?",
+    "descricao": "Jogo para duas aulas, com 15 missões e 5 bónus. 1.ª aula: o que é privado e o que é público, quem consegue ver cada publicação, quantas pessoas veem uma fotografia partilhada e como emendar um texto para poder ser público. 2.ª aula: quantos códigos tem um cadeado, que palavras-passe resistem, construir uma e escrevê-la de memória, a quem se pode dizer e as regras do mural. Treino de teclado e escrita de frases. Modo apoio com 6 missões por aula. Um relatório de uma página por aula e guião no painel do professor.",
+    "disciplina": "Cidadania Digital e TIC",
+    "data": "2027-02-01",
+    "semana": "1–5 fev. 2027",
+    "url": "jogos/2027-02-01/2027-02-01_3ano_QuemPodeVer_v1.html",
+    "duracao": "duas aulas de 60 min",
+    "estado": "em validação",
+    "resumo": "A turma vai abrir um mural na Internet. Decide quem pode ver cada coisa.",
+    "focoTic": [
+      "Segurança digital",
+      "Teclado: palavras e texto",
+      "Rato: clicar e arrastar"
+    ],
+    "ilustracao": {
+      "tipo": "digital"
+    },
+    "modalidade": [
+      "aec"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-02-01",
+    "publicarHora": "08:00"
+  },
+  {
     "id": "2027-01-29-3ano-jornal-da-escola",
     "turma": "3.º ano",
     "ano": 3,
