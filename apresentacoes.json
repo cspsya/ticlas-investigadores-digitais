@@ -1,5 +1,32 @@
 [
   {
+    "id": "2027-01-26_2ano_Primeiros_Diapositivos",
+    "categoria": "apresentacao",
+    "turma": "2.º ano",
+    "ano": 2,
+    "titulo": "Os primeiros diapositivos",
+    "descricao": "Apresentação narrada, com cinco missões: o que é um diapositivo, escrever pouco, fazer um plano no papel, criar diapositivos num programa simulado e resolver enganos. Termina com um painel de passos para deixar no quadro. Tem legendas, guião, folha do plano para imprimir e certificado da turma. Os nomes dos botões podem corrigir-se nas Definições.",
+    "disciplina": "TIC",
+    "data": "2027-01-26",
+    "semana": "25–29 jan. 2027",
+    "url": "apresentacoes/2027-01-25/Ticlas_Primeiros_Diapositivos_2ano.html",
+    "duracao": "20 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "resumo": "Ajuda o Ticl@s a contar o que descobriu sobre os golfinhos.",
+    "focoTic": "Apresentações",
+    "genero": "apresentacao",
+    "precisaDeSom": false,
+    "jogosRelacionados": [],
+    "soProfessores": false,
+    "modalidade": [
+      "aec"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-26",
+    "publicarHora": "08:00"
+  },
+  {
     "id": "2027-01-18_1ano_Procurar_e_Escolher_Imagens",
     "categoria": "apresentacao",
     "turma": "1.º ano",
