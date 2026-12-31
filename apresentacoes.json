@@ -1,5 +1,32 @@
 [
   {
+    "id": "2027-02-02_2ano_Cartoes_Guardo_Partilho_Pergunto",
+    "categoria": "apresentacao",
+    "turma": "2.º ano",
+    "ano": 2,
+    "titulo": "Guardo, partilho ou pergunto?",
+    "descricao": "Doze cartões de situações para decidir a pares, em três conjuntos de quatro: o que se guarda, o que se pode partilhar e quando se pergunta a um adulto. Alguns têm uma pista na imagem, como um número na coleira do cão. Inclui os cartões e a folha do par para imprimir, a correção no painel e o guião com as respostas. Funciona sem som.",
+    "disciplina": "TIC",
+    "data": "2027-02-02",
+    "semana": "1–5 fev. 2027",
+    "url": "apresentacoes/2027-02-01/Ticlas_Cartoes_Guardo_Partilho_Pergunto_2ano.html",
+    "duracao": "30 min",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "resumo": "Olha bem para cada cartão e decide com o teu par.",
+    "focoTic": "Dados pessoais",
+    "genero": "apresentacao",
+    "precisaDeSom": false,
+    "jogosRelacionados": [],
+    "soProfessores": false,
+    "modalidade": [
+      "aec"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-02-02",
+    "publicarHora": "08:00"
+  },
+  {
     "id": "2027-01-19_2ano_Quem_Publicou",
     "categoria": "apresentacao",
     "turma": "2.º ano",
