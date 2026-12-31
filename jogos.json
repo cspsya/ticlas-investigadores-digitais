@@ -1,5 +1,25 @@
 [
   {
+    "id": "2027-02-05-3ano-visita-guiada",
+    "turma": "3.º ano",
+    "ano": 3,
+    "titulo": "A visita guiada",
+    "descricao": "9 missões e 3 bónus: o aluno é o guia de uma visita a São Martinho. Estudo do Meio: revisão da história local, vestígios do passado, facto e opinião, símbolos do brasão da freguesia. Matemática: horas e minutos no relógio de ponteiros, duração e programa de uma visita, com um atraso para resolver. Português: opinião justificada, «Eu acredito que…», e treino de teclado. Modo apoio com 6 missões. Programa da visita para imprimir e guião no painel do professor.",
+    "disciplina": "Estudo do Meio, Matemática, Português e TIC",
+    "data": "2027-02-05",
+    "semana": "1–5 fev. 2027",
+    "url": "jogos/2027-02-01/2027-02-05_3ano_VisitaGuiada_v1.html",
+    "duracao": "até 60 min",
+    "estado": "em validação",
+    "resumo": "És o guia de São Martinho. Prepara a visita e não te atrases.",
+    "focoTic": ["Teclado: palavras e texto", "Rato: clicar e arrastar", "Copiar e colar texto"],
+    "ilustracao": { "tipo": "digital" },
+    "modalidade": ["curricular"],
+    "publicacao": "agendada",
+    "publicarEm": "2027-02-05",
+    "publicarHora": "08:00"
+  },
+  {
     "id": "2027-02-01-3ano-quem-pode-ver",
     "turma": "3.º ano",
     "ano": 3,
