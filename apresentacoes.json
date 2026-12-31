@@ -1,5 +1,32 @@
 [
   {
+    "id": "2027-01-18_1ano_Procurar_e_Escolher_Imagens",
+    "categoria": "apresentacao",
+    "turma": "1.º ano",
+    "ano": 1,
+    "titulo": "Procurar e escolher imagens",
+    "descricao": "Apresentação narrada para duas aulas, escolhidas na capa. Aula 1, Pesquisar: da pergunta «O que levamos num dia de chuva?» à palavra-chave, prever, copiar a palavra, tocar em «Imagens» e olhar com atenção. Aula 2, Escolher: decidir que imagens respondem à pergunta e dizer porquê. Os alunos não precisam de ler. Para sozinha em cada atividade e termina com um painel para deixar no quadro. Tem legendas e guião.",
+    "disciplina": "TIC",
+    "data": "2027-01-18",
+    "semana": "18–22 jan. 2027",
+    "url": "apresentacoes/2027-01-18/Ticlas_Pesquisa_de_Imagens_1ano.html",
+    "duracao": "15 min por aula",
+    "estado": "em validação",
+    "tipo": "Apresentação interativa",
+    "resumo": "Ajuda o Ticl@s a procurar imagens e a escolher as que respondem à pergunta.",
+    "focoTic": "Pesquisa de imagens",
+    "genero": "apresentacao",
+    "precisaDeSom": true,
+    "jogosRelacionados": [],
+    "soProfessores": false,
+    "modalidade": [
+      "aec"
+    ],
+    "publicacao": "agendada",
+    "publicarEm": "2027-01-18",
+    "publicarHora": "08:00"
+  },
+  {
     "id": "2027-01-11_3ano_O_Tempo_e_Teu",
     "categoria": "apresentacao",
     "turma": "3.º ano",
